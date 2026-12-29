@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Zero-Shot Voice Cloning for Synthetic Data Augmentation in Children's ASR</a>
+<a href="#paper-2">2. Spatial Transfusion: From Structured Spatial Scene Understanding to Generation and Editing</a>
+<a href="#paper-3">3. High Frequency Safeguard and Weighted Objective Scoring Bandwidth Extension</a>
+<a href="#paper-4">4. Q-BWE: Quantum Chaos-Informed Speech Bandwidth Extension</a>
+<a href="#paper-5">5. A Compact Statistical View of Musical-Instrument Directivity</a>
+<a href="#paper-6">6. Ananas: A Networked Audio System for Distributed Spatial Audio Applications</a>
+<a href="#paper-7">7. VidDub: Replacement-Aware Distillation for Two-Step Video Dubbing</a>
+<a href="#paper-8">8. ReplayFactor: Replay-Aware Dual-Attribute Learning for Practical Speech Deepfake Detection</a>
+<a href="#paper-9">9. A Human-Verified AI Workflow for Annotating Environmental Sound Data</a>
+<a href="#paper-10">10. CrowdForge: Effects of Audio and Visual Audience Participation Modalities on Agency, Collaboration, and Engagement in AI-Mediated MR Performances</a></details></aside><article><h3 id="paper-1">1. Zero-Shot Voice Cloning for Synthetic Data Augmentation in Children&#39;s ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03050" rel="noopener noreferrer" target="_blank">2611.03050</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-cloning, asr-augmentation, zero-shot-tts, children-speech, data-synthesis, Fraunhofer Institute for Digital Media | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Mohammad Mohsen Goodarzi; Stefan Wabnik; Matthias Stennes; Stephanus Volke; Alexander Schwarz</p>
+<p><strong>Affiliation</strong>: Fraunhofer Institute for Digital Media Technology IDMT</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Children&#39;s automatic speech recognition (ASR) lags behind adult ASR due to theacoustic mismatch between adult-trained acoustic models and children&#39;s speech, as well as the scarcity of labelled children&#39;s speech corpora. We investigate whether zero-shot text-to-speech (TTS) synthesis with voice cloning, requiring only a short reference clip per speaker, can serve as a practical substitute for real children&#39;s speech when fine-tuning large pre-trained ASR models. Using the OmniVoice multilingual TTS system we synthesise up to 16,000 child-like utterances from two English corpora (ENNI, clinical narrative samples, ages 7-12, and MyST, conversational science-tutor speech, grades 3-5) and fine-tune Whisper-small under different experimental conditions covering real data, synthetic data, cross-corpus data, and all-data combination. A systematic sensitivity analysis over speaker count, text-pool size, and utterances per speaker reveals that synthetic data alone reduces word error rate (WER) from a 19.8 % zero-shot baseline to 16.4 % on ENNI, recovering approximately 30 % of the gap to real-data fine-tuning (8.8 %). Combining synthetic with real data is essentially indistinguishable from real-data-only fine-tuning (9.2 % vs. 8.8 %). Speaker count plateaus at ~40 speakers for cross-domain transfer, while multi-speaker acoustic diversity per transcript, rather than raw text coverage, emerges as the primary determinant of cross-domain generalisation; out-of-vocabulary (OOV) rate proves to be a poor proxy for WER given Whisper&#39;s pre-trained language modelling capacity.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 儿童语音识别难的原因之一是语料稀缺，这篇给出一条几乎零成本的替代路线：零样本音色克隆 TTS，只要每位说话人一段短参考音频就能合成上万条童声数据。结论对做数据的人很有参考价值——说话人数量到约 40 就饱和，而每条文本的多说话人声学多样性比文本覆盖量更能决定跨域泛化。</p>
+<hr>
+<h3 id="paper-2">2. Spatial Transfusion: From Structured Spatial Scene Understanding to Generation and Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02330" rel="noopener noreferrer" target="_blank">2611.02330</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, spatial-audio, ambisonics, flow-matching, lora-routing, audio-editing, Carnegie Mellon University | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jaeyeon Kim; Sebastian Braun; Hannes Gamper</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; Microsoft Corporation</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spatial audio conveys not only what sounds are present, but where they originate and how they interact with the environment. Recent audio-language models increasingly understand and reason about such scenes, yet spatial audio understanding, generation, and editing remain largely separate. We present Spatial Transfusion, a unified first-order ambisonics (FOA) framework that extends a pretrained spatial audio understanding model to generation and editing through flow matching over VAE latents. We formulate editing as a structured scene transformation over a taxonomy of atomic edits. Keeping the pretrained backbone frozen, we introduce modality-based LoRA routing and a curriculum that progressively adds generation, editing, and natural-language interaction. Experiments show that Spatial Transfusion largely preserves spatial understanding while outperforming full fine-tuning in generation and editing. The resulting model supports controllable FOA generation and editing through both structured and natural-language interfaces. Audio samples are available at <a href="https://microsoft.github.io/spatial-transfusion/" rel="noopener noreferrer" target="_blank">https://microsoft.github.io/spatial-transfusion/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 空间音频的理解、生成与编辑长期是三件事，这篇把它们接进同一个首阶 ambisonics 框架：在一个冻结的空间音频理解模型上用 VAE 潜空间的流匹配扩展出生成与编辑能力。它的关键工程选择是模态路由 LoRA + 分阶段课程——冻结骨干、按模态分派 LoRA、逐步加入生成/编辑/自然语言交互。结果是在几乎不损失空间理解的前提下，生成与编辑都优于全量微调。</p>
+<hr>
+<h3 id="paper-3">3. High Frequency Safeguard and Weighted Objective Scoring Bandwidth Extension</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02235" rel="noopener noreferrer" target="_blank">2611.02235</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, bandwidth-extension, adversarial-training, swin-transformer, perceptual-quality, discriminator-design, [unverified] | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Tarikul Islam Tamiti; Sajid Fardin Dipto; Anomadarshi Barua</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech Bandwidth Extension (BWE) reconstructs missing high frequencies from a band-limited signal. Please note that perceptually important information is often concentrated in short high-frequency (HF) events. Therefore, an effective BWE requires both accurate HF generation and explicit control over where, how often, and in what spectral form HF energy should be produced. To address the above HF supervision, we present HFSWO, a compact complex-spectral Swin-based dual-stream adversarial framework with two newly proposed specialized discriminators: 1. High-Frequency Safeguard Discriminator (HFSD) converts excessive framewise HF-energy ratios into a differentiable safeguard-constraint penalty optimized through a projected primal--dual augmented-Lagrangian update; 2. Weighted Objective Scoring Discriminator (WOSD) learns an interpretable convex objective scoring over spectral flatness, centroid, and rolloff. Our rigorous experiments on VCTK English and MLS French datasets across multiple frequency ranges, including noisy conditions, show significantly improved perceptual scores with 74.6% fewer parameters than the existing baseline AP-BWE, establishing a new baseline in the BWE task in multilingual and multispeaker setups.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 带宽扩展真正难的地方在于高频信息集中于短暂的瞬态事件，模型既要重建得准，又要能控制高频能量出现在哪里、出现多频繁、呈什么频谱形态。这篇把这两个约束做成两个专门判别器：高频保护判别器把逐帧高频能量超限量化为可微的约束罚项，权重目标评分判别器则对平坦度、质心和滚降这类可解释谱特征打分。结果是在多语种多说话人设定下用少一大截参数赢了基线。</p>
+<hr>
+<h3 id="paper-4">4. Q-BWE: Quantum Chaos-Informed Speech Bandwidth Extension</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02250" rel="noopener noreferrer" target="_blank">2611.02250</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, bandwidth-extension, quantum-inspired, discriminator-design, feature-interaction, parameter-efficiency, [unverified] | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Tarikul Islam Tamiti; Sajid Fardin Dipto; David Vergano; Luke Baja-Ricketts; Anomadarshi Barua</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-frequency reconstruction in bandwidth extension (BWE) depends on joined interactions among nonlinear spectral, temporal, and perceptual features; assigning a separate discriminator to each such feature may be redundant and may fail to model their joint interactions. We introduce quantum-informed generative model Q-BWE, where we design a five-qubit Quantum Chaos Discriminator (QCD) instead of using separate discriminator for every features, for modeling nonlinear joined-feature interactions efficiently. Our QCD explores a compact five-qubit quantum-inspired inductive bias based on data re-uploading circuit, trainable controlled NOT (CNOT) rotations, quantum entangling gates, and statevector measurement map. Five features for five qubits are selected from a 26-dimensional speech-dynamics bank and are encoded by a two-layer statevector circuit, producing 31 measurements map of local behavior, correlations, mixedness, and Born entropy. QCD guides a Lattice-ConformerNeXt generator with FiLM conditioning and a cosine-masked residual pathway, while delayed-reward Thompson sampling adaptively controls its contribution. The circuit is simulated on classical hardware. Overall, Q-BWE achieves competitive performance on VCTK English, and MLS French datasets in multilingual and multi speaker setups under clean and noisy conditions across a broad set of evaluation metrics with approximately 1.72x fewer parameters (33.5M vs. 19.4M) compared to recent CIS-BWE baseline published in ACL.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 同一组作者的姊妹篇，把 BWE 判别器的问题又推了一步：高频重建依赖非线性谱、时间与感知特征的联合交互，给每个特征配一个判别器既冗余又学不动联合关系。这篇用一个五量子比特的 Quantum Chaos Discriminator 统一建模，数据重上传线路加可训练 CNOT 旋转与态矢量测量，把 26 维特征库里最相关的 5 维映射成 31 维测量。思路前沿但代码可跑、电路在经典硬件上模拟。</p>
+<hr>
+<h3 id="paper-5">5. A Compact Statistical View of Musical-Instrument Directivity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02927" rel="noopener noreferrer" target="_blank">2611.02927</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, instrument-directivity, spatial-audio, data-compression, acoustics, wave-field-synthesis, Politecnico di Milano | <strong>Categories</strong>: cs.SD, eess.AS, physics.class-ph | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Gioele Greco; Mirco Pezzoli; Raffaele Malvermi; Gian Marco Ricci; Fabio Antonacci</p>
+<p><strong>Affiliation</strong>: Politecnico di Milano</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Directivity is a defining feature of musical-instrument radiation and is known to vary strongly with frequency. With the growing availability of measured directivity datasets and their use in sound-field simulation and spatial audio, there is a practical need for representations that are both compact and comparable across sources. This work addresses that need by proposing a statistically grounded description of frequency-dependent directivity that reduces complex radiation patterns to a small set of meaningful descriptors. The approach enables directivity patterns to be summarized in an interpretable way and compared consistently across frequency bands, even when the radiation is not well described by a single dominant direction. The resulting representation supports tasks such as analysis, categorization, and model building, providing a bridge between detailed measurements and higher-level descriptors useful for musical acoustics and audio rendering. Experiments on a corpus of 41 orchestral instruments show that the proposed method preserves the distance geometry well while reducing the full order-4, 30-band corpus from about 492<del>kB to about 100</del>kB in double-precision storage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 补位说明：本批次「音频生成 / TTS / 音乐（仅生成）」方向的硬核供给不足 10 篇，这篇是同属音频线、但偏乐器辐射特性与空间渲染的论文，用来补足名额。它不生成音频，但做的是这条线上最缺的那块地基：把 41 件管弦乐器的四阶 30 频带指向性语料从约 492 kB 压到约 100 kB 且保持距离几何，给出跨乐器可比较的统计描述子。任何乐器音色合成或房间模拟的前端都能受益，值得作为上游参考一看。  [wild-card=yes] 该论文是乐器辐射指向性的统计刻画与声场建模，属于声学测量与建模底座而非生成模型，补位计入。</p>
+<hr>
+<h3 id="paper-6">6. Ananas: A Networked Audio System for Distributed Spatial Audio Applications</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03077" rel="noopener noreferrer" target="_blank">2611.03077</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, spatial-audio, networked-audio, ptp-synchronisation, ambisonics, wave-field-synthesis, Inria | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Thomas Rushton; Romain Michon; Tanguy Risset</p>
+<p><strong>Affiliation</strong>: Inria; INSA Lyon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spatial audio has an accessibility problem. Largescale spatial and immersive audio installations remain costly and exclusive, with high barriers to entry. We propose &#39;&#39;Ananas,&#39;&#39; a networked audio system consisting of network protocols, control software and microcontroller firmware, with the aim of rendering spatial audio applications accessible to a broad cohort of potential users. Based on a network of low-cost microcontroller development boards programmed in the Faust programming language, synchronised to nanosecond order via IEEE 1588 Precision Time Protocol, and controlled by approachable, digital audio workstation-based tooling, Ananas represents an opportunity to disrupt and democratise the spatial audio landscape. In this paper we demonstrate Ananas&#39;s protocols for audio and control data transmission and device discovery, its methods for media clock and presentation time recovery, and its applications to wave field synthesis and higher order ambisonics in a modular, scalable form.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 空间音频的门槛在于硬件：大型沉浸式系统贵且封闭，这篇把整套东西做成低成本开源方案——用 Faust 编程的微控制器开发板组网，靠 IEEE 1588 精密时间协议做到纳秒级模块间同步，并用多播 UDP 处理媒体时钟与呈现时间恢复。对做生成式音频落地的人，它回答的是生成之后如何在大空间里低延迟、可扩展地播出来这个常被忽略的工程问题。</p>
+<hr>
+<h3 id="paper-7">7. VidDub: Replacement-Aware Distillation for Two-Step Video Dubbing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03404" rel="noopener noreferrer" target="_blank">2611.03404</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, video-dubbing, lip-sync, two-step-distillation, masked-supervision, identity-preservation, HKUST | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 48</p>
+<p><strong>Authors</strong>: Yexin Liu; Yunlong Lin; Zehan Wang; Guangxin He; Xinli Xu; Jiajun Zha; Yaofu Liu; Yueze Wang; Bowen Ping; Yuanming Li; Amie Wang; Bernard Ghanem</p>
+<p><strong>Affiliation</strong>: HKUST; Tencent; Zhejiang University; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video dubbing aims to synthesize lip movements that match target speech while preserving the speaker identity, head pose, and background of a source video. Existing editors are predominantly trained via self-reconstruction under original paired audio, even though the source mouth becomes a conflicting target when driving speech is replaced. We introduce replacement-aware cross-audio supervision: paired-audio samples use full-frame reconstruction, whereas unpaired replacement-audio samples mask out source-mouth reconstruction losses and supervise the mouth solely through audio-visual synchronization while preserving unmasked facial regions and background. Because offline dubbing provides the complete source video and target speech beforehand, we present VidDub, a full-context diffusion editor distilled into two denoising steps (2 NFE). Our replacement-aware teacher first learns accurate lip synchronization without regressing toward conflicting source mouth movements. Matched trajectory regression then transfers the teacher&#39;s CFG-guided trajectories to a two-step student, and distribution matching distillation recovers visual quality after step compression. We will release the curated training dataset, VidDub-Bench, fixed paired- and cross-audio evaluation manifests, preprocessing outputs, and unified evaluation code. Across three training seeds, masking out conflicting source-mouth reconstruction improves cross-audio Sync-C by 0.833; the final two-step model combines strong lip synchronization with superior visual quality, identity preservation, and visual speech recognition across four benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 视频配音的编辑模型普遍用自重建训练，但一旦替换语音，源嘴部就成了与目标冲突的监督信号，这篇指出并修掉了这个错配：成对音频用全帧重建，替换音频则屏蔽源嘴部重建损失、只靠音视同步监督嘴部，其余脸部与背景照旧约束。另一个亮点是两步蒸馏：离线配音本来就给全上下文与目标语音，因此可以把全上下文扩散编辑器压到 2 NFE。</p>
+<hr>
+<h3 id="paper-8">8. ReplayFactor: Replay-Aware Dual-Attribute Learning for Practical Speech Deepfake Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02628" rel="noopener noreferrer" target="_blank">2611.02628</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, deepfake-detection, replay-attack, self-supervised, contrastive-learning, dataset, Zhejiang University | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Miao He; Jiayi Zhou; Yu Zheng; Zhongjie Ba; Peng Cheng; Yuxi Zhou; Junjie Zhu; Changhao Zhang; Jian Liu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Advances in synthesis techniques have made deepfake speech increasingly realistic, amplifying voice security threats, including unauthorized voice cloning and impersonation. Although existing deepfake detectors perform well on digitally generated speech, their performance often degrades on physically replayed deepfakes, which constitute a low-cost and practical threat to real-world systems. Existing research focuses primarily on dataset construction and evaluation, while available dataset diversity and replay-aware detector design remain limited. We propose ReplayFactor, a dual-attribute framework that enhances replay evidence by fusing self-supervised learning (SSL) representations with an acoustic prior, while leveraging multi-task learning and supervised contrastive learning to promote robust, generalizable representations. We also construct ReplayFake-CN, a large-scale, multi-device Chinese dataset comprising approximately 185k replayed synthetic utterances to complement public benchmarks. Our framework improves macro-F1 from 60.99% to 76.44% and reduces EER from 11.86% to 3.05% on the EchoFake open set over the baseline, demonstrating strong potential for practical replayed deepfake detection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 补位说明：本批次该线「仅生成」的硬核论文不足 10 篇，这篇重放式语音深伪检测属于相邻方向补位。生成侧的真实威胁正落在这里——数字合成语音已成熟，但用扬声器播放的物理重放同样能冒充，而现有检测器在这种低成本攻击上明显退化。它既补位又实用：约 18.5 万条多设备中文重放语料加上 SSL 与声学先验融合的判别器，可直接当作做音色克隆团队的合规基线。  [wild-card=yes] 该论文是语音深伪检测与回放因子建模，属于音频取证与安全方向而非生成模型，补位计入。</p>
+<hr>
+<h3 id="paper-9">9. A Human-Verified AI Workflow for Annotating Environmental Sound Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03271" rel="noopener noreferrer" target="_blank">2611.03271</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, annotation-workflow, audio-classification, ast, human-in-the-loop, field-study, Strathmore University | <strong>Categories</strong>: cs.LG, cs.SD | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Michael Barasa Murunga; Allan Vikiru</p>
+<p><strong>Affiliation</strong>: Strathmore University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large-scale annotation of environmental sound recordings presents significant challenges under time and resource constraints, particularly when sound categories are imbalanced and only part of a dataset has been labeled. This paper describes the development and evaluation of a human-AI workflow used during annotation of the Kenya Forest Sounds Dataset (KFSD), using a project-stage working collection of 7,531 audio recordings across 21 categories. We investigated zero-shot classification, a feature-based ensemble, and a fine-tuned Audio Spectrogram Transformer (AST). The fine-tuned AST achieved 89.36% accuracy, 85.98% precision, 89.24% recall, and 87.58% F1 on held-out test data for binary classification of Person talking. Because this result remained below the predefined 95% threshold for autonomous annotation, model predictions were used as suggestions and subjected to human verification. Of the 5,026 initially unlabeled recordings, 2,337 were routed to a speech-verification queue and 2,689 remained for ordinary manual annotation. The verifier reviewed all 2,337 machine-labeled files and detected zero false positives, yielding 100% verification accuracy. The observed average verification time was approximately 4.2 seconds per file. At an average rate of 35 seconds per file for manual annotation, the hybrid workflow reduced work on the remaining queue from approximately 48.9 to 28.9 person-hours, saving about 20.0 hours (41%). The study documents the model-selection process, provenance-aware file organization, verification procedure, observed errors, practical limitations, and opportunities for extending AI assistance beyond one category.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 补位说明：本批次该线「音频生成 / TTS / 音乐」的硬核新稿不足 10 篇，这篇环境声标注工作流是相邻方向补位。生成侧论文密度低的当天，它给的是另一类同样稀缺的工程证据：模型精度不足以自治标注时，人机怎么分工才划算。微调 AST 在目标类别上 89.36% 准确率，低于预设的 95% 自主阈值，于是转人工核验，2337 条核验零误报、每条约 4.2 秒，把剩余队列从 48.9 人时压到 28.9 人时——这套成本账对自建音效数据集的人直接可用。  [wild-card=yes] 该论文是环境声数据的人工校验标注工作流，属于数据生产与评测底座而非生成模型，补位计入。</p>
+<hr>
+<h3 id="paper-10">10. CrowdForge: Effects of Audio and Visual Audience Participation Modalities on Agency, Collaboration, and Engagement in AI-Mediated MR Performances</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03389" rel="noopener noreferrer" target="_blank">2611.03389</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, generative-music, audience-participation, mixed-reality, live-performance, hci-study, SolJAMM Research and ATLAS Institute | <strong>Categories</strong>: cs.AI, cs.HC, cs.NI, cs.PF, cs.SI | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Torin Hopkins; Shih-Yu Ma; Zander Trafton-Hancock; Ellen Yi-Luen Do; Luca Turchet</p>
+<p><strong>Affiliation</strong>: SolJAMM Research and ATLAS Institute; University of Colorado Boulder</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Technology-mediated audience participation (TMAP) enables audiences to influence live performances, yet balancing interaction with meaningful agency remains challenging. While AI-generated music and MR enable new forms of audio and visual audience participation, little is known about how these participation modalities influence audience experiences during live musical performance. In particular, it remains unclear how they shape perceived agency, collaboration, and engagement, and how they complement one another within TMAP systems. We present CrowdForge, an AI- and MR-mediated paradigm where audiences collectively control generative music and virtual environments during a live performance featuring a guitarist and DJ. Through a mixedmethods concert study evaluating three interaction conditions (audio, visual, and combined audio-visual), we demonstrate that observability is the primary driver of audience agency. While visual interaction provided easily observable feedback, audio parameters offered macro-structural control over the music. Audiences tended to use the control enabled by AI audio generation to test musical boundaries, introducing a productive adversarial tension between the crowd and the musicians. This dynamic pushed creative limits, deepened engagement, and generated moments of musical coherence when performers successfully resolved audience-induced challenges. We argue future TMAP systems should prioritize human-centered, highly observable interactions to build agency, while combining the expressiveness of music with the clarity of visual feedback.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 补位说明：本批次该线「仅生成」方向的硬核供给不足 10 篇，这篇 AI 介导的现场演出研究属相邻方向补位。它不是新生成模型，但正面回答了生成音乐在真实场景里是否有用：N=19 名观众、三种交互条件（音频 / 视觉 / 音视）的现场演出实验发现可观测性才是掌控感的主要来源，音频参数提供的是宏观结构控制并与乐手形成对抗性张力。对做交互式音乐生成系统的人机接口设计，这是现成的一手结论。  [wild-card=yes] 该论文以 AI 生成音乐为载体研究 MR 演出中的观众参与机制，生成模型是被研究对象而非贡献主体，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

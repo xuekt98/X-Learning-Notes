@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-20 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-20">← Daily arXiv Digest</a><span>/</span><span>2026-11-20</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-20 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. CueSplat: Learning to Schedule Sparse Deformation for Dynamic Gaussian Splatting on Edge Devices</a>
+<a href="#paper-2">2. ARG-Avatar: Animation-Rendering Guidance for Efficient Feedforward Avatar Reconstruction</a>
+<a href="#paper-3">3. ProxySearch: Decoupled Inference-Time Scaling for Diffusion Models via Asymmetric Noise-Rank Transfer</a>
+<a href="#paper-4">4. TRoPE: Topology-aware Relative Positional Encoding for 4D Generation</a>
+<a href="#paper-5">5. Dual-Manifold Variational Autoencoders</a>
+<a href="#paper-6">6. Freeforward4d: Annotation-free feed-forward 4d reconstruction of driving scenes</a>
+<a href="#paper-7">7. PhysResponse: Probing the Physics of Video Generation with Controlled Interventions</a>
+<a href="#paper-8">8. Jeveration: System One Models Now Generate</a>
+<a href="#paper-9">9. Isthmus: Bridging Supervision Islands Restores Uncertainty and Stability in One-Step Flows</a>
+<a href="#paper-10">10. What Does Weight-Space Programming Add to Diffusion Editing? Program Construction versus Score-Guided Refinement</a>
+<a href="#paper-11">11. Fast Training-Free Low-Light Video Enhancement with a Frozen Image Diffusion Prior</a>
+<a href="#paper-12">12. REVEAL: Reconstructing Video Amodal Content via Language and Flow Guidance</a>
+<a href="#paper-13">13. LUTBench: Benchmarking Text-Driven Photographic Look Transfer</a>
+<a href="#paper-14">14. Beyond Additive Composition: Interventional Modeling of State-Dependent Cross-Degradation Responses for Composite Image Restoration</a>
+<a href="#paper-15">15. H3Remover: Reinforcing Video Object Removal without Paired Data</a></details></aside><article><h3 id="paper-1">1. CueSplat: Learning to Schedule Sparse Deformation for Dynamic Gaussian Splatting on Edge Devices</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.22095" rel="noopener noreferrer" target="_blank">2611.22095</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, dynamic-gaussian-splatting, sparse-update-routing, edge-acceleration, temporal-prediction, post-training, Shanghai Jiaotong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Qingyuan Tang; He Zhu; Shixuan Sun; Anbang Wu; Jingwen Leng; Minyi Guo; Yu Feng</p>
+<p><strong>Affiliation</strong>: Shanghai Jiaotong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deformation-based 4D Gaussian splatting (4DGS) enables dynamic scene rendering. However, evaluating deformation networks for all Gaussians at every frame is compute-intensive on edge devices. We find that Gaussian trajectories are often locally predictable, yet prediction reliability varies across Gaussians and time. Thus, we propose CueSplat, a post-training framework that exploits local temporal regularity while keeping the pretrained backbone frozen and retaining its Gaussian set. Specifically, CueSplat predicts Gaussian attributes from recent history and uses a lightweight learned router to select exact deformation updates within a scene-specific budget calibrated offline. Selection accounts for prediction reliability and rendering contribution. Selected indices are reused across nearby frames to reduce routing overhead, while selected Gaussians still receive exact updates each frame. To control accumulated prediction error, we use drift signals to schedule three consecutive full-deformation frames that rebuild the prediction history. Evaluated across four mainstream 4DGS algorithms, CueSplat achieves up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.74</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6.74\times</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.15</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8.15\times</annotation></semantics></math></span> speedups on Jetson AGX Orin and Orin NX, respectively, with a negligible quality drop (at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.16</annotation></semantics></math></span> dB in dataset-average PSNR).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 在 Jetson AGX Orin 上把 4DGS 变形网络的推理开销（E-D3DGS 在 N3DV 上约占 GPU 流水线时间 85%）用稀疏更新路由压掉，最高取得 6.74×（Orin NX 8.15×）加速，而 12 组骨干–数据集配对的数据集平均 PSNR 最多只掉 0.16 dB，是生成侧不重训即可落地的效率优化。</p>
+<hr>
+<h3 id="paper-2">2. ARG-Avatar: Animation-Rendering Guidance for Efficient Feedforward Avatar Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.22207" rel="noopener noreferrer" target="_blank">2611.22207</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, feed-forward-avatar, gaussian-splatting, rope-attention, uv-canonicalization, efficiency, Carnegie Mellon University | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Jianjin Xu; Soham Dasgupta; Fernando De la Torre</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University, Robotics Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing animatable 3D human avatars from images is important for applications such as gaming and augmented reality. Feedforward methods make avatar reconstruction accessible by reducing inference time to a few seconds, but recent approaches rely heavily on scaling model capacity, training data, and computation. We ask whether such scaling is necessary. To this end, we introduce ARG-Avatar, an efficient feedforward framework with only 68M trainable parameters that achieves SOTA reconstruction quality. Our key insight is that 3D animation and rendering already provide strong geometric correspondences that existing methods largely attempt to learn from data. In light of this, we design the Foreground Avatar Coordinate RoPE attention (FACRoPE) and Intermediate Token Rendering (ITR) pipeline to guide avatar tokens to attend to their corresponding patches. Experiments across multiple datasets show that ARG-Avatar consistently outperforms prior methods when using two or more input images. Compared with LHM++, ARG-Avatar uses approximately 9<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> fewer trainable parameters, 4.8<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> fewer training sequences, and 14<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> less training compute, while running 6<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster and achieving a 2.7 dB PSNR improvement on the out-of-distribution NeuMan benchmark.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 以 68M 可训练参数、64K 训练序列在 NeuMan 上取得 30.82 dB，比 LHM++ 少约 9× 参数、4.8× 训练序列、14× 训练算力，同时快约 6× 且 PSNR 高 2.7 dB，是生成侧少见的「缩规模反而更准」的正面结果，因此排在 aigc_generation 首位梯队。</p>
+<hr>
+<h3 id="paper-3">3. ProxySearch: Decoupled Inference-Time Scaling for Diffusion Models via Asymmetric Noise-Rank Transfer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23929" rel="noopener noreferrer" target="_blank">2611.23929</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, test-time-scaling, noise-search, distilled-proxy, spearman-rank, text-to-image, GenGenAI | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Seungwook Kim; Jongmin Lee</p>
+<p><strong>Affiliation</strong>: GenGenAI; Chung-Ang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Noise search at inference time improves text-to-image diffusion but requires many multi-step teacher rollouts per query. Distilled few-step models are now routinely released, yet their potential as proxies inside noise search is uncharacterized. We measure proxy-teacher rank agreement across three distillation regimes and three backbones (DiT, MMDiT, UNet) and find a sharp asymmetry. On our main pool, closed-form image statistics transfer from the proxy to the teacher (Spearman <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">ρ</annotation></semantics></math></span> up to 0.80), while learned semantic scorers do not (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≤</mo></mrow><annotation encoding="application/x-tex">ρ\le</annotation></semantics></math></span> 0.12). Paired null controls trace this rank to the first denoising step for coarse statistics and to distillation for finer ones. We use the asymmetry for noise search under a joint constraint: a semantic reward specifies content, and a numeric target specifies image statistics. In PROXYSEARCH, the proxy filters candidates by statistical match in 1 step, and the teacher returns the survivor with the highest semantic reward. No weight trades one objective against the other. On FLUX-1024, PROXYSEARCH tightens the statistical target by 21-23% at the same number of teacher trajectories, with no detected loss on the optimized reward.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把噪声搜索里的候选筛选交给蒸馏少步代理、把语义择优留给教师模型，在 FLUX-1024 上以同等教师轨迹把统计目标的成对 ℓ1 收紧 21–23%，是生成侧推理时算力重新分配的直接证据，也解释了为什么少步模型不能整体替代教师。</p>
+<hr>
+<h3 id="paper-4">4. TRoPE: Topology-aware Relative Positional Encoding for 4D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23933" rel="noopener noreferrer" target="_blank">2611.23933</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-to-4d, topology-aware, relative-positional-encoding, sticking-artifact, tail-risk, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Chengzhuo Gui; Zhenglin Zhou; Fan Ma; Zongxin Yang; Yi Yang</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video-to-4D mesh generation has made substantial progress in recovering dynamic 3D geometry and motion from monocular videos. However, commonly used feed-forward approaches remain prone to sticking artifacts, where geodesically distant vertices move together incorrectly when they become spatially close. We attribute this failure to cross-part motion leakage: spatially nearby yet structurally distant vertices may retrieve similar motion information when motion decoding fails to distinguish spatial proximity from mesh connectivity. To address this issue, we introduce TRoPE, a topology-aware relative positional encoding that makes mesh connectivity explicit in the interaction between vertex queries and mesh-supported motion sources. TRoPE derives spectral features from the graph Laplacian and constructs pairwise topological relations from distances between multi-scale diffusion features, using these relations to modulate vertex--anchor attention through rotary phases. We further introduce a vertex-wise tail-risk objective that emphasizes persistently high-error vertices to explicitly suppress sticking artifacts. To better characterize and quantify these failures, we introduce MeshSticking-4D, a dedicated benchmark for this failure mode. Experiments on MeshSticking-4D show that TRoPE suppresses sticking artifacts while improving overall motion accuracy. Compared with the baseline, it reduces the worst-vertex error by 39.4% and lowers the separation failure rate from 49.35% to 34.90%. Additional evaluations on Motion-80 and Motion324-Subset show lower tail errors on diverse objects, while transfer to Mesh4D demonstrates applicability across backbones.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 针对前馈式 video-to-4D 的「粘连伪影」建立专用基准 MeshSticking-4D（10080 训练样本 / 256 测试样本），TRoPE 把最差顶点误差降低 39.4%、分离失败率从 49.35% 降到 34.90%，是生成侧少见的针对具体失败模式给出定量改进的工作。</p>
+<hr>
+<h3 id="paper-5">5. Dual-Manifold Variational Autoencoders</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23964" rel="noopener noreferrer" target="_blank">2611.23964</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, variational-autoencoder, latent-manifold, foundation-model-free, off-manifold, image-generation, Hong Kong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Hongxu Chen; Chun Wang; Yanghao Wang; Hongxiang Li; Zhen Wang; Zhixiang Zhang; Long Chen</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; LONG Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In latent diffusion models, expanding the latent dimension of variational autoencoders (VAEs) is essential to push the upper bound of reconstruction quality. However, without explicit structural constraints, such unregularized expansion easily yields a rugged and ill-conditioned latent manifold, causing generated latents to drift off the manifold during generation (i.e., off-manifold problem). Recent works smooth this manifold by using external foundation models (e.g., DINOv2) as a topological regularizer. However, we argue that tying the latent space to frozen external priors inherently restricts generalization: bound by their pre-training distributions and semantic biases, they may fail to capture faithful visual details on out-of-distribution domains. Observing that low-dimensional latents naturally form a smoother, generation-friendly manifold, we propose dual-manifold VAE (DM-VAE) to leverage internal representations as a topological regularizer. Specifically, DM-VAE pairs a high-dimensional reconstructive branch with a low-dimensional branch that extracts a clean topological skeleton, anchoring the high-dimensional manifold to this smooth subspace. Building upon this framework, we further introduce topological representation alignment (TRA) to supervise intermediate generator features during training, and internal guidance with topological skeleton (IG_TS) to guide structural components while preserving high-frequency details at inference. On ImageNet-1K (256x256), our foundation-model-free DM-VAE achieves a state-of-the-art rFID of 0.12 and a generation FID50K of 1.28 (w/o CFG) and 1.20 (w/CFG), and further reaches 1.11 when orthogonally combined with DINOv2.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把高维重建分支与低维拓扑骨架分支配对，用内部表示而非 DINOv2 这类外部先验做拓扑正则，在 ImageNet-1K 256×256 上取得 rFID 0.12、生成 FID50K 1.28（无 CFG）/1.20（有 CFG），与 DINOv2 正交组合还能到 1.11，属生成底层设施级的贡献。</p>
+<hr>
+<h3 id="paper-6">6. Freeforward4d: Annotation-free feed-forward 4d reconstruction of driving scenes</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24007" rel="noopener noreferrer" target="_blank">2611.24007</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, annotation-free, feed-forward-4d, driving-scene, geometric-priors, gaussian-splatting, East China Normal University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Luosong Guo; Xiang Yang; Chaoyang Li; Ao Gao; Jiangming Shi; Yanyun Qu; Zhizhong Zhang; Jingyu Gong; Yuan Xie</p>
+<p><strong>Affiliation</strong>: East China Normal University; Shanghai Innovation Institute; Xiamen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward 4D reconstruction enables efficient creation of renderable driving scenes for autonomous driving simulation. However, most existing methods rely heavily on dataset-provided cameras, LiDAR depth, or 3D box annotations, limiting their applicability to unannotated driving videos. Pretrained visual models can predict cameras, depth, and object tracks from RGB alone, but their geometry is mutually inconsistent: multi-view predictions come in short windows with independent scales and frames, while monocular depth is metric only per image. Our key insight is that, once reconciled into a single metric frame, these priors can replace dataset annotations for feed-forward 4D reconstruction. We present \textbf{FreeForward4D}, which calibrates overlapping prediction windows against monocular metric depth and registers them into one frame across time. On this geometry, 2D tracks are associated across cameras in 3D, and objects move through hierarchical motion that combines a shared object velocity with local Gaussian corrections, so that both training and inference use only RGB videos. On Waymo, FreeForward4D achieves 27.66 dB PSNR and 0.836 SSIM while recovering metric-scale cameras and depth without scale alignment. It surpasses STORM, SLARM-F, UFO, DGGT, and StreetForward, which rely on dataset annotations, in full-image PSNR and attains the best RGB fidelity on 8-second windows. RGB-only fine-tuning further adapts the framework to nuScenes and Argoverse 2. Code will be released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把预训练视觉先验（窗口相机、MoGe-2 单目公制深度、2D 轨迹）统一校准进同一坐标系，在 Waymo 上取得 27.66 dB PSNR / 0.836 SSIM 并恢复公制尺度相机与深度，超过 STORM、SLARM-F、UFO、DGGT、StreetForward 等依赖数据集标注的方法。</p>
+<hr>
+<h3 id="paper-7">7. PhysResponse: Probing the Physics of Video Generation with Controlled Interventions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24419" rel="noopener noreferrer" target="_blank">2611.24419</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, physics-benchmark, video-generation, parameter-inversion, simulated-data, world-simulator, Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Yuhan Li; Shuran Zhang; Haixin Tian; Baonuo Rao; Weipeng Li; Yujia Hou; Zhenyu Wang; Zijun Wang; Luoyang Lin; Lijing Luo; Jiehui Huang; Kaiyuan Yang</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University; The Hong Kong University of Science and Technology; Mohamed bin Zayed University of Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models are increasingly viewed as world simulators, which requires not only plausible motion but dynamics that respond correctly to specified physical parameters. Existing models, datasets and benchmarks, however, largely target physical plausibility, leaving this physical parameter responsiveness insufficiently explored. We introduce PhysResponse, a benchmark that measures it at two levels: scene-conditioned simulator inversion recovers the effective gravity, friction and initial speed of generated motion, and event evaluation tests outcomes near and across critical transitions. Evaluating ten image-to-video models, we find that even the lowest parameter errors exceed those of physically correct videos by over an order of magnitude, that models rarely reproduce both outcomes of a transition pair, and that the two levels expose complementary failures that visual metrics such as PSNR miss. To supply the missing training signal, we construct 72,000 simulated videos of 20 multi-object interaction types with controlled parameters; fine-tuning on them lowers parameter errors, even on held-out interaction types, and transfers to real videos and an external physics benchmark. Continued training with a numerical encoder further lowers all three errors on held-out types. PhysResponse provides a foundation for world simulators that follow physical conditions, not just appearances.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 系统评测 10 个图生视频模型对重力、摩擦、初速度等物理参数的响应能力：即便最优模型的参数误差也比物理正确的视频高出一个数量级以上，转折对的双结果几乎无法同时复现，是生成侧「像不像」之外的一把硬尺，且配套 72,000 条仿真视频提供可训练信号。</p>
+<hr>
+<h3 id="paper-8">8. Jeveration: System One Models Now Generate</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24738" rel="noopener noreferrer" target="_blank">2611.24738</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, one-forward-pass, system-one, frozen-vlm, lora, unified-generation, National University of Singapore | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yuhe Liu; Qi Li; Shihua Zhang; Xinchao Wang</p>
+<p><strong>Affiliation</strong>: National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>System One models such as Jev return decisions through fast, parallel prediction. In this paper, we introduce Jeveration, showing that the same decision paradigm can also generate high-quality images in a single forward pass. Jeveration builds on a frozen vision-language model, repurposing its visual-semantic knowledge for holistic image generation. The key challenge is to maintain global consistency. A single prompt admits many valid images, yet parallel predictions must converge on a coherent whole. We therefore condition all positions on a shared random state to coordinate parallel predictions, so that each draw yields a different but coherent image. Since the model tends to ignore this state under direct image supervision, we first learn a distribution over discrete image codes to guide single-pass generation. Beyond text-to-image generation, we further unify image-to-image generation and dense prediction within the same architecture, so that one checkpoint supports all three tasks, each in one forward pass. Experiments show that Jeveration generates a 512x512 image in 78 ms, up to 122x faster than existing unified models, while maintaining competitive image quality and dense prediction performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把 System One 的并行决策范式搬到图像生成上，冻结 Qwen3.5-4B 只加 LoRA，512×512 图像单次前向 78 ms、最高比 Janus-Pro-7B 快 122×，同时文生图、图生图、稠密预测三任务共用一个权重，是生成范式层面的新解法。</p>
+<hr>
+<h3 id="paper-9">9. Isthmus: Bridging Supervision Islands Restores Uncertainty and Stability in One-Step Flows</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23616" rel="noopener noreferrer" target="_blank">2611.23616</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, one-step-sampling, flow-matching, calibration, uncertainty, time-pair-sampler, Ohio State University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Luming Yang; Siqing Li; Haoxian Liu; Zhenyu Bu; Jiazheng Zhu; Alper Yilmaz</p>
+<p><strong>Affiliation</strong>: The Ohio State University; Photogrammetric Computer Vision Laboratory (PCVLab)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>One-step flow maps are increasingly used as posterior samplers, where the point of sampling is the uncertainty that the samples carry. We find that the one-step sampler loses this uncertainty and becomes less stable. Compared with multi-step samples of the same network, its samples lose variance and decorrelate. Supervising the one-step jump directly makes this worse; the samples collapse further toward the conditional mean and break down when training is extended. We trace both failures to the locations where training places its pairs of start and end times. Only pairs on the diagonal of the time triangle receive targets from data, and the pair used for one-step sampling is either left unsupervised or supervised on an island, a set of pairs that the self-consistency identity does not connect to the diagonal, where the objective neither determines the one-step map nor anchors its training. We bridge the island with an isthmus, which places 5% of the training pairs along the whole edge of the triangle that joins the one-step pair to the diagonal. The error of the one-step map is then bounded by the self-consistency residual along this edge. With the network, the loss and the inference code unchanged and at no added cost, the isthmus improves one-step sampling across several flow-map objectives, in MRI reconstruction, face inpainting, and unconditional generation on CIFAR-10 and ImageNet 32x32. On brain MRI, it restores one-step calibration to 0.96 and the correlation with multi-step samples to 0.93; both vary far less across seeds, and the agreement holds when training is extended to three times its length.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 定位到一步流采样器的「监督孤岛」成因——只有时间三角形对角线上的时间对能从数据获得监督，一步采样用的 (0,1) 落在自洽恒等式连不到对角线的孤岛；只把 5% 的训练对移到落地边接上对角线，就让脑 MRI 上一采样校准回到 0.96、与 64 步样本相关性回到 0.93。</p>
+<hr>
+<h3 id="paper-10">10. What Does Weight-Space Programming Add to Diffusion Editing? Program Construction versus Score-Guided Refinement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.22228" rel="noopener noreferrer" target="_blank">2611.22228</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, weight-space-programming, concept-editing, program-construction, ablation-study, stable-diffusion, Fudan University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Zitian Gao; Jingyi Xu; Ziqi Han; Chengkai Lei; Ye Liu; Liangliang Shi</p>
+<p><strong>Affiliation</strong>: Fudan University; Shanghai Institute for Mathematics and Interdisciplinary Sciences; Tencent; Northwest University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Weight-space programming (WSP) lets a language model construct executable weight updates for another network. We study diffusion concept editing through an interface in which programs define training contexts, preservation constraints and update directions, while a shared numerical fitter selects their coefficients. We compare generated programs with published editors, a shared-panel hand-written baseline and budget-matched search over conventional edits on 24 TIMED test edits for Stable Diffusion 1.4. The preregistered rewrite pipeline shows no advantage over the strong baseline. In an exploratory comparison, one-shot Astra programs improve fresh-scene VLM joint success, which requires subject presence together with whole-image target matching, by +10.0 points over the shared-panel baseline, while CLIP relative match shows no detectable change. These programs organise adjustable directions around protected text-state subspaces. Probing and rewriting the Astra programs then raises CLIP by +6.2 points while joint success changes by -9.7. On a fixed 144-image sample, five additional evaluators give point estimates in the same directions under whole-image target matching; checks of subject-local change give less decisive differences. Together, these results identify useful behaviour in complete generated programs and show that score-guided revision need not preserve it: program construction and revision should be evaluated as distinct stages of a WSP pipeline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用 24 个 TIMED 测试编辑做预注册对比，区分「程序构造」与「分数引导改写」两个阶段：一次性 Astra 程序把 VLM 联合成功率相对共享面板手写基线抬高 10.0 分（+4.7~+15.4），但改写会让 CLIP 涨 6.2 分、联合成功率反跌 9.7 分，是编辑侧少见的负结果澄清。</p>
+<hr>
+<h3 id="paper-11">11. Fast Training-Free Low-Light Video Enhancement with a Frozen Image Diffusion Prior</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.22551" rel="noopener noreferrer" target="_blank">2611.22551</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, training-free, low-light-enhancement, diffusion-prior, temporal-consistency, keyframe, City University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Hon Ming Yam; Chun Pong Lau</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained image diffusion models can enhance low-light video without low-light training data and without retraining for a new camera. ZVRD, the only published training-free method for low-light video, is too slow to use: our implementation needs over a minute per <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256 \times 256</annotation></semantics></math></span> frame. We present a causal, training-free pipeline that adds two temporal components to a frozen MR. Illuminate image prior. Temporal input fusion recursively averages motion-compensated low-light frames before diffusion inversion. Late-start offset propagation runs the full sampling trajectory only on key frames. Each non-key frame inverts the low-noise part of its own trajectory and adds an enhancement offset warped from the latest key frame. At ZVRD&#39;s own resolution the pipeline is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>261</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">261\times</annotation></semantics></math></span> faster than ZVRD and scores better on all five metrics we report. On 13 held-out SDSD clips at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1280</mn><mo>×</mo><mn>720</mn></mrow><annotation encoding="application/x-tex">1280 \times 720</annotation></semantics></math></span>, it improves on framewise eight-step processing by 0.55 dB in PSNR and 0.034 in LPIPS and halves the warping error, in 10% less time. Measurements inside the model show why, and a linear-Gaussian model of inversion explains them. Fusion removes frame-to-frame noise before inversion amplifies it. A flow error perturbs the transported offset ten times less than it perturbs a transported state. The perceptual gain does not transfer to low resolution: at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>346</mn><mo>×</mo><mn>260</mn></mrow><annotation encoding="application/x-tex">346 \times 260</annotation></semantics></math></span>, LPIPS is worse by 0.028. At 0.65 frames per second, the pipeline is an offline method.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 在冻结的图像扩散先验上加时序输入融合与延迟启动的偏移传播，256×256 上比唯一的免训练视频方法 ZVRD 快 261× 且五项指标全面更好，1280×720 上比逐帧 8 步处理还高 0.55 dB PSNR 并省 10% 时间，直接解决了该方向一直缺失的可用速度。</p>
+<hr>
+<h3 id="paper-12">12. REVEAL: Reconstructing Video Amodal Content via Language and Flow Guidance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.22645" rel="noopener noreferrer" target="_blank">2611.22645</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, amodal-completion, video-diffusion, optical-flow-guidance, open-vocabulary, text-guided, University of Arkansas | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Minh Tran; Winston Bounsavy; Ngan Le</p>
+<p><strong>Affiliation</strong>: University of Arkansas</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Amodal perception enables humans to perceive entire objects even when parts are occluded, a remarkable cognitive skill that artificial intelligence struggles to replicate. Recent diffusion-based methods have extended amodal completion from images to videos, yet they lack auxiliary priors to guide the reconstruction of heavily occluded content and to maintain temporal consistency over long sequences. We present REVEAL (REconstructing VidEo Amodal content via Language and flow guidance), a unified diffusion-based framework that integrates complementary motion and semantic priors for video amodal completion. A user-provided text query serves a dual role: it drives open-vocabulary video segmentation to obtain visible masks, and it provides semantic guidance for texture reconstruction. For amodal segmentation, we introduce optical flow guidance: by warping visible masks from previous frames to the current frame, the flow-warped mask propagates visible content into occluded regions and approximates the object&#39;s current shape, providing a strong shape prior even under simultaneous deformation and occlusion. For texture completion, text guidance constrains the reconstruction of occluded appearance while providing a stable semantic reference that helps maintain visual coherence throughout the reconstruction. We also contribute LAVAT, a new benchmark featuring long video sequences paired with text descriptions, enabling evaluation of text-guided video amodal completion under heavy occlusion. Extensive experiments demonstrate that REVEAL achieves state-of-the-art performance on existing benchmarks while maintaining high-quality temporal consistency over extended sequences. The project page is available at: <a href="https://uark-aicv.github.io/REVEAL/" rel="noopener noreferrer" target="_blank">https://uark-aicv.github.io/REVEAL/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 把语言与光流两类互补先验统一进视频扩散框架：光流把可见掩码前向传播进遮挡区当形状先验，文本既驱动开放词表分割又约束纹理补全；配套 LAVAT 基准含 2,658 段合成视频与 684,037 帧、平均遮挡率 40.21%，刷新三项指标 SOTA。</p>
+<hr>
+<h3 id="paper-13">13. LUTBench: Benchmarking Text-Driven Photographic Look Transfer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23113" rel="noopener noreferrer" target="_blank">2611.23113</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, benchmark, color-grading, 3d-lut, text-driven, generalization, University of Sydney | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Chuanzhi Xu; Boyu Wei; Chengkun Yue; Xuanhua Yin; Yiyang Li; Chupeng Liu; Zihan Deng; Weidong Cai</p>
+<p><strong>Affiliation</strong>: The University of Sydney; Indiana University; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Photographic color grading shapes the tone and color of a photograph to achieve a desired look. Text-driven photographic look transfer lets users specify these adjustments in natural language, with the goal of reproducing the requested look across photographs while preserving their content. However, prior research on text-driven color grading uses different datasets, text instructions, target definitions, and metrics. These differences make it difficult to compare how faithfully the methods reproduce the same look. To compare methods under a shared protocol, we introduce LUTBench. We collect 91 three-dimensional lookup tables (3D LUTs) and define one photographic look per LUT with a specified input conversion. Applying these looks to 5,000 MIT-Adobe FiveK photographs produces 455,000 input-target image pairs with reproducible target images. For each look, we use templates to turn measured tone and color changes on fixed color samples into candidate clauses. We use training image measurements to verify applicable clauses before composing the text description. The evaluation measures target fidelity, tests sensitivity to predefined input conversions, and separates generalization to unseen looks from reproduction of seen looks on new photographs. Across 16 methods, stronger text alignment does not guarantee target fidelity. However, most supervised variants improve fidelity on both seen and unseen looks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把文本驱动调色统一到可复现协议下：91 个 3D LUT × 5,000 张 FiveK 照片 = 455,000 组输入-目标对，评测 16 种方法的 22 种配置后得出「文本对齐更强并不保证目标保真」这一结论，直接影响该子方向的评测标准。</p>
+<hr>
+<h3 id="paper-14">14. Beyond Additive Composition: Interventional Modeling of State-Dependent Cross-Degradation Responses for Composite Image Restoration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23889" rel="noopener noreferrer" target="_blank">2611.23889</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, composite-restoration, non-additive, state-dependent, benchmark, interventional, Xidian University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Zongda Tang; Jie Feng; Wenda Zhao; Mingtao Feng; Yuping Liang; Ronghua Shang; Weisheng Dong</p>
+<p><strong>Affiliation</strong>: Xidian University; Dalian University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Composite image restoration aims to recover images corrupted by multiple coexisting degradations. Existing methods predominantly decompose composite corruptions into individual factors, relying on these isolated priors to guide restoration. However, coexisting degradations are inherently interdependent: the manifestation of one degradation dynamically shifts with the states of others, inducing non-additive interactions that factor-wise paradigms fail to capture. To bridge this gap, we formulate state-dependent cross-degradation responses and propose PROBE, an interventional framework that explicitly models how coexisting degradations influence one another. Specifically, we first construct unified degradation axes by aligning visual and textual degraded-clean offsets. Along these axes, a calibrated coordinate head estimates current degradation states, while bidirectional feature perturbations are injected to probe cross-coordinate responses under the current states. Contrasting these responses with corresponding intensity-matched single-degradation references quantifies intrinsic non-additive deviations, allowing the resulting response descriptors and state coordinates to jointly guide restoration. For comprehensive evaluation, we introduce SCD-15, a new benchmark covering all 15 nonempty combinations of four degradation factors at three severity levels. Experiments demonstrate that PROBE achieves state-of-the-art performance on the CDD-11, AWMM-100K, and SCD-15 composite restoration datasets using a compact model with modest GPU memory requirements.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 指出复合退化在像素与 VAE 潜空间都违反可加性——非加性残差达观测复合潜变量偏移的 33.0%（雾-雪）与 35.7%（雾-雨），据此提出干预式 PROBE，在 CDD-11 上取得 30.77 dB / 0.898 SSIM，且仅用 17.73 M 参数与 128 MiB 显存。</p>
+<hr>
+<h3 id="paper-15">15. H3Remover: Reinforcing Video Object Removal without Paired Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24633" rel="noopener noreferrer" target="_blank">2611.24633</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, video-object-removal, reinforcement-learning, lora-adaptation, depth-reward, no-pair-data, XPENG | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Kangjie Chen; Xiangyu Li; Jinhao Deng; Dongbin Zhang; Chaoda Zheng; Shijia Chen; Yuqi Zhang; Choo Sin Wai; Boyi Sun; Puyi Wang; Yu Zhang; Xianming Liu</p>
+<p><strong>Affiliation</strong>: XPENG; Tsinghua University; University of Chinese Academy of Sciences; Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained video editors possess rich removal and completion priors, yet may retain targets or alter unrelated content. We present H3Remover, which reinforces MiniMax-H3 Base Ref2VA for video object removal without paired object-free training targets. To discourage superficial edits such as recoloring, a target-removal reward favors calibrated depth changes consistent with revealing farther content. To limit unintended scene changes, a background-geometry reward encourages preservation of relative depth ordering. To preserve background appearance without retaining unwanted shadows or reflections, an appearance reward constrains RGB changes in source-derived protected regions while exempting targets and estimated effects. Frozen HPSv3 complements these constraints with perceptual-quality feedback for synthesized content. Evaluation regions remain fixed across candidates, and DiffusionART optimizes LoRA adapters with the backbone frozen. Experiments show substantial reconstruction gains over original H3, with qualitative comparisons demonstrating more effective object removal and better preservation of surrounding scene content.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: aigc_visual 轴里唯一走强化学习的工作：用源条件奖励加冻结 HPSv3 反馈只调 LoRA 强化 MiniMax-H3 的视频移除，相对原始 H3 的 PSNR 提升 7.151 dB、确认移除从 40/80 升到 73/80；但评测主要集中在一个移除基准上、泛化证据偏薄，故在本轴排末位。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-20">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

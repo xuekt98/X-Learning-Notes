@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-07 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-07">← Daily arXiv Digest</a><span>/</span><span>2026-10-07</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-07 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. WorldSonus: Bringing Sound to Worlds</a>
+<a href="#paper-2">2. Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance</a>
+<a href="#paper-3">3. CTAG-FX: Reinterpreting Synthesizer Parameter Spaces for Expressive Tone-Shaping Audio FX Design</a>
+<a href="#paper-4">4. ARIA: Audio-Driven Melody-Tone Relation Modeling for Cantonese Lyric Authoring</a>
+<a href="#paper-5">5. Sobolev Norms in Neural Embeddings Measure Audio Morphing Regularity</a>
+<a href="#paper-6">6. Feature Encoding in VAE-based Audio Decoders: Effects of Input, Depth and Distribution</a>
+<a href="#paper-7">7. Restore, Separate, Restore: A Modular Framework for Music Source Restoration</a>
+<a href="#paper-8">8. Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments</a>
+<a href="#paper-9">9. Pronunciation-Oriented Reinforcement Learning for Japanese Text-to-Speech with Kana-Domain ASR Rewards</a>
+<a href="#paper-10">10. Exploiting Acoustic and Content-Oriented Speaker Verification Attacks Against Multilingual Voice Anonymization</a></details></aside><article><h3 id="paper-1">1. WorldSonus: Bringing Sound to Worlds</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08760" rel="noopener noreferrer" target="_blank">2610.08760</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.AI, cs.CV, cs.SD, eess.AS | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Pengjun Fang, Jingyi Fa, Kam Man Wu, Jiaming Wang, Haoyuan Huang, Yaguang Wu, Xiangjun Huang, Ziyang Ma, Weijia Chen, Hongyu Liu, Zeyue Tian, Qifeng Chen</p>
+<p><strong>Affiliation</strong>: 1The Hong Kong University of Science and Technology | 4Shanghai Jiao Tong University | 41.2 ms per 100 ms audio chunk (real-time factor, RTF = 0.41) on a single NVIDIA H100 GPU.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in world models have enabled increasingly realistic visual synthesis. However, these generated environments remain largely silent. Bringing sound to world models poses three core challenges: real-time generation to keep pace with interactive video streams, interactive control to respond to mid-stream sound instructions, and spatially aligned stereo to reflect scene geometry and camera motion. To address these demands, we introduce WorldSonus, an interactive video-to-audio framework designed for real-time spatial sound synthesis in world models. For real-time generation, WorldSonus employs a streaming causal autoregressive diffusion architecture that synthesizes audio chunks at a low real-time factor (RTF) of 0.41. For interactive control, we incorporate an audio-centric captioning pipeline with chunk-indexed prompt scheduling, enabling dynamic manipulation of sound events during generation. For spatial alignment, we leverage high-quality stereo supervision curated from diverse stereo and ambisonic data. Extensive experiments demonstrate that while tailored for world models, WorldSonus generalizes effectively to open-domain video-to-audio benchmarks, matching or outperforming state-of-the-art bidirectional models in both acoustic quality and spatial alignment. Project page: <a href="https://noizai.github.io/WorldSonus/" rel="noopener noreferrer" target="_blank">https://noizai.github.io/WorldSonus/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把音频接进世界模型且做到单卡实时，是本批音频生成线最有想象力的一篇。</p>
+<hr>
+<h3 id="paper-2">2. Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08276" rel="noopener noreferrer" target="_blank">2610.08276</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Xiang Shi, Han Zhu, Ming Li, Xiaoxiao Miao</p>
+<p><strong>Affiliation</strong>: ∗Duke Kunshan University | †Xiaomi Corporation | ‡School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice anonymization aims to conceal speaker identity while preserving linguistic and paralinguistic information, yet many existing methods require dedicated training. We propose a training-free, two-stage anonymization method for pretrained flow-matching voice conversion systems. In the condition-construction stage, the source content representation is regenerated under a randomly selected speaker context to reduce residual source-speaker information while preserving linguistic content. In the speech-generation stage, the source speech is used to identify the generation direction associated with the original speaker, and the source-aligned component is suppressed while useful content guidance is retained. The proposed method modifies only inference-time conditioning and guidance, without updating any pretrained parameters. Experiments on VoicePrivacy 2026 Track 1 show that the two-stage method improves speaker privacy while maintaining competitive word error rate and emotion recognition performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 CFG 复用为匿名化旋钮，无需重训即可部署。</p>
+<hr>
+<h3 id="paper-3">3. CTAG-FX: Reinterpreting Synthesizer Parameter Spaces for Expressive Tone-Shaping Audio FX Design</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08182" rel="noopener noreferrer" target="_blank">2610.08182</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Geonung Jo, Jongeun Choi</p>
+<p><strong>Affiliation</strong>: Yonsei University, Seoul 03722, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent text-guided audio FX research has focused on translating natural-language descriptions into parameters or chain configurations within existing FX systems. However, comparatively little attention has been paid to how the internal control space of an individual FX processor can itself be constructed. To address this gap, we propose CTAG-FX, which functionally reinterprets the roles of 78 parameters in a text-conditioned synthesizer configuration as controls of a tone-shaping FX processor. Each synthesizer configuration defines a fixed tone-shaping processor that can be repeatedly applied to new audio inputs rather than producing only a one-off rendered output. The text-conditioned synthesizer configurations are generated using A&amp;R-CTAG, a retrieval-enhanced extension of CTAG. We evaluate CTAG-FX through signal-level analysis, together with a scrambled-mapping ablation in which parameter-to-control assignments are randomly permuted to assess the contribution of the proposed role assignment. Role-based mapping produces prompt-distinct spectral and nonlinear behavior, whereas scrambling reduces this prompt-specific differentiation and yields a more prompt-insensitive nonlinear profile. Overall, these results suggest that synthesizer parameter spaces can serve not only as sound-generation spaces but also as design resources for constructing new audio-FX control spaces. Audio samples are available at <a href="https://taylor3527eg-hub.github.io/ctag-fx-platform-demo/" rel="noopener noreferrer" target="_blank">https://taylor3527eg-hub.github.io/ctag-fx-platform-demo/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 参数空间重解释是给现有合成器加文本控制的一条便宜且可复现的路。</p>
+<hr>
+<h3 id="paper-4">4. ARIA: Audio-Driven Melody-Tone Relation Modeling for Cantonese Lyric Authoring</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07902" rel="noopener noreferrer" target="_blank">2610.07902</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Shengyu Li, Jinting Wang, Li Liu</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cantonese lyric writing requires close alignment between lexical tones and melodic pitch. Existing melody-guided lyric generation methods typically rely on symbolic melody to generate lyrics. However, in real songwriting scenarios, melodies are often expressed as raw singing audio or hummed recordings, where pitch is implicit, noisy, and unstructured, making these methods difficult to apply directly. To address this limitation, we propose ARIA, a two-stage audio-driven melody-tone relation modeling framework for Cantonese lyric authoring that generates Cantonese lyrics from singing recordings with provided character-level timestamps. Specifically, we first design a Tri-Stream Relation-Aware Tone Estimator (TRATE) to predict 0243 sequences from timestamped singing audio by modeling multi-stream acoustic cues and relational tonal structure. We then propose a Decoupled Retrieval-Augmented Tone-Conditioned Lyric Generator (DRA-TCLG) to generate fluent lyrics conditioned on predicted tonal plans with retrieval-enhanced lexical guidance. Moreover, we construct a large-scale aligned audio-Jyutping-0243 dataset from real Cantonese singing recordings to support this new task. Experimental results demonstrate that ARIA achieves strong performance in both 0243 prediction and tone-consistent lyric generation, validating the effectiveness of the proposed framework.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把歌词生成的输入从符号旋律换成真实音频，切中实际创作流程。</p>
+<hr>
+<h3 id="paper-5">5. Sobolev Norms in Neural Embeddings Measure Audio Morphing Regularity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08295" rel="noopener noreferrer" target="_blank">2610.08295</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Théo Chasle Cauchy, Modan Tailleur, Barbara Pascal, Fanny Roche, Mathieu Lagrange</p>
+<p><strong>Affiliation</strong>: 1Nantes Universit´e, ´Ecole Centrale Nantes, CNRS, LS2N, UMR6004, F-44000 Nantes, France.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Morphing has recently gained renewed interest with the emergence of generative models, particularly in audio and image generation. In musical sound synthesis, morphing can generate intermediate sounds between two targets, helping musicians and sound engineers explore new sounds with interesting perceptual properties. As morphing is inherently defined in perceptual terms, evaluating this task is challenging. In this work, we introduce Sobolev Distances to Ideal Morphing (SDIM), a novel objective metric to quantify the regularity of audio morphing trajectories in perceptually relevant audio embedding spaces. Leveraging a physics-based sound synthesizer, we evaluate the discriminative power of SDIM on controlled morphing trajectories with varying degrees of regularity and compare it with that of existing audio morphing metrics. Results show that, contrary to state-of-the-art metrics, the proposed metric reliably discriminates desirable trajectories from adversarial ones.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: wild-card：评测而非生成，但 morphing 的评估缺口是该方向真正的瓶颈。</p>
+<hr>
+<h3 id="paper-6">6. Feature Encoding in VAE-based Audio Decoders: Effects of Input, Depth and Distribution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07966" rel="noopener noreferrer" target="_blank">2610.07966</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.LG, cs.SD | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Louis McCallum, Mick Grierson</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Neural audio synthesis models like the Realtime Audio Variational autoEncoder (RAVE) achieve impressive genera tion quality, yet how their internal representations encode musical features remains poorly understood. We present a systematic layer-wise and cross-layer cluster analysis of RAVE decoder activations across three models trained on different musical domains, tested with four stimulus types. We then evaluate architectural generalization with a general purpose EnCodec model. For RAVE, we find that synthetic stimuli are encoded well across models and audio features (pitch |\r{ho}|=0.45, 5.1x the null, BPM |\r{ho}| = 0.76, 8.6x the null). These results are reduced but still substantively apparent when using natural audio (mean across features |\r{ho}|=0.25, 2.8x the null). Natural audio sees a stronger encoding when nonlinear probes are used (mean across features R2=0.56, 18x the null, +0.152 nonlinear gain over the linear probe R2). Encoding strength varies throughout the layers of the decoder and an increased ability to joint-encode in the middle layers is seen across all audio features (\b{eta}2 all negative, p &lt; 0.05). The general purpose EnCodec decoder also sees similar strong synthetic responses across audio features, similar nonlinear gains for natural audio joint encoding and similar depth profiles. We find the best cross-layer cluster improves the strength (r = 0.65, p = 0.006) and prevalence (r = 0.75, p = 0.001) of BPM encoding when compared against the best whole layers within the same section, with no effect for joint encoding. These findings advance the interpretability of neural audio models and inform targeted control strategies for neural synthesis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: wild-card：解读性工作，为&#39;往神经音频 latent 里塞什么&#39;提供经验依据。</p>
+<hr>
+<h3 id="paper-7">7. Restore, Separate, Restore: A Modular Framework for Music Source Restoration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08284" rel="noopener noreferrer" target="_blank">2610.08284</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Tobias Morocutti, Emmanouil Karystinaios, Gerhard Widmer</p>
+<p><strong>Affiliation</strong>: ⋆Institute of Computational Perception, Johannes Kepler University Linz, Austria</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music Source Restoration (MSR) seeks to recover original, unprocessed instrument stems from mixed, mastered, and possibly degraded recordings. Unlike conventional source separation, which treats the mixture as a linear sum of clean sources, MSR must additionally invert nonlinear production effects, such as equalization and compression, and transmission-related degradations, such as codec artifacts. We propose a three-stage framework built around this distinction: (1) a mixture restoration model that addresses degradation before separation, (2) a single model that separates the restored mixture into eight target stems (vocals, guitars, keyboards, synthesizers, bass, drums, percussion, and orchestra), and (3) stem-specific restoration experts fine-tuned on the separator&#39;s own residual artifacts. Each stage improves restoration quality over the previous one on the MSR Challenge test set. We release code and models to support future research in MSR at <a href="https://github.com/theMoro/music_source_restoration" rel="noopener noreferrer" target="_blank">https://github.com/theMoro/music_source_restoration</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: &#39;先恢复后分离再恢复&#39;的排序是全文论点，退化信号上的分离错误会传播。</p>
+<hr>
+<h3 id="paper-8">8. Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07647" rel="noopener noreferrer" target="_blank">2610.07647</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Seymanur Akti, Alexander Waibel</p>
+<p><strong>Affiliation</strong>: 1Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany | 2KIT Campus Transfer (KCT), Karlsruhe, Germany | 3Carnegie Mellon University (CMU), Pittsburgh, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech becomes less intelligible in noisy environments, and humans naturally adapt their voice to compensate. Inspired by this behavior, we investigate whether a text-to-speech (TTS) model can be guided to produce more intelligible speech using activation steering, without retraining. We focus on two characteristics of the Lombard effect: increased vocal effort and hyper-articulation. We introduce a prompt-relative steering mechanism that prevents steering effects from accumulating during generation while allowing their strength to be adjusted dynamically. Across seen and unseen speakers and multiple languages, our method produces systematic changes in Lombard-related acoustic features, preserves speaker similarity (89-95%), and reduces WER under background noise by 7-22% at 1 dB SNR. These results show that pretrained TTS models can be dynamically controlled to generate more intelligible speech without retraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: &#39;提示相对&#39;解决了自回归生成中激活引导会累积漂移的老问题。</p>
+<hr>
+<h3 id="paper-9">9. Pronunciation-Oriented Reinforcement Learning for Japanese Text-to-Speech with Kana-Domain ASR Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07575" rel="noopener noreferrer" target="_blank">2610.07575</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio, rl-algorithm | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Shiao Zhu, Lianbo Liu, Kai Washizaki, Koki Nikaido, Yui Sudo</p>
+<p><strong>Affiliation</strong>: SB Intuitions Corp., Tokyo, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Character error rate (CER) computed by automatic speech recognition (ASR) is widely used as an intelligibility reward for reinforcement learning (RL) post-training of text-to-speech (TTS) systems. For Japanese, however, orthographic CER introduces a representation mismatch for pronunciation-oriented optimization: distinct kanji readings may collapse to the same orthographic representation, while equivalent pronunciations may admit different orthographic forms. We instead compute CER in the kana domain using a kana-transcribing ASR model and reference readings (Kana-CER). Under matched group relative policy optimization (GRPO) conditions, Kana-CER reduces target-kanji reading error by approximately 26% relative to the orthographic CER reward, while maintaining comparable orthographic CER and similar speaker similarity and objective speech quality. It also reaches its best validation performance in substantially fewer optimization steps (4k vs. 18k). We further observe severe output elongation under unregularized Kana-CER optimization, which is substantially suppressed by KL regularization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 奖励函数的标签空间必须匹配音系空间而非正字空间——一个具体且可迁移的教训。</p>
+<hr>
+<h3 id="paper-10">10. Exploiting Acoustic and Content-Oriented Speaker Verification Attacks Against Multilingual Voice Anonymization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08107" rel="noopener noreferrer" target="_blank">2610.08107</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Ridwan Arefeen, Ze Li, Rong Tong, Ming Li, Xiaoxiao Miao</p>
+<p><strong>Affiliation</strong>: ∗Singapore Institute of Technology, Singapore | †Wuhan University, China | ‡The Chinese University of Hong Kong, China | §Duke Kunshan University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Attacker ASV systems for voice anonymization have been studied primarily in English, leaving their behavior in multilingual settings largely unexplored. Conventional ASV has shown that both acoustic and contextual information are important for multilingual speaker verification. Inspired by this, we investigate whether the same holds for attacker ASV on anonymized speech. We evaluate both acoustic- and content-oriented attackers on multilingual anonymized speech and construct a multilingual voice-converted dataset to improve cross-lingual generalization. Our results show that attacker effectiveness depends on the linguistic utility of the anonymized speech. Overall, acoustic-oriented attackers achieve better performance. However, when linguistic information is well preserved, the performance gap between content- and acoustic-oriented attackers narrows compared with conditions involving stronger speech distortion. The multilingual voice-converted dataset further improves performance and partially reduces the cross-lingual gap. These findings highlight the need for more comprehensive attacker modeling and evaluation protocols that consider both privacy and utility, rather than relying on a attacker strategy\footnote{Full code and pretrained models and MultiVC Dataset link are available at: <a href="https://github.com/monkeyDarefeen/DAST" rel="noopener noreferrer" target="_blank">https://github.com/monkeyDarefeen/DAST</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card：给 #2 的匿名化方法提供必要的对抗视角，两者应配对阅读。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-07">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

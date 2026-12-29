@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-09 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-09">← Daily arXiv Digest</a><span>/</span><span>2026-10-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-09 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a>
+<a href="#paper-2">2. Acting from Belief, Looking When Needed: A Bayesian Spatial World Model for Navigation under Intermittent Perception</a>
+<a href="#paper-3">3. Towards Path-Creative Navigation: Robot Navigation through Embodied Interaction</a>
+<a href="#paper-4">4. Generative Neural Retargeting for Human-to-Robot Dexterous Manipulation</a>
+<a href="#paper-5">5. TACROSS: An Efficient and Low-Cost Scalable Human Touch System Across Heterogeneous Tactile Sensors for Dexterous Robot Learning</a>
+<a href="#paper-6">6. Dex-One2Many: Learning Dexterous Manipulation from a Single Human Demonstration</a>
+<a href="#paper-7">7. OmniDex: Scaling Dexterous Hand Grasping to Diverse Cluttered Scenes</a>
+<a href="#paper-8">8. SkillWeave: Weaving Heterogeneous Demonstrations into Long-Horizon Manipulation Skills</a>
+<a href="#paper-9">9. Humanoid World Action Model With Joint State--Action Generation</a>
+<a href="#paper-10">10. VioLA: Learning Generalist Humanoid Control Policies from Human Data</a></details></aside><article><h3 id="paper-1">1. SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11248" rel="noopener noreferrer" target="_blank">2610.11248</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied-ai, sim-to-real | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Kyoungin Baik, Youngwoon Lee</p>
+<p><strong>Affiliation</strong>: 1Yonsei University , 2Seoul National University | 2024; Black et al., 2024, 2025; Kim et al., 2025; NVIDIA et al., 2025). However, unlike web-scale</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large-scale, diverse datasets have driven the success of LLMs and VLMs. But VLAs for robotics remain limited by the cost and complexity of real-world data collection. While simulation offers a scalable alternative, its potential for sim-to-real VLA learning in mobile manipulation remains largely underexplored. We introduce SimVLA, an end-to-end framework that trains VLAs entirely on synthetic simulation data without teleoperation for mobile manipulation. SimVLA is first pre-trained on two complementary simulation-derived datasets: SimAction, a large-scale robot action dataset spanning 35 diverse mobile manipulation tasks, generated by composing atomic skills, and SimVQA, which leverages privileged simulator state to provide spatial, geometric, and subtask-level visual-language supervision. We further post-train SimVLA on a mixture of SimAction and SimDeploy, a dataset collected from policy rollouts across diverse simulated environments. We evaluate SimVLA on tasks including restocking, pouring, and cleaning, and show zero-shot transfer to real-world mobile manipulation, including real home environments. SimVLA outperforms policies trained on 50 in-domain real-world demonstrations, suggesting that simulation can enable scalable sim-to-real mobile manipulation. We further demonstrate the value of multiple complementary forms of supervision for effectively leveraging simulation in VLA training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批相关性最高的一篇，且它选的是一个被集体忽略的组合：VLA + 移动操作 + 零样本 sim-to-real。</p>
+<hr>
+<h3 id="paper-2">2. Acting from Belief, Looking When Needed: A Bayesian Spatial World Model for Navigation under Intermittent Perception</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11591" rel="noopener noreferrer" target="_blank">2610.11591</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Feihong Yang, Xiang Long, Jincheng Yu, Jianfei Zhang, Guangjun Ge, Chao Wang, Yu Wang</p>
+<p><strong>Affiliation</strong>: Wang are also with the Department of Electronic Engineering, Tsinghua Uni-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robot navigation commonly uses wide-coverage, high-frequency sensing to reduce partial observability; this reliance becomes restrictive when another task temporarily redirects a shared sensor from navigation, interrupting navigation-relevant observations. We study navigation under intermittent perception: acting from an internal spatial belief and looking again only when execution needs a new observation, potentially freeing the shared sensor for other tasks between navigation observations. ALONE, a Bayesian spatial world model, propagates a structured spatial belief using executed actions and corrects it with selectively acquired observations; learned priors over common geometric structures infer unobserved structure from available observation history. It decodes the belief into a spatial estimate for the motion-planning module and predicts a reliability map expressing confidence in the estimate&#39;s accuracy. ALONE requests an observation only if insufficient reliability hinders navigation and new evidence should make relevant-region spatial information more reliable; otherwise, it continues acting from the propagated belief. We instantiate ALONE for drone navigation with intermittent single-camera depth images. Across two simulated scene families, it achieves 98% and 97% closed-loop success at a 10 Hz decision rate. Among successful trials, median fractions of decision steps requiring a new depth observation are only 0.9% and 1.3%, respectively, demonstrating high navigation success with substantially reduced observation demand. Real-world indoor flight experiments further validate navigation under intermittent depth observations, with all 10 trials successful.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把「传感器不是连续可用的」当作默认而非异常，是一个真实的部署约束。</p>
+<hr>
+<h3 id="paper-3">3. Towards Path-Creative Navigation: Robot Navigation through Embodied Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11072" rel="noopener noreferrer" target="_blank">2610.11072</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Haoyu Xi, Siwei Cheng, Xiangyuan Liu, Brenda Li, Wei Zhang</p>
+<p><strong>Affiliation</strong>: 1School of Computer Science, Shanghai Jiao Tong University, Shanghai, | 2College of Information Science and Technology, Eastern Institute of | 3School of Mechanical and Power Engineering, Zhengzhou university, | 4University of Waterloo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous navigation in cluttered and constrained environments typically assumes a fixed environment and searches only for paths within existing free space. However, a route can be blocked by an articulated structure, a movable object, or a pedestrian, and reaching the goal may therefore require appropriate embodied interaction with the environment. This paper formulates Path-Creative Navigation (PCN), a navigation paradigm in which the robot recovers free space by coordinating locomotion and embodied interaction, and addresses one class of PCN tasks with a mapless framework. The vision-LiDAR-odometry framework integrates local observations, obstacle geometry, and robot-state estimates through a unified navigation system, providing stable semantic and geometric information for navigation and interaction. The traversability-aware decision method utilizes visual and LiDAR distance information to determine whether a blockage is actionable and whether it can be safely bypassed, enabling the robot to interact only when necessary while supporting articulated structure pushing, movable object pushing, obstacle avoidance, and pedestrian requests. We design simulation scenarios and evaluate different methods in both simulation and two real-world tasks that cannot be completed by conventional navigation alone without embodied interaction. These results demonstrate that our framework achieves higher task completion than the baseline methods by coordinating navigation and interaction in cluttered and constrained environments. Code is available at:{<a href="https://anonymous.4open.science/r/path-creative-navigation/}" rel="noopener noreferrer" target="_blank">https://anonymous.4open.science/r/path-creative-navigation/}</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 指出导航任务本身的一个被普遍忽略的前提：环境是固定的、只能绕行。</p>
+<hr>
+<h3 id="paper-4">4. Generative Neural Retargeting for Human-to-Robot Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12440" rel="noopener noreferrer" target="_blank">2610.12440</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Dechen Gao, Yue Yang, Ben Abbatematteo, Nathan Godwin, Pengcheng Wang, Roger Boldu, Steven Man, Zhiyang Dou, Chuan Qin, Sho Nakagome, Eric Whitmire</p>
+<p><strong>Affiliation</strong>: 4UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human demonstrations are a scalable data source for learning dexterous manipulation, but the embodiment gap prevents human motion from being executed directly on robots. Inverse kinematics (IK) retargets human motion to robots efficiently but ignores dynamics, often producing infeasible motions. Reinforcement learning (RL) and sampling-based model predictive control (MPC) are commonly employed to yield dynamically feasible motions, but both are sample-inefficient and sensitive to hyperparameters. RL suffers from costly and unstable training and tedious reward engineering; MPC avoids policy optimization, yet retargets each trajectory in isolation, and solving one does not make the next easier. Sampling cost grows rapidly with dataset size and task difficulty. We hypothesize that dynamically feasible trajectories concentrate near a low-dimensional manifold shared across demonstrations, so that retargeting can be reduced to sampling from that manifold, conditioned on human motion, rather than solving a fresh optimization problem for every demonstration. We propose \textbf{Generative Neural Retargeting} (GNR), which uses a flow matching model to sample feasible trajectories. GNR outperforms MPC with only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">8.5\%</annotation></semantics></math></span> of the samples required by MPC, achieving a success rate of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56.20</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">56.20\%</annotation></semantics></math></span> compared to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27.20</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">27.20\%</annotation></semantics></math></span> for MPC. GNR can be used for scalable and efficient retargeting of large-scale, long-horizon, and millimeter precision human demonstrations: by applying GNR within a real-to-sim data engine, we produce a dexterous manipulation dataset with dense contact-force labels, spanning <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>223</mn></mrow><annotation encoding="application/x-tex">223</annotation></semantics></math></span>k demonstrations and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.3</mn></mrow><annotation encoding="application/x-tex">3.3</annotation></semantics></math></span>k object geometries.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把 IK 重定向「忽略动力学」这一缺点指认为灵巧操作数据利用的核心瓶颈。</p>
+<hr>
+<h3 id="paper-5">5. TACROSS: An Efficient and Low-Cost Scalable Human Touch System Across Heterogeneous Tactile Sensors for Dexterous Robot Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11945" rel="noopener noreferrer" target="_blank">2610.11945</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Bo Chen, Huanzhang Hu, Junyang Ma, Bo Yue, Fangdi Yu, Haijier Chen, Xianxin Lai, Shuyu Pan, Zhen Yang, Xiaoquan Sun, Wenze Cui, Zhongliang Jiang</p>
+<p><strong>Affiliation</strong>: 1The University of Hong Kong 2The Chinese University of Hong Kong (Shenzhen) 3Ocean University of China | 4Wuhan University 5Wuhan Textile University 6INFIFORCE</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Collecting tactile demonstrations on robots is costly and slow, motivating the use of lower-cost human tactile gloves for scalable data collection. However, human capacitive/piezoresistive gloves and robotic tactile sensors differ fundamentally in transduction principle, sensor layout, spatial resolution, and dynamic response, making alignment of raw sensor channels ill-posed. To address this problem, we present TACROSS, a scalable system for learning from human touch and transferring it to robots that bridges this heterogeneity by aligning tactile streams at the level of contact events rather than raw sensor values. The hardware component of TACROSS integrates a piezoresistive glove with five layers and a cost of USD 10.86 with 285 sensing points. To align contact semantics, we design canonicalizers and residual adapters that map heterogeneous signals into a shared tactile latent with 256 dimensions via a temporal Transformer with attention across fingers. We further introduce a robot-grounded policy learning scheme in which robot demonstrations provide the sole source of ground-truth action supervision, while human demonstrations support tactile representation learning and provide confidence-weighted auxiliary supervision through valid retargeted hand targets. We evaluate our system on four contact-rich manipulation tasks. Compared to conventional teleoperation, our proposed system achieves a 3.5-fold efficiency improvement while reducing demonstration acquisition equipment cost by 95.7%. We will open-source the TACROSS hardware and software system and publicly release a tactile dataset comprising over 150 hours of recordings. Project page: <a href="https://tacross-touch-project.github.io/" rel="noopener noreferrer" target="_blank">https://tacross-touch-project.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 承接 10-08 日报观察到的触觉子方向升温，今天这篇解决的是跨传感器迁移这个具体瓶颈。</p>
+<hr>
+<h3 id="paper-6">6. Dex-One2Many: Learning Dexterous Manipulation from a Single Human Demonstration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12470" rel="noopener noreferrer" target="_blank">2610.12470</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Jusuk Lee, Sungha Kim, Yeonsoo Park, Jonguk Cheon, Yoonkyo Jung, Yongjun You, H. Jin Kim, Jia-Bin Huang, Furong Huang, Youngseok Jang, Seungjae Lee</p>
+<p><strong>Affiliation</strong>: 1Seoul National University | 2University of Maryland, College Park</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While learning dexterous manipulation from a single human video offers a promising alternative to costly robot demonstrations, many recent methods predominantly imitate demonstrated motions. Such strict motion matching often limits generalization to initial object poses, goal poses, and grasps not shown in the video. Alternatively, discovering a policy via reinforcement learning (RL) allows for broad generalization, but without prior guidance, it struggles with high-dimensional exploration in complex, multi-stage tasks. To address these coupled generalization and exploration challenges, we present Dex-One2Many, a real-to-sim-to-real framework that learns a generalizable dexterous manipulation policy from a single human video. Our key insight is to abstract the video into sequential scene graphs that guide RL, enabling efficient exploration while preserving broad generalizability. The graphs serve as generative constraints for sampling diverse reset states and provide dense rewards for each stage. Because the graphs constrain relations rather than exact poses, these reset states cover object poses and grasps beyond the video, while initializing each stage from them with dense rewards keeps exploration short and guided. Trained entirely in simulation, Dex-One2Many transfers zero-shot to a real multi-fingered hand. Across five tool-use and manipulation tasks, Dex-One2Many exceeds baselines by 6.5% in seen configurations, while its robust generalization widens this gap to 71% in unseen scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 指出「模仿动作」这一主流做法在泛化上的结构性上限。</p>
+<hr>
+<h3 id="paper-7">7. OmniDex: Scaling Dexterous Hand Grasping to Diverse Cluttered Scenes</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11194" rel="noopener noreferrer" target="_blank">2610.11194</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Naiyu Fang, Zhongjin Luo, Yuxin Mo, Siyuan Huang, Jianbo Liu, Yufei Liu, Zheyuan Zhou, Chenkai Jin, Xiaogang Wang, Hongsheng Li</p>
+<p><strong>Affiliation</strong>: 2CUHK, MMLab | 4Tongji University | 5Shanghai Jiao Tong University | 6Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dexterous grasping is the foundational primitive in embodied AI, demanding massive data to train robust models. As real-world data collection is expensive, simulation has become the mainstream paradigm. Yet, while cluttered scenes best reflect real-world applications, learning to grasp within them is bottlenecked by a critical scarcity of large-scale data. To resolve this, we curate high-quality 3D objects and supporting bases, proposing a scalable seed-and-filter strategy that bypasses sluggish scene-level optimization. This yields an unprecedented benchmark comprising over 2.6 million scenes and 0.4B scene-specific grasp ground truths, featuring diverse realistic layouts paired with rich semantic and geometric observations. Furthermore, we introduce the OmniDex model to overcome the grasp multimodality and last-millimeter precision errors plaguing current generative models. By coupling Soft Winner-Takes-All learning with human-inspired physical constraints during training, and utilizing physics-driven ranking, our approach achieves robust dexterous grasping without the latency of post-optimization. Experimental results show that OmniDex model achieves state-of-the-art performance and strong generalization across diverse scenes, views, and unseen objects.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「场景多样性」与「数据量」的正相关被指出——这是仿真数据集设计的核心张力。</p>
+<hr>
+<h3 id="paper-8">8. SkillWeave: Weaving Heterogeneous Demonstrations into Long-Horizon Manipulation Skills</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12046" rel="noopener noreferrer" target="_blank">2610.12046</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Ryosei Tamura, Xiaoxiang Dong, Uksang Yoo, Yuemin Mao, Romina Mir, Jonathan Francis, Jeffrey Ichnowski</p>
+<p><strong>Affiliation</strong>: 1 Robotics Institute, Carnegie Mellon University, USA. | 2 Department of Computer Science, Keio University, Japan. | 3 College of Engineering, University of California, Berkeley, USA.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dexterous manipulation requires both large-scale task progression and precise contact-rich interaction, making it challenging to collect demonstrations that effectively support both regimes. We present SkillWeave, a heterogeneous demonstration framework for long-horizon dexterous manipulation that combines teleoperation for coarse reaching and transport with kinesthetic teaching for precise, contact-rich skills. To address the visual mismatch introduced by the demonstrator&#39;s presence during kinesthetic data collection, we propose an object-mask-conditioned diffusion policy that uses offline object segmentation for training supervision and a lightweight learned mask predictor at deployment, avoiding online segmentation and image inpainting. To mitigate distribution shift between independently trained sub-task policies, we introduce successor-aware terminal steering, which selects among actions sampled from the predecessor policy to guide the system toward states supported by the successor&#39;s demonstrated initial-state distribution. Across three real-world long-horizon tasks, SkillWeave achieves 27% average end-to-end success. Mask-conditioned kinesthetic policies improve dexterous sub-task success to an average of 65%, while successor-aware handoffs achieve an average composition efficiency of 87%. These results show that matching demonstration modality to interaction regime, explicitly addressing kinesthetic visual mismatch, and steering policy handoffs toward successor-supported states substantially improves long-horizon dexterous manipulation. Videos and code are available at skillweave-authors.github.io .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 显式地把「任务推进」与「接触交互」两类演示分开采集再编织，是一个务实的数据工程方案。</p>
+<hr>
+<h3 id="paper-9">9. Humanoid World Action Model With Joint State--Action Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12026" rel="noopener noreferrer" target="_blank">2610.12026</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yan Yang, Jikun Rong, Minzhao Zhu, Zheyi Zhao, Qirui Hu, Zihan Lan, Weixin Mao, Yinhao Li, Zhen Fu, Hua Chen</p>
+<p><strong>Affiliation</strong>: 2Southern University of Science and Technology (sustech.edu.cn)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid robots are a promising platform for general-purpose manipulation. Recent Vision-Language-Action (VLA) policies learn actions directly from multimodal observations, while World Action Models (WAMs) further incorporate future visual prediction to improve action generation. However, in hierarchical humanoid systems, VLA and WAM policies output reference actions that are subsequently realized through whole-body control, robot dynamics, balance, and contact. This hierarchy creates an action--execution gap: the reference produced by the policy can differ from the motion realized by the robot. Without explicitly modeling the realized body state, future visual prediction must jointly explain scene evolution and discrepancies between reference actions and executed motion, making it difficult to associate an action with its physical outcome. We propose HWAM, a Humanoid World Action Model with joint state--action generation, which makes the robot&#39;s post-execution proprioceptive state an explicit prediction target. By jointly generating reference actions and their realized body states, HWAM directly incorporates supervision of executed motion into action learning. HWAM is trained through three complementary conditional paths. The Policy path jointly denoises state--action trajectories conditioned only on current observations, matching deployment conditions. Forward Dynamics Modeling (FDM) predicts future visual observations conditioned on actions and post-execution states, while Inverse Dynamics Modeling (IDM) reconstructs the joint trajectory from visual transitions. Together, these paths connect policy references, realized body motion, and visual outcomes. HWAM achieves the highest success rate among evaluated baselines on three real-robot tasks on the LimX OLI humanoid. On Candy Picking, HWAM achieves a 70.6% success rate, compared with 43.3% for Fast-WAM.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 指出了层次化人形系统里 VLA/WAM 的输出与下游控制器之间的接口问题。</p>
+<hr>
+<h3 id="paper-10">10. VioLA: Learning Generalist Humanoid Control Policies from Human Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12435" rel="noopener noreferrer" target="_blank">2610.12435</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai <code>[wild-card]</code> | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Mert Albaba, Jens Beißwenger, Anna Manasyan, Daniel Marta, Michael J. Black, Wieland Brendel, Andreas Krause, Georg Martius, Martin Riedmiller</p>
+<p><strong>Affiliation</strong>: 5ELLIS Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Teaching a humanoid to follow instructions with its whole body runs into two obstacles. Its action space is large and tightly coupled: legs, arms, and fingers must move together while the robot keeps its balance, which makes joint-level actions hard to learn. And humanoid demonstrations are scarce, so current humanoid generalist policies do not follow new instructions out of the box and are fine-tuned on teleoperated demonstrations of each task before deployment. Human demonstrations exist in far larger numbers, but a person&#39;s motion is not a robot command. We remove both obstacles by changing what the generalist policy predicts. We introduce VioLA, a generalist humanoid policy that predicts body and hand motion latents instead of joint commands. A pretrained body- and hand-controller execute these latents on the robot. Their corresponding motion encoders map human and robot motion into the same latent spaces. A human recording is therefore labeled in the policy&#39;s action space, and the training demonstration pool contains 140.6 million frames, 93.2% of them human. As a result, VioLA follows locomotion instructions on the real robot zero-shot, without task-specific fine-tuning, reaching 100% success where GR00T N1.7 and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Ψ_0</annotation></semantics></math></span> reach 16.7% and 0%, respectively. It also reaches 88.6% manipulation success without task-specific fine-tuning. The same approach works across two VLA and one world-action model backbones. A generalist policy trained on human demonstrations alone performs locomotion tasks on the real robot zero-shot. Code and checkpoints will be released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card：把「关节级动作难学」与「演示稀缺」并列为两个独立障碍。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

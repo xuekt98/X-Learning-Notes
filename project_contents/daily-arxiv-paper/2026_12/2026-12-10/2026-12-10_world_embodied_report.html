@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-10 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-10">← Daily arXiv Digest</a><span>/</span><span>2026-12-10</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-10 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>20</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 20 篇</summary><a href="#paper-1">1. Zero-Shot Control from Latent World Models via Compiled Transition Memory</a>
+<a href="#paper-2">2. QCG: Calibrated Directed Geometry for Planning with Visual World Models</a>
+<a href="#paper-3">3. Placing the Bottleneck: Spatial Latent Scene Representations for World Models</a>
+<a href="#paper-4">4. FGA-WAM: Flexible Grounded Acceleration Across Autoregressive and Non-Autoregressive World Action Models through Joint Video-Action Signals</a>
+<a href="#paper-5">5. Exploring Visual Representations for World-Action Models</a>
+<a href="#paper-6">6. Integrating Symbolic and World Model Planning via Learned Abstraction and Concretization</a>
+<a href="#paper-7">7. ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models</a>
+<a href="#paper-8">8. JanusWorld: Your World Generator is Also a World Memorizer</a>
+<a href="#paper-9">9. Cloning Atari Worlds: Learning Games in the Weights</a>
+<a href="#paper-10">10. RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation</a>
+<a href="#paper-11">11. Efficient Real-World RL Post-Training in OOD Environments</a>
+<a href="#paper-12">12. Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</a>
+<a href="#paper-13">13. Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations</a>
+<a href="#paper-14">14. Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back</a>
+<a href="#paper-15">15. InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction</a>
+<a href="#paper-16">16. SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation</a>
+<a href="#paper-17">17. RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding</a>
+<a href="#paper-18">18. GeoAuto: Output-Level Geometry Supervision for Driving VLAs</a>
+<a href="#paper-19">19. LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze</a>
+<a href="#paper-20">20. Steer-S1: Scaling World-Action Models via Steerability Pretraining</a></details></aside><article><h3 id="paper-1">1. Zero-Shot Control from Latent World Models via Compiled Transition Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09657" rel="noopener noreferrer" target="_blank">2612.09657</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa, world-model, zero-shot-control, value-iteration, empirical-mdp, School of Cybersecurity | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yong Zhao; Wen Sun; Jianhua He; Yueyue Dai; Qubeijian Wang</p>
+<p><strong>Affiliation</strong>: School of Cybersecurity, Northwestern Polytechnical University; School of Computer Science and Electronic Engineering, University of Essex; CYS, Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Control with JEPA-style world models typically relies on test-time planning that rolls out a frozen predictor for each task, compounding prediction error and leaving supported reachability unknown. We propose JEPA-CTS, a compile-then-solve control interface in which latent geometry defines state equivalences and recorded transitions alone define connectivity. JEPA-CTS merges observations within a calibrated latent radius into abstract states and admits only recorded action-labeled transitions as edges, producing a support-restricted empirical Markov decision process. Its attainable occupancy set is compiled once and reused across tasks. Each new task is expressed as a node-level reward and solved by value iteration without additional training. The same connectivity supports reachability checks before execution, while the frozen predictor is used only for single-step grounding rather than rollout. Experiments across four frozen JEPA backbones and four pixel-control domains show higher success rates than matched CEM planning in all 16 backbone-domain settings, while supporting diverse goal specifications and task objectives. In a latent-distance trap, JEPA-CTS improves success from 2.5% to 45.7% and reduces the lure rate from 62.3% to 16.7%. Code is available at <a href="https://github.com/fndrkanlayte/jepa_cts" rel="noopener noreferrer" target="_blank">https://github.com/fndrkanlayte/jepa_cts</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 JEPA 式世界模型的测试时规划从「逐步 rollout 搜索」改成「一次编译 + 一次求解」：把校准半径内的观测合并成抽象状态、只保留记录到的动作转移作为边，得到支持受限的经验 MDP；四个冻结 JEPA 骨干 × 四个像素控制域共 16 个组合全部优于匹配的 CEM 规划，潜在距离陷阱任务成功率从 2.5% 提到 45.7%、诱导率从 62.3% 降到 16.7%。</p>
+<hr>
+<h3 id="paper-2">2. QCG: Calibrated Directed Geometry for Planning with Visual World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09709" rel="noopener noreferrer" target="_blank">2612.09709</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, visual-world-model, cost-to-go, quasimetric, goal-image-planning, calibration, Peking University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yuanpeng He; Pengqi Wang; Fangjing Li; Lijian Li; Qingsong Wen; Wenpin Jiao; Zhi Jin; Ceyao Zhang; Yaodong Yang; Yuanpei Chen</p>
+<p><strong>Affiliation</strong>: Peking University; Beijing Jiaotong University; University of Macau; PKU-PsiBot Joint Lab; Squirrel AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual world models support goal-image planning by predicting the consequences of candidate actions. A short predicted trajectory may cover only the initial stage of a necessary detour, so endpoint similarity can undervalue a useful route. Evaluating this progress calls for an estimate of the remaining cost to reach the goal. We introduce Quasimetric Cost-to-Go (QCG), which learns a directed estimate of remaining steps from recorded trajectories and predicted states to evaluate this progress. QCG uses step-count targets from training trajectories to learn nonnegative weights for visual distance and continuation cost in action scoring. These weights determine how much visual error to accept for a lower continuation cost and remain fixed across goal and candidate-budget changes. Across five pixel-control tasks and five independent training runs, QCG achieves 93.20 +/- 0.40% mean success and surpasses recent state-of-the-art performance by 7.92 percentage points (9.29% relative). When all controllers use the minimum visual cost along each predicted rollout, QCG retains a 49.44-point fair gain on long-goal TwoRoom.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 给视觉世界模型的规划补上「还有多少步才能到目标」这个有向估计：用训练轨迹的步数上界学非负权重，把视觉距离与继续代价标定到同一尺度；五个像素控制任务、五个独立训练跑下平均成功率 93.20 ± 0.40%，比最强匹配基线 RC-aux 高 7.92 个百分点，TwoRoom 长目标上在统一使用最小视觉代价的公平对比下仍保持 49.44 点优势。</p>
+<hr>
+<h3 id="paper-3">3. Placing the Bottleneck: Spatial Latent Scene Representations for World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11483" rel="noopener noreferrer" target="_blank">2612.11483</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, novel-view-synthesis, scene-tokens, spatial-placement, bottleneck, psnr, University of Manchester | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Maciej Lewandowski; Michael Pearce; Tsun-Yi Yang; Thomas J. Cashman</p>
+<p><strong>Affiliation</strong>: University of Manchester; Graphcore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reliable models of the physical world must preserve geometric structure as they predict scenes across viewpoints. In novel view synthesis, highway architectures preserve observation-derived features and their camera provenance, achieving strong reconstruction quality at the cost of decoder-visible context that grows with the number of observations. Fixed bottlenecks compress observations into a bounded, reusable scene memory, often at the cost of reconstruction quality. We investigate how much of this gap arises from limited capacity and how much from losing the geometric relation between memory and renderer. In a scaled-down SVSM architecture, a fixed bottleneck still trails the highway by 1.5 dB even with the same number of tokens. We propose a spatially placed bottleneck variant of SceneTok that assigns each latent slot to a 3D region. A shared, parameter-free relation between patch-centre rays and latent cells guides both writes to memory and reads for rendering. On CLEVR-TR, spatial placement improves mean-scene PSNR by 3.04 dB with 500 scene tokens. Masking geometry-selected groups of cells produces localized changes in the rendered scene. On MultiShapeNet, spatial placement improves PSNR by 0.70 to 1.08 dB across six matched combinations of model scale and memory capacity. These results suggest that compact scene memories benefit from both capacity and a stable geometric relation to the renderer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 定位世界模型固定瓶颈场景记忆的差距到底来自容量还是几何关系丢失：缩比 SVSM 上即使把场景 token 加到与 highway 相同数量，差距仍有 1.5 dB；改成「每个潜槽绑定一个 3D 区域」的空间放置瓶颈后，CLEVR-TR 上 500 场景 token 的平均场景 PSNR 提升 3.04 dB，MultiShapeNet 六组匹配配置提升 0.70 到 1.08 dB，且不增加可学习参数。</p>
+<hr>
+<h3 id="paper-4">4. FGA-WAM: Flexible Grounded Acceleration Across Autoregressive and Non-Autoregressive World Action Models through Joint Video-Action Signals</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12151" rel="noopener noreferrer" target="_blank">2612.12151</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-action-model, acceleration, block-skipping, attention-fingerprint, latency, Duke University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jinhee Kim; Seokho Han; Dongwei Wang; Yuxi Zheng; Zijia Tang; Yudong Liu; Zishan Shao; Yuzhe Fu; Kang Eun Jeon; Yiran Chen; Jong Hwan Ko; Huanrui Yang</p>
+<p><strong>Affiliation</strong>: Duke University; Sungkyunkwan University; University of Arizona; Daegu Gyeongbuk Institute of Science and Technology (DGIST)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World action models (WAMs) couple video prediction with action generation, but their inference cost remains a major obstacle to high-frequency closed-loop control. This bottleneck is particularly pronounced in architectures with separate action experts, where iterative action denoising accounts for 54-77% of per-call latency. Across inference calls, an action block may rederive an update it has already computed when both its input and visual context have changed little. We refer to this as &quot;reasoning redundancy&quot; and show that detecting it reliably requires jointly accounting for changes in both the action state and visual context. Based on this observation, we propose Flexible Grounded Acceleration (FGA), which uses a lightweight cross-modal attention fingerprint to identify and skip redundant blocks. Across four autoregressive and non-autoregressive WAMs, FGA skips 51.6-60.2% of action-expert blocks while keeping LIBERO success rates within 1.6 percentage points of dense inference. FGA achieves up to a 1.45x per-chunk speedup with almost no change in closed-loop rollout length, complementing existing visual- and step-level acceleration methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 指出世界动作模型里的「思考冗余」必须同时看动作状态与视觉上下文才能可靠检测：用跨模态注意力指纹跳过冗余的动作专家块，在四个自回归与非自回归 WAM 上跳过 51.6% 到 60.2% 的块，LIBERO 成功率与稠密推理相差不超过 1.6 个百分点，每个 chunk 最高加速 1.45 倍，而闭环 rollout 长度几乎不变。</p>
+<hr>
+<h3 id="paper-5">5. Exploring Visual Representations for World-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12528" rel="noopener noreferrer" target="_blank">2612.12528</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-action-model, representation-study, feature-forcing, out-of-domain, pretraining, HKUST | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Jiacheng Dong; Lin-Zhuo Chen; Fangyi Xu; Jiayi Zhang; Yongkun Wen; Kecheng Zheng; Yinghao Xu</p>
+<p><strong>Affiliation</strong>: HKUST; Nanjing University; University of Nottingham; Robbyant, Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a simple yet effective recipe, a representation latent aligned to a second space by Feature Forcing. Pretrained on about 24,000 hours of robot data, the recipe outperforms models pretrained on either space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies, RoboDojo.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用受控实验只改变「状态空间」这一变量，训练了 100 多个同架构的世界动作模型：表征潜变量整体优于重建潜变量，且优势主要出现在域外；把表征潜变量与第二个空间做对齐（而不是并列喂输入）的配方在约 24,000 小时机器人数据预训练后超过任何单空间方案，并在 RoboTwin、RoboCasa 与无记忆策略中的 RoboDojo 上取得最好结果。</p>
+<hr>
+<h3 id="paper-6">6. Integrating Symbolic and World Model Planning via Learned Abstraction and Concretization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12812" rel="noopener noreferrer" target="_blank">2612.12812</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, symbolic-planning, latent-world-model, abstraction, concretization, multi-stage, Sogang University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Sungjin Park; Woojin Lee; Junho Lee; Changjoo Nam</p>
+<p><strong>Affiliation</strong>: Sogang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose a planning framework for multi-stage robotic manipulation using latent world models. We consider tasks in which some operations must be performed before others can succeed. Solving such tasks requires both task planning (i.e., which operations to perform and in what order) and continuous action planning (i.e., how to execute each operation). Existing world model planners either plan directly toward the goal observation or decompose tasks into shorter-horizon or object-centric subproblems. In both cases, the planner does not explicitly consider what each operation requires and achieves. Symbolic planning represents these as the preconditions and effects of operations and orders operations accordingly. However, symbolic planning alone cannot determine continuous actions and requires symbolic states that are not directly available from observations. Our framework SLING connects symbolic planning with a frozen latent world model through two learned mappings. Abstraction maps latent representations of observations to symbolic states for task planning. Concretization maps each planned operation to a latent subgoal for continuous action planning. During execution, SLING updates the symbolic state from observations to monitor each operation and replan when necessary. On OGBench Scene and Cube-Triple, compared with using the frozen latent world model alone, SLING raises the success rates from 3.7% to 57.8% and from 3.3% to 65.2%, respectively. SLING also outperforms other world model planners by more than 20 percentage points in overall success rate on both benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把符号规划的前置条件-效果结构与冻结潜世界模型接起来：用学到的抽象器把潜状态映到符号状态做任务规划，再用具体化器为每个操作生成潜子目标；OGBench Scene 成功率从 3.7% 提到 57.8%，Cube-Triple 从 3.3% 提到 65.2%，比最强基线 WorldDP 分别高 20.9 和 33.4 个百分点。</p>
+<hr>
+<h3 id="paper-7">7. ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13170" rel="noopener noreferrer" target="_blank">2612.13170</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, action-conditioning, world-model, action-benchmark, keypoint-trajectory, plug-and-play, Beihang University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Changhao Ju; Donghai Hong; Yangbo Bian; Yaodong Yang; Juntao Dai; Jiaming Ji; Boyuan Chen</p>
+<p><strong>Affiliation</strong>: Beihang University; Institute for Artificial Intelligence, Peking University; Physis AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models learn real-world causal dynamics from action-conditioned videos. Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions. However, existing methods largely prioritize visual quality over modeling the causal consequences of input actions. As a result, these models may generate visually plausible futures that do not faithfully follow the given actions. To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully. ActRefiner spatially reweights the model&#39;s existing action-conditioning signals, concentrating them in action-relevant regions. Implemented as a Transformer with at most 200M parameters, ActRefiner requires only a single training run and can then be deployed across diverse world models. Meanwhile, we introduce ActBench, the first trajectory-based benchmark for precise action following in action-conditioned world models. By comparing generated and simulator keypoint trajectories, ActBench directly evaluates action-following fidelity and sensitivity to action perturbations without relying on black-box VLM judges. Across 9 world models, ActBench reveals that existing models struggle to faithfully respond to subtle action changes, with average errors of 69.8% in direction and 108.8% in magnitude. Across 9 world models, the same ActRefiner improves the aggregate action-following score by 21.0% while preserving video quality in every setting. This improved action fidelity further translates into downstream utility, increasing the F1 score of VLA outcome prediction by 9.8% over the corresponding unrefined world models. Notably, ActRefiner also mitigates optimistic bias in world-model-based policy evaluation, reducing false-success predictions by 28.7% on average.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 针对动作条件世界模型「画面好看但不跟动作走」的问题，提出即插即用的 ActRefiner 做空间重加权：在不超过 200M 参数、只需一次训练的条件下，9 个世界模型上的动作跟随综合分提升 21.0%，同时显著缓解扰动下 69.8% 的方向误差与 108.8% 的幅度误差，基于世界模型的策略评估虚假成功预测平均减少 28.7%。</p>
+<hr>
+<h3 id="paper-8">8. JanusWorld: Your World Generator is Also a World Memorizer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13205" rel="noopener noreferrer" target="_blank">2612.13205</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, video-world-model, memory, video-diffusion, scene-consistency, revisit, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Zhengxuan Wei; Hanzhuo Huang; Xinghui Li; Xu Guo; Xunzhi Xiang; Shengbin Guo; Shaofeng Zhang; Qi Fan</p>
+<p><strong>Affiliation</strong>: Nanjing University; ShanghaiTech University; Tsinghua University; University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video world models must preserve scene content throughout camera exploration and revisits. Existing methods retain selected historical frames or compress history with a separate encoder. Frame selection relies on predefined rules that may omit information needed for subsequent generation, while separate encoders require aligning their outputs with the generator&#39;s feature space. In contrast to these approaches, our core idea is to make the world generator its own memorizer. Memory writing and reading share a pretrained video diffusion transformer, so memory is formed within the feature space of the model that later uses it for generation. Its generative priors from large-scale video pretraining help compress history into representations suited to generation, while sharing reuses the generator&#39;s full capacity without additional memory encoder parameters. We introduce JanusWorld with a two-pass training strategy that encodes historical chunks independently in parallel, then uses their accumulated memory for joint prediction and reconstruction to learn both the retention and use of historical information. At inference, the final denoising call integrates memory compression into generation by producing both video and compact memory without a separate encoding pass. On MBench, JanusWorld outperforms the strongest baseline by 7.56 points. On MIND, it reduces LPIPS by 16.7% over the strongest LPIPS baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 让视频世界模型自己当记忆器：读写共享同一个预训练视频扩散 Transformer，记忆写在生成器自己的特征空间里，因此不需要额外的记忆编码器对齐；两阶段训练（并行独立编码历史块，再用累积记忆做联合预测与重建）后，在 MBench 上超过最强基线 7.56 点，在 MIND 上 LPIPS 相对最强 LPIPS 基线降低 16.7%。</p>
+<hr>
+<h3 id="paper-9">9. Cloning Atari Worlds: Learning Games in the Weights</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13841" rel="noopener noreferrer" target="_blank">2612.13841</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, atari, learned-simulator, exact-prediction, discrete-state, world-cloning, University of California | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zaishuo Xia; Shawheen Naderi; Weyl Lu; Yubei Chen</p>
+<p><strong>Affiliation</strong>: University of California, Davis</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Can a world model clone Atari games inside its weights faithfully enough to replace the original simulator? Such a clone would turn interaction data into a reusable environment for sustained play and policy learning. We introduce Cloning Atari Worlds (Claws), which learns neural game simulators from interaction data. Evaluation with agents unseen during world-model training covers 17,290 complete episodes across 26 Atari games, with episodes lasting up to 20,000 frames. Claws achieves 99.999% exact next-state prediction accuracy across 119 million frames, with 93.4% of complete episodes reproduced without a single incorrect state from the first frame to the last. Agents trained entirely within Claws transfer directly to the original games, matching the performance of agents trained in those games. The key is to commit predicted states to discrete values at every step. Correctly recovered states carry no residual approximation error into subsequent transitions, allowing models trained on single-step transitions to sustain exact rollouts for thousands of steps. These results demonstrate the feasibility of world cloning through learning and highlight its promise for building world models that can serve as simulators themselves.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 问世界模型能否在权重里忠实克隆 Atari 游戏到足以替代原模拟器：26 个游戏、17,290 段完整回合（单回合最长 20,000 帧）上，下一状态精确预测准确率达 99.999%（1.19 亿帧），93.4% 的完整回合从第一帧到最后一帧零错误；关键在于每步把预测状态重新离散化提交，正确恢复的状态不会把近似残差带入下一步。</p>
+<hr>
+<h3 id="paper-10">10. RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12668" rel="noopener noreferrer" target="_blank">2612.12668</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, episodic-memory, hindsight-credit, reinforcement-learning, long-horizon, manipulation, Fudan University | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Deshu Chen; Yuchen Liu; Xigui Li; Chao Qu; Yuan Qi</p>
+<p><strong>Affiliation</strong>: Fudan University; Shanghai Academy of Artificial Intelligence for Science</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon manipulation requires acting on information that is no longer visible in the current observation. We study episodic memory for hierarchical vision-language-action policies, in which a high-level model retains keyframes and retrieves them for later decisions. Prior systems organize memory as a flat buffer and use task-agnostic heuristics to decide what to store, without considering whether a frame will later be useful. We present RAEM (Retrieval-Aware Episodic Memory), built on two ideas. First, keyframe images remain the primary episodic evidence, while policy-generated labels and fixed text and visual representations form a lightweight semantic index that consolidates frames by meaning rather than temporal proximity and retrieves relevant images on demand; capacity-based eviction bounds the bank. Second, we formulate keyframe write and release decisions as reinforcement learning actions. An RL hindsight reward retroactively credits a write when its stored frame is retrieved in a successful later segment, while a storage cost encourages selective retention. We evaluate RAEM on two benchmarks with complementary long-horizon memory demands: RoboMemArena contains 26 tasks across four memory-dependent categories, while RoboMME standardizes 16 tasks spanning temporal, spatial, object, and procedural memory. The complete system improves over the strongest benchmark baselines: it achieves 50.0% TSR / 63.1% CSR versus 38.5% / 55.2% on RoboMemArena, and 41.63% versus 29.00% under SimpleSG and 60.00% versus 42.38% under GroundedSG on RoboMME. On RoboCerebra, it further raises average success from 16.55% to 25.43%. Under matched comparison settings, our method outperforms symbolic and context-integrated perceptual-memory baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把「要不要存这一帧」变成可学习的强化学习动作：关键帧图像仍是一手证据，策略生成的标签与固定文本、视觉表征只做轻量语义索引与按需检索，写入与释放由 PPO 决策并用后见奖励回溯记功；RoboMemArena 上 TSR/CSR 达 50.0%/63.1%（最强基线 38.5%/55.2%），RoboMME 的 SimpleSG 与 GroundedSG 分别达 41.63% 与 60.00%。</p>
+<hr>
+<h3 id="paper-11">11. Efficient Real-World RL Post-Training in OOD Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15351" rel="noopener noreferrer" target="_blank">2612.15351</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, real-world-rl, dynamics-model, value-function, flow-matching, post-training, University of Michigan | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Fan Yang; Ziqian Wang; Jialan Wu; Dmitry Berenson</p>
+<p><strong>Affiliation</strong>: University of Michigan; Samsung Research America</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment, existing real-world RL methods become inefficient and can fail to improve the policy. We study real-world RL in such out-of-distribution (OOD) target environments. Unlike most real-world RL methods, we collect no additional demonstrations in the OOD target environment, and instead reuse the demonstrations already collected for SFT. Our key insight is that the dynamics and the task progress captured by the demonstrations transfer to the OOD target environment even when the demonstrated actions do not. We propose DEPO, Dynamics-guided Exploration and Policy Optimization, which pretrains a dynamics model and a value function from the demonstrations, and uses both models to steer the exploration of the policy and to provide model-based gradients for optimizing flow-matching policies. On two contact-rich real-world tasks where the SFT policy has a near-zero success rate, DEPO reaches a success rate of 96.7% within 75 minutes of wall-clock training time and 73.3% within 54 minutes, while the strongest baseline reaches 56.7% and 13.3% with the same number of training episodes. Project page: <a href="https://um-arm-lab.github.io/DEPO/" rel="noopener noreferrer" target="_blank">https://um-arm-lab.github.io/DEPO/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 针对 SFT 策略在分布外真实环境几乎不成功、导致真实世界 RL 低效的问题，DEPO 不再采集新演示，而是从已有演示预训练动力学模型与价值函数，用它们引导策略探索并为流匹配策略提供基于模型的梯度；两个接触丰富的真实任务上 75 分钟内成功率达 96.7%、54 分钟内达 73.3%，而同样训练回合数下最强基线只有 56.7% 与 13.3%。</p>
+<hr>
+<h3 id="paper-12">12. Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15470" rel="noopener noreferrer" target="_blank">2612.15470</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, physical-coding, reinforcement-learning, vla, libero, context-length, Tsinghua University | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Xvyuan Liu; Honglin Zhang; Zhiheng Zheng; Zhaolu Wang; Zhuohang Li; Jingbo Xu; Yuwei Du; Jianjie Fang; Xin Zhang; Rongze Tang; Wentao Jiang; Zinuo Zhang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Manifold AI; Zhongguancun Academy; Xi’an Jiaotong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads. Yet existing end-to-end RL pipelines concatenate every past frame and thought into one growing transcript, spending 33k H100 GPU-hours on LIBERO while hitting 256k context limits, whereas distillation pipelines rely on closed-source teachers and external 3D tools that sacrifice native reasoning. We trace this bottleneck to two root causes: conflating per-turn deliberation depth with cross-turn transcript length, and applying single-state text RL across branching physical trajectories. We present Phycoder, a physical coding model trained directly from binary simulation rewards via SPARK, our efficient robot-use RL framework. Inside a constant Markov state of live RGB views and verified physical receipts, Phycoder compiles scene understanding into executable 6-DoF motion chunks while preserving native &lt;think&gt;, optimized by SPARK through state-aligned credit assignment, balanced thought-action gradients, and frontier self-replay with zero demonstrations, zero 3D tools, and zero manual curricula. Trained from the Qwen3.8-27B base model across all 40 LIBERO tasks from Step 0, Phycoder surpasses PEAR at 75.0% versus 74.4% in 3.1k H100 GPU-hours, using over 10x less compute, 6.8x fewer interaction rounds, and zero context overflow. It further reaches 72.5% zero-shot on LIBERO-Plus, leading PEAR by 10.3 percentage points overall and doubling initial-state robustness to 80.0%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 把机器人 RL 的上下文从「不断增长的全历史」改成常数大小的马尔可夫提示：只保留实时 RGB 视图、本体感知与已验证的物理回执，提示上限 14k token 且溢出率为 0.0%；用 SPARK 做状态对齐的信用分配与均衡的思维-动作梯度，从 Qwen3.8-27B 基座在 40 个 LIBERO 任务上从零训练，3.1k H100 GPU 小时达 75.0%，比 PEAR 的 74.4% 省下 10 倍以上算力与 6.8 倍交互轮次。</p>
+<hr>
+<h3 id="paper-13">13. Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13810" rel="noopener noreferrer" target="_blank">2612.13810</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, embodied-agent, mixture-of-transformers, always-on, latency, escalation, Tencent Robotics X | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Weijie Zhou; Yuyang Zhang; Zibo Zhang; Chengwei Zhu; Yufei Huang; Zeyu Huang; Yuchun Guo; Haitao Lin; Minghui Wang; Yubo Dong; Kaixuan Wang; Xingyu Zhou</p>
+<p><strong>Affiliation</strong>: Tencent Robotics X; Futian Laboratory; Tencent Hy Team</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous robots operating continuously in open environments must organize behavior around extrinsic and intrinsic goals, deciding when to act, wait, or re-plan. This requires an uninterrupted perception-action loop balancing cognitive capability, responsiveness, and compute cost, avoiding per-step deliberation and fixed schedules that waste idle calls or miss critical events. We present Hy-Embodied-Apexio-1.0, a stratified embodied architecture decoupling an on-demand cognition tier from an always-on perception-action (PerAction) core via top-down delegation and bottom-up escalation. Cognition-Sys2 handles deliberative planning for complex tasks and escalated events, while Cognition-Sys1 grounds routine requests and subgoals in the current scene as goal tokens cached outside the control loop. PerAction unifies three experts in a latent Mixture-of-Transformers (MoT) backbone: a goal-blind Perception Expert, a goal-conditioned Action Expert for control and progress estimation, and an action-conditioned, goal-isolated Prediction Expert forecasting physical consequences during execution and standby. Prediction discrepancies or subgoal completion wake cognition on demand to reassess and re-plan. We pre-train this model family on up to 30.6k effective hours of cross-embodiment robot and human data. In continuous real-world operation, it matches periodic polling at 95% success while cutting Cognition-Sys2&#39;s input-token rate by 74%, and detects every scene event with only 5% empty-scene standby wake-ups. Out-of-loop goal caching keeps action latency at 7.8-28.1 ms across scales, faster than all compared VLAs and WAMs. On RoboTwin 2.0, with Cognition-Sys2 guidance, our flagship model reaches 79.4% average success (71.3% Clean-to-Random) at low latency, leading all compared baselines; in real-robot manipulation, it surpasses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> by 16.6 percentage points (83.3% vs. 66.7%).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把具身智能体拆成「按需认知层 + 常开感知-动作核」：Cognition-Sys2 只处理复杂任务与升级事件，Cognition-Sys1 把常规请求落地为控制环外缓存的目标 token，PerAction 用潜空间混合 Transformer 统一感知、动作与预测三个专家；连续真实运行时成功率与定期轮询持平（95%）而把认知层输入 token 速率降低 74%，动作延迟维持在 7.8 到 28.1 ms。</p>
+<hr>
+<h3 id="paper-14">14. Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14234" rel="noopener noreferrer" target="_blank">2612.14234</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, training-free, kv-cache, instruction-following, steering, University at Albany | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yu-Fan Lin; Chih-Chung Hsu; Xin Li; Ming-Ching Chang</p>
+<p><strong>Affiliation</strong>: University at Albany, SUNY; National Yang Ming Chiao Tung University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model&#39;s own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 定位冻结 VLA 在闭环里跟不住指令的原因：π0.5 在两个只差颜色的杯子上首步总瞄向指定杯子，却只有一半回合真的抓住，说明语言信号弱而非缺失；训练无关的 write-back 把「指令与中性提示」的差分按固定范数写回动作专家读取的图像 K/V，新起点上指定杯子抓取率从 50.8% 提到 94.2%，LIBERO-CF 成功率从 11.4% 翻倍到 22.8%。</p>
+<hr>
+<h3 id="paper-15">15. InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14504" rel="noopener noreferrer" target="_blank">2612.14504</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, driving-vla, world-model, imagined-interaction, grpo, planning, MoE Key Lab of Artificial Intelligence | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Pin Tang; Guoqing Wang; Xiangxuan Ren; Haoyu Zhao; Guodongfang Zhao; Liping Hou; Chao Ma</p>
+<p><strong>Affiliation</strong>: MoE Key Lab of Artificial Intelligence, AI Institute, Shanghai Jiao Tong University; National University of Singapore; Huawei Noah’s Ark Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language-Action (VLA) models have shown strong potential for autonomous driving, yet their learning remains largely confined to fixed offline demonstrations. Such offline training provides little supervision from the states and consequences induced by the policy&#39;s own decisions, limiting continual self-improvement. We present InteractVLA, a framework for self-improving autonomous driving through imagined interaction. Rather than using predicted futures only for reasoning or action evaluation, InteractVLA converts action-conditioned future transitions into multi-step policy-induced experience for policy optimization. To enable efficient imagined interaction, we introduce an Asymmetric Action-Transition Dual Transformer that jointly performs action generation and transition modeling within a single forward pass, while compact transition tokens capture action-induced changes without reconstructing complete future observations. We further propose interaction-aware feedback to maintain reliable supervision as imagined states deviate from logged traffic, together with an interaction-specific return-to-go objective for temporal credit assignment under GRPO. On NAVSIM v1, NAVHARD, and Bench2Drive, InteractVLA achieves 93.2 PDMS, 41.2 EPDMS, and a Driving Score of 91.13, respectively. Under 5-second continued planning on NAVSIM, it achieves 88.3 PDMS, outperforming DynVLA by 8.4 points. These results demonstrate the effectiveness of learning from imagined interactions for self-improving autonomous driving.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 把驾驶世界模型的想象未来从「只用于推理或评估动作」变成策略自身的训练经验：非对称动作-转移双 Transformer 在一次前向里同时做动作生成与动作条件转移建模，紧凑转移 token 代替完整未来观测重建，再配合交互感知反馈与 GRPO 下的交互专用回报到终点目标；NAVSIM 上 93.2 PDMS，5 秒持续规划下仍有 88.3 PDMS，比 DynVLA 高 8.4 点。</p>
+<hr>
+<h3 id="paper-16">16. SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14607" rel="noopener noreferrer" target="_blank">2612.14607</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, cuda-renderer, simulator, throughput, rl-training, sim-to-real, Shanghai Artificial Intelligence | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Xukun Qin; Pingrui Zhang; Haotian Wang; Xianqiang Gao; Zhongrui You; Junli Liu; Delin Qu; Jiacheng Bao; Haoran Yang; Dong Wang; Zhigang Wang; Bin Zhao</p>
+<p><strong>Affiliation</strong>: Shanghai Artificial Intelligence Laboratory; Northwestern Polytechnical University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters. We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors. SpatialRT compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend. Compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python, SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs. SpatialWorld unites 17,288 indoor venues, 50,202 automatic doors, and 2.07M+ graspable objects with Matterport3D, InternScenes, OpenFlyV2, and SpatialWorld-Bench. Across multi-GPU clusters, SpatialRT delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs (5.6x render, 3.3x coupled speedup) with zero-shot transfer to live Unreal Engine 5.8.2.See the code and project page: <a href="https://github.com/xkqin/SpatialRT" rel="noopener noreferrer" target="_blank">https://github.com/xkqin/SpatialRT</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 把物理仿真与视觉渲染彻底解耦成独立的纯 CUDA 渲染引擎，静态几何与全局光照在数秒内烘焙进共享的 O(1) GPU 场景缓存，从而在单卡上解锁 65,535 个并发世界与 1.01M FPS（较复杂场景仿真器快 208 到 2,466 倍），并把在线 RL 与交互模仿提速 41.3 到 140.9 倍。</p>
+<hr>
+<h3 id="paper-17">17. RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15093" rel="noopener noreferrer" target="_blank">2612.15093</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, latent-grounding, vlm, real-time, manipulation, attention-probe, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Bingxuan Li; Yizhuo Wu; Siqi Song; Rui Yang; Tong Zhang; Huan Zhang</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>General-purpose vision-language models (VLMs) enable robots to follow novel instructions without task-specific policy training, yet existing VLM-based agentic robots frameworks or robot use agents are too slow for dynamic environments, because they pause to generate code or invoke tools. Motivated by the hypothesis that the frozen VLM&#39;s internal attention already encodes rich spatial and action information, we present Latent2Target, a control interface that reads continuous action targets directly from VLM latents. The lightweight probe extracts these targets from attention maps after the prefill, requiring neither token decoding nor external perception models. The trained probe with Latent2Target localizes targets more accurately than decoded bounding boxes, decoded points, and VLM-assisted SAM~3, while running 17 times faster than decoded boxes. Built around Latent2Target, we develop RoboLive to leverage the VLM to compose compact motion blocks into task-specific plans, executed by a multi-rate harness that decouples event-driven composition, continuous latent grounding, and 20,Hz control. On LIBERO-PRO evaluated without pausing the simulator, \SystemName{} succeeds 6 times faster than the strongest robot use agent baseline, and achieves the highest success rate at every time budget. On a real-time benchmark for grasping moving objects, RoboLive succeeds where all baselines fail, and it transfers zero-shot to a real robot without retraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 主张冻结 VLM 的注意力里已经编码了空间与动作信息，于是绕过解码坐标与外部感知模型：Latent2Target 用轻量探针从 prefill 后的注意力图直接读出连续动作目标并用深度抬升到 3D，比解码边界框快 17 倍且定位更准；由此搭出的 RoboLive 用多速率框架把事件驱动的任务编排、连续潜定位与 20 Hz 控制解耦，LIBERO-PRO 上比最强机器人使用智能体基线快 6 倍。</p>
+<hr>
+<h3 id="paper-18">18. GeoAuto: Output-Level Geometry Supervision for Driving VLAs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15210" rel="noopener noreferrer" target="_blank">2612.15210</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, driving-vla, geometry-supervision, point-map, nuscenes, occupancy, XPeng Motors | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Feng Qiao; Wei Liu; Mingdian Liu; Chongruo Wu; Chenxi Lin; Qirui Wu; Jinyun Zhou; Yikai Wang; Yifeng Xiong; Nathan Jacobs; Jian Huang; Xianming Liu</p>
+<p><strong>Affiliation</strong>: XPeng Motors; Washington University in St. Louis; University of California, Irvine</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language-Action (VLA) models bring the world knowledge of vision-language models (VLMs) to end-to-end autonomous driving, but they are pre-trained on 2D image-text alignment and encode little metric 3D structure. Existing methods provide geometry to the VLM either at the input level, as LiDAR or estimated depth, or at the feature level, as the features of a frozen 3D foundation model. However, they share two drawbacks: the VLM receives geometry instead of learning it, and the external geometry source remains in the inference loop. GeoAuto instead supervises geometry at the output level: the VLM predicts a metric point map from its own visual tokens, and an occupancy expert predicts class-agnostic occupancy and its scene flow. The targets are built offline from LiDAR and 3D boxes, and all geometry heads are removed after training, so GeoAuto remains a camera-only VLA with the inputs and latency of its base model. In our ablation studies, output-level supervision improves planning at no inference cost, whereas input- and feature-level injection fail to improve planning despite adding 37-62% latency and nearly doubling memory usage. Moreover, output-level supervision is effective only when the target is class-agnostic and its gradients reach a fully trained vision encoder. GeoAuto achieves the best planning results among compared methods on nuScenes without ego status, the highest driving score on Bench2Drive, and the highest PDMS on NAVSIM.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 换了个位置给驾驶 VLA 补几何：不再把 LiDAR 或冻结 3D 基础模型的特征喂进 VLM，而是让 VLM 自己从视觉 token 预测度量点图，再用占据专家预测类无关占据与场景流，训练后把所有几何头移除；消融显示输入级与特征级注入虽然带来 37% 到 62% 的额外延迟和近两倍显存却没提升规划，输出级监督则在零推理开销下反而有效。</p>
+<hr>
+<h3 id="paper-19">19. LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15247" rel="noopener noreferrer" target="_blank">2612.15247</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, humanoid, locomotion, navigation, gaze, multi-critic, Robotic Systems Lab | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Fan Yang; David Hoeller; Mitja Alge; Dylan Vogel; Julian Nubert; Nikita Rudin; Cesar Cadena; Marco Hutter</p>
+<p><strong>Affiliation</strong>: Robotic Systems Lab, ETH Zurich; Flexion Robotics AG</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid navigation on rough terrain often uses perception, planning, and locomotion modules with fixed interfaces, or multi-stage teacher-student training. We present LoNG, which learns locomotion, navigation, and gaze in one policy and one training stage, without human motion references, a teacher policy, or pretrained modules. Learning them at once is hard: decisions range from subsecond balance corrections to route choices rewarded seconds later, and no label says where to look. LoNG separates these time scales in the objective: a dense stability channel and a sparse navigation channel each have their own critic and horizon. Navigation is learned from a goal reward that prescribes no path. Gaze is part of the action, guided by a self-supervised hindsight prior that rewards the head for having looked where the robot walked next. Each depth frame is reprojected into a robot-centric height grid that stays aligned as the head moves. In simulation, LoNG reaches 80.9% of goals on terrain with obstacles and mazes, against at most 20.2% with the same reward at a shared horizon. On the robot, one policy walks over stairs, detours around obstacles, and reaches goals beyond 20 m.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 把人形机器人的平衡修正（亚秒级）与路线选择（数秒后才有回报）拆成各自的通道与各自的时间尺度：稠密稳定通道配稠密 critic，稀疏导航通道配稀疏 critic 和更长的视野，注视由自监督后见先验引导；仿真中带障碍与迷宫的地面上成功率达 80.9%，同样奖励但在共享视野下最多只有 20.2%，真机上单策略即可越过楼梯、绕开障碍并抵达 20 m 以外的目标。</p>
+<hr>
+<h3 id="paper-20">20. Steer-S1: Scaling World-Action Models via Steerability Pretraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15277" rel="noopener noreferrer" target="_blank">2612.15277</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, world-action-model, steerability, vlm-guidance, pretraining, robo-twin, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Hanyang Yu; Haitao Lin; Qijin She; Wun Lam Yeung; Yu Liu; Yutong Wang; Jingbo Zhang; Zeyu Huang; He Zhang; Zeming Li; Ping Tan</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; Tencent Robotics X; Jilin University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robotic manipulation requires both task-level reasoning and precise, efficient action execution. Vision-language models (VLMs) provide strong task understanding and long-horizon reasoning, but using them for direct robot control is costly and imprecise. World-action models (WAMs) and vision-language-action models (VLAs) execute manipulation efficiently through learned action priors, yet struggle to generalize to novel tasks. We introduce Steer-S1, a steerable WAM that combines these strengths by using an external VLM to specify what to do, which object to interact with, and how to move. Steer-S1 translates this guidance into precise actions while retaining the efficiency of learned action priors. We enable this capability through Steerability Pretraining on our 6,500-hour SteerData corpus, which aligns heterogeneous robot demonstrations with subtask instructions, target boxes, and 2D end-effector trajectories. We further propose Guidance Progress Modeling (GPM), which jointly predicts actions and future visual states to capture scene dynamics and progress toward the guided objective. As pretraining data scales, downstream success rises by 55 percentage points with our approach versus 11 points with standard WAM pretraining. In simulation, Steer-S1 achieves 80.1% overall success on RoboTwin 2.0 (+13.8 points in randomized scenes via VLM guidance) and leads on RoboDojo while using over 96% fewer VLM tokens and up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">22\times</annotation></semantics></math></span> less wall-clock time per episode than direct VLM control. In real-world experiments, it performs fine manipulation independently and achieves over 85% success on complex reasoning and in-context learning tasks with VLM guidance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 用「可转向性预训练」把外部 VLM 的高层指引对齐到世界动作模型的动作先验上：在 6,500 小时、约 700K 回合的 SteerData 语料里把异构机器人演示对齐到子任务指令、目标框与 2D 末端轨迹；预训练数据从 750 小时扩到 6,500 小时时，下游成功率提升 55 个百分点（标准 WAM 预训练只有 11 个点），RoboTwin 2.0 总体成功率达 80.1%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-10">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

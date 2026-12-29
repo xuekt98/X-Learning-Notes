@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · 强化学习核心算法 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; rl core</div><h1>强化学习核心算法</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Value Forcing: Aligning Return Distributions at All Noise Levels</a>
+<a href="#paper-2">2. Neural Actor--Critic Learning with Minimax Critics and Reflected Langevin Sampling</a>
+<a href="#paper-3">3. SGR-OPSD: Learning from Subgoal Plans with Graph-Regularized Credit Assignment for Agentic Reinforcement Learning</a>
+<a href="#paper-4">4. ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL</a>
+<a href="#paper-5">5. KlaskTron-IL: A Contact-Rich Adversarial Imitation Learning Benchmark with a Validated Sim-to-Real Bridge</a>
+<a href="#paper-6">6. An Axiomatic Framework for Reinforcement Learning in Open Multi-Agent Systems</a>
+<a href="#paper-7">7. Inferring Transferable Rewards via Active Inverse Reinforcement Learning</a>
+<a href="#paper-8">8. Behavior-Discriminative Reward Shaping for Reward-Robust Reinforcement Learning</a>
+<a href="#paper-9">9. Iterative Gumbel Planning for Continuous Control</a>
+<a href="#paper-10">10. MAPO: Mixture of Experts with Alternating Policy Optimization for Universal Humanoid Motion Tracking</a></details></aside><article><h3 id="paper-1">1. Value Forcing: Aligning Return Distributions at All Noise Levels</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02160" rel="noopener noreferrer" target="_blank">2611.02160</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, flow-matching, distributional-value, offline-rl, bellman-consistency, Princeton University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Chongyi Zheng; Zhiyuan Zhou; Qiyang Li; Benjamin Eysenbach; Sergey Levine</p>
+<p><strong>Affiliation</strong>: Princeton University; University of California Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning accurate value functions is central to reinforcement learning (RL), yet remains challenging because supervision is limited and indirect: ground-truth values are unavailable, and each transition in the data only provides an immediate reward that can be used to construct bootstrapped targets as supervision. This challenge is particularly pronounced when data is limited or reward signals are sparse, as is common in real-world applications such as robotics. We argue that the key to accurate value learning in this limited data regime is extracting richer learning signals from the available data. In this paper, we introduce Value Forcing, a new approach that uses flow matching to estimate return distributions and enables accurate value learning from limited data. Our key insight is that we can extract richer learning signals by enforcing Bellman consistency at every noise level. Empirically, Value Forcing improves the accuracy of estimating the return distribution, and prevents the distribution from collapsing to a single value, as occurs with prior methods. We instantiate Value Forcing with two practical value-learning algorithms: VF, an actor-critic method, and IVF, an implicit value-learning method. We evaluate both algorithms across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn></mrow><annotation encoding="application/x-tex">26</annotation></semantics></math></span> long-horizon tasks in the offline RL setting and find that they outperform prior value-learning methods, with particularly large gains when data is limited. Our project website is available at <a href="https://chongyi-zheng.github.io/value-forcing" rel="noopener noreferrer" target="_blank">https://chongyi-zheng.github.io/value-forcing</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 价值学习在数据有限或奖励稀疏时最容易被单一的 bootstrap 目标带偏，这篇用 flow matching 估计回报分布，并在每个噪声级别强制 Bellman 一致性，从同一批数据里挖出更丰富的监督信号。论文先指出先前的分布式方法会把回报分布压成点质量，再在 OGBench 20 个任务与 OCBench 6 个任务共 26 个长程离线 RL 任务上验证 VF 与 IVF 都优于 FlowCritic、Value Flows、PCBF 等基线，数据越少优势越大。对做离线 RL 价值模型的人，这直接给出了「学回报分布而非标量 Q」的落地方案。</p>
+<hr>
+<h3 id="paper-2">2. Neural Actor--Critic Learning with Minimax Critics and Reflected Langevin Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03352" rel="noopener noreferrer" target="_blank">2611.03352</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, minimax-bellman, reflected-langevin, finite-sample-bound, continuous-control, Wuhan University | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 99</p>
+<p><strong>Authors</strong>: Kunqi Huang; Lican Kang; Hongrui Shu; Jincheng Ying</p>
+<p><strong>Affiliation</strong>: Wuhan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Actor--critic methods rely on critic gradients to improve continuous-action policies, yet finite-sample guarantees must control both value and gradient errors and their propagation through the actor. We develop a neural actor-critic procedure that combines a regularized minimax Bellman estimator over sigmoid networks with a finite reflected Langevin sampler driven by the fitted critic gradient. Under uniform Bellman regularity and covered reset sampling, a positive high-order action-derivative penalty yields value and action-gradient risk bounds with classical nonparametric minimax exponents up to logarithmic factors. We propagate estimation, mixing, discretization, temperature, and policy-iteration errors to obtain return guarantees, with refinements for bounded multimodal potentials and strongly concave regimes. Empirical studies across controlled simulations, logged continuous-control data, and a simulated decision task show favorable performance relative to the considered baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 这篇把 actor-critic 的有限样本保证补齐到动作梯度层面：critic 用 sigmoid 网络上的正则化 minimax Bellman 估计，actor 用拟合出的 critic 梯度驱动有限反射 Langevin 采样，并给出值风险与动作梯度风险的经典非参数 minimax 指数级界。论文同时把估计、混合、离散化、温度与策略迭代误差一并传播到回报保证上，对关心「连续控制里到底哪个误差项主导」的读者很有价值。实验覆盖受控仿真、六个记录型连续控制数据集与模拟建筑能耗决策任务。</p>
+<hr>
+<h3 id="paper-3">3. SGR-OPSD: Learning from Subgoal Plans with Graph-Regularized Credit Assignment for Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02414" rel="noopener noreferrer" target="_blank">2611.02414</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, subgoal-planning, turn-level-credit, agentic-rl, privileged-feedback, East China Normal University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Shu Liu; Yang Chong; WenShi Chen; Man Lan</p>
+<p><strong>Affiliation</strong>: East China Normal University; Meituan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>OPSD provides dense supervision for agentic reinforcement learning through privileged information feedback. However, existing privileged information often lacks explicit task-progression planning, while teacher-student log-probability gaps reflect shifts in model preference rather than true task progress. To address these limitations, we propose Subgoal-Guided Graph-Regularized OPSD (SGR-OPSD), a framework that combines subgoal supervision with interaction-derived evidence for turn-level credit assignment. Specifically, SGR-OPSD uses LLM-generated subgoal plans to provide dense action-level guidance, converting them into advantage weights via a constrained, KL-regularized objective. To ground credit in observed outcomes, we construct a Subgoal Progress Graph that estimates empirical returns from sampled transition frequencies. The graph compares empirical action returns against the state average to derive preferences that calibrate the teacher&#39;s credit weights. Evaluated on ALFWorld, WebShop, and Search-QA across two model scales (Qwen2.5-3B and 7B), SGR-OPSD consistently outperforms GRPO and strong self-distillation baselines, improving success rates over GRPO by up to 7.4 percentage points and reaching 85.8% on ALFWorld with Qwen2.5-7B. Ablation studies confirm that subgoal guidance and graph-based weight calibration are key to these performance gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 这篇直指 agentic RL 里稠密监督的来源问题：特权信息反馈没有显式的任务推进规划，师生 log 概率差只反映偏好迁移而非真实进展。作者用 LLM 生成的子目标计划提供动作级引导，再把子目标进展图（Subgoal Progress Graph）里由采样转移频率估计的经验回报与状态均值作比较，用来校准教师给出的信用权重。在 ALFWorld、WebShop、Search-QA 上用 Qwen2.5-3B 与 7B 两个尺度评测，相对 GRPO 最多提升 7.4 个百分点，Qwen2.5-7B 在 ALFWorld 达到 85.8%。</p>
+<hr>
+<h3 id="paper-4">4. ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02177" rel="noopener noreferrer" target="_blank">2611.02177</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, offline-to-online, kl-anchoring, catastrophic-failure, conservative-regularization, University of Michigan | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Geonwoo Cho; Jaegyun Im; Doyoon Kim; Lexin Li</p>
+<p><strong>Affiliation</strong>: University of Michigan; Gwangju Institute of Science and Technology; Pohang University of Science and Technology; University of California Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Offline-to-online reinforcement learning (RL) follows the pretrain-finetune paradigm: an agent is first pretrained on historical data and then adapted through online interaction. We study offline-to-online adaptation without offline replay, where the agent must improve using only the pretrained model and newly collected experience. A key challenge is to avoid catastrophic failure, a sharp early performance collapse during online fine-tuning, while still achieving strong asymptotic performance. Through controlled experiments, we show that removing offline replay can induce catastrophic failure, while retaining strong conservative regularization from offline RL can suppress final online performance. We also find that common stabilization strategies do not reliably prevent early collapse, and that the critic-side mechanisms we test are insufficient on their own. Motivated by these findings, we propose ANCHOR, a simple adaptation method that anchors the actor to the offline-pretrained policy early in online fine-tuning, anneals this constraint over time, and retains only a small residual conservative critic regularizer. We provide a theoretical interpretation showing that KL anchoring helps preserve critic reliability across nearby occupancy distributions, with a two-phase regret bound explaining when anchoring should be maintained or relaxed. Across FrankaKitchen, AntMaze, and Adroit tasks, ANCHOR substantially reduces catastrophic failure while maintaining strong asymptotic performance. Ablations show that KL annealing and the residual conservative weight are important for balancing early stability and online adaptation, while additional analysis shows that ANCHOR is most beneficial when the pretrained policy contains useful behavior to preserve. Code is available at <a href="https://github.com/Cho-Geonwoo/ANCHOR" rel="noopener noreferrer" target="_blank">https://github.com/Cho-Geonwoo/ANCHOR</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 这篇把「离线预训练后在线微调」的早期崩溃当成一个可设计的对象来做：先用受控实验证明去掉离线回放会引发灾难性失败、而保留强保守正则又会压低最终性能，再用「早期把 actor 锚在离线预训练策略上、随时间退火、只留极小保守 critic 正则」这一简单方案同时拿到低崩溃和强渐近性能。理论侧给出两阶段 regret 分解，说明 KL 锚定在什么条件下该维持、什么时候该放松。对做 offline-to-online 的团队，这是一份少见的把失败模式先量化再修掉的实证研究。</p>
+<hr>
+<h3 id="paper-5">5. KlaskTron-IL: A Contact-Rich Adversarial Imitation Learning Benchmark with a Validated Sim-to-Real Bridge</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03091" rel="noopener noreferrer" target="_blank">2611.03091</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, imitation-learning, sim-to-real, contact-rich, adversarial-robotics, ETH Zurich | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Nicklas Sohm; Aswin Ramachandran; Raffaello D&#39;Andrea</p>
+<p><strong>Affiliation</strong>: ETH Zurich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>KlaskTron is an open-hardware physical platform for two-player adversarial reinforcement learning, with a learned actuator model that supports zero-shot sim-to-real transfer of trained policies. Building on this platform, we contribute KlaskTron-IL: a multi-tier imitation learning dataset (80k human demonstration timesteps collected directly on the physical robot, 320k symmetry-augmented timesteps, and synthetic expert trajectories up to 5M steps generated by the zero-shot-validated PPO policy), and diagnostic baselines that expose three characteristic failure modes of standard IL methods under contact-rich adversarial dynamics: BC&#39;s data scaling plateau, GAIL&#39;s interpretable but weak-gradient discriminator (Spearman <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mo>−</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">ρ= -1.0</annotation></semantics></math></span> peg-ball proximity recovery, but a logit span under 0.1), and an asymmetric BC-prior x reward-density interaction. Because the policy interface used throughout this paper is the same one the actuator model bridges to hardware, a policy trained on this benchmark can run unchanged on the physical robot, as we demonstrate zero-shot for the strongest BC baseline, so long as its commands respect the actuator model&#39;s <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\pm 0.2</annotation></semantics></math></span> m/s identification range.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这篇给接触丰富的对抗动力学提供了一个物理真机的模仿学习基准，而不是又一个仿真套件：80k 真机人工示范、320k 对称增强步、最多 5M 步由零样本验证过的 PPO 策略生成的合成专家轨迹，分层数据加诊断基线。更有价值的是它把标准 IL 的三种典型失效模式量化了出来——BC 的数据规模饱和、GAIL 判别器梯度太弱（peg-ball 邻近恢复 Spearman ρ=−1.0 但 logit 跨度不到 0.1）、以及 BC 先验与奖励密度的非对称交互。对做真机模仿学习的人，这是难得的可直接取用的分层数据与故障诊断。</p>
+<hr>
+<h3 id="paper-6">6. An Axiomatic Framework for Reinforcement Learning in Open Multi-Agent Systems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03301" rel="noopener noreferrer" target="_blank">2611.03301</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, open-multi-agent, shapley-value, axiomatic-design, ad-hoc-teamwork, University of Bristol | <strong>Categories</strong>: cs.AI, cs.LG, cs.MA | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Jianhong Wang; Yang Li; Samuel Kaski; Jonathan Lawry</p>
+<p><strong>Affiliation</strong>: University of Bristol; Shanghai Jiao Tong University; ELLIS Institute Finland</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open multi-agent systems, where only a subset of agents are controllable, are central to real-world domains such as smart grids, yet lack a principled foundation for reinforcement learning algorithm design. We study this setting through n-agent ad hoc teamwork (NAHT), a recent framework for learning in open multi-agent environments. We propose an axiomatic framework that derives value function learning from the Shapley axioms (Efficiency, Symmetry and Linearity), treating them as structural constraints rather than heuristic design choices. This formulation builds on a novel NAHT decomposition, which characterises the fundamental difference between open and fully controllable multi-agent systems, and establishes a cooperative game-theoretic foundation for learning. We further show that enforcing these axioms on learning individual value functions recovers the Shapley value for Dec-POMDPs, providing a principled bridge between reinforcement learning and classical cooperative game theory. Building on this framework, we introduce Shapley Machines and Banzhaf Machines, two generic algorithmic templates that can be instantiated with standard reinforcement learning methods. When applied to strong base algorithms such as IPPO and POAM, our methods consistently improve learning efficiency and generalisation to unseen agent types and conventions across NAHT benchmark tasks. The code of experiments is published on <a href="https://github.com/hsvgbkhgbv/axiomatic-rl-naht" rel="noopener noreferrer" target="_blank">https://github.com/hsvgbkhgbv/axiomatic-rl-naht</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 这篇把开放多智能体系统里的价值函数学习从启发式设计变成公理推导：用 Shapley 三公理（有效性、对称性、线性）作为结构约束，并给出一个新的 NAHT 分解刻画开放系统与全可控系统的根本差别，由此证明在单个价值函数上强制这些公理可还原 Dec-POMDP 的 Shapley 值。落到算法上是 Shapley Machines 与 Banzhaf Machines 两个可插拔模板，装到 IPPO 和 POAM 上就得到 SM-IPPO、SM-POAM、BM-IPPO、BM-POAM，在 NAHT 基准上一致提升学习效率与对未见智能体类型及约定的泛化。</p>
+<hr>
+<h3 id="paper-7">7. Inferring Transferable Rewards via Active Inverse Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03296" rel="noopener noreferrer" target="_blank">2611.03296</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, inverse-rl, active-learning, sample-complexity, transferable-reward, EPFL | <strong>Categories</strong>: cs.HC, cs.LG | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Victor Villin; Till Freihaut; Andreas Schlaginhaufen; Christos Dimitrakakis; Maryam Kamgarpour; Giorgia Ramponi</p>
+<p><strong>Affiliation</strong>: EPFL; University of Zurich; University of Neuchatel</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inverse Reinforcement Learning (IRL) aims to recover expert rewards that transfer across environments with differing dynamics. Prior work has shown that such transfer is possible when gathering expert demonstrations across sufficiently different dynamics. In practice, however, expert demonstrations are costly, making it critical to select the right dynamics to reduce the quantity of expert data required for learning transferable rewards. We propose a two-phase approach: we first cycle through the available dynamics to obtain a reliable reward estimate, then actively select dynamics to reduce our uncertainty about the expert reward. Crucially, this yields novel sample complexity guarantees on transfer that hold for any dynamics, with a rate independent of the number of available dynamics. Empirically, our method significantly reduces the number of expert demonstrations needed to learn a transferable reward.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 这篇问的是 IRL 里一个很实际的成本问题：跨动力学可迁移的奖励需要专家在足够多样的动力学下示范，但专家数据很贵，能不能让学习者自己挑「让专家在哪种动力学下演示」。答案是两阶段：先用轮转把奖励估计热身到可靠，再主动挑信息增益最大的动力学，实验用 log-det 准则。新结果的可迁移次优界速率与可用动力学数量无关，这是把「多样性」从经验判断变成可证明性质的第一步。</p>
+<hr>
+<h3 id="paper-8">8. Behavior-Discriminative Reward Shaping for Reward-Robust Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02415" rel="noopener noreferrer" target="_blank">2611.02415</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, reward-robust-rl, potential-based-shaping, uncertainty-set, policy-gradient, Tulane University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 55</p>
+<p><strong>Authors</strong>: Zixuan Liu; Fangzheng Wu; Brian Summa; Zizhan Zheng</p>
+<p><strong>Affiliation</strong>: Tulane University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward-robust RL typically models misspecification by specifying an uncertainty set that constrains the discrepancy of plausible rewards from a base reward. However, such reward space discrepancies can be behaviorally irrelevant: under potential-based reward shaping (PBRS), many distinct rewards preserve policy ordering. This can introduce substantial redundancy into standard uncertainty sets and degrade optimization performance. We propose Shaping-Aware Reward-Robust RL, which constructs uncertainty sets over PBRS equivalence classes by projecting each reward to a canonical representative, ensuring that the resulting set contains only rewards that induce behaviorally distinct policy rankings. We prove that this projection preserves the optimal robust value while shrinking the uncertainty set and improving empirical performance. Using the connection between robustness and regularization, we obtain a practical algorithm to solve the shaping-aware reward-robust RL problem and enjoy convergence guarantees under standard assumptions. Experiments on benchmarks spanning diverse task domains and levels of complexity show consistent improvements over representative robust RL baselines and exhibit improved robustness to reward perturbations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 奖励鲁棒 RL 通常用一个不确定集约束「合理奖励与基准奖励的差距」，但在势函数塑形（PBRS）下大量不同的奖励根本不改变策略排序，等于给对手塞了大量冗余搜索维度。这篇把每个奖励投影到其 PBRS 等价类的规范代表上，使不确定集只包含行为上真正可区分的奖励，并证明该投影不改变最优鲁棒值、同时收紧不确定集。落地实现是把投影当成对环境奖励的替换，因此任何优化期望回报的算法（SAC、PPO）都能直接套上。</p>
+<hr>
+<h3 id="paper-9">9. Iterative Gumbel Planning for Continuous Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02236" rel="noopener noreferrer" target="_blank">2611.02236</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, search-based-planning, factorized-policy, gumbel-topk, continuous-control, Texas A&amp;M University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Shaohuai Liu; Weirui Ye; Yilun Du; Le Xie</p>
+<p><strong>Affiliation</strong>: Texas A&amp;M University; MIT CSAIL; Harvard University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Search-based planning remains a powerful policy improvement paradigm in reinforcement learning, driving milestone successes in discrete domains. However, extending this paradigm to continuous control exposes a structural mismatch: search evaluates a finite set of action candidates, whereas continuous RL typically relies on Gaussian policies. We show that winner-action distillation into a continuous Gaussian induces a \textit{projection error} and a stepwise variance-expanding gradient tendency when the selected action is sufficiently far from the current mean. Empirically, this tendency is associated with elevated terminal variance and a return gap on the evaluated tasks. To address this, we propose \textbf{Iterative Gumbel Planning (IGP)}. By adopting a per-dimension factorized categorical policy, IGP naturally aligns the policy support with the search candidates, eliminating the projection error and reducing the residual approximation to a bounded discretization error. To bypass the combinatorial explosion of high-dimensional discrete action spaces, IGP pairs Gumbel Top-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> candidate sampling with an MPPI-style multi-round iterative search to refine the policy at each state. Empirically, IGP achieves state-of-the-art aggregate performance and sample efficiency on DMControl and HumanoidBench. Furthermore, it produces more stable action sequences with lower temporal variance, demonstrating its practical potential for real-world robotic deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 搜索式规划在离散域一路封神，但搬到连续控制就撞上结构性错配：搜索评估的是有限个动作候选，连续 RL 却依赖高斯策略。这篇先把病灶讲清楚——把胜出动作蒸馏进高斯会产生投影误差，并导致「胜出动作离当前均值足够远时方差逐步膨胀」的梯度倾向；再给出 IGP：用逐维因子化 categorical 策略让策略支撑与搜索候选天然对齐，残差只剩有界的离散化误差，高维组合爆炸则由 Gumbel Top-K 采样加 MPPI 式多轮迭代搜索解决。</p>
+<hr>
+<h3 id="paper-10">10. MAPO: Mixture of Experts with Alternating Policy Optimization for Universal Humanoid Motion Tracking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02613" rel="noopener noreferrer" target="_blank">2611.02613</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, mixture-of-experts, policy-gradient, humanoid, motion-tracking, KAIST | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Seonghyeon Lim; Hyeonwoo Lee; Mincheol Kim; Kimin Lee; Hyun Myung</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Universal humanoid motion tracking is essential for enabling humanoid robots to perform diverse tasks in human environments. To capture the wide diversity of human motions, mixture-of-experts (MoE) policies have been widely adopted, leveraging dynamic routing to enhance policy expressiveness. However, we identify that divergence between old and updated policies can be misestimated during policy-gradient updates of MoE policies, due to their dynamic routing. Because most policy-gradient algorithms regulate policy updates based on the divergence, this misestimation can lead to either overly conservative or excessively large updates, which can yield a suboptimal policy. In this paper, we propose Mixture of Experts with Alternating Policy Optimization (MAPO), which alternately optimizes the router and the experts to avoid the divergence misestimation. MAPO consistently tracks 182 motions that PPO with MoE fails to track, whereas PPO with MoE tracks only one motion that MAPO fails to track. MAPO also attains the highest tracking success rate among the compared methods and the lowest tracking error across most error metrics, demonstrating its superior performance. Videos can be found on the project website: <a href="https://mapo-corl2026.github.io/MAPO/" rel="noopener noreferrer" target="_blank">https://mapo-corl2026.github.io/MAPO/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: MoE 策略用于通用人形运动跟踪很常见，但这篇指出一个容易被忽略的坑：MoE 的动态路由会让「旧策略与更新后策略的散度」在策略梯度更新中被误估，而多数策略梯度算法正是靠这个散度来调节更新幅度，于是更新可能过度保守或过大，最终得到次优策略。MAPO 的解法很直接——交替优化 router 与 experts，绕开散度误估。在 182 个通用人形动作上，MAPO 能全部跟踪，而带 MoE 的 PPO 只跟住 1 个反向的例子。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

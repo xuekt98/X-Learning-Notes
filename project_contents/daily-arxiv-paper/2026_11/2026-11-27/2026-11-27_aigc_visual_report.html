@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-27 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-27">← Daily arXiv Digest</a><span>/</span><span>2026-11-27</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-27 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. CoRe: Jointly Learning Contextual Representations for Understanding and Generation</a>
+<a href="#paper-2">2. DexOPD: Dual-Extrapolation On-Policy Distillation for Diffusion Models</a>
+<a href="#paper-3">3. Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth</a>
+<a href="#paper-4">4. Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation</a>
+<a href="#paper-5">5. JetDiffusion: Pushing the Speed Limits of Video Generation with NVFP4 Sparse Attention</a>
+<a href="#paper-6">6. ScanAR: Parallel Row-Scan Decoding for Efficient Image Generation in Unified Autoregressive Models</a>
+<a href="#paper-7">7. Exploring the Design Factors of Pixel-space Diffusion</a>
+<a href="#paper-8">8. Spe3DUp: Faithful Trajectory Distillation for Fast Image-to-3D Generation</a>
+<a href="#paper-9">9. Generation as Reverse Encoding</a>
+<a href="#paper-10">10. Guidance as Variance Matching</a>
+<a href="#paper-11">11. EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing</a>
+<a href="#paper-12">12. MYSTIQUE: Few-Shot Facial Identity Transfer with Performance Preservation</a>
+<a href="#paper-13">13. Can You Find the Edit When Nothing Looks Wrong? A Paired Benchmark for Text-Driven Image Manipulation Localization Beyond Semantic Abnormality</a>
+<a href="#paper-14">14. Déjà-VAE: Training-Free Consistent Editing with Pseudo-Invertible Encoders and Latent Back-Projection</a>
+<a href="#paper-15">15. How Many Samples Is RL Worth? Best-of-N versus RL Post-Training for Text-to-Image Models</a>
+<a href="#paper-16">16. What Does RL Post-Training Teach Text-to-Image Models? A Skill-Wise Analysis of Flow-GRPO</a>
+<a href="#paper-17">17. Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</a>
+<a href="#paper-18">18. PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation</a></details></aside><article><h3 id="paper-1">1. CoRe: Jointly Learning Contextual Representations for Understanding and Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.31397" rel="noopener noreferrer" target="_blank">2611.31397</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, unified-representation, bidirectional-generation, from-scratch, coco-fid, few-shot-probe, Apple | <strong>Categories</strong>: cs.CL, cs.CV, cs.LG | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Hangke Sui; Chang Li; Yuyan Li; Mohammad Haris Baig; Daniel Ulbricht</p>
+<p><strong>Affiliation</strong>: Apple; UIUC</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained components. In controlled comparisons at equal data and architecture, CoRe generates better in both directions (text to image and image to text) than a representation shaped by understanding alone and then frozen, and follows prompts better than generating in a space that understanding does not shape. In the other direction, with an attentive segmentation probe, on monocular depth, and when read by a frozen language model, CoRe surpasses the contrastive-only baseline: generation adds information that stronger readouts reach. Because generation runs inside the understanding representation, frozen real-image probes read and steer intermediate states and the model ranks its own samples without extra training. Because both modalities use continuous flows, both also distill to a few steps. Our controls indicate why one representation suffices: understanding organizes the representation semantically, while generation makes it retain more information.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 理解与生成共同塑形同一套上下文表示：383M 参数、仅用 CC12M 训练，推理时不依赖预训练语言模型、文本编码器或 VAE，COCO-30K 上 FID 10.10。</p>
+<hr>
+<h3 id="paper-2">2. DexOPD: Dual-Extrapolation On-Policy Distillation for Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.31969" rel="noopener noreferrer" target="_blank">2611.31969</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, on-policy-distillation, multi-teacher, self-extrapolation, geneval, unified-student, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Yunchao Ke; Yanzhe Hu; Yi Yang; Jiachun Jin; Zhihong Liu; Zhijie Deng</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Nankai University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow-based diffusion models have become a mainstream paradigm for text-to-image generation, where task-specific post-training produces specialist models with complementary strengths. Multi-teacher on-policy distillation (OPD) offers an efficient way to consolidate these specialists into a single unified student. Recent methods strengthen supervision through teacher extrapolation, constructing stronger proxy teachers that allow distilled students to surpass the original specialists. However, their extrapolation directions remain defined solely by frozen teacher and reference models, leaving the student&#39;s own training progress unexploited. To address this limitation, we introduce DexOPD, a dual-extrapolation on-policy distillation method for diffusion models. DexOPD retains extrapolated teacher supervision while leveraging a lagging historical student as the reference for student self-extrapolation. Sampling across multiple self-extrapolation gains from shared initial noise broadens exploration along the student&#39;s evolving trajectory, and task rewards convert pairwise differences in candidate quality into a normalized auxiliary regression direction. Empirically, we evaluate DexOPD on GenEval, OCR, and DrawBench. The resulting unified SD3.5-Medium student achieves a GenEval reward of 0.9736, an OCR score of 0.9515, and a DrawBench Aesthetic score of 6.4875, surpassing the corresponding specialist teachers as well as all evaluated OPD and multi-task reinforcement learning baselines across these three benchmarks while preserving standard single-model inference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把多个专家蒸馏成一个统一学生：SD3.5-Medium 学生同时拿到 GenEval 0.9736、OCR 0.9515、DrawBench 美学分 6.4875，反超各自对应的专家教师。</p>
+<hr>
+<h3 id="paper-3">3. Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.31977" rel="noopener noreferrer" target="_blank">2611.31977</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, looped-transformer, depth-distillation, ode-solver, loop-guidance, few-step, Virginia Tech | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Chenru Wang; Shengwei An</p>
+<p><strong>Affiliation</strong>: Virginia Tech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Looped transformers reuse one block of shared weights along the depth of the network. Recent looped diffusion transformers are trained from scratch, which repeats the full pretraining cost although strong pretrained non-looped diffusion transformers exist. We propose Distill to Loop (Dooop), which distills a pretrained non-looped diffusion transformer into a looped student whose blocks are initialized from the teacher&#39;s. We cast distillation as a fixed-point iteration toward the teacher, in which the output after every loop is trained toward the teacher, and each loop is one step of an ordinary differential equation in depth. As a result, one model runs any number of loops at test time without retraining, and the higher-order ODE solvers of diffusion model sampling can be applied along the depth dimension for better results. Meanwhile, because a looped model produces an output after every loop, we also construct loop guidance between the outputs of different loop counts, which improves the generated samples at little extra compute. On SD3-medium, a looped student with about 37% of the teacher&#39;s parameters matches the teacher on average over GenEval, ImageReward, PickScore and HPSv2.1 with two to four loops, and with two loops it uses about 58% of the teacher&#39;s compute. And on a four-step SD3-medium, loop guidance raises the average of the four metrics from 88.2 to 99.2.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把预训练非循环 DiT 蒸馏成深度可调的循环模型：SD3-medium 上学生仅 0.756B 参数（约教师的 37%），两到四次循环即可追平教师，两次循环只用约 58% 计算量。</p>
+<hr>
+<h3 id="paper-4">4. Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.32736" rel="noopener noreferrer" target="_blank">2611.32736</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, high-resolution, tile-autoregressive, neighbor-conditioning, multi-gpu-scheduling, 4k-generation, [unverified] | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zihao Liu; Zekai Zhang; Shengming Yin; Zikai Zhou; Donghao Zhou; Chenyang Zhu; Lihan Jiang; Ningyuan Tang; Bingxuan Zhao; Yanran Zhang; Yan Shu; Zhening Liu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fine-tuning a generator on a complete high-resolution canvas requires long image sequences and substantial computation, yet local regions can still exhibit unnatural repetitive stripes when training resources are limited. We introduce Qwen-Image-HD, which adapts Qwen-Image 2.0 to high-resolution synthesis through local training and blockwise autoregressive generation. Each prediction covers a target tile at 1K scale, conditioned on high-resolution upper and left neighbors and a compressed historical thumbnail. These conditions provide adjacent fine-scale structures and an overview of the scene generated so far. To integrate these complementary cues, we map both forms of history and the target to a shared canvas coordinate system to express their spatial relationships and scale differences. On Qwen-Image-Bench at 4K, Qwen-Image-HD achieves stronger overall evaluation performance than direct 4K generation with FLUX-3-Image-Klein. Compared with full-image 4K supervised fine-tuning of the same backbone, it achieves better generation quality with lower training compute and higher inference efficiency, while exhibiting fewer unnatural repetitive stripes in original-resolution comparisons. We further introduce a Wavefront-AutoRegressive inference schedule that generates tiles on the same anti-diagonal concurrently across GPUs to reduce single-image latency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 整图高分辨率微调算力受限：改用局部训练与分块自回归，每次预测 1K 尺度瓦片并条件化上、左邻块与压缩历史缩略图，Qwen-Image-Bench 4K 上整体表现优于 FLUX-3-Image-Klein 的直接 4K 生成。</p>
+<hr>
+<h3 id="paper-5">5. JetDiffusion: Pushing the Speed Limits of Video Generation with NVFP4 Sparse Attention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33268" rel="noopener noreferrer" target="_blank">2611.33268</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sparse-attention, nvfp4-quantization, step-distillation, custom-kernel, video-generation, University of California | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Yulun Wu; Zihan Min; Minshen Zhang; Kaiqin Kong; Ji Xie; Will Lin; Junda Chen; Wenxuan Tan; Aryan Kumar; Loay Rashid; Qingyu Yin; Hao Zhang</p>
+<p><strong>Affiliation</strong>: University of California, San Diego; Carnegie Mellon University; University of Wisconsin–Madison; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Attention over long sequences is a major computational bottleneck in video generation, which can be alleviated through sparsity and low-bit quantization. We propose JetDiffusion, a video generation system built on trainable Video Sparse Quantized Attention (VSQA), with custom inference kernels that combine native NVFP4 computation and kernel fusion. At 90% sparsity, VSQA accelerates attention by 8-29x compared with FlashAttention on different hardwares. To further accelerate video generation, we combine VSQA with NVFP4 linear quantization and step distillation. Although each technique can individually preserve generation quality, jointly adapting to all three remains challenging, particularly under aggressive NVFP4 quantization. Through empirical studies, we develop an effective staged training recipe that enables stable adaptation to quantization, sparsity, and few-step denoising. On Wan2.1-14B, the resulting model achieves 273x end-to-end video generation speedup on the RTX 5090 while maintaining comparable video quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 长序列注意力是视频生成主瓶颈：VSQA 在 90% 稀疏度下把注意力加速 8 到 29 倍，再叠加 NVFP4 线性量化与步数蒸馏，Wan2.1-14B 在 RTX 5090 上端到端提速 273 倍而质量相当。</p>
+<hr>
+<h3 id="paper-6">6. ScanAR: Parallel Row-Scan Decoding for Efficient Image Generation in Unified Autoregressive Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33761" rel="noopener noreferrer" target="_blank">2611.33761</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-decoding, parallel-decoding, row-scan, unified-multimodal, throughput, Xiaomi Robotics | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Jingen Qu; Xi Chen; Yingbo Tang; Xinghang Li; Tao Kong</p>
+<p><strong>Affiliation</strong>: Xiaomi Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified multimodal autoregressive (AR) models represent text and images in one token sequence and generate all modalities with a shared next-token prediction head. Their image generation, however, decodes an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>×</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">H\times W</annotation></semantics></math></span> visual grid token by token in raster order, which takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">HW</annotation></semantics></math></span> sequential steps and dominates inference time. Existing acceleration methods for visual AR generation either change the tokenizer, the prediction head, or the model interface, or keep the model but cannot reach high parallelism without losing quality, so they do not carry over to unified AR models. We propose ScanAR, a row-scan parallel decoding method that only redefines the predecessors of visual tokens. The first visual row is generated from left to right as usual, and each later row is generated in a single parallel step, with every token predicted from the vertically aligned token of the previous row. Nonvisual tokens keep the standard autoregressive rule. ScanAR reduces the visual decoding depth from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">HW</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">H+W</annotation></semantics></math></span> without changing the backbone, vocabulary, or output head and without adding parameters, and it supports both training from scratch and lightweight post-training. On Emu3.5-Image-34B, ScanAR post-training reaches a GenEval score of 82.36, the best among post-training acceleration methods trained on the same data, and generates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512\times512</annotation></semantics></math></span> images <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13.8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">13.8\times</annotation></semantics></math></span> faster than raster decoding under the same inference setting. On ImageNet, ScanAR trained from scratch has the highest throughput at every model size with FID comparable to raster LlamaGen. On the 34B Xiaomi-Robotics-U0 model, ScanAR preserves the overall quality of embodied scene generation, interleaved image-text generation, and video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 统一自回归模型逐 token 光栅解码吃掉了大部分推理时间：ScanAR 只重定义视觉 token 的前驱关系，把视觉解码深度从 HW 降到 H+W，Emu3.5-Image-34B 上后训练 GenEval 达 82.36，出 512×512 图快 13.8 倍。</p>
+<hr>
+<h3 id="paper-7">7. Exploring the Design Factors of Pixel-space Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34093" rel="noopener noreferrer" target="_blank">2611.34093</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, pixel-space, channel-bottleneck, u-shaped-architecture, representation-dynamics, frequency-equivalence, Utrecht University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Mang Ning; Le Zhang; Albert Ali Salah; Itir Onal Ertugrul; Jintao Zhang</p>
+<p><strong>Affiliation</strong>: Utrecht University; Mila - Quebec AI Institute; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this paper, we introduce EiT by exploring the key design factors of pixel-space diffusion from three perspectives: model architecture, representation, and frequency domain. Inspired by Denoising Autoencoders (DAE) which perform denoising through a bottleneck, we construct a U-shaped pixel diffusion transformer that performs explicit compression along the channel dimension. In terms of representation, we find that both pixel and latent diffusion transformers exhibit a three-stage representation dynamics across layers and timesteps: denoising/local feature expansion, basis lift-up, and posterior projection. Moreover, earlier denoising and a longer basis lift-up stage are associated with better generation, which EiT naturally achieves through its channel bottleneck and increased network depth. From the frequency perspective, we establish the equivalence between pixel-space and frequency-space diffusion when keeping the network operating in pixel space. On ImageNet <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512\times512</annotation></semantics></math></span>, EiT consistently outperforms JiT (Just image Transformers) in generation quality. Specifically, our EiT achieves better FID than JiT: 1.61 vs. 1.85 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math></span>, and 1.73 vs. 1.99 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512\times512</annotation></semantics></math></span>. Remarkably, EiT can be seamlessly applied to video pixel diffusion by simply extending the patch size to temporal dimension and outperforms video latent diffusion in FVD evaluated on Kinetics-600 (resolution 256), under comparable total network parameters. Code is available at <a href="https://github.com/forever208/EiT" rel="noopener noreferrer" target="_blank">https://github.com/forever208/EiT</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 从架构、表示与频域三个角度拆解像素空间扩散：EiT 用 U 形通道瓶颈做显式压缩，ImageNet 256×256 上 FID 1.61 对 JiT 的 1.85，512×512 上 1.73 对 1.99。</p>
+<hr>
+<h3 id="paper-8">8. Spe3DUp: Faithful Trajectory Distillation for Fast Image-to-3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34141" rel="noopener noreferrer" target="_blank">2611.34141</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, image-to-3d, trajectory-distillation, coarse-to-fine, mesh-decoding, speedup, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Liangchao Xu; Jiaye Fu; Youtian Lin; Feihu Zhang; Yao Yao</p>
+<p><strong>Affiliation</strong>: Nanjing University; Peking University; Envision</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent 3D generative models can produce high-quality meshes with complex structures and fine geometric details, with broad applications in games, film, and digital design. However, high-quality generation typically relies on long multi-step sampling processes that repeatedly evaluate large networks, leading to long inference times. At the same time, reference-driven tasks such as game-asset reconstruction and product digitization demand close correspondence to the input image: generated geometry must faithfully reconstruct the specific reference object. Acceleration must therefore reduce sampling computation while preserving the model&#39;s ability to reconstruct that object. To enable fast and faithful 3D generation, we introduce Spe3DUp, a coarse-to-fine framework based on Faithful Trajectory Distillation (FTD). FTD directly supervises few-step students with the teacher&#39;s input-conditioned denoising trajectories to preserve its generation behavior. We apply FTD separately to coarse geometry generation and geometric refinement, compressing both sampling processes while maintaining correspondence to the reference input. We further accelerate the complete mesh-generation pipeline with efficient geometry decoding and parallel remeshing. Experiments show that Spe3DUp maintains geometric quality and input correspondence close to those of the teacher, accelerates the coarse and refinement DiTs by 10.0x and 19.9x, respectively, and achieves a 7.7x end-to-end speedup over the original teacher pipeline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 参考驱动的图生 3D 既要快又要忠实：FTD 用教师的输入条件去噪轨迹直接监督少步学生，粗几何 DiT 加速 10.0 倍、几何细化 DiT 加速 19.9 倍，整条网格流水线端到端提速 7.7 倍。</p>
+<hr>
+<h3 id="paper-9">9. Generation as Reverse Encoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34782" rel="noopener noreferrer" target="_blank">2611.34782</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, reverse-encoding, frozen-encoder, multi-stage, few-step, imagenet, University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Cheng Shi; Sibei Yang; Hanzhong Guo; Yipeng Qin; Pietro Lio; Yizhou Yu</p>
+<p><strong>Affiliation</strong>: University of Hong Kong; Sun Yat-sen University; Cardiff University; University of Cambridge</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained visual representations accelerate generative learning by abstracting away appearance and spatial detail. Yet the same abstraction makes the return to pixels far harder, shifting much of the burden onto a larger decoder. We ask why the representation-to-pixel path should be learned independently when the encoder already provides a learned pixel-to-semantics path (the semantic encoding path). We introduce RevFlow, based on the principle of generation as reverse encoding. RevFlow uses intermediate representations of a frozen encoder as successive generative targets, first generating deep semantic representations, then shallow representations that retain appearance and spatial detail, before decoding to pixels. To learn these transitions without training a separate generator for each stage, we develop HyC-DiT, a unified generative model with a standard DiT backbone shared across stages and stage-specific condition injection. We further show that native matching in semantic representation space enables few-step generation. RevFlow accelerates both learning and sampling. On ImageNet <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256 \times 256</annotation></semantics></math></span>, RevFlow reaches 1.96 FID at 690M and 1.74 FID at 1.55B after only 5 training epochs. It also achieves 30.25 dB reconstruction PSNR with an 89M decoder. After a short native-matching adaptation phase, RevFlow-XL achieves 2.85 FID using a single sampling step in each stage. Our code repository is at <a href="https://github.com/ChengShiest/RevFlow" rel="noopener noreferrer" target="_blank">https://github.com/ChengShiest/RevFlow</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把生成当成编码的逆过程：RevFlow 用冻结编码器的中间表示逐级充当生成目标，ImageNet 256×256 上 690M 模型训 5 个 epoch 即达 FID 1.96、1.55B 达 1.74，原生匹配适配后每阶段单步可达 2.85。</p>
+<hr>
+<h3 id="paper-10">10. Guidance as Variance Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34801" rel="noopener noreferrer" target="_blank">2611.34801</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, guidance-scale, variance-matching, closed-form, posterior-mean, cross-modal, Massachusetts Institute of Technology | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Ali Backour; Artem Lukoianov; Frank Permenter; Tommi Jaakkola; Justin Solomon; Vincent Sitzmann</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology; Toyota Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Guidance repels the prediction of a diffusion model away from a weaker reference prediction. It substantially improves sample quality, but its mechanism remains poorly understood. We first find that, at the scales used in practice, guidance does not improve the prediction of the posterior mean (the model&#39;s training target); it makes the prediction worse, while samples improve. Second, posterior-mean predictions have less variance than the data, and we find that guidance restores it. We introduce variance-matched guidance: a closed-form rule that picks the guidance scale by matching the variance of the guided predictions to that of the data. Without tuning, it recovers the hand-picked scales of eleven widely used models across image, video, audio, motion, and world generation; to our knowledge, no previous explanation of guidance predicts them. Applied per noise level, it yields a schedule without tuned hyperparameters that users prefer to hand-crafted ones on SD 3.5 Medium. Third, we offer an interpretation of the mechanism behind guidance: each model makes a random error in predicting the posterior mean, and guidance rescales the difference of these errors into a sample with the posterior&#39;s covariance, which improves sampling. This view also suggests two new hypotheses that our experiments support: guidance can work with negative scales, and guiding a model with its own checkpoint needs a larger scale than guiding it with an independently trained model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 重新解释 CFG：论文发现实际使用的引导尺度会让后验均值预测更差，改成匹配引导后预测与数据的方差即可闭式复现十一个常用模型的手调尺度，Spearman 相关达到 0.96。</p>
+<hr>
+<h3 id="paper-11">11. EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.32134" rel="noopener noreferrer" target="_blank">2611.32134</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, text-editing, attention-transport, dual-condition, glyph-loss, tbench, University of Science and Technology of | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Zhaobin Chu; Guandong Li; Xin Lv; Zhiwei Zeng</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; iFlytek</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fine-grained text editing aims to accurately replace text in a specified region while preserving the source text&#39;s font, color, and texture, as well as visual consistency in unedited regions. We present EditText, a unified framework for fine-grained text editing that combines target character generation with visual transport from the source image. The model uses dual-condition Fill inputs: a masked image and a source text style reference, both sharing a spatial reference with the target image. The masked image hides the original text and retains unedited content as a source canvas; the style reference supplies appearance cues that guide new character generation together with the target text. We introduce an Attention Transport framework in which Source Weight describes the attention allocated to a condition and the Spatial Aggregation Kernel describes its internal spatial attention distribution. Accurate transfer of source details depends on attention strength, the retention of details in condition features, and spatially accurate aggregation. For selected non-edit queries, we therefore preserve the total attention weight assigned to the masked image while redistributing its attention toward spatially corresponding neighborhoods, enabling selective visual transport. Multi-stage training, combined with a Glyph-aware Structural Loss on local target character structure, teaches the model to generate accurate text, preserve source text appearance, and retain unedited details. We also introduce TBench, a fine-grained text editing benchmark covering Alphabetic, Logographic, and Arabic numerals, to evaluate character updates, appearance preservation, and the preservation of unedited details. On TBench, EditText achieves state-of-the-art non-edit-region SSIM (0.9769) and full-image LPIPS (0.0460).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 细粒度文字替换要同时保住字体、颜色与未编辑区域：EditText 用双条件 Fill 输入配合注意力迁移框架，在覆盖字母、文字与阿拉伯数字的 TBench 上取得非编辑区 SSIM 0.9769、整图 LPIPS 0.0460。</p>
+<hr>
+<h3 id="paper-12">12. MYSTIQUE: Few-Shot Facial Identity Transfer with Performance Preservation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.32232" rel="noopener noreferrer" target="_blank">2611.32232</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, identity-transfer, few-shot, disentanglement, face-shape, leakage, Vanderbilt University | <strong>Categories</strong>: cs.CV, cs.GR, cs.LG | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Shihan Cheng; David Hyde; Junting Deng; Michael Bao; Paul Debevec; Roshni Cooper; Soshi Shimada</p>
+<p><strong>Affiliation</strong>: Vanderbilt University; Carnegie Mellon University; Netflix</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In visual effects, identity transfer replaces the identity in a driving image with that of a target person, while preserving the expression, lighting, pose and scene of that image. Paired ground truth is rarely available, so many methods are trained by self-reconstruction, where the model can learn a shortcut by copying identity cues from the driving image. This shortcut causes identity leakage at inference, where the driving image shows a different person. Our key observation is that leakage can enter through any input that reads the driving image. We therefore present MYSTIQUE, a diffusion-based identity transfer method that takes identity from a set of the target&#39;s photos and reads expression, lighting and scene through separate streams. It learns to disentangle identity from the other streams through multi-stage training, with disentanglement strategies at their inputs: a random block mask whose boundaries do not follow the face outline, self-augmentation, which randomly changes the face shape in the expression input and keeps its expression, and face randomization, which replaces the person in the expression and lighting inputs while the ground truth stays the driving image. At inference, we also warp the lighting input onto the face shape of a first pass, which reduces face-shape leakage through the lighting stream. Since face-recognition scores and human judgments each have limits, we evaluate identity with both, together with face-shape metrics on rendered faces of known shape. In a user study, raters judge MYSTIQUE&#39;s results more like the target than those of each compared method. Among these methods, MYSTIQUE also recovers the target&#39;s face shape most accurately, and its recognition score gains the most as more photos of the target are given.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 自重建训练会让模型从驱动图偷拷身份线索：MYSTIQUE 把身份、表情与光照拆成独立流，配三阶段训练与两遍推理，ArcFace 达 0.601、下颌线距离 0.083、泄漏率 0.34，各项均优于对比方法。</p>
+<hr>
+<h3 id="paper-13">13. Can You Find the Edit When Nothing Looks Wrong? A Paired Benchmark for Text-Driven Image Manipulation Localization Beyond Semantic Abnormality</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.32242" rel="noopener noreferrer" target="_blank">2611.32242</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, localization-benchmark, semantic-plausibility, bilingual, paired-data, shortcut, Shenzhen Campus of Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Peiyu Zhuang; Jianquan Yang; Zhuoying Cai; Yi Jiang; Yingquan Chen; Xinle Wang; Zeqin Yu; Dongdong Lin; Ruitao Xie; Kaige Li; Xiaochun Cao</p>
+<p><strong>Affiliation</strong>: Shenzhen Campus of Sun Yat-sen University; Huaqiao University; Shenzhen University of Advanced Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-driven image editing can alter a photograph while keeping the result coherent with the scene. Existing benchmarks lack matched plausible and anomalous edits of the same target, making it difficult to measure how localization performance changes with semantic plausibility. We construct a paired benchmark by generating semantically plausible and anomalous replacements of the same target in each source photograph. Both edits use the same editor, language, and generation settings. We estimate a separate mask for each output and retain pairs with sufficient mask overlap, enabling direct comparison of localization performance under the two semantic conditions. The release contains 47,747 bilingual triplets from 6,500 photographs, spanning four editors, three source domains, and six intended violation types. Across nine public localizers, editor-averaged IoU is lower on plausible edits in 26 of 27 model-dataset comparisons. This gap persists under pixel-change controls and region-size analyses. These findings reveal a semantic-plausibility shortcut: localization often weakens when an edited result looks ordinary. The benchmark provides a controlled setting for measuring this gap and developing localizers that remain effective on plausible edits.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 现有基准缺少同一目标的看似合理与明显异常的配对编辑：PAPE 用 6500 张照片构造 47747 条双语三元组，九个公开定位器在 27 组模型与数据集对比中有 26 组在合理编辑上 IoU 更低。</p>
+<hr>
+<h3 id="paper-14">14. Déjà-VAE: Training-Free Consistent Editing with Pseudo-Invertible Encoders and Latent Back-Projection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.32501" rel="noopener noreferrer" target="_blank">2611.32501</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, training-free, consistency, wavelet-back-projection, vae-codec, multi-turn, Technion – Israel Institute of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Ron Libman; Yamit Ehrlich; Ohad Fried; Assaf Shocher</p>
+<p><strong>Affiliation</strong>: Technion – Israel Institute of Technology; Reichman University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Consistency is essential to generative workflows: repeated processing should preserve information beyond the changes explicitly requested. In latent diffusion models, this requires stability both when moving between latent and pixel spaces and when applying successive edits. Autoencoding errors and unintended changes from the editing model can accumulate across these operations, progressively altering image structure, texture, and color. We introduce Déjà-VAE, a framework that combines exact autoencoding consistency with calibrated editing stabilization, without training or fine-tuning. Its autoencoding component converts a pretrained variational autoencoder into a surjective pseudo-invertible neural network, with a fixed gain balancing deviations from the pretrained encoder and decoder. The modified decoder <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">D&#x27;</annotation></semantics></math></span> is an explicit nonlinear right inverse of the encoder <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>E</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">E&#x27;</annotation></semantics></math></span>, satisfying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>E</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">E&#x27;(D&#x27;(z))=z</annotation></semantics></math></span> by construction. Consequently, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">D&#x27;</annotation></semantics></math></span> is a reflexive generalized inverse: latent round trips preserve their input, up to numerical precision, and repeated image reconstruction is idempotent. To suppress editing drift, adaptive wavelet back-projection finds the closest latent to the editor&#39;s output in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\ell_2</annotation></semantics></math></span>, subject to matching the previous latent on wavelet coefficients whose changes fall below calibrated thresholds. This correction is applied once per turn, with no additional network evaluations after calibration. Together, these components support workflows that remain in latent space or interleave generation with pixel-space operations and constraints. Tests across models and editing benchmarks show less drift than stock pipelines and dedicated consistency methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 多轮编辑会把自编码误差与编辑器漂移叠加：Déjà-VAE 用伪可逆编解码器实现精确潜变量往返，相对编码偏差仅 1.3 到 5.9%，再用自适应小波反投影每轮纠偏一次，全程不训练不微调。</p>
+<hr>
+<h3 id="paper-15">15. How Many Samples Is RL Worth? Best-of-N versus RL Post-Training for Text-to-Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33232" rel="noopener noreferrer" target="_blank">2611.33232</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, best-of-n, flow-grpo, human-evaluation, exchange-rate, reward-hacking, Bosch Research India | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Salil Bhatnagar</p>
+<p><strong>Affiliation</strong>: Bosch Research India</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) on a reward that can be checked automatically has become a common last step in the training of text-to-image models. A simpler way to get more correct images is best-of-N: draw N images from the base model and keep the one that a picker prefers. We ask how many base model samples one RL sample is worth, and call this number the exchange rate. We measure it for Stable Diffusion 3.5 Medium and its public Flow-GRPO checkpoint on 398 new prompts in the style of GenEval, the benchmark behind the RL reward, with human labels on every prompt and two automatic judges other than the reward. The answer depends on the prompt. Four fifths of the prompts do not ask for a position (for example, one object left of another). On these, the base model catches up: best-of-16 with an off-the-shelf vision-language model (VLM) as the picker is about as good as one RL image. A person who looks through up to 3 base images finds a correct one as often as one RL image is correct. On the prompts that ask for a position, RL is far ahead: a person finds a correct image among 8 base images for only 52% of the prompts, against 92% for one RL image. Over all prompts, our primary test, which we fixed in advance, finds best-of-16 with the VLM picker 9.3 points behind one RL image when both automatic judges must pass an image. People see a smaller gap, 5.5 and 6.5 points in two checks. FLUX.1-dev shows a similar gap in the same test. RL also solves 20 prompts that the base model misses in 128 tries, and 1,024 tries recover half of them. The automatic judges are wrong in opposite directions: a detector-based judge like the reward, as used in our primary test, reports a larger gap than people see, and VLM judges report little or none. Comparisons of RL with best-of-N should therefore check the selected images by hand.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 给 RL 后训练定一个汇率：在 398 条 GenEval 风格提示上，位置类提示里人看 8 张基线图的正确率仅 52%，而 1 张 RL 图达 92%；非位置类提示上 best-of-16 已基本追平。</p>
+<hr>
+<h3 id="paper-16">16. What Does RL Post-Training Teach Text-to-Image Models? A Skill-Wise Analysis of Flow-GRPO</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33316" rel="noopener noreferrer" target="_blank">2611.33316</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, flow-grpo, pass-at-k, skill-decomposition, sharpening, unlocking, North Carolina State University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Cheng Zhang; Jiesong Liu</p>
+<p><strong>Affiliation</strong>: North Carolina State University; Purdue University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) post-training has become a standard way to improve text-to-image flow models: Flow-GRPO lifts the GenEval score of SD3.5-M from 0.63 to 0.95, a gain read as the model having learned compositional generation. We ask how much of that gain the base model&#39;s own samples already contained, by measuring pass@k over shared noise seeds, one skill at a time, before and after RL, on prompts never used in training. The answer differs by skill. On four of GenEval&#39;s six skills, where 32 base samples already solve almost every prompt, the gain is sharpening: one post-trained sample is worth 4 to 10 base samples, and pass@32 barely moves. On spatial relations it is unlocking: pass@32 rises from 0.69 to 1.00, 128 base samples do not match one post-trained sample, and prompts the base model never solved in 32 samples are solved 93% of the time, as often as those it solved. The benchmark average, 31 base samples per post-trained sample, describes no skill. Relations carry 35% of the gain; of the other 65%, selecting among 8 base samples with the judge behind the reward recovers nine tenths. We propose an account of when each occurs: within a prompt, a group-relative update re-weights only the outcomes its samples contain, and a flow policy cannot widen the noise that produces them; across prompts, shared parameters let successes on some prompts repair a deficit common to many. The same anatomy applies to a text-rendering checkpoint. The account&#39;s predictions are tested with a checkpoint trained without KL, within-prompt diversity, and controlled training that holds object classes out, where sharpening comes first and transfers, and unlocking follows, on practised objects before unseen ones.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: Flow-GRPO 把 SD3.5-M 的 GenEval 从 0.63 抬到 0.95，但按技能拆开看：六项中四项只是锐化，1 张后训练样本只值 4 到 10 张基线样本；只有空间关系是解锁，pass@32 从 0.69 升到 1.00。</p>
+<hr>
+<h3 id="paper-17">17. Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34907" rel="noopener noreferrer" target="_blank">2611.34907</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, long-video, agentic-memory, rl-planner, streaming-generation, consistency, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Shaoteng Liu; Shuai Yang; Wei Huang; Luozhou Wang; Song Han; Yukang Chen</p>
+<p><strong>Affiliation</strong>: NVIDIA; MIT; CUHK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator&#39;s attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 实时长视频缺少能边播边记的长期记忆：Agentic LongLive 让记忆代理在独立 GPU 上只读已披露的提示，LongStory-Online 的 25 个故事、857 个镜头上状态一致性提升 26.3 分、主角身份提升 44.9 分，额外生成时间仅约 1%。</p>
+<hr>
+<h3 id="paper-18">18. PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.31471" rel="noopener noreferrer" target="_blank">2611.31471</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, sequential-monte-carlo, prompt-rewriting, inference-time-scaling, reward-guided, flow-matching, Uppsala University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Wenyi Lian; Zheng Zhao; Thomas B. Schön</p>
+<p><strong>Affiliation</strong>: Uppsala University; Linköping University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>This paper is concerned with prompt-image alignment at inference time through exploration of generative trajectories and dynamical prompt rejuvenation. We leverage sequential Monte Carlo (SMC), to offer a gradient-free and principled framework for this purpose through reward-guided trajectory selection. More specifically, we introduce LLM-based prompt rejuvenation, allowing for efficient particle exploration in SMC samplers along the diffusion time in flow matching models. The proposed method, PromptSMC, retains the selected latent states and uses a pretrained LLM to dynamically revise the prompts of duplicated particles under semantic-preservation constraints. These revised prompts induce alternative conditional velocity fields, allowing particles to explore different continuations from a shared intermediate state. The method further uses a reward model to evaluate each particle&#39;s alignment with the original prompt, and the resulting scores guide particles through resampling. PromptSMC thus integrates prompt-based exploration with reward-guided sampling, achieving faithful prompt-image alignment without additional noise injection, model training, or reward gradients. Our experiments and ablation studies across multiple benchmarks and backbones demonstrate the effectiveness of the method for text-to-image flow matching. Code is available at <a href="https://github.com/shermanlian/PromptSMC" rel="noopener noreferrer" target="_blank">https://github.com/shermanlian/PromptSMC</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 确定性 ODE 下复制粒子只会得到同一条轨迹：PromptSMC 用 LLM 改写复制粒子的提示以制造分支，再按奖励模型给出的 exp(λr) 权重重采样，SD3 上 GenEval 从 0.7214 提到 0.7899。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-27">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

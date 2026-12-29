@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-29 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-29">← Daily arXiv Digest</a><span>/</span><span>2026-10-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-29 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Hierarchical Diffusion for Camera-controlled Autoregressive Video Generation</a>
+<a href="#paper-2">2. BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget</a>
+<a href="#paper-3">3. Self-Consistency Geometry Injection for Multi-view Consistent Image Generation</a>
+<a href="#paper-4">4. GOFish: Full Field-of-View Gaussian Splatting and Mesh Extraction</a>
+<a href="#paper-5">5. Aligning Misaligned Benchmarks for Single-View Novel View Synthesis</a>
+<a href="#paper-6">6. V-CAPE: Visual Consistency Assessment for Product Image Editing</a>
+<a href="#paper-7">7. 3DCodeEdit: Benchmarking Instruction-Guided 3D Program Editing</a>
+<a href="#paper-8">8. StepControl: Long-Horizon Human Motion Generation from Foot-Contact Schedules</a>
+<a href="#paper-9">9. ETA-Motion: Efficient Topology-Agnostic Motion Diffusion via Sparse Joint Learning</a>
+<a href="#paper-10">10. MEV: A Multi-Event Video Dataset for Long-Take Generation</a></details></aside><article><h3 id="paper-1">1. Hierarchical Diffusion for Camera-controlled Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37983" rel="noopener noreferrer" target="_blank">2610.37983</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, camera-control, autoregressive-video, long-video, hierarchical-denoising, warping-inpainting, Carnegie Mellon | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Kaihua Chen; Yiming Gong; Deva Ramanan; Tarasha Khurana</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We address the task of long-video, camera-controlled generation from a single image. The dominant autoregressive paradigm suffers from two key limitations: (1) error accumulation over time, as distant frames are conditioned on previously generated outputs rather than ground truth, leading to drift; and (2) ambiguity in how to incorporate camera control. Standard solutions to both--such as self-forcing and conditioning on explicit 6-DOF poses--either incur significant computational overhead or produce drifting scene geometries over time. We propose a simple and lightweight framework that combines autoregressive generation (WanAR) with hierarchical long-context denoising (FixAR). To enforce scene geometry remains consistent with input cameras, we draw from feed-forward novel-view synthesis and reformulate video generation as a warping-and-inpainting problem. To mitigate drift, we introduce a hierarchical denoising strategy in which different stages condition on different temporal histories. Specifically, we first generate frames conditioned on the immediate past, and then refine them using a second denoiser conditioned on a temporally subsampled long-range history to enforce global consistency. This fine-to-coarse scheme enables each generated frame to effectively condition on the full temporal context without incurring a prohibitive cost. Experiments on RealEstate10k and DL3DV demonstrate that WanAR+FixAR outperforms prior methods for camera-controlled long-video generation, producing results that are both temporally stable and consistent with input camera trajectories.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 长视频生成最难的两处硬伤——时间漂移与相机控制——被同一套「细到粗」两级去噪顺手解决，且不必背 self-forcing 的训练代价。</p>
+<hr>
+<h3 id="paper-2">2. BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38278" rel="noopener noreferrer" target="_blank">2610.38278</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, feed-forward-3dgs, gaussian-pruning, rendering-budget, novel-view-synthesis, voxel-fusion, Nanyang Technological | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Muyu Xu; Fangneng Zhan; Yu Wei; Ling Shao; Shijian Lu</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward 3D Gaussian Splatting has recently emerged as a promising alternative to per-scene optimization, enabling fast novel view synthesis by predicting Gaussian primitives directly from input images. However, it quickly faces a bottleneck of rendering efficiency while scaling from sparse to dense multi-view inputs, which offer more geometric constraints but produce a rapidly growing set of candidate Gaussians. Existing solutions cannot reliably distinguish redundant primitives, leading to many redundant primitives from repeatedly observed regions and increased rendering cost without much gain in visual quality. We propose BudSplat, a compact feed-forward 3DGS framework that learns to keep the most valuable Gaussians under a limited primitive count. BudSplat has two novel designs. The first is a detail-aware importance score that is extracted from multi-level visual tokens, providing an explicit cue for regions where pruning is likely to harm perceptual quality. The score can be injected into voxel fusion to preserve high-value local contributors during multi-view aggregation. The second is quality-aware Gaussian pruning that selects a compact set of primitives by jointly considering rendering contribution and detail importance. The quality-aware pruning enables local quota redistribution that helps avoid over-allocating primitives to large redundant regions. Experiments on RE10K, DL3DV, and ACID show that BudSplat achieves a favorable trade-off among rendering quality and efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把前馈 3DGS 的剪枝从启发式规则改写成显式的渲染预算分配问题，用 detail-aware 重要度决定有限数量的高斯该留给哪些区域。</p>
+<hr>
+<h3 id="paper-3">3. Self-Consistency Geometry Injection for Multi-view Consistent Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38518" rel="noopener noreferrer" target="_blank">2610.38518</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, multi-view-generation, geometry-uncertainty, reliability-map, normal-prediction, diffusion, Guangdong | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yupeng Xiao; Yankai Wu; Jianjie Luo; Jiajie Lin; Yi Yu; Zhenguo Yang</p>
+<p><strong>Affiliation</strong>: Guangdong University of Technology; Hiroshima University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent diffusion models have achieved impressive progress in single image to multi-view generation by synthesizing consistent novel views efficiently. Existing methods usually explicitly or implicitly couple geometry inference and texture synthesis, making generation vulnerable to inaccurate geometry prediction. Although several geometry-guided methods have explored decoupling, they usually treat predicted geometry as a fixed condition and do not explicitly model whether the geometry is reliable. We therefore propose Reliability-Guided Multi-View Generation (RGMV), which comprises a parameter-free Self-Consistency Geometry Gate (SCG) and a Reliability-aware Geometry Injection (RGI) module. Specifically, a geometry proposal generator produces multiple geometry predictions for the same reference image and target viewpoints under different stochastic sampling configurations. SCG measures their spatial agreement to derive a reliability map, which RGI uses to modulate the injection strength of geometry-conditioned residuals in the RGB synthesis model. Moreover, RGMV can adapt to different geometry proposal generators. As a result, RGMV preserves stronger geometric guidance in stable regions while attenuating unreliable geometry cues before they propagate into multi-view RGB generation. Extensive experiments show that reliability-aware geometry injection improves the geometric quality of multi-view generation. Code: <a href="https://github.com/WISLab-GDUT/RGMV" rel="noopener noreferrer" target="_blank">https://github.com/WISLab-GDUT/RGMV</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它把「几何预测可不可信」当成一等公民：用同一输入多次随机采样之间的空间一致性免费换来可靠性图，再按图调节几何注入的强度。</p>
+<hr>
+<h3 id="paper-4">4. GOFish: Full Field-of-View Gaussian Splatting and Mesh Extraction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37818" rel="noopener noreferrer" target="_blank">2610.37818</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, fisheye-lens, gaussian-splatting, mesh-extraction, full-fov, digital-twin, Amazon | <strong>Categories</strong>: cs.CV, cs.GR, cs.RO | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Allen Tu; Meher Gitika Karumuri; Shifan Zhu; Hailing Wang; Yen-Liang Lin; David Held; Matthias Zwicker; Tom Goldstein</p>
+<p><strong>Affiliation</strong>: Amazon; University of Maryland, College Park; Northeastern University; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robots, autonomous vehicles, and consumer 360° cameras use fisheye lenses for wide fields of view (FoVs). Simulation-ready digital twins require photorealistic rendering across the full FoV and an aligned collision mesh. However, prior fisheye Gaussian Splatting methods only rasterize up to 180° and do not produce meshes, while Gaussian surface reconstruction methods assume pinhole training images. We present GOFish, the first 3D Gaussian Splatting surface reconstruction method to train directly on fisheye images, rasterize FoVs beyond 180°, and extract an aligned mesh from the same scene. Calibrated densification recovers the surface across the entire FoV, while Calibrated Mip Filtering and Wide-Angle Appearance Modeling keep pixel blur and lens falloff out of the scene and mesh. Across the 200° FIORD and 205° FullCircle benchmarks, GOFish improves PSNR over the best prior method by 2.28 and 1.97 dB, respectively. It also outperforms fisheye rendering baselines within their own FoVs and achieves the highest mesh F-score on FIORD and the main ScanNet++ set. Together, the Gaussian scene and mesh form a LiDAR-free, simulation-ready digital twin that renders in real time, ray traces the full FoV, and provides collision geometry.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它是第一个能直接在鱼眼图像上训练、光栅化超过 180° 视场并同时抽出对齐网格的 3DGS 表面重建方法，一次把渲染与碰撞几何都补齐。</p>
+<hr>
+<h3 id="paper-5">5. Aligning Misaligned Benchmarks for Single-View Novel View Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38349" rel="noopener noreferrer" target="_blank">2610.38349</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, benchmark-alignment, novel-view-synthesis, pose-estimation, co-visible-region, 3d-gaussians, University of British Columbia | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yang-Che Tseng; Erqun Dong; Jeong-gi Kwak; Gopal Sharma; Shakiba Kheradmand; Stephan Garbin; Hossam Isack; Kwang Moo Yi</p>
+<p><strong>Affiliation</strong>: University of British Columbia; Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While single-view novel view synthesis methods have been dramatically enhanced recently, how to quantify their performance has yet to be standardized. In this work, we demonstrate that an important factor lies in how each method&#39;s own reference frame is aligned with the so-called ground-truth pose. Existing methods often rely on test-time optimization of target poses for this alignment, which inherently is ill-posed due to the complexity of the optimization landscape of camera poses vs render accuracy, leading to methods being evaluated at an arbitrary local optimum. Some recognize this limitation and thus rely on 3D reconstructions of entire scenes using training and test views to align poses, which may be infeasible. In this work, instead, we propose to use traditional 2D-to-2D and 2D-to-3D image matching techniques to align 3D reconstructions. We also evaluate only within co-visible regions, between different views, which is the only place where a `correct&#39; ground truth can be defined. Our evaluations show that with proper coordinate alignment, novel-view synthesis methods that use explicit 3D Gaussians achieve the state of the art, despite being previously reported in the literature to be outperformed by pure image-based 2D methods. We further provide a simple baseline that directly utilizes an off-the-shelf video generator and a feed-forward geometry estimator. Our simple baseline is already comparable to state-of-the-art methods specifically trained for novel-view synthesis, without any task-specific training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它指出单视图新视角合成的排行榜长期被坐标对齐误差污染：一旦按传统 2D 匹配做正确对齐，显式 3D Gaussian 方法反而成了 SOTA。</p>
+<hr>
+<h3 id="paper-6">6. V-CAPE: Visual Consistency Assessment for Product Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38611" rel="noopener noreferrer" target="_blank">2610.38611</a> | <strong>Score</strong>: 7.3 (relevance 7.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, autoqa, visual-consistency, product-image, failure-mode, vlm-evaluation, Amazon | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Iaroslav Melekhov; Roberto Alcover Couso; Francesco Taioli; Daniel Coelho; Artur Bekasov; Virginia Fernandez Arguedas; Jose Miguel Grande Saiz</p>
+<p><strong>Affiliation</strong>: Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in generative image editing enable complex transformations such as background replacement, object manipulation, and pose adjustment from natural language instructions. However, verifying that these transformations preserve visual consistency, defined as the preservation of an object&#39;s intrinsic visual attributes, including geometry, texture, color, and fine-grained details, remains a largely unsolved problem. This challenge is particularly pronounced at scale, where manual inspection is infeasible and automated quality assessment (AutoQA) could become essential. In this work, we introduce Visual Consistency Assessment for Product Image Editing (V-CAPE), a large-scale dataset for evaluating visual consistency in generative image editing. The dataset consists of 40K unique source-target product image pairs, each annotated with binary accept/reject labels and structured failure modes capturing fine-grained inconsistencies such as geometric distortions, pose errors, and identity mismatches. V-CAPE combines real-world edited images with a synthetic subset constructed from 3D assets, enabling both realistic evaluation and controlled analysis. Vision-language models (VLMs) across all evaluated size categories on AutoQA achieve accuracy below 65%, indicating that the dataset poses a substantial challenge regardless of model scale. Our results highlight fundamental limitations of current models in verifying visual consistency under transformation, positioning V-CAPE as a benchmark for advancing fine-grained image editing evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它把生成式图像编辑的质检做成可量化的基准：4 万对商品图带接受与拒绝标签及失败模式，而所有规模的 VLM 都做不过 65% 准确率。</p>
+<hr>
+<h3 id="paper-7">7. 3DCodeEdit: Benchmarking Instruction-Guided 3D Program Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38231" rel="noopener noreferrer" target="_blank">2610.38231</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, 3d-code-generation, blender, instruction-editing, benchmark, multi-turn-feedback, New York | <strong>Categories</strong>: cs.CL, cs.CV, cs.GR | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Binjie Wang; Xinran Zhao; Shoubin Yu; Xiang Li; Silong Yong; Chenyang Yang; Tianyu Chen; Ruofei Du; He He; Chen Zhao; Tongshuang Wu</p>
+<p><strong>Affiliation</strong>: New York University; Carnegie Mellon University; The University of Texas at Austin; Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language models increasingly create 3D content through code, with practical workflows often relying on editing existing programs rather than regenerating them, for speed and precise control. Such edits require understanding what a program builds and foreseeing how a change reshapes it, yet prior benchmarks mostly evaluate generation or simple edits against a reference. In this paper, we introduce 3DCodeEdit, a benchmark of 2,592 instruction-guided editing tasks over 108 Blender programs that construct objects entirely in code. Its edits range from parameter to structural changes, style redesign, and scene composition, and are judged from renders against human-reviewed checklists. Across 17 models, the average success rate is only 37%, and even the strongest models complete fewer than 60% of structural and style edits. As models become more capable, their failures shift to geometric foresight, where the code runs but builds the wrong shape. We therefore study whether multi-turn feedback can compensate for this missing foresight. Feedback from a separate reviewer model that describes how the renders differ from the request helps most, more than maximum reasoning effort or an agent harness, and can let a 27B model surpass the single-shot rate of a 2.8T-parameter model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把 3D 生成的评测从「能不能造出来」推进到「改得对不对」：17 个模型平均只有 37% 成功率，瓶颈已从写代码转向几何预见力。</p>
+<hr>
+<h3 id="paper-8">8. StepControl: Long-Horizon Human Motion Generation from Foot-Contact Schedules</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38153" rel="noopener noreferrer" target="_blank">2610.38153</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, human-motion, foot-contact, autoregressive-diffusion, event-conditioning, cross-attention, Seoul National | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Hojun Jang; Jinseok Bae; Donggeun Lim; Taesun Kim; Seungbin Jeong; Younghwan Lee; Yong Seok Kim; Young Min Kim</p>
+<p><strong>Affiliation</strong>: Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable human motion generation has largely focused on specifying what action should occur or where the body should move. We study a complementary question: can full-body motion be controlled by specifying only when each foot contacts the ground? We introduce StepControl, an autoregressive diffusion model conditioned on a future binary left/right foot-contact schedule, without requiring target root and body poses, or semantic prompts. StepControl represents contact as explicit temporal events and injects them through dedicated cross-attention with classifier-free guidance. We further introduce a stochastic mixture noise schedule and warmup strategy for stable long-horizon autoregressive generation. Experiments show that StepControl follows prescribed contact timing more accurately than adapting existing spatially guided motion generators to contact constraints. It maintains effective contact control over long continuous rollouts and responds to edited schedules such as cadence changes, stop-and-go pauses, limping gaits, and bilateral jumping. Our results show that minimal foot-contact schedules provide an effective and intuitive temporal interface for controllable motion generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它把人体动作的可控维度压到极简：只给左右脚何时触地的二值时间表，就能定节奏、定停顿甚至定瘸步，其余全交给生成模型。</p>
+<hr>
+<h3 id="paper-9">9. ETA-Motion: Efficient Topology-Agnostic Motion Diffusion via Sparse Joint Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38259" rel="noopener noreferrer" target="_blank">2610.38259</a> | <strong>Score</strong>: 6.8 (relevance 7.0 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, human-motion, topology-agnostic, sparse-joint, semantic-embedding, diffusion, KAIST | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Seoyoung Hwang; Tae-Kyun Kim</p>
+<p><strong>Affiliation</strong>: KAIST; Samsung Electronics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Topology-agnostic motion generation aims to synthesize motions for diverse characters with arbitrary skeletons. Unlike conventional motion generation, which assumes a fixed skeletal template, this setting must handle diverse joint configurations and inconsistent joint semantics across characters. Existing methods address this challenge through dense full-joint modeling, which incurs substantial computational cost and hinders learning transferable motion patterns across diverse skeletal topologies. We present ETA-Motion, a topology-agnostic motion generation framework based on sparse joint learning. Instead of learning motion from all joints, our method uses a compact subset of joints to reduce redundancy and trains the motion generator on the resulting sparse skeleton. To facilitate correspondence across diverse topologies, we introduce semantic joint embeddings that combine textual and visual cues, together with topology-aware training objectives for preserving skeletal structure. Although ETA-Motion is trained only on sparse skeletal observations, it supports full-skeleton motion generation during inference. Experimental results demonstrate that ETA-Motion outperforms existing topology-agnostic baselines while significantly improving efficiency and generalization to unseen motions and unseen topologies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它反其道而行：不是为每种新骨架重训，而是只学一小撮关节，再靠语义关节嵌入把动作迁移到任意骨架。</p>
+<hr>
+<h3 id="paper-10">10. MEV: A Multi-Event Video Dataset for Long-Take Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38241" rel="noopener noreferrer" target="_blank">2610.38241</a> | <strong>Score</strong>: 6.7 (relevance 6.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, long-take-video, multi-event, dataset, event-segmentation, video-caption, Mohamed bin Zayed | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Peiyuan Zhu; Shaoan Xie; Yifan Shen; Wen Tian; Zijian Li; Guangyi Chen; Kun Zhang</p>
+<p><strong>Affiliation</strong>: Mohamed bin Zayed University of Artificial Intelligence; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current datasets for text-to-video generation are largely limited to short clips depicting a single event or coarse-grained captions. As a result, they provide limited supervision for modeling long-take temporal dependencies, often leading to temporally inconsistent generations when describing multiple events. In this paper, we introduce MEV, a multi-event video dataset designed for long-take video generation. MEV provides high-quality real-world videos where subjects can perform a sequence of distinct, non-overlapping events, featuring precise temporal boundaries and fine-grained procedural annotations. This event-centric discretization reduces confounding factors and enables models to support temporally localized conditioning and build long-take videos from atomic event units. Furthermore, we introduce a comprehensive annotation pipeline that segments videos into temporally grounded events, and generates structured captions at both the global level and the event level. In addition, under an event-centric evaluation protocol, we conduct multi-event generation experiments by fine-tuning on MEV with temporally grounded event conditioning, leading to improved long-take event transitions and more coherent content. We believe this work provides a publicly available resource for multi-event fine-tuning and event-centric evaluation, together with practical insights into learning from temporally structured video-text data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它瞄准长视频生成最大的数据缺口：把视频切成带精确时间边界的事件单元，让模型能按事件拼装长镜头而不是一次性生成。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

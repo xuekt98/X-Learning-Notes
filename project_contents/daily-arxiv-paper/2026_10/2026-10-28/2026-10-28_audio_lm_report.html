@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-28 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-28">← Daily arXiv Digest</a><span>/</span><span>2026-10-28</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-28 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. S3-S2ST: Semantically Supervised Streaming Speech-to-Speech Translation</a>
+<a href="#paper-2">2. Tap2Listen: Instant Target Switching for Streaming Audio-Visual Speaker Extraction</a>
+<a href="#paper-3">3. From Voiceprints to User Entities: Online Speaker-Memory Construction for Multi-User Spoken Agents</a>
+<a href="#paper-4">4. Developing a Speech Language Model for Basque</a>
+<a href="#paper-5">5. Beyond Answer Changes: Matched Same-Class Controls for Local Audio Evidence</a>
+<a href="#paper-6">6. A Lightweight Dual-Branch Visual Front-End for Efficient Audio-Visual Target Speaker Extraction</a>
+<a href="#paper-7">7. Agentic Data Sampling Framework for Multilingual ASR via Linguistic-Aware Error-Driven Optimization</a>
+<a href="#paper-8">8. Lipi-Ghor: A Large-Scale, Diarized, Multi-Domain Bengali Speech Corpus and a Scalable Pipeline for Building It</a>
+<a href="#paper-9">9. EmbeddingGemma 2: Unified and Efficient Multimodal Representations</a>
+<a href="#paper-10">10. Understanding Everyday Communication Patterns, Stress, and Productivity in Hybrid Work through Egocentric Wearable Audio Sensing</a></details></aside><article><h3 id="paper-1">1. S3-S2ST: Semantically Supervised Streaming Speech-to-Speech Translation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36777" rel="noopener noreferrer" target="_blank">2610.36777</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, speech-to-speech, streaming, commit-policy, X-LANCE, translation | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Yuxiang Zhao; Zhiyun Fan; Yu Pu; Yanjie An; Yushen Chen; Wenrui Liang; Baiji Liu; Yunchong Xiao; Zhaoci Liu; Keqi Deng; Kai Yu; Zhifu Gao</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Shanghai Innovation Institute; Alibaba Token Foundry; Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming speech-to-speech translation requires timely decisions about when partial input is sufficient for accurate translation. We present S3-S2ST, a model that learns to translate and speak from semantically aligned streaming supervision. By converting utterance-level speech pairs into incremental training examples, we teach a learned policy when to commit translations. Its adjustable threshold controls the quality--latency tradeoff on a fixed 640,ms input grid. S3-S2ST delivers competitive English--Chinese translation on FLEURS and leads the evaluated streaming systems in translation quality on the internal 9-pair test set. On RealSI, adapting the threshold to buffered speech further improves quality over a low fixed threshold with little change in first-audio latency. We plan to release the model and code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 流式语音翻译真正的难点不是翻译，是「什么时候该开口」。</p>
+<hr>
+<h3 id="paper-2">2. Tap2Listen: Instant Target Switching for Streaming Audio-Visual Speaker Extraction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36643" rel="noopener noreferrer" target="_blank">2610.36643</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, speaker-extraction, streaming, audio-visual, on-device, SKKU | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Hansol Park; Minkyung Song; Zinu Kim; Yujun Lee; Hoseong Ahn; Hyunjin Choi; Kyuhong Shim</p>
+<p><strong>Affiliation</strong>: Sungkyunkwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming audio-visual target speaker extraction (AV-TSE) uses a target speaker&#39;s face to extract the speaker&#39;s speech from an input audio mixture in real time. However, existing systems fix the target speaker for an entire clip, while conversation demands frequent and immediate target switches. To address this problem, we propose Tap2Listen, a streaming AV-TSE model designed for instant response to target switches. The model separates computation by modality: the target-agnostic audio encoder processes only the mixture, while the target-specific visual cues of the selected face condition only the decoder. A switch requires only a 0.12ms re-projection and takes effect immediately. We also design component-wise losses: a prediction loss for the encoder and a supervised extraction loss for the decoder. For evaluation, we measure how quickly output quality recovers after a switch. On the standard LRS3-2mix test set, Tap2Listen improves SI-SNRi from 8.85 to 9.68 dB at a comparable parameter count. After a switch to a known face, the model produces full-quality output from the first frame, whereas the baseline needs about 1 second to recover. Finally, we show that the proposed streaming AV-TSE model runs in real time on a single CPU core.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 要切换要听谁，就不能让人脸相关的计算留在整条推理链路上。</p>
+<hr>
+<h3 id="paper-3">3. From Voiceprints to User Entities: Online Speaker-Memory Construction for Multi-User Spoken Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36713" rel="noopener noreferrer" target="_blank">2610.36713</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, spoken-agents, speaker-memory, privacy, memory, identity | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yucong Zhang; Cancan Li; Bo Xiao; Ke Zeng; Ming Li</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong, Shenzhen; Meituan; Wuhan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Personalized spoken agents must identify speakers before accessing user-specific memory, yet memory benchmarks typically assume correctly attributed histories. We argue that voiceprints are observations of identity, not identities themselves, and formulate online speaker-memory construction to maintain persistent user entities as acoustic evidence evolves. We introduce EvoSpeakerMem, a training-free layer for causal speaker routing, selective acoustic-state updates, and identity-partitioned memory writes and retrieval through a replaceable text-memory backend. We also construct LoCoMo-ID, a spoken-memory benchmark with hidden speaker identities, speaker-sensitive queries, simulated recording-condition shifts, and four-speaker identity-confusion tests. On longitudinal SMIIP-TV, genuine-probe rejection under a frozen near-enrollment threshold rises from 29.8% to 55.6% over approximately one year. On LoCoMo-ID speaker-sensitive queries, gated updating improves identity-gated QA over fixed representations by 3.86 and 11.62 percentage points under clean and shifted conditions, respectively, with no wrong-user authorizations. The advantage persists in the four-speaker test. Yet reducing fragmentation and improving QA can coexist with incorrect cross-user links, revealing a fragmentation--contamination trade-off that QA alone cannot capture.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 声纹只是「关于身份的观测」，不是身份本身——这个区分决定了记忆系统怎么建。</p>
+<hr>
+<h3 id="paper-4">4. Developing a Speech Language Model for Basque</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36911" rel="noopener noreferrer" target="_blank">2610.36911</a> | <strong>Score</strong>: 7.7 (relevance 8.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, speech-language-model, low-resource, Basque, synthetic-data, HiTZ | <strong>Categories</strong>: cs.AI, cs.CL, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Andoni Sudupe; Inma Hernaez; Ander Arriandiaga; Christoforos Souganidis; Ibon Saratxaga; Eva Navas</p>
+<p><strong>Affiliation</strong>: University of the Basque Country (UPV/EHU)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Although the recent development of LLMs has paved the way for multi-modal interaction, minority languages face difficulties keeping pace. This work presents the first open Speech Language Model for Basque, designed for low-latency, end-to-end spoken interaction. Based on the LLaMA-Omni architecture, the system integrates a Latxa model as its backbone, transferring its Basque capabilities to the spoken modality by fine-tuning several modules. To address data scarcity, the English VoiceAssistant-400K corpus was translated into Basque, and the audio was synthesized using a Basque TTS. Evaluation results confirm the system&#39;s viability, achieving 3.86/5 in content quality, a 9.94% WER for spoken intelligibility, and a 3.07 UTMOS for audio quality. This work demonstrates that advanced spoken interaction systems can be developed using modular architectures and synthetic data even in low-resource languages.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 低资源语言没有语音数据，就用 TTS 把它翻译版的文本语料「念」出来。</p>
+<hr>
+<h3 id="paper-5">5. Beyond Answer Changes: Matched Same-Class Controls for Local Audio Evidence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37605" rel="noopener noreferrer" target="_blank">2610.37605</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, audio-understanding, probing, controlled-intervention, sound-events, HKUST | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yunuo Wang; Maoyuan Chen; Yuanjin Huang; Xing Liu</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou); Wuhan University; National University of Singapore; Northeastern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>For audio-language models, an answer change after a local sound-event edit can reflect a response to the event&#39;s class, sensitivity to waveform rewriting, or both. We compare matched same-class and different-class replacements of a queried event. Both use the same interval, level estimate, donor fitting, and crossfade, while the same-class replacement preserves the correct answer. Across 600 synthetic soundscapes and three models from two architecture families, different-class replacements produce 49.7 to 60.9 percentage points more answer changes than same-class replacements. Same-class accuracy remains within 5.2 percentage points of original accuracy. Among trials with correct original and same-class answers, soundscape-weighted selective accuracy for the inserted class is 73.7 to 81.9%, averaging eligible trials within each soundscape and then weighting eligible soundscapes equally. This protocol tests how model answers respond to local changes in event class.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 模型答变了，是真的听到了新事件，还是只是波形被改写了？用同类替换做对照就能分辨。</p>
+<hr>
+<h3 id="paper-6">6. A Lightweight Dual-Branch Visual Front-End for Efficient Audio-Visual Target Speaker Extraction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36834" rel="noopener noreferrer" target="_blank">2610.36834</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, speaker-extraction, efficiency, visual-front-end, landmark, Wuhan | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Zhan Jin; Peijun Yang; Juan Liu; Ming Li</p>
+<p><strong>Affiliation</strong>: Wuhan University; The Chinese University of Hong Kong, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-Visual Target Speaker Extraction (AVTSE) uses face-related visual cues to extract a target speaker from a speech mixture. In many AVTSE systems, visual features are obtained from convolutional image encoders, and their computation may become a non-negligible part of the overall system when lightweight separation backbones are used. This work proposes a dual-branch visual front-end that reorganizes visual information according to its spatial characteristics. A compact lip region of interest is used to model local articulation cues through convolutional processing, while facial landmark coordinates are used to represent global geometric motion with a lightweight temporal convolutional network. The two representations are integrated into IIANet and SpatialNet with limited fusion overhead. Experiments on LRS3-2mix under a unified reduced training protocol show that the proposed method achieves a performance-computation trade-off close to the lightweight image-based baseline. Compared with the ResNet18-based visual encoder, it reduces the module-level visual encoding computation by more than 90% across both evaluated separation backbones, with a moderate performance gap. This comparison excludes face detection and landmark estimation and therefore applies to systems where landmark coordinates are already available from preprocessing. Demos are available at <a href="https://anonymous.4open.science/r/Lightweight-Visual-Frontend-E46E" rel="noopener noreferrer" target="_blank">https://anonymous.4open.science/r/Lightweight-Visual-Frontend-E46E</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 轻量分离骨干下，视觉编码反而成了大头——那就按空间特性重排视觉信息。</p>
+<hr>
+<h3 id="paper-7">7. Agentic Data Sampling Framework for Multilingual ASR via Linguistic-Aware Error-Driven Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36538" rel="noopener noreferrer" target="_blank">2610.36538</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, ASR, data-sampling, agent, multilingual, SJTU | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Zhiheng Qian; Junhao Du; Jing Peng; Hanqi Li; Kunyang Peng; Feng Xue; Lu Chen; Shuai Wang; Kai Yu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; AISpeech; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multilingual automatic speech recognition (ASR) has achieved rapid progress with large-scale pretrained models and multilingual speech corpora. Previous studies have proved the pivotal role of data sampling in multilingual ASR performance. However, existing sampling strategies largely rely on time-consuming manual, heuristic-based designs. To address this, we propose a linguistic-aware agentic data sampling framework that introduces a data sampling LLM agent into the multilingual ASR training loop. The agent is driven by a linguistically grounded rubric that analyzes ASR errors from phonological, morphological, and syntactic perspectives, and uses the resulting feedback together with training statistics, budget constraints, and algorithm profiles to select domain-level, sample-level, and token-level sampling strategies. This design turns evaluation results into adaptive data-selection decisions rather than treating WER/CER as final endpoints only. We conduct experiments on twelve Common Voice languages using Whisper-medium as the ASR backbone. The results show that our method achieves performance better than full-data training while using less training data and lower computational resources, and substantially accelerates training convergence compared to conventional sampling strategies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 与其全量训练多语种 ASR，不如让一个 agent 挑该训哪批数据。</p>
+<hr>
+<h3 id="paper-8">8. Lipi-Ghor: A Large-Scale, Diarized, Multi-Domain Bengali Speech Corpus and a Scalable Pipeline for Building It</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36184" rel="noopener noreferrer" target="_blank">2610.36184</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, speech-corpus, Bengali, diarization, low-resource, CC-BY | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Sanjid Hasan; A H M Fuad; Risalat Labib; Bayazid Hasan Simon</p>
+<p><strong>Affiliation</strong>: Khulna University of Engineering &amp; Technology; Bangladesh University of Engineering &amp; Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bengali, spoken by over 230 million people, remains severely under-resourced in spoken language research. Existing open Bengali ASR corpora are confined to short, read or crowd-sourced speech and lack speaker diarization and long-form audio. We present Lipi-Ghor, a large-scale weakly-supervised Bengali speech corpus comprising 885 hours of audio sourced from 998 YouTube videos across 596 unique channels, spanning 17 diverse domains including audiobooks, drama, religious sermons, news, and regional dialects. Each recording is annotated in SSTT format (Speaker, Speech, Transcription, Timestamp), which combines automated diarization with Bengali YouTube caption tracks. To our knowledge, Lipi-Ghor is the first Bengali speech corpus to pair large-scale coverage with speaker-diarized, long-form audio annotations, both of which are absent from existing open Bengali resources. We also present the construction methodology as a replicable pipeline for any language with a sufficient captioned YouTube presence. Targeted channel curation across a handful of rich domains yields corpus scales that were previously out of reach for low-resource languages. We benchmark four widely-used ASR models under zero-shot and fine-tuned conditions. All four degrade consistently on emotive, dialectal, and long-form content. Because caption targets are noisy, we also release a human-annotated gold evaluation split, verified by 17 volunteer annotators over 30 hours of human-in-the-loop correction and stratified across all 17 domains. We release our original contributions (video-ID lists, diarization output, pipeline code, and the gold annotations) under CC-BY-4.0, and distribute caption-derived transcripts for research use only; no raw audio is redistributed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 公开 Bengali 语音语料的缺口不在时长，而在长音频加说话人标注。</p>
+<hr>
+<h3 id="paper-9">9. EmbeddingGemma 2: Unified and Efficient Multimodal Representations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37364" rel="noopener noreferrer" target="_blank">2610.37364</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, multimodal-embedding, audio-representation, Google, wild-card | <strong>Categories</strong>: cs.CL, cs.CV, cs.LG, cs.SD | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Henrique Schechter Vera; Sahil Dua; Jovan Andonov; Sara Smoot; Sebastian Russo; Ivan Llanos; Max Matveev; Jae Hyeon Yoo; Kat Black; Shih-Cheng Huang; Josiah Aklilu; Maarten Grootendorst</p>
+<p><strong>Affiliation</strong>: Google DeepMind</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present EmbeddingGemma 2, an open multimodal embedding model which natively represents text, images, audio, video, and combinations thereof in a unified space. Our approach introduces improvements such as simplified per-layer embeddings and a multi-stage curriculum with modality and objective progression which ensure strong quality across unimodal, cross-modal, and mixed-modal evaluations. Notably, in comprehensive embedding benchmarks across all modalities, EmbeddingGemma 2 establishes a new Pareto frontier, outperforming both specialist models and models two to twelve times larger. Furthermore, our design offers flexibility for resource-constrained environments, supporting selective modality encoder loading, adjustable vision token budgets, truncatable embedding dimensions, and quantized weights. We present ablations analyzing key decisions and release EmbeddingGemma 2 to promote further research.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把音频、视频、文本塞进一个向量空间，真正考验的是混合模态下的对齐质量。  [wild-card=yes] 该批次音频语言模型方向纯正候选不足 10 篇；EmbeddingGemma 2 是覆盖音频的统一多模态表征模型，计入语音多模态表征方向。</p>
+<hr>
+<h3 id="paper-10">10. Understanding Everyday Communication Patterns, Stress, and Productivity in Hybrid Work through Egocentric Wearable Audio Sensing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37270" rel="noopener noreferrer" target="_blank">2610.37270</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, diarization, wearable, knowledge-distillation, SLT, USC | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Tiantian Feng; Aditya Kommineni; Emily Zhou; Burcin Becerik-Gerber; Gale Lucas; Shawn C. Roll; Shrikanth Narayanan</p>
+<p><strong>Affiliation</strong>: University of Southern California</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The hybrid work trend in the post-COVID period has transformed how people communicate while at work. However, there is a lack of quantitative understanding of how home and office environments shape communicative behavior and affective well-being. To study this, as a part of a larger study of the role of work environment on stress, we designed an egocentric wearable audio sensing system that captured interpersonal communication across both working locations. The system extracts real-time acoustic features on a wearable audio sensor and performs offline foreground speaker diarization to derive speaking load and activeness features. To improve diarization performance under low-dimensional feature constraints, we apply a teacher-student knowledge distillation framework that transfers knowledge from large-scale speech foundation models into a compact ResNet-based model, achieving consistent improvements in diarization performance over the baseline across three public egocentric speech datasets. In a four-month longitudinal deployment with 16 participants, our system revealed location-dependent differences in work communication patterns. Moreover, the mixed linear model analyses showed that office-based speaking load was significantly associated with higher self-reported stress and lower self-reported productivity, while speaking activeness during home-based work amplified both productivity and affective load in this cohort.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把语音基础模型压进手机，才能在真实工作场景里持续做前景/背景说话人分离。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-28">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-23 · AIGC 与 3D 重建 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-23">← Daily arXiv Digest</a><span>/</span><span>2026-12-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-23 &nbsp; / &nbsp; aigc 3d</div><h1>AIGC 与 3D 重建</h1></div>
+<div class="stats"><span><b>17</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 17 篇</summary><a href="#paper-1">1. Swivel: Learning Rotation-Aware Video Motion Control from Real-World Videos</a>
+<a href="#paper-2">2. DriveReGen: Generating Driving Scenes as Gaussians in Reconstruction Space</a>
+<a href="#paper-3">3. Beyond-the-Window: Learning State Memory for Long-Horizo Streaming and Interactive Video Generation</a>
+<a href="#paper-4">4. NanoRelive: Interactive Video Replay in Real Time</a>
+<a href="#paper-5">5. Pixel Perceiver: Turning Latent Video Diffusion Transformers into Pixel-Space Generators</a>
+<a href="#paper-6">6. CineDirector: Grounding Narrative Progression in Observation for Multi-Shot Video Generation</a>
+<a href="#paper-7">7. Motion Planning Before Pixel Synthesis in Image-to-Video Generation</a>
+<a href="#paper-8">8. PointEdit: Precise and Intuitive Image Editing with Sparse Control Points</a>
+<a href="#paper-9">9. InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training</a>
+<a href="#paper-10">10. Neuro4D: Neuromorphic Event-Guided Feed-Forward Dense 4D Reconstruction from RGB Videos</a>
+<a href="#paper-11">11. AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting</a>
+<a href="#paper-12">12. MoMo: Incremental Motion Modeling for Efficient Monocular 4D Gaussian Reconstruction</a>
+<a href="#paper-13">13. RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction</a>
+<a href="#paper-14">14. Seeing Through in Order: Multi-Layer Depth Estimation with Explicit Layer Existence and Raw-Depth Supervision</a>
+<a href="#paper-15">15. PriorGuard-GS: Continuous Prior Guidance for Sparse-View Reconstruction</a>
+<a href="#paper-16">16. VGGT-Confluence: Frame Sinks as Bridges for Consistent Long-Sequence 3D Reconstruction</a>
+<a href="#paper-17">17. CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</a></details></aside><article><h3 id="paper-1">1. Swivel: Learning Rotation-Aware Video Motion Control from Real-World Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36404" rel="noopener noreferrer" target="_blank">2612.36404</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, video-motion-control, 6dof-control, diffusion-transformer, rotation-awareness, Netflix | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Ziyu Chen; Yuancheng Xu; Haoyue Xiao; Ryan Burgert; Lvmin Zhang; Yash Kant; Chih-Hao Lin; Wei-Lin Hsiao; Yanyu Li; Paul Debevec; Jiajun Wu; Ning Yu</p>
+<p><strong>Affiliation</strong>: Netflix; Stanford University; UIUC</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Motion control for video generation prescribes the translation and the rotation of the content of a clip. Training a model to follow an explicit rotation requires per-frame six-degree-of-freedom supervision that real footage does not provide. Prior work therefore relies on simulation or robotics data, but this introduces a domain shift for general motion editing. We present Swivel, a framework that learns 6-DoF video motion control from real-world video alone. It builds on an observation about 3D foundation models: from their outputs alone, the rigid parts of a clip can be proposed automatically and the 6-DoF motion of each part can be measured without any human marking, which turns ordinary footage into a large corpus of clips paired with 6-DoF trajectories. We then train a video diffusion model on this corpus for sparse but precise 6-DoF control, with rotating cubes in screen space as the condition signal, and the model supports both image-to-video generation and inpainting-based video editing. Results show that Swivel follows the 6-DoF motion signals more closely than prior motion controls and generates higher-quality videos at 720p than the baselines, and human evaluation shows a large preference for Swivel over the baselines. Code and video results are available on our project page: <a href="https://eyeline-labs.github.io/Swivel" rel="noopener noreferrer" target="_blank">https://eyeline-labs.github.io/Swivel</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 首次只用真实视频学显式 6-DoF 旋转运动控制：借 3D 基础模型自动提出刚体 anchor 并测量每段 6-DoF 轨迹，在 81 帧片段上以屏幕空间彩色立方体作条件微调视频扩散模型；旋转误差 13.2°（优于 Wan-Move 的 16.7°），图像到视频 FVD 263.9。</p>
+<hr>
+<h3 id="paper-2">2. DriveReGen: Generating Driving Scenes as Gaussians in Reconstruction Space</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36641" rel="noopener noreferrer" target="_blank">2612.36641</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, driving-scene-generation, 3d-gaussian-splatting, layout-control, reconstruction-space, School of Artificial Intelligence and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Yiyuan Liang; Changxin Gao; Nong Sang; Yang Xiao; Honglin Li; Tao Chen; Zhennan Wu</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence and Automation, Huazhong University of Science and Technology; National Key Laboratory of Multispectral Information Intelligent Processing Technology, Huazhong University of Science and Technology; Dongfeng Motor Corporation Research &amp; Development Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Collecting real driving data is costly. Video models offer an alternative by generating driving scenes from text and layouts, yet they control these layouts only in 2D space and cannot ensure consistent geometry across frames and views. Recent methods generate Gaussian scenes from generated videos or video latents, but the reconstructed geometry may not fully match the generated appearance. General-scene methods instead generate in feed-forward reconstruction state space to jointly model geometry and appearance. However, metric driving layouts require scene-specific scale and decoder FOVs. We introduce DriveReGen, which generates driving scenes in reconstruction space with scene-specific scale and decoder fields of view for metric layout conditioning. Our two-stage layout control first aligns content with projected HD maps and actor tracks, then uses decoded calibration to encode metric layouts as reconstruction rays and depths. To directly constrain decoded outputs, Hierarchical Decoding Supervision (HDS) backpropagates feature, geometry, and image errors through frozen decoding. Given text, calibrated cameras, and layouts, DriveReGen generates 3D Gaussians without target images or LiDAR. On Waymo, DriveReGen reduces FVD by 58.0% and improves lane F1 by 3.77 percentage points over InfiniCube. With physical-camera export, its road/actor LiDAR AbsRel is 17.0% lower than InfiniCube.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把驾驶场景生成放进前馈重建模型 DGGT 的状态空间，并联合生成场景专属尺度与解码器 FOV，使米制 HD 地图与轨迹布局能编码为重建射线和深度；Waymo 上 FVD 较 InfiniCube 降 58.0%，lane F1 提升 3.77 个百分点。</p>
+<hr>
+<h3 id="paper-3">3. Beyond-the-Window: Learning State Memory for Long-Horizo Streaming and Interactive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.25314" rel="noopener noreferrer" target="_blank">2612.25314</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, streaming-video-generation, recurrent-state-memory, distribution-matching-distillation, long-horizon, Hong Kong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Hongze Chen; Lunjie Zhu; Xingtong Ge; Runze Zhang; Weikai Chen; Keyang Luo; Yingda Yin; Xin Wang; Jun Zhang</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; LIGHTSPEED</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon video generation requires remembering more than the recent past. Autoregressive (AR) generators typically rely on bounded KV caches that discard older information, limiting visual consistency as generation continues. We present BeST (Beyond-the-Window State Memory), which complements local attention with a compact recurrent memory that preserves historical context beyond the attention window. BeST continuously updates this memory through joint associative learning with learnable proximity regularization, balancing new evidence against stored information without explicit decay. To effectively exploit the memory over extended generation, we first adapt it to a pretrained generator, then jointly optimize the generator and memory using distribution matching distillation (DMD). Our proposed mixed long-horizon training combines real-video-prefix continuations with self-generated streaming rollouts to mitigate distribution drift. Experiments on short-video, long-video, and interactive generation demonstrate improved visual quality and consistency while maintaining bounded memory cost. Project page: <a href="https://stopaimme.github.io/Beyond-the-Window/" rel="noopener noreferrer" target="_blank">https://stopaimme.github.io/Beyond-the-Window/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 面向块因果自回归视频生成，用可联合联想更新的紧凑循环状态记忆补足有界 KV 窗口，并以分布匹配蒸馏联合优化生成器与记忆；VBench-Long 30 s 总分 84.47，5 s 总分 85.50、吞吐 17.63 FPS。</p>
+<hr>
+<h3 id="paper-4">4. NanoRelive: Interactive Video Replay in Real Time</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.27224" rel="noopener noreferrer" target="_blank">2612.27224</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, interactive-video-replay, gaussian-proxy, real-time-rendering, scene-tokens, Zhejiang Univ. | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Yue Chen; Xingyu Chen; Kaicheng Yu; Gerard Pons-Moll; Yuliang Xiu</p>
+<p><strong>Affiliation</strong>: Zhejiang Univ.; Westlake Univ.; Univ. of Tübingen, Tübingen AI Center; MPI; WMC</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interacting with a captured video requires faithful visual feedback as users change the camera, revisit moments, and edit objects. We present NanoRelive, a framework for real-time video replay across diverse real-world scenes. Our key insight is to store the world in an editable scene proxy and compact scene tokens, making high-fidelity replay a lightweight refinement task after each interaction. A shared scene builder predicts geometry, constructs a Gaussian proxy analytically, and aggregates source observations into compact scene tokens. These tokens provide global context in fewer tokens, while the rendered proxy guides one-step synthesis. Joint image and geometry supervision adapts the shared representation for generation while preserving geometric capabilities. Editing the Gaussian proxy provides object control through the same refinement interface. Across static and dynamic tasks, NanoRelive synthesizes novel views at 43 FPS, with 20.9x the rendering throughput and 43% less peak GPU memory than InSpatio 1.5.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把一段真实视频存成可编辑高斯场景代理加紧凑 scene tokens，交互后的高保真重放只做一步轻量细化；静态与动态任务上以 43 FPS 合成新视角，DISTS 0.139、峰值显存 15.6 GiB，相对 InSpatio 1.5 吞吐 20.9 倍、显存省 43%。</p>
+<hr>
+<h3 id="paper-5">5. Pixel Perceiver: Turning Latent Video Diffusion Transformers into Pixel-Space Generators</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32684" rel="noopener noreferrer" target="_blank">2612.32684</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, pixel-space-diffusion, video-dit, tokenization, autoencoder-free, Adobe Research | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Quan Dao; Mamshad Nayeem Rizve; Prem Seetharaman; Naji Khosravan</p>
+<p><strong>Affiliation</strong>: Adobe Research; Rutgers University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion models generate in the latent space from a separately trained autoencoder. Therefore, their outputs can never be sharper than what autoencoder reconstructs. Although generating raw pixels removes this ceiling, pixel-space models learn semantics slowly and training pixel video from scratch is extremely expensive. We instead turn a pretrained latent video model into a pixel-space model, keeping its semantic and temporal knowledge while dropping the autoencoder. Our Pixel Perceiver replaces the autoencoder and patch embedding of any latent video diffusion transformer, compressing video patches across time into one order-invariant content token for persistent appearance and a few time-anchored motion tokens for temporal changes at each spatial position. It preserves the backbone&#39;s native token layout with a token count independent of video length. Fine-tuned from MiniMax-H3, our model achieves a competitive VBench score of 84.78, outperforming the encoder-free PixelUMM while matching the visual quality of its latent counterpart and improving prompt alignment. Project page: \href{<a href="https://quandao10.github.io/pixel-perceiver/}{quandao10.github.io/pixel-perceiver}" rel="noopener noreferrer" target="_blank">https://quandao10.github.io/pixel-perceiver/}{quandao10.github.io/pixel-perceiver}</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用 Pixel Perceiver 替换潜空间视频 DiT 的 VAE 与 patch embedding，把每个空间位置跨时间压成一个顺序无关内容 token 加少量时间锚定运动 token，token 数与视频长度无关；从 MiniMax-H3 微调后在 VBench 取得 84.78 总分。</p>
+<hr>
+<h3 id="paper-6">6. CineDirector: Grounding Narrative Progression in Observation for Multi-Shot Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33548" rel="noopener noreferrer" target="_blank">2612.33548</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, multi-shot-video-generation, agentic-framework, narrative-memory, benchmark, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Anqi Li; Junhao Du; Xinyuan Chen; Guo Lu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Shanghai Artificial Intelligence Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-shot video generation increasingly aims to tell a story across shots like a film scene. Recent generators keep characters and environments recognizable across cuts, but a consistent narrative also requires events to occur in order and their resulting states to persist across shots. Existing systems follow the plan, so a partially rendered action counts as completed and a state a later shot breaks goes unnoticed. We present CineDirector, an agentic framework that, like a director reviewing each take, grounds narrative progression in observation: an event is completed only when the footage shows it. Only what a reviewer verifies in each clip enters a Narrative Memory, from which the rest of the scene is planned and its references drawn. Because a clip may show only part of an event, events, shots, and generation units are planned as separate layers, so a later unit finishes it. We build CineBench from film scenes cut mid-action, with shot-specified and narrative-driven tasks scored on event fidelity and state consistency. CineDirector surpasses the strongest baselines on both, raising state transition accuracy from 0.517 to 0.658 with a given shot list and event completion from 0.703 to 0.938 with self-designed shots, without sacrificing visual quality. Our results show the footage, not the plan, should drive the story.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把多镜头视频生成改成规划—生成—审片的 agentic 闭环：只有审片在片段里确认的事件与状态才写入 Narrative Memory，事件/镜头/生成单元分三层规划；CineBench 上状态转移准确率从 0.517 升到 0.658，事件完成率从 0.703 升到 0.938。</p>
+<hr>
+<h3 id="paper-7">7. Motion Planning Before Pixel Synthesis in Image-to-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34189" rel="noopener noreferrer" target="_blank">2612.34189</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, physics-aware-video-generation, motion-planning, collision-reasoning, dataset, DeepDelta Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Qingran Cai; Huaiyu Wu; Shaobo Cui</p>
+<p><strong>Affiliation</strong>: DeepDelta Lab, School of Artificial Intelligence, Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion models can render strikingly realistic collisions yet send objects flying, make them vanish, or stop a collision chain early. Existing methods guide denoising with physical supervision or supply external motion controls. We identify motion-state leakage as a shortcut in standard diffusion training, which couples motion reasoning with pixel synthesis. At most noise levels, noisy target frames reveal which objects move, allowing the denoiser to recover part of the collision outcome without inferring it from the initial scene. Motivated by this finding, we present Augur, an image-to-video model that plans motion before it paints the pixels. Given the first frame and prompt, a physicist pass groups pixels into objects and predicts their motion, and a painter pass of the same model renders the video along that plan. To supply object-level physics supervision at scale and evaluate collisions beyond visual fidelity, we introduce ChainReaction-52K, with 52K videos of 13.7K simulated scenes spanning 420 mechanisms. Within the same mechanism, a small change in release height can determine whether a ball reaches the next object. Per-object 3D trajectories supervise the plan and let us score which objects move and in what direction. On held-out scenes, Augur achieves 18% to 54% higher direction-aware balanced accuracy than four physics-aware methods and standard fine-tuning. It scores 83.2% on Cosmos3-Edge and 84.7% on Wan2.2-TI2V-5B while maintaining comparable visual quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 指出扩散训练中的 motion-state leakage 捷径，让同一视频模型先用物理规划 pass 推断物体级运动计划、再由绘画 pass 依计划渲染；配套 ChainReaction-52K（52K 视频、13.7K 场景、420 种机构）上方向感知平衡准确率比四种物理感知方法高 18%–54%，Cosmos3-Edge 得 83.2%。</p>
+<hr>
+<h3 id="paper-8">8. PointEdit: Precise and Intuitive Image Editing with Sparse Control Points</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.35856" rel="noopener noreferrer" target="_blank">2612.35856</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, point-based-editing, sparse-control, diffusion-transformer, synthetic-training-data, University of California | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 57</p>
+<p><strong>Authors</strong>: Yuhan Wang; Zhiqin Chen; Zhen Chen; Siddhartha Chaudhuri; Mike Roberts; Matthew Fisher; Yiran Xu; Yuqian Zhou; Zhe Lin; Yuyin Zhou; Soo Ye Kim</p>
+<p><strong>Affiliation</strong>: University of California, Santa Cruz; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern generative image editors typically edit an input image based on a text instruction, sometimes with additional controls such as masks. However, precise object manipulation remains challenging as such inputs lack sufficient spatial information on how the edit should be performed. Sparse points offer an intuitive way for users to specify an edit yet carry precise spatial information, making them a natural interface for general-purpose editing. Nevertheless, due to the lack of training data with explicit point correspondences, existing drag-based editing methods learn from point tracks in videos or from renderings of moving object parts and thus cannot handle common edits such as object insertion. In this paper, we present PointEdit, an image editing model controlled by sparse points, where each point is a token placed at its own coordinates by the rotary position embedding of a diffusion transformer. To address the data gap, we train PointEdit on synthetic renderings, where exact correspondences are known for surface points visible in both views. Leveraging a pretrained editor&#39;s strong generative prior, we show that synthetic data alone suffice to learn precise point-based editing capabilities. PointEdit supports a wide range of edits, including object movement, rotation, scaling, articulation, removal, and insertion. To enable a systematic evaluation, we introduce two benchmarks, PointEdit-Render and PointEdit-Real. Our experiments show that edit precision improves substantially from the FLUX.2 backbone, while outperforming general-purpose commercial baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把稀疏控制点当作放在各自坐标位置的 token（借扩散 Transformer 的旋转位置编码），在 FLUX.2 [klein] 4B 上加小掩码分支训练，仅靠渲染合成数据的精确对应即可支持移动、旋转、缩放、关节、删除与插入；VLM 判分编辑精度从 2.67 升到 8.10。</p>
+<hr>
+<h3 id="paper-9">9. InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.29510" rel="noopener noreferrer" target="_blank">2612.29510</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, gaussian-splatting, fast-training, density-control, gpu-systems, Seoul National University | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Jongyoon Kim; Jungdam Won</p>
+<p><strong>Affiliation</strong>: Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian Splatting (3DGS) renders photorealistic scenes in real time, yet per-scene training remains a bottleneck for interactive reconstruction. We present InstantGS, a system that enables subsecond training without pretrained reconstruction models through a coordinated redesign of 3DGS optimization and GPU execution. We introduce evidence-guided density control, which selectively creates and prunes Gaussians using statistics accumulated during training, reducing the number of Gaussians rendered and updated without additional rendering. Complementary systems optimizations reduce synchronization, memory traffic, and redundant computation throughout the training pipeline, while efficient multi-view rasterization enables larger batches and fewer optimization iterations. On a single RTX 5090 GPU, our method achieves average training times of 0.31-0.60 seconds across three standard benchmarks, providing a 960-2900<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup over the original 3DGS and 49-66<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> over LiteGS at comparable rendering quality. InstantGS also accelerates online reconstruction of static scenes and enables real-time streaming 4D reconstruction of dynamic scenes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用训练统计驱动的 evidence-guided density control 加整套 GPU 执行优化（减同步、减内存流量、多视角光栅化），在无预训练模型下把单场景训练压到亚秒：单张 RTX 5090 上三个标准基准平均 0.31–0.60 秒，比原始 3DGS 快 960–2900 倍、比 LiteGS 快 49–66 倍。</p>
+<hr>
+<h3 id="paper-10">10. Neuro4D: Neuromorphic Event-Guided Feed-Forward Dense 4D Reconstruction from RGB Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36604" rel="noopener noreferrer" target="_blank">2612.36604</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, 4d-reconstruction, event-camera, feed-forward, neuromorphic, Singapore-MIT Alliance for Research &amp; | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Dulanga Weerakoon; Kaichen Zhou; Darshana Rathnayake; Hemanth Sabbella; Do Van Minh; Alok Prakash; Fangneng Zhan; Mengyu Wang; Paul Pu Liang; Sanjay E. Sarma; Archan Misra</p>
+<p><strong>Affiliation</strong>: Singapore-MIT Alliance for Research &amp; Technology Centre; Massachusetts Institute of Technology; Singapore Management University; The Hong Kong University of Science and Technology; Harvard University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing dynamic 3D scenes over time (4D reconstruction) from a single moving camera is important for robotics and AR/VR. However, existing RGB-only feed-forward methods are vulnerable to motion blur and temporal aliasing under rapid camera or object motion. Event cameras asynchronously capture per-pixel brightness changes at microsecond resolution, providing complementary temporal information between RGB frames. We introduce Neuro4D, the first single-stage feed-forward 4D reconstruction pipeline that fuses events and RGB images. Neuro4D pairs event voxels at fine-grained reconstruction time steps with the most recently captured RGB frame and fuses their features through a learned RGB-staleness conditioning. Using five benchmark datasets, we evaluate Neuro4D under three challenging conditions for RGB-based 4D reconstruction: fast object motion, low illumination, and temporal aliasing. Neuro4D improves threshold accuracy over the state-of-the-art by 10.11% on fastmotion sequences, 23.27% under temporal aliasing with eightfold RGB subsampling, and 1.53-4.66% across low-light sequences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 首个单阶段前馈的事件加 RGB 4D 重建管线：五箱事件体素与最近 RGB 帧配对，经学到的 RGB-staleness 条件融合进冻结 PAGE-4D 编码器的十一个残差适配器；快速运动下阈值精度 0.653 升到 0.719（相对 +10.11%），八倍 RGB 下采样时提升 23.27%。</p>
+<hr>
+<h3 id="paper-11">11. AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.25372" rel="noopener noreferrer" target="_blank">2612.25372</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, structure-from-motion, agentic-optimization, camera-pose, 3d-gaussian-splatting, Purdue University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Hairong Yin; Srujan Deolasee; Jonathan Huang; Raymond A. Yeh</p>
+<p><strong>Affiliation</strong>: Purdue University; General Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian Splatting (3DGS) relies on Structure from Motion (SfM), typically COLMAP, to estimate camera poses. COLMAP has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\approx</annotation></semantics></math></span>100 parameters for feature extraction, matching, and incremental mapping. 3DGS pipelines rarely tune these parameters, and instead rely on default configurations or poses from the dataset/device when available. In this work, we introduce AutoCOLMAP, an agentic harness that automatically tunes COLMAP for each capture. The harness first diagnoses the capture by measuring image statistics and inspecting the capture&#39;s metadata. This diagnosis is then used to set an initial configuration and a search space. An LLM agent then explores this space, scoring each candidate configuration by training a short 3DGS run and evaluating it on held-out views. Empirically, on handheld mobile captures, e.g., ARKitScenes, ScanNet++, and MuSHRoom, AutoCOLMAP registers over 91% of frames and yields the best rendering quality among all COLMAP baselines across five 3DGS-based backbones.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 针对 COLMAP 约 100 个参数，把逐次采集的 SfM 调参做成先诊断后搜索：由图像统计与元数据定出初始配置和至多 14 个参数的搜索空间，再由 LLM agent 用短 3DGS 训练在留出视角上打分；手持采集上配准超过 91% 帧，PSNR 比设备位姿高 0.6–3.5 dB。</p>
+<hr>
+<h3 id="paper-12">12. MoMo: Incremental Motion Modeling for Efficient Monocular 4D Gaussian Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.25425" rel="noopener noreferrer" target="_blank">2612.25425</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, 4d-gaussian-reconstruction, motion-bases, monocular-video, overfitting-analysis, University of Toronto | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yunze Wei; Lily Goli; Alec Jacobson</p>
+<p><strong>Affiliation</strong>: University of Toronto</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>4D reconstruction from a single casual video is highly underconstrained. One of the competitive directions for solving monocular dynamic reconstruction remains the low-rank motion model, popularized by Shape of Motion (SoM). In SoM, the movement of every Gaussian is modelled as a blend of a small set of shared rigid motion bases, which regularizes the reconstruction and keeps it compact. We analyze the behaviour of the motion bases over two monocular reconstruction benchmarks and find that SoM&#39;s basis optimization leads to overfitting the training views after a mere three to five bases, and that additional bases do not accurately reflect the rigid body motion in the scenes. To solve these problems, we propose MoMo, a progressive bases optimization scheme that starts with only one prominent motion per scene and adds a basis only where the remaining track residual is high, optimizing the number of bases for each scene individually. MoMo matches SoM&#39;s novel-view quality on the DyCheck and NVIDIA datasets with fewer bases, 8.1 and 6.0 on average instead of 10, and fewer motion parameters, and it assigns its bases to the moving parts of the scene.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 分析 Shape of Motion 的低秩运动基发现仅 3 到 5 个基就开始过拟合训练视角，于是改为渐进增量建基：从 1 个主运动开始，只在轨迹残差高处加基；DyCheck 与 NVIDIA 上平均只需 8.1 与 6.0 个基（SoM 固定 10 个）即持平新视角质量。</p>
+<hr>
+<h3 id="paper-13">13. RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.26376" rel="noopener noreferrer" target="_blank">2612.26376</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, 3d-occupancy-prediction, feature-lifting, optimal-transport, autonomous-driving, Seoul National University | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Hongjung Lee; Jaewon Lee; Jihong Park; Jeongwoo Oh; Songhwai Oh</p>
+<p><strong>Affiliation</strong>: Seoul National University; Hanyang University; Sequor Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Camera-based 3D semantic occupancy prediction requires inferring geometry and semantics behind visible surfaces, where foreground and occluded objects may belong to different classes along the same camera ray. Standard Lift-Splat-Shoot lifts 2D image features into 3D by assigning scalar-weighted copies along each ray, yielding a per-ray representation of rank at most one. Our analysis shows that, if scalar weighting alone provides insufficient feature separation across depths, the model requires additional variation from surrounding rays to confidently distinguish different semantic classes. We introduce RayLift, which relaxes the rank-one restriction by learning multiple feature heads per ray and using geometry-conditioned optimal transport routing to form depth-dependent feature mixtures before voxel aggregation. Near-to-far spatial propagation and visibility-conditioned temporal fusion additionally support occupancy inference in occluded regions. Experiments on Occ3D-nuScenes, SurroundOcc, and Occ3D-Waymo demonstrate consistent improvements. Notably, RayLift achieves 45.4 RayIoU on Occ3D-nuScenes and 36.6 mIoU on Occ3D-Waymo, exceeding ALOcc by 1.7 and 6.5 points, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 指出 Lift-Splat-Shoot 的标量加权抬升只给出每条射线秩至多为 1 的表示，难以区分同一射线上前后景语义；改为每条射线学多个特征头并用几何条件最优传输路由形成深度相关混合；Occ3D-nuScenes 45.4 RayIoU、Occ3D-Waymo 36.6 mIoU，分超 ALOcc 1.7 与 6.5 点。</p>
+<hr>
+<h3 id="paper-14">14. Seeing Through in Order: Multi-Layer Depth Estimation with Explicit Layer Existence and Raw-Depth Supervision</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32322" rel="noopener noreferrer" target="_blank">2612.32322</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, multi-layer-depth, transparent-surface, existence-head, raw-depth-supervision, Hohai University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Zihao Wang; Chuanyi Zhang; Wenxin Fang; Junming Zhang</p>
+<p><strong>Affiliation</strong>: Hohai University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-layer depth estimation predicts the depth of every layer along a camera ray, such as a glass surface and the scene behind it. Existing single-image methods for transparent surfaces predict a fixed number of depth maps, so the number of layers is not modeled. They are also trained on synthetic data alone, so the layers behind a transparent surface receive no supervision from real images. To address these limitations, we propose Ordered Depth (OrDepth), a formulation with explicit layer existence that assigns the k-th output to the k-th nearest layer. OrDepth sorts the predicted depths, matches them to the ground-truth layers by rank, and adds an existence head that predicts whether each layer exists. Because every output is either a specific layer or absent, the number of layers is given by the existence head and no longer by a fixed number of depth maps. Since the second output is the second layer, OrDepth adds raw-depth supervision on real images, where an RGB-D sensor measures the surface behind a transparent object without extra annotation. To the best of our knowledge, OrDepth is the first multi-layer depth estimation method that uses raw sensor depth to supervise the layer behind a transparent surface. OrDepth achieves higher overall accuracy than published methods on the LayeredDepth test set. Specifically, the gains reach 8.1 points on the layers behind a transparent surface. Furthermore, OrDepth predicts the correct number of layers at 91.6% of synthetic validation pixels, compared with 2.4% for a method that predicts a fixed number of depth maps. Ablation studies show that raw-depth supervision reduces the second-layer error on unseen real objects by 20%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 把多层深度改为定序形式：第 k 个输出对应第 k 近的层，只加一个 1×1 existence head 预测该层是否存在，层数不再由固定输出数决定；LayeredDepth 测试集整体 79.2 优于 SeeGroup 73.9，透明面后层提升 8.1 点，层数正确率 91.6%。</p>
+<hr>
+<h3 id="paper-15">15. PriorGuard-GS: Continuous Prior Guidance for Sparse-View Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34582" rel="noopener noreferrer" target="_blank">2612.34582</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, sparse-view-reconstruction, feed-forward-prior, gaussian-splatting, post-optimization, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Bate Li; Houqiang Zhong; Tianchi Zhu; Zhengxue Cheng; Li Song; Wenjun Zhang</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward Gaussian models reconstruct a 3D scene from a few photographs in one pass, but post-optimizing with sparse inputs leads to overfitting, because the learned prior is used only once at initialization. We present PriorGuard-GS (PGGS), a plug-and-play post-processing module that keeps the pretrained prior in the loop throughout optimization and adapts it to a new scene without retraining. Prior-Guided Geometry Adaptation updates the scene features with a shared geometry-focused low-rank transformation, and re-decodes them with the frozen pretrained decoder, so the prior shapes the geometry throughout optimization and the refined geometry remains an output of the pretrained decoder. Prior-Conditioned Compensation attaches separate rendering Gaussians to the decoded prior primitives, corrects their local geometry, decouples appearance from the prior, and adapts the scene capacity, so scene-specific detail is no longer bound to the pretrained feature layout. PGGS delivers large gains across different feed-forward models, improving PSNR over feed-forward prediction by up to 5.38 dB. On a new split with widely separated inputs, it improves over direct optimization by up to 1.29 dB, for every model and input view count, and exceeds the best of 6 optimization-based sparse-view 3DGS methods by up to 2.84 dB. It also attains the best SSIM and LPIPS on LLFF. In our experiments, PGGS plugs into 6 feed-forward models of different architectures and input types without retraining, including 2 for unposed inputs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 指出前馈高斯模型只在初始化用一次先验、稀疏输入后优化会过拟合，于是把冻结先验留在优化环内：共享低秩几何变换更新场景特征并重新解码，再挂独立渲染高斯做补偿；32 场景新划分上 PSNR 比前馈预测最高 +5.38 dB，比最优稀疏视角 3DGS 方法最高 +2.84 dB。</p>
+<hr>
+<h3 id="paper-16">16. VGGT-Confluence: Frame Sinks as Bridges for Consistent Long-Sequence 3D Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36944" rel="noopener noreferrer" target="_blank">2612.36944</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, long-sequence-reconstruction, frame-sinks, training-free, cross-window-attention, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Heyue Qian; Jinhao You; Zhenze Wang; Zhuohang Lyu; Junwei Li</p>
+<p><strong>Affiliation</strong>: Zhejiang University; University of Pennsylvania; Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward 3D reconstruction models such as Visual Geometry Grounded Transformer (VGGT) jointly estimate camera poses and scene geometry from multiple images. However, scaling these models to long sequences is hindered by costly dense cross-frame attention, long-range geometric inconsistencies, and scale drift. Our analysis of VGGT reveals frame sinks: reference-frame Camera and Register tokens receive particularly high cross-frame attention per token, with substantial variation across attention heads. Motivated by these observations, we introduce VGGT-Confluence, a training-free framework that uses these reference tokens to guide selective cross-window communication. For each window at each global attention layer, our method selects complementary support windows and adaptively controls each head&#39;s access to remote reference and Patch tokens. We further construct a hierarchy of reference reconstructions from sparsely sampled frames to constrain relative window scales over progressively longer temporal spans. Across indoor and driving benchmarks, VGGT-Confluence achieves state-of-the-art results on key long-sequence tracking and reconstruction metrics, including an average ATE RMSE of 15.891 m on KITTI Odometry and an ATE of 0.131 m with a Chamfer distance of 0.373 m on 1,000-frame ScanNet-50. On the first 1,000 frames of three KITTI sequences, it reduces runtime by 21.6% relative to VGGT-Long and peak GPU memory by 66.2% relative to VGGT*. Code will be made publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 分析 VGGT 发现参考帧的 Camera 与 Register token 构成跨帧注意力汇且逐头差异大，于是以免训练方式用它们做窗口间选择性通信、自适应控制各头访问远程 token，再用稀疏参考重建层级约束窗口尺度；KITTI Odometry 平均 ATE 15.891 m。</p>
+<hr>
+<h3 id="paper-17">17. CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37408" rel="noopener noreferrer" target="_blank">2612.37408</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, surgical-endoscopy, contact-aware-supervision, feed-forward-reconstruction, multimodal-dataset, Chinese University of Hong Kong | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Beilei Cui; Yiming Huang; Zhiwei Fang; Zhiqing Tang; Mingwu Su; Huxin Gao; Guankun Wang; Changjing Liu; Liangjing Shao; Long Bai; Hongliang Ren</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong; Shenzhen Loop Area Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Three-dimensional reconstruction from endoscopic video supports surgical planning, intraoperative navigation, augmented visualization, and robotic assistance. Yet a reconstruction can be accurate pixel by pixel and still place the instrument tip at the wrong distance from the tissue. Three variants trained with different forms of instrument supervision have nearly identical depth, pose, and reconstruction scores, including similar tissue depth errors on the stereo validation clips. Yet their contact AUCs range from 0.86 to 0.95. Fine-tuning the prediction heads of Depth Anything 3 reduces its C3VD depth error sevenfold, with contact AUC increasing by only 2.6 percentage points, from 79.7% to 82.3%. To study this discrepancy, we first introduce ESD-CONTACT, a multimodal dataset of ex-vivo endoscopic submucosal dissection (ESD) with synchronized endoscopic and side views, verified contact and hover labels, and resistance recordings for a subset of clips. The benchmark evaluates contact discrimination from geometry reconstructed using monocular RGB. We then propose Contact-Aware Supervision (CAS), which uses a stereo depth profile to supervise blade shape and a triangle construction based on the side view to supervise perpendicular tip clearance. Trained with CAS on public and in-house data, CARE3R predicts metric-scale depth, pointmaps, camera poses, and instrument segmentation in one feed-forward pass. On the ESD-CONTACT validation clips, CARE3R achieves a mean contact AUC of 0.949, compared with 0.875 for the strongest of eight baselines, while remaining competitive on conventional depth, pose, reconstruction, and segmentation benchmarks. The project page is available at <a href="https://beileicui.github.io/CARE3R/" rel="noopener noreferrer" target="_blank">https://beileicui.github.io/CARE3R/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 指出内镜重建中几何指标几乎相同、接触判别却相差很多（三种变体 AUC 0.86–0.95），提出 ESD-CONTACT 基准与 Contact-Aware Supervision：用立体深度剖面监督刀片形状、用侧视三角构造监督垂直间隙；验证片段平均接触 AUC 0.949，最强 8 个基线为 0.875。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

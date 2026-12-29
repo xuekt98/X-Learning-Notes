@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-26 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-26">← Daily arXiv Digest</a><span>/</span><span>2026-10-26</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-26 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. ACWM-RM: A Reference-Free Reward Model from Complementary Mismatch Preferences</a>
+<a href="#paper-2">2. ImageRSI: Verification-Driven Recursive Self-Improvement for Agentic Image Generation</a>
+<a href="#paper-3">3. ViT-H: Generative Video-To-Humanoid Control with Motion Tracking Feedback</a>
+<a href="#paper-4">4. EditJev: System One Routing for Image Editing Models</a>
+<a href="#paper-5">5. Spatial Heuristic Strategy based Diffusion Reinforcement Learning for Online 3D Bin Packing</a>
+<a href="#paper-6">6. Fast and Useful: Adapting Distilled Generators for Visual Learning</a>
+<a href="#paper-7">7. Compatible Likelihoods for Flow Matching on Manifolds</a>
+<a href="#paper-8">8. MDMR-Bench: A Multi-Dimensional Benchmark for Multi-Reference Image Generation</a>
+<a href="#paper-9">9. ACVA-Bench: Beyond Prompt Following in Abstract Concept Visualization Ability for Text-to-Image Models</a>
+<a href="#paper-10">10. Concept Acupuncturist: An Efficient and Precise Concept Erasure Method for Diffusion Models via Sparse Autoencoders</a></details></aside><article><h3 id="paper-1">1. ACWM-RM: A Reference-Free Reward Model from Complementary Mismatch Preferences</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32222" rel="noopener noreferrer" target="_blank">2610.32222</a> | <strong>Score</strong>: 10.0 (relevance 10.0 x 0.7 + quality 10.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model, action-conditioned-world-model, visual-quality, action-following, preference-data, RL | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Shibo Hong, Siyu Ren, FengJiao Chen, Zhongyuan Peng, Wei Shi, Yixin Cao</p>
+<p><strong>Affiliation</strong>: Fudan University; Meituan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning has gained attention for improving action-conditioned world models (ACWMs), as it enables reward-driven optimization of visual quality (VQ) and action-following fidelity (AF) beyond flow-matching optimization. Realizing this potential requires reward signals that reliably rank videos by both VQ and AF. However, existing rewards capture only one dimension: metric-based rewards assess VQ but require ground-truth videos and do not directly assess AF, while inverse dynamics model (IDM) rewards assess AF without references but do not guarantee VQ. Moreover, IDMs, typically trained on real videos, may provide unreliable rewards for generated videos containing visual artifacts and physical inconsistencies. In this work, we introduce the Action and Video Mismatch Benchmark (AVM-Eval), comprising 67.2k pairs that evaluate how reliably IDMs assess AF on real and generated videos. We then propose ACWM-RM, a reward model that jointly assesses VQ and AF without ground-truth videos during reward computation. To train it, we first construct the Action and Video Mismatch Preference Dataset (AVM-Pref) with 506.3k pairs providing complementary supervision: action-mismatch pairs supervise AF, while video-mismatch pairs supervise VQ and expose the model to generated videos. We then pretrain an action-conditioned predictor on real videos to learn forward dynamics before jointly training it with a patch-weighted score head on AVM-Pref to transfer these dynamics to AF assessment on generated videos. Evaluation on AVM-Eval reveals the limited reliability of IDMs on generated videos, while downstream RL experiments show that ACWM-RM outperforms reward baselines in both criteria.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 视频世界模型的奖励要同时判「视觉质量」和「动作跟随」，而 IDM 在生成视频上根本不可靠——这篇给出第一个两维参考无关奖励模型。</p>
+<hr>
+<h3 id="paper-2">2. ImageRSI: Verification-Driven Recursive Self-Improvement for Agentic Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32120" rel="noopener noreferrer" target="_blank">2610.32120</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, GRPO, image-generation, verifier-judge, experience-library, self-improvement, MindBench | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Shuo Han, Zhilin Wang, Peng Ling, Wenjia Gong, Yang Liu, Guanjun Jiang, Yukun Cao, Xike Xie</p>
+<p><strong>Affiliation</strong>: Alibaba Qwen Business Unit; Xidian University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Complex text-to-image requests remain difficult to satisfy reliably. Verifying and repairing an image can fix an individual output, but a successful repair does not necessarily carry over to other requests. We present ImageRSI, a framework that keeps the image generator frozen and combines three components: five-dimensional verification and repair within each task, an experience library shared across tasks, and offline updating of the judge. Candidate experiences enter the library only after paired A/B validation, and the judge is updated with supervised fine-tuning and GRPO on accumulated image-judgment records and evaluated before reuse. We also introduce ImageReq-Bench, a benchmark of 961 requests built around hard cases in real-world image-generation requests, each paired with an evaluation checklist. ImageRSI achieves a Checklist Strict Accuracy (CSA) of 52.6% on MindBench (with Nano Banana Pro as the generator) and 65.66% on ImageReq-Bench, and we compare system outcomes across judge-training configurations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 生成器冻结不动，把改进放在「验证 + 修复 + 经验库 + 用 GRPO 训裁判」上——跨请求迁移才是关键。</p>
+<hr>
+<h3 id="paper-3">3. ViT-H: Generative Video-To-Humanoid Control with Motion Tracking Feedback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32966" rel="noopener noreferrer" target="_blank">2610.32966</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, DPO, diffusion, humanoid-control, motion-tracking-feedback, Unitree-G1, teleoperation | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Zimo He, Tianyi Bian, Zizhong Yang, Hongjie Li, Nan Jiang, Jieming Cui, Baoxiong Jia, Yizhou Wang, Siyuan Huang, Yixin Zhu</p>
+<p><strong>Affiliation</strong>: Peking University; Beijing Institute for General Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning humanoid control from monocular human videos offers a scalable way to acquire diverse whole-body behaviors. Yet, existing reconstruction-retargeting-tracking pipelines are limited in system-level scalability by separately optimized intermediate stages and cannot directly optimize reference motion executability using downstream tracking feedback. We present ViT-H, a video-to-humanoid control framework following a generation-and-tracking paradigm. ViT-H directly generates humanoid reference motions from videos with a diffusion model, bypassing human motion reconstruction and retargeting, and uses motion-tracking outcomes to post-train the generator with direct preference optimization. We further introduce an autoregressive variant that enables real-time humanoid video teleoperation with sub-400 ms latency. Extensive experiments on the Unitree G1 demonstrate that ViT-H outperforms state-of-the-art reconstruction-retargeting-tracking pipelines in both motion quality and executability. We further show that ViT-H scales favorably with model size and with both pre-training and post-training data scale, while motion-tracking feedback consistently improves executability across different motion trackers.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用运动跟踪器的反馈直接做 DPO 微调扩散动作生成器——把「可执行性」这个下游指标变成生成器的偏好信号。</p>
+<hr>
+<h3 id="paper-4">4. EditJev: System One Routing for Image Editing Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32635" rel="noopener noreferrer" target="_blank">2610.32635</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, preference-model, model-routing, pairwise-ranking, edit-quality, latency, ImgEdit | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Zhile Guan, Xu Jiang, Yule Duan, Gongbo Zhang, Shuyu Wang, Xiao Chen, Jian Zhang</p>
+<p><strong>Affiliation</strong>: Peking University; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-based image editing models exhibit pronounced sample-specific performance variation: different models can produce substantially different results for the same source image and editing instruction, and the best-performing model often varies across requests. These models also differ substantially in inference latency, making fixed-model deployment inefficient. We therefore study image editing model routing, which dynamically selects an editor from a candidate pool given an input image and editing instruction. We introduce EditJev, a System One routing model that directly predicts sample-level preference scores over candidate image editing models in a single forward pass. A lightweight preference head on a vision-language backbone produces a fixed-dimensional score vector without autoregressive model-name generation or response parsing. To train EditJev, we construct pairwise preferences from offline candidate outputs and optimize a pairwise ranking objective to learn relative model suitability. At inference time, EditJev combines the predicted preference scores with model-level speed scores to balance editing quality and generation latency. Experiments on ImgEdit and GEdit-En show that EditJev improves aggregate quality over the strongest fixed editor, from 4.540 to 4.592 and from 8.194 to 8.255, respectively, while reducing estimated end-to-end latency by 60.8% and 31.7%. These results demonstrate the effectiveness of direct, structured model routing for efficient image editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 不同编辑模型在不同请求上强弱不同——用一次前向预测「哪个模型更适合这张图这条指令」，质量涨、延迟降。</p>
+<hr>
+<h3 id="paper-5">5. Spatial Heuristic Strategy based Diffusion Reinforcement Learning for Online 3D Bin Packing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32241" rel="noopener noreferrer" target="_blank">2610.32241</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, diffusion-RL, 3D-bin-packing, heuristic-prior, GNN, composite-reward, spatial-reasoning | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Tong Li, Qingyang Xu</p>
+<p><strong>Affiliation</strong>: Shandong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Traditional heuristic methods have accumulated mature experience in core objectives, such as space utilization and layout compactness of 3D bin packing, relying on artificially designed rule-based logic. However, they exhibit obvious limitations in generalization ability and adaptability to dynamic scenarios. Diffusion reinforcement learning, which integrates the spatial search capability of reinforcement learning and the data distribution modeling capability of diffusion learning, has achieved certain progress in action distribution modeling and decision compliance constraints. Nevertheless, there remain issues including insufficient perception of the spatial topological structure in 3D bin packing and limited layout optimization capability. To address these problems, we propose a diffusion reinforcement learning method integrated with spatial heuristic strategies, which combines classical bin packing heuristic rules with a diffusion reinforcement learning framework. Specifically, it compresses the action space through heuristic action pre-screening, introduces a graph neural network to model the spatial structure, and designs a composite reward function incorporating flatness to suppress spatial fragmentation, thereby realizing the organic integration of prior knowledge and adaptive optimization. Experimental results demonstrate that the pro</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把经典启发式规则当先验塞进扩散 RL：动作空间先筛、空间结构交给 GNN、奖励里加平整度。</p>
+<hr>
+<h3 id="paper-6">6. Fast and Useful: Adapting Distilled Generators for Visual Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32512" rel="noopener noreferrer" target="_blank">2610.32512</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, T2I, distilled-generator, adapter, teacher-student, synthetic-data, ImageNet, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Patryk Bartkowiak, Dominik Michels, Sören Pirk, Wojciech Pałubicki</p>
+<p><strong>Affiliation</strong>: Adam Mickiewicz University; Kiel University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distilled text-to-image models generate images quickly, but classifiers trained on those images can perform substantially worse than classifiers trained on images from their slower base models. We adapt released distilled generators to produce better training data while retaining fast generation. We fit a low-rank update to the student&#39;s first prediction so that it reaches an intermediate state produced by its unguided base, then disable the update and let the unchanged student finish generation. The base supplies training targets and is absent at inference. Guided targets and shorter jumps give classifiers lower accuracy in our ablations, showing why the state used for supervision matters. Across three generator families, the adapted images train better classifiers than images from the released students. With class-name templates at full ImageNet-1k scale, ResNet-50 top-1 rises from 8.4% to 34.2% for FLUX.2-klein and from 12.7% to 32.1% for SD-Turbo, using two and three denoiser evaluations per image, respectively. Fixed adapters also improve results on additional classes, fine-grained datasets, and other learner architectures and training recipes. Template-based adaptation remains useful against richer-prompt alternatives, while the benefit of combining adaptation with LLM generation prompts depends on the generator. Adapting a single generation step makes fast generators substantially more useful for training visual models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 被蒸馏快的 T2I 生成的图不适合训分类器——只改<strong>第一步</strong>的预测，让它回到未引导基座的状态。  [wild-card]</p>
+<hr>
+<h3 id="paper-7">7. Compatible Likelihoods for Flow Matching on Manifolds</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31981" rel="noopener noreferrer" target="_blank">2610.31981</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, flow-matching, manifold, likelihood-objective, compatibility, velocity-field, wild-card | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Lucas Ng, Georgios Batzolis, Mark Girolami</p>
+<p><strong>Affiliation</strong>: University of Cambridge; Devotion AI Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On the simplest non-Euclidean manifold, the 1D flat torus, we exhibit a distribution where a recently proposed extension of Riemannian flow matching is globally optimized by a velocity field that pushes samples away from the data distribution. We trace this failure mode to a property we call compatibility; a likelihood-based flow matching objective is compatible if its population minimizer recovers the marginal velocity field induced by the data and coupling. We give a general condition for compatibility, apply it to existing methods, and bound the worst-case error in terms of a residual component vanishing under compatibility. Next, we note that existing compatible objectives put density on velocities that are infeasible on compact manifolds. We propose an objective built from an exponential family over endpoints, with the conditional velocity as sufficient statistic, which is both compatible and supported only on feasible velocities. This manifests as a reweighting of the flow matching loss which, on constant-curvature manifolds, treats errors in flow speed and direction differently. Empirically, our method recovers the correct velocity field on the test case, outperforms prior methods on high-dimensional product tori, and obtains substantial NLL improvements over prior work on two of four standard geospatial benchmarks on the sphere at moderate runtime overhead. On a large dataset of high-dimensional human poses, our method outperforms prior work according to sample-based metrics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在平坦环面上，流匹配目标的最优速度场会把样本推离数据分布——这类「不兼容目标」是 RL 做流匹配时的暗雷。  [wild-card]</p>
+<hr>
+<h3 id="paper-8">8. MDMR-Bench: A Multi-Dimensional Benchmark for Multi-Reference Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32459" rel="noopener noreferrer" target="_blank">2610.32459</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, generation-benchmark, multi-reference, checklist-protocol, entity-fusion, attribute-transfer, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Bowen Zheng, Jintao Lin, Changheng Yi, Haoran Yang, Binxiao Huang, Chenyang Lei, Rui Liu, Xihui Liu</p>
+<p><strong>Affiliation</strong>: Nanjing University; The University of Hong Kong; Huawei Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image generation models have rapidly advanced, with many models now supporting generation conditioned on multiple reference images and textual instructions. Such models enable a wide range of applications, including entity fusion and attribute transfer across images. However, existing benchmarks for multi-reference image generation rely on limited evaluation dimensions and fail to capture the diverse challenges of the task. To address this limitation, we propose MDMR-Bench, a Multi-Dimensional benchmark for Multi-Reference image generation. MDMR-Bench is organized around representative capability settings and consists of multiple evaluation subsets spanning diverse dimensions of multi-reference image generation, including (1) common entity fusion and attribute transfer, (2) multi-element extraction from a single image, (3) infographic manipulation, and (4) visual reasoning-intensive generation. This design enables systematic analysis of model capabilities and failure modes across different challenge dimensions. Furthermore, to achieve more reliable and interpretable evaluation, we introduce a checklist-based evaluation protocol that decomposes generation quality into fine-grained evaluation aspects. Instead of relying solely on holistic scoring, our framework uses structured checklists composed of both global-level and atomic-level queries, enabling more diagnostic assessment of model performance. By benchmarking both open-source and proprietary models, we demonstrate that MDMR-Bench provides fine-grained insights into model performance across different dimensions. The dataset and code are publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 多参考图像生成终于有了一个分维度的评测基准——而且用清单式协议替代整体打分。  [wild-card]</p>
+<hr>
+<h3 id="paper-9">9. ACVA-Bench: Beyond Prompt Following in Abstract Concept Visualization Ability for Text-to-Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32058" rel="noopener noreferrer" target="_blank">2610.32058</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, generation-benchmark, T2I, abstract-concept, psycholinguistic-norms, representational-diversity, wild-card | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Mengyan Wang, Jiyuan An, Yining Liu, YaoWen Zhang, Liner Yang ang Erhong Yang</p>
+<p><strong>Affiliation</strong>: Beijing Language and Culture University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image (T2I) models have achieved remarkable progress in image quality and instruction following, prompting growing research interest in their capacity for deep understanding that goes beyond literal prompt matching. However, without an explicit visual scheme provided, it remains unclear and has not been systematically evaluated whether T2I models can autonomously translate abstract concepts lacking a fixed visual referent, such as &quot;loyalty,&quot; into visual representations that are accurate, diverse, and distinguishable from closely related concepts. We define this capability as Abstract Concept Visualization Ability (ACVA) and introduce ACVA-Bench, a category-balanced benchmark grounded in psycholinguistic norms of abstract concepts, which examines models&#39; ACVA along three dimensions semantic sufficiency, representational diversity, and conceptual distinctiveness under a low-intervention setting that withholds concrete objects, scenes, or visual metaphors. Since abstract concepts lack a unique reference image, conventional evaluation metrics that rely on reference-image matching are difficult to apply. To address this, we propose a fine-grained visual-semantic evaluation method constrained by concept semantics, which decomposes concept semantics into independently verifiable visual-semantic questions to assess the semantic representation quality of generated images, with its validity further confirmed by human evaluation. Benchmarking results on mainstream T2I models show that these models rely on a small set of prototypical visual patterns, leaving room for improvement in representational diversity and conceptual distinctiveness for abstract concepts, thereby providing an interpretable and reproducible evaluation foundation for future research.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 让 T2I 画「忠诚」这种没有标准视觉指涉的抽象概念——结果是所有模型都在画同一套陈词滥调。  [wild-card]</p>
+<hr>
+<h3 id="paper-10">10. Concept Acupuncturist: An Efficient and Precise Concept Erasure Method for Diffusion Models via Sparse Autoencoders</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32059" rel="noopener noreferrer" target="_blank">2610.32059</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, concept-erasure, machine-unlearning, sparse-autoencoder, cross-attention, SDXL-Turbo, wild-card | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yiran Xiahou, Siliang Qin, Kai Chen, Shengzhi Zhang, Renyang Liu</p>
+<p><strong>Affiliation</strong>: Chinese Academy of Sciences; Boston University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based image generation models produce high-quality images but may generate harmful or policy-violating content, motivating machine unlearning (MU) to selectively remove target concepts while preserving general capabilities. However, existing MU approaches often struggle with the distributed and entangled nature of concept representations, leading to inefficient optimization and imprecise edits when applied through large-scale fine-tuning over full diffusion trajectories. To bridge this gap, we propose Concept Acupuncturist (ConceptACP), a novel MU framework that integrates interpretability-guided analysis with inference-free fine-tuning for efficient and precise concept removal. By establishing mappings between semantic concepts and cross-attention blocks in the U-Net denoiser and localizing the most concept-relevant block for targeted optimization, ConceptACP avoids full diffusion trajectory optimization, thereby improving fine-tuning efficiency. To mitigate concept entanglement, we propose a feature-level correction mechanism based on Sparse Autoencoders (SAEs), where SAE-derived sparse, semantically meaningful feature activations are manipulated to construct targeted correction signals, which are then projected back to the output space of the corresponding block and used as supervision for precise concept removal. Consequently, ConceptACP eliminates the need for external inference-time modules while achieving efficient and fine-grained unlearning. Instantiated on SDXL-Turbo, ConceptACP improves the forgetting success rate by 36.34 percentage points in the standard one-step generation setting on average over the best-performing baseline, while preserving image quality and prompt fidelity, and generalizes effectively across other Stable Diffusion backbones. Our code is available at <a href="https://github.com/Eran-Xia/ConceptACP" rel="noopener noreferrer" target="_blank">https://github.com/Eran-Xia/ConceptACP</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 不做全轨迹微调：先定位「概念住在 U-Net 哪个 cross-attention 块」，再在那一块上做手术。  [wild-card]</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-26">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

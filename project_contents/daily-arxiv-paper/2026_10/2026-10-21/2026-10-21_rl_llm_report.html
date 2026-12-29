@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-21 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-21">← Daily arXiv Digest</a><span>/</span><span>2026-10-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-21 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Capable Teacher, Myopic Scorer: Reward-Free Teacher Repair for Agentic On-Policy Distillation</a>
+<a href="#paper-2">2. Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling</a>
+<a href="#paper-3">3. Projected Distillation: On Learning to Solve Hard Problems from Close, Correct Targets</a>
+<a href="#paper-4">4. TrajEvolve: Trajectory Evolution for Reinforcement Learning with Hindsight Credit Assignment</a>
+<a href="#paper-5">5. FALCA: Falsification-Aware Reinforcement Learning with Hierarchical Credit Assignment for Long-Horizon Deep Search Agents</a>
+<a href="#paper-6">6. Ask to Distill: Learning to Synthesize Data for On-Policy Distillation</a>
+<a href="#paper-7">7. From Outcomes to Steps: Reliable Success-Aware Critic Learning for Long-Horizon Language Agents</a>
+<a href="#paper-8">8. Adaptive Pullback: Reweighting Supervision at Penalty Jumps in On-Policy Distillation</a>
+<a href="#paper-9">9. On-Policy Transition Distillation</a>
+<a href="#paper-10">10. TPO: Tri-level Distributionally Robust Learning for OOD Direct Preference Optimization</a></details></aside><article><h3 id="paper-1">1. Capable Teacher, Myopic Scorer: Reward-Free Teacher Repair for Agentic On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28586" rel="noopener noreferrer" target="_blank">2610.28586</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, distillation, agentic | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Shu Zhao, Tan Yu</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic on-policy distillation (OPD) trains a student agent on its own trajectories while a teacher scores every token. A natural explanation of where it goes wrong is compounding error: the student&#39;s mistakes carry its trajectories beyond the region where the teacher is reliable, so recent methods keep training inside that region, through episode-length curricula, teacher-guided turns, prefix replay, or teacher intervention where the two disagree. We show this explanation is incomplete. From the states where the student departs most from the teacher, the teacher&#39;s own takeovers still finish the task, yet the student trained on its token scores keeps running out of turns. We attribute this to the myopia of next-token scoring. The teacher rates each token without seeing where the episode ends, so its scores let through the safe, delaying moves that outcome-based RL would punish with zero reward, a penalty agentic OPD lacks. We call this difference between what the teacher does and what it scores the rollout-scorer gap. We propose Rollout-to-Scorer Distillation (R2S), which repairs the scorer before distillation by mining high-disagreement states from the untrained student, running teacher takeovers from them, keeping the states where enough takeovers pass a reward-free check such as consensus or an LLM judge, and fine-tuning the teacher to give its takeover-informed scores on every assistant token from the divergence turn onward, without the takeover in context. The repaired teacher is frozen as the sole scorer for standard OPD, requiring no task reward during repair or training. Across three environments, two teachers and four students, R2S outperforms three state-of-the-art agentic-OPD methods in all twelve teacher-student-environment cells, by 12.8 success points on average over the best of them in each cell. Project page: <a href="https://tree-shu-zhao.github.io/r2s/" rel="noopener noreferrer" target="_blank">https://tree-shu-zhao.github.io/r2s/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它指出社区对 OPD 失效的主流解释是错的，并把修复点从数据端移到了打分端——一个反直觉但直指根因的诊断。</p>
+<hr>
+<h3 id="paper-2">2. Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28388" rel="noopener noreferrer" target="_blank">2610.28388</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-algorithm, agentic-rl, credit-assignment | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Fangcong Yin, Ming Yin, Tanvi Bhandarkar, Aashu Singh, Eryk Helenowski, Shlok Kumar Mishra, Saghar Hosseini, Karthik Abinav Sankararaman, Greg Durrett, Dinkar Juyal</p>
+<p><strong>Affiliation</strong>: Meta; New York University; Duke University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM agents are commonly trained with RLVR, but the sparse nature of typical RLVR rewards makes credit assignment challenging, especially for long-horizon tasks. We propose Self-Credit, an end-to-end agentic RL method that creates dense supervision signals from sparse outcome rewards using self-generated credit assignment via intra-group rescaling. Self-Credit builds on group-based RL with three components. First, during its rollouts, the policy model generates summaries with citations to earlier turns containing critical evidence, which serve as self-generated credit. Second, we refine this model-generated credit with intra-group rescaling, which compares cited actions across successful and failed rollouts for the same prompt. This approach uses group-level agreement and disagreement to remove undeserved credit and further emphasize credit assigned to critical actions. Third, advantage reweighting uses the rescaled credit weights to update the advantages of the cited turns. On BrowseComp-Plus, Self-Credit improves over the base models by 37.0 and 36.2 points on Qwen3 8B and 32B respectively, and outperforms the strongest agentic RL baselines by 8.5 and 5.6 points, respectively. Self-Credit also improves over the strongest baselines by 4.9 points on GAIA and 4.7 points on xBench-DeepSearch. Analyses show that self-generated credit provides useful signals for selecting critical actions, and that intra-group rescaling, especially on failed rollouts, is important across model scales.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它给出了稀疏奖励下造稠密监督的一条自举路线，而且明确用成功与失败两类 rollout 做重标定——比只用成功轨迹的做法更稳。</p>
+<hr>
+<h3 id="paper-3">3. Projected Distillation: On Learning to Solve Hard Problems from Close, Correct Targets</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27467" rel="noopener noreferrer" target="_blank">2610.27467</a> | <strong>Score</strong>: 8.85 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, post-training, distillation | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Shripad V. Deshmukh, Christian Bock, Kangrui Ruan, Abhijeet Awasthi, Vijay Lingam, Rein Houthooft, Manish Prajapat</p>
+<p><strong>Affiliation</strong>: Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy learning is central to post-training: training on a model&#39;s own generations limits distribution shift and helps preserve existing capabilities. On hard problems, however, on-policy RL provides no reward-based learning signal when all attempts fail. On-policy distillation provides next-token supervision from a teacher, but on hard problems, if a rollout goes wrong early, subsequent supervision is conditioned on prefixes that already contain the mistake. Correct behavior can instead come from a gold or teacher solution, but such off-policy targets can differ substantially from the model&#39;s generations and, as we show, may erode existing capabilities. We therefore treat on-policyness as a continuum and propose projected distillation, which minimally edits the student&#39;s failed attempts into correct targets. The method uses contrastive updates to favor corrections over failed attempts and refreshes these corrections as the student evolves, enabling near-on-policy learning even when all student attempts fail. Theoretically, we prove that the student&#39;s learning regret grows with the edit size: it scales linearly with the horizon under minimal correction, as in DAgger, and quadratically under full-answer replacement, as in behavior cloning. Empirically, across two students (Qwen3-8B and OLMo-2-7B) and five domains spanning math, code, science, and tool use, projected distillation gives the highest area under the specialization-retention frontier (best on 8 of 9 cells against GRPO and OPD, and 7 of 9 against SPOT and SODA). Our ablations highlight the importance of online corrections, the contrastive loss, and on-policyness: moving targets farther off-policy steadily worsens the specialization-retention trade-off, with retention falling from 0.916 to 0.744 when minimal corrections are replaced by student-agnostic gold solutions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它给出了「修正必须既最小又在线」这样一个可证伪的必要条件，并把困难问题的教师需求降级为正确性集合。</p>
+<hr>
+<h3 id="paper-4">4. TrajEvolve: Trajectory Evolution for Reinforcement Learning with Hindsight Credit Assignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28060" rel="noopener noreferrer" target="_blank">2610.28060</a> | <strong>Score</strong>: 8.85 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, credit-assignment, long-horizon | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Yi Wen, Hao Chen, Wanyu Wang, Maolin Wang, Pengyue Jia, Derong Xu, Huize Tan, Yingyi Zhang, Wenlin Zhang, Weihong Luo et al.</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong; Tencent; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The Reinforcement Learning (RL) paradigm has achieved remarkable success in enhancing the reasoning capabilities of Large Language Models (LLMs). However, when applied to long-horizon tasks, it faces severe challenges: i) Due to the high task complexity, the model struggles to sample enough successful trajectories, resulting in slow convergence. ii) Relying solely on sparse final rewards causes all steps to be updated indiscriminately, encouraging redundant step generation. When both the quantity and quality of successful trajectories become difficult to guarantee, the performance is severely constrained. This dilemma stems from the limitations: existing RL paradigms rely entirely on the reasoning capability of base models, lacking the ability to actively optimize trajectories. To address the above issues, we propose a novel trajectory evolution paradigm with hindsight credit assignment, termed TrajEvolve. TrajEvolve not only relies on the trajectory inferred by the model but also generates ``evolutionary trajectories&#39;&#39; by refining low-quality steps in historical trajectories, thereby exposing the policy to high-quality compositions that lie within the base model&#39;s support but are rarely sampled within practical training budgets. Furthermore, TrajEvolve reformulates step-level continuous credit assignment as a binary classification task, whether each step is necessary for task completion. This simplification not only reduces the learning difficulty but also enables step labels to be obtained through counterfactual verification, achieving precise identification of redundant steps. Extensive experiments on two datasets demonstrate the superiority of the proposed method.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它正面承认了长时程信用分配的不可解性，并给出「演化轨迹」这一绕开它的方案，而不是又一个更精细的信用估计器。</p>
+<hr>
+<h3 id="paper-5">5. FALCA: Falsification-Aware Reinforcement Learning with Hierarchical Credit Assignment for Long-Horizon Deep Search Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28361" rel="noopener noreferrer" target="_blank">2610.28361</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, agentic-rl, deep-search | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zijun Dou, Kun Luo, Chaofan Li, Shuqi Lu, Zheng Liu</p>
+<p><strong>Affiliation</strong>: BAAI (Beijing Academy of Artificial Intelligence); THU (Tsinghua University); CASIA (Institute of Automation, Chinese Academy of Sciences)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon deep search requires LLM agents to iteratively decompose complex information needs, gather evidence from external sources, and maintain a reliable research state under multiple constraints. A central challenge is that early mistakes can be amplified over the search trajectory: agents may anchor on an incorrect candidate, collect partially supporting evidence, overlook contradictions, and accumulate errors that misguide subsequent reasoning. We propose FALCA, a falsification-aware framework that formulates deep search as a propose-falsify process. FALCA adopts a collaborative Searcher-Falsifier architecture, where the Searcher proposes candidate answers or sub-answers, while independent Falsifiers actively seek counterevidence, check unmet constraints, identify conflicts, and produce concise falsification reports for research-state revision. To strengthen this loop, we introduce falsification-aware training, combining SFT warmup on falsification trajectories with agentic RL based on parallel rollouts and hierarchical credit assignment over research stages, state transitions, and actions. Experiments on five search benchmarks show that FALCA improves long-horizon deep search performance over backbone and harness ablations, while reducing confirmation bias and error accumulation through more effective falsification and research-state revision.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它把确认偏误从提示工程问题改成了架构问题：给证伪配一个独立角色。</p>
+<hr>
+<h3 id="paper-6">6. Ask to Distill: Learning to Synthesize Data for On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27450" rel="noopener noreferrer" target="_blank">2610.27450</a> | <strong>Score</strong>: 8.15 (relevance 8 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, distillation, data | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Jiashuo Sun, Hao Zhang, Xueqiang Xu, Heng Wang, Yixuan Xie, Pengcheng Jiang, Zhenrui Yue, Jiajun Fan, Peiran Li, Ge Liu et al.</p>
+<p><strong>Affiliation</strong>: Jiashuo Sun; Hao Zhang; Xueqiang Xu; Heng Wang</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) can succeed with surprisingly few training questions, motivating a view of questions as carriers of distributional knowledge transfer. How can we assess whether a newly generated question is valuable for distillation, and learn to generate better questions---without access to its correct answer? We introduce Ask-to-Distill (\method), a framework that treats synthetic questions as distribution elicitors and optimizes the teacher supervision they expose along student-generated trajectories. A student-initialized synthesizer is optimized using a distributional surrogate for question value, computed from a frozen student--teacher pair without reference answers, correctness rewards, or per-candidate student updates. The reward combines teacher--student disagreement with teacher probability mass on the student&#39;s candidate support, together with length and diversity controls. The generated questions are filtered and deduplicated into a prompt-only bank for standard OPD. Across mathematical reasoning, code generation, and agentic tasks, our method improves average performance and teacher-gap recovery over unoptimized student-generated prompts and KL-filtered real questions, while matching or exceeding real-bank OPD in the evaluated settings. Signal analyses further show that optimized questions can elicit denser supervision and more total signal from shorter student responses, supporting elicited distributional supervision as an objective for synthetic distillation data. Our code, data and models are publicly available at <a href="https://github.com/GasolSun36/Ask_to_Distill" rel="noopener noreferrer" target="_blank">https://github.com/GasolSun36/Ask_to_Distill</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它重新定义了「好问题」：不是难或清晰，而是能在学生轨迹上逼出多少教师监督——而且全程不需要答案。</p>
+<hr>
+<h3 id="paper-7">7. From Outcomes to Steps: Reliable Success-Aware Critic Learning for Long-Horizon Language Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27623" rel="noopener noreferrer" target="_blank">2610.27623</a> | <strong>Score</strong>: 8.35 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, agentic-rl, critic | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Jiaxi Liu, Shixiong Kai, Zhentao Tang, Yang Li, Yuqi Cui, Mingxuan Yuan, Junchi Yan</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Huawei Noah’s Ark Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning for long-horizon language agents requires identifying whether intermediate actions make eventual task success more or less likely when supervision is available only at trajectory level. The main difficulty is that a critic with aggregate return-prediction accuracy may still fail to resolve the local value differences needed to assign credit to actions, especially under sparse feedback and function approximation. Conventional critics estimate future return, but policy improvement also depends on knowing whether each intermediate decision makes task success more or less likely. We introduce SCALE, an actor-critic framework that augments conventional return estimation with explicit prediction of eventual task success. At each interaction prefix, the critic predicts a return value and a Success Value, defined as the probability that the task will eventually be completed from that prefix. SCALE converts changes in Success Value into multi-step action credit through Success-GAE and modulates its contribution according to the estimated reliability of the predictor, while retaining the token-level PPO objective. Across five agent benchmarks and three model backbones, SCALE improves task performance over the compared RL baselines in most settings, with gains of up to 4.1 percentage points in success rate. Separate critic-learning analyses show that SCALE also improves critic estimation and training stability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它先量化了「聚合回报准确」与「信用可分配」之间的落差，再据此改模型——顺序和大多数方法论文相反。</p>
+<hr>
+<h3 id="paper-8">8. Adaptive Pullback: Reweighting Supervision at Penalty Jumps in On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28194" rel="noopener noreferrer" target="_blank">2610.28194</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, distillation | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Guangyu Liu, Siyuan Gan, Shilong Zhou, Linjian Meng, Boyan Wang, Jing Huo</p>
+<p><strong>Affiliation</strong>: State Key Laboratory of Novel Software Technology, Nanjing University, Nanjing, China; Shanghai Artificial Intelligence Laboratory, Shanghai, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) supervises student-generated responses using sampled-token student-teacher log-ratios. A positive log-ratio penalizes a token that the student assigns higher probability to than the teacher, but its current value does not distinguish sustained high penalties from abrupt increases along a response. We examine these local changes by comparing consecutive blocks of tokens within the same response. Our diagnostic identifies penalty jumps, abrupt increases in average penalty that persist on held-out tokens. Across these jumps, penalties rise while teacher confidence decreases. We call this pattern penalty-confidence tension. Boundaries into high-penalty blocks do not exhibit comparable confidence changes, showing that local changes provide information beyond the current penalty value. Motivated by this observation, we propose Adaptive Pullback OPD (AP-OPD). At each detected jump, AP-OPD uses the preceding block as a local reference and uniformly scales all supervision coefficients in the following block so that its weighted average penalty matches the preceding block&#39;s original mean. This reference determines the scaling factor without an additional strength constant. AP-OPD improves performance on both mathematical reasoning and code generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它把 OPD 的监督从「惩罚多大」改成「惩罚是否在突然变大」，并发现惩罚上升时教师置信度反而下降。</p>
+<hr>
+<h3 id="paper-9">9. On-Policy Transition Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28048" rel="noopener noreferrer" target="_blank">2610.28048</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-llm-posttrain, distillation | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Runyang You, Yongqi Li, Tiezheng Yu, Wenjie Li</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University; Huawei Technologies Ltd; side its final output distribution</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) consolidates expert capabilities into a single student by matching teacher and student final-layer distributions on student-generated rollouts. We investigate whether depthwise prediction transitions, the changes in predictions between layers, can provide additional task-relevant supervision. Our diagnostic study finds that stronger teacher--student agreement in intermediate transitions is associated with higher answer correctness within questions, with correct responses exhibiting lower mean transition KL across all measured intermediate layer pairs. These observations motivate On-Policy Transition Distillation (OPTD), which augments final-layer distribution matching by aligning teacher and student layer-to-layer log-probability increments on student-generated rollouts. Evaluations across three backbones and eight benchmarks spanning mathematics, coding, and instruction following show that OPTD achieves the best or tied-best overall performance in both dual- and three-domain distillation. In the three-domain setting, OPTD recovers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>90</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\approx 90\%</annotation></semantics></math></span> of the overall teacher--student capability gap, compared with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>75</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\approx 75\%</annotation></semantics></math></span> for OPD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它发现中间层的师生一致性可以直接预测答案正确率，并据此加了一项几乎零成本的监督。</p>
+<hr>
+<h3 id="paper-10">10. TPO: Tri-level Distributionally Robust Learning for OOD Direct Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28229" rel="noopener noreferrer" target="_blank">2610.28229</a> | <strong>Score</strong>: 8.15 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rlhf, dpo, robustness | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Chengtao Jian, Kai Yang</p>
+<p><strong>Affiliation</strong>: School of Computer Science and Technology, Tongji University, Shanghai, China; Shenzhen Loop Area Institute, Shenzhen, China; Shanghai Research Institute for Intelligent Autonomous Systems, Shanghai, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Direct Preference Optimization (DPO) minimizes empirical risk over observed preference comparisons, implicitly assuming that the training preference distribution matches the deployment preference distribution. In practice, this i.i.d. assumption often fails, as preference distribution shift exhibits a natural hierarchical structure across three levels: group-level shift, prompt-level shift, and preference-level shift. Such multi-level distributional mismatch poses a critical challenge for safe LLM deployment, yet existing robust DPO methods typically either model uncertainty over the joint preference distribution or focus on individual sources of shift, leaving the hierarchical structure of OOD preference shifts underexplored. We propose TPO, a tri-level distributionally robust framework for OOD preference alignment, which jointly models all three levels of distributional uncertainty through a hierarchically structured rectangular ambiguity set. By instantiating it with Wasserstein distance, we derive a tractable and interpretable objective that combines a closed-form preference-level margin penalty, prompt-level adversarial embedding perturbation, and worst-case group reweighting, each governed by an independent radius. We establish finite-sample convergence guarantees and empirically validate the effectiveness of TPO over existing robust DPO methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它指出了偏好对齐里一个被整体化处理的结构：漂移有三个层次，需要不同强度的正则。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

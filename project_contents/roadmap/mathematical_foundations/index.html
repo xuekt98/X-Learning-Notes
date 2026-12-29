@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数学基础 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { position: absolute; right: 0; top: 43px; width: 35%; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#mathematics">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">MATHEMATICAL FOUNDATIONS</div>
+        <h1>数学基础</h1>
+        <p>展开科目查看学习计划，章节将逐步补充。</p>
+      </div>
+      <svg viewBox="0 0 300 150" fill="none" stroke="#2164b8" stroke-width="1.3" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+            <path d="M15 0H0V15" stroke="#b4d0ef" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="15" y="15" width="270" height="120" fill="url(#grid)" stroke="none"/>
+        <path d="M45 120V30L225 30V120Z" fill="#c1dcff" fill-opacity=".55" stroke-dasharray="4 5"/>
+        <path d="M5 120H294l-7-4m7 4-7 4M45 146V5l-4 7m4-7 4 7" stroke="#294f79"/>
+        <path d="M45 120 225 30M45 120Q104 120 135 75T225 30" stroke-width="2.5"/>
+        <path d="M135 75V120M45 75H135" stroke-dasharray="3 4"/>
+        <g fill="#fff" stroke-width="2.5">
+          <circle cx="45" cy="120" r="4"/><circle cx="135" cy="75" r="5"/><circle cx="225" cy="30" r="4"/>
+        </g>
+        <g fill="#163e76" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="15">
+          <text x="282" y="139">x</text><text x="27" y="14">y</text><text x="28" y="138">O</text>
+        </g>
+      </svg>
+    </header>
+
+    <section>
+      <h2>基础课程</h2>
+      <details id="linear-algebra" open>
+        <summary><span>01</span><strong>线性代数</strong><small lang="en">Linear Algebra</small></summary>
+        <a class="chapter" href="./linear_algebra/01.html">第 01 章　标量、向量、矩阵与张量 →</a>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>向量与线性方程组</li>
+          <li>矩阵与线性变换</li>
+          <li>基、维数与秩</li>
+          <li>正交投影与最小二乘</li>
+          <li>特征值分解与奇异值分解</li>
+        </ol>
+      </details>
+      <details id="calculus">
+        <summary><span>02</span><strong>微积分</strong><small lang="en">Calculus</small></summary>
+        <ol>
+          <li>极限与连续性</li>
+          <li>导数与积分</li>
+          <li>多元函数与偏导数</li>
+          <li>梯度、方向导数与链式法则</li>
+          <li>泰勒展开与矩阵求导</li>
+        </ol>
+      </details>
+      <details id="probability">
+        <summary><span>03</span><strong>概率论</strong><small lang="en">Probability Theory</small></summary>
+        <ol>
+          <li>随机事件与条件概率</li>
+          <li>随机变量与概率分布</li>
+          <li>期望、方差与协方差</li>
+          <li>联合分布与变量变换</li>
+          <li>大数定律与中心极限定理</li>
+        </ol>
+        <a href="../../deep_generative_models/01.html#section-1">相关笔记 · 深度生成模型《概率论》 →</a>
+      </details>
+      <details id="statistics">
+        <summary><span>04</span><strong>数理统计</strong><small lang="en">Mathematical Statistics</small></summary>
+        <ol>
+          <li>抽样与统计量</li>
+          <li>参数估计与最大似然</li>
+          <li>置信区间与假设检验</li>
+          <li>贝叶斯推断</li>
+        </ol>
+        <a href="../../deep_generative_models/02.html">相关笔记 · 深度生成模型《机器学习基础》 →</a>
+      </details>
+    </section>
+
+    <section>
+      <h2>建模与计算</h2>
+      <details id="optimization">
+        <summary><span>05</span><strong>最优化理论</strong><small lang="en">Optimization</small></summary>
+        <ol>
+          <li>凸集与凸函数</li>
+          <li>梯度下降与牛顿法</li>
+          <li>约束优化与拉格朗日乘子</li>
+          <li>对偶理论与随机优化</li>
+        </ol>
+      </details>
+      <details id="information-theory">
+        <summary><span>06</span><strong>信息论</strong><small lang="en">Information Theory</small></summary>
+        <ol>
+          <li>信息量与熵</li>
+          <li>条件熵与互信息</li>
+          <li>交叉熵与 KL 散度</li>
+          <li>信源编码与率失真理论</li>
+        </ol>
+      </details>
+      <details id="numerical-methods">
+        <summary><span>07</span><strong>数值计算</strong><small lang="en">Numerical Methods</small></summary>
+        <ol>
+          <li>浮点数与误差</li>
+          <li>矩阵计算与数值稳定性</li>
+          <li>插值与数值积分</li>
+          <li>常微分方程的数值解法</li>
+        </ol>
+      </details>
+    </section>
+
+    <section>
+      <h2>专题方向</h2>
+      <details id="stochastic-processes">
+        <summary><span>08</span><strong>随机过程</strong><small lang="en">Stochastic Processes</small></summary>
+        <ol>
+          <li>随机过程的定义与分类</li>
+          <li>马尔可夫链</li>
+          <li>高斯过程与布朗运动</li>
+          <li>随机微分方程</li>
+        </ol>
+        <a href="../../deep_generative_models/01.html#section-7">相关笔记 · 深度生成模型《随机过程》 →</a>
+      </details>
+      <details id="geometry">
+        <summary><span>09</span><strong>几何基础</strong><small lang="en">Geometry</small></summary>
+        <ol>
+          <li>欧氏空间与坐标变换</li>
+          <li>仿射几何与投影几何</li>
+          <li>曲线、曲面与流形</li>
+          <li>李群与李代数</li>
+        </ol>
+      </details>
+      <details id="signals">
+        <summary><span>10</span><strong>信号与系统</strong><small lang="en">Signals and Systems</small></summary>
+        <ol>
+          <li>连续与离散信号</li>
+          <li>线性时不变系统与卷积</li>
+          <li>傅里叶分析</li>
+          <li>采样、重建与滤波</li>
+        </ol>
+      </details>
+      <details id="optimal-transport">
+        <summary><span>11</span><strong>最优传输</strong><small lang="en">Optimal Transport</small></summary>
+        <ol>
+          <li>概率测度与耦合</li>
+          <li>Monge 问题与 Kantorovich 松弛</li>
+          <li>Wasserstein 距离</li>
+          <li>熵正则化与 Sinkhorn 算法</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer><a href="../index.html#mathematics">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>

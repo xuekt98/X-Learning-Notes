@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-09 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-09">← Daily arXiv Digest</a><span>/</span><span>2026-10-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-09 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. DuplexAgent-RSI: Recursive Harness Improvement for Full-Duplex Voice Agent Collaboration</a>
+<a href="#paper-2">2. Selective Listening: Mechanism-Guided Control of Audio Influence in Large Audio-Language Models</a>
+<a href="#paper-3">3. DiffuPlex: Accelerating Full-Duplex Spoken Dialog Models via Rolling Masked Diffusion</a>
+<a href="#paper-4">4. SteerablePlex: Can We Steer Full-Duplex Models?</a>
+<a href="#paper-5">5. Gated Memory: Admission-Controlled Memory Formation for Conversational AI</a>
+<a href="#paper-6">6. Local Prototype Reconstruction for Text-Compatible Speech-to-LLM Bridge Pretraining</a>
+<a href="#paper-7">7. SmoothConv and DuplexConv: Complementary Mandarin Multi-Party Conversational Speech Corpora for Speech Interaction</a>
+<a href="#paper-8">8. STEMMA: Song-to-Stem Multi-Audio Reasoning for Large Audio Language Models</a>
+<a href="#paper-9">9. MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness</a>
+<a href="#paper-10">10. EgoVoice: Proactive Spoken Assistance from Egocentric Multimodal Streams</a></details></aside><article><h3 id="paper-1">1. DuplexAgent-RSI: Recursive Harness Improvement for Full-Duplex Voice Agent Collaboration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11299" rel="noopener noreferrer" target="_blank">2610.11299</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Yingda Shen, Yuxiang Wang, Kunyu Feng, Qinke Ni, Jiaqi Li, Minghao Hsu, Junan Zhang, Dekun Chen, Yutong Bian, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: ⋆The Chinese University of Hong Kong, Shenzhen | † Amphion Technology Co., Ltd | (Venus Team) and Tsinghua University, 2026). This combines continuous interaction with the reasoning</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice agents are converging on a collaboration pattern: a full-duplex interaction model stays on the live channel as the entry to the conversation, while search, reasoning, and coding are handled through asynchronous delegation. A duplex model supports continuous listening and speaking, but complex reasoning and tool use may exceed its capabilities. A coding agent can plan and execute extended tasks, but its sequential interface is a poor fit for live conversation. Combining them requires a harness that coordinates task acceptance, progress, cancellation, replacement, and result delivery while keeping the conversation responsive. Existing harnesses often rely on coupled heuristics, making them difficult to improve systematically from evidence. We present DuplexAgent, a full-duplex collaboration system whose harness expresses this workflow as six editable modules, and Duplex-Harness-RSI, a closed loop that revises them from interaction traces. A simulator automatically generates timed test conversations, runs the system, and produces failure traces that identify the collaboration modules requiring repair. Reasoning LLMs and coding agents in the delegation pool also serve the improvement loop: the Exam Planner selects the next tests from observed weaknesses and the repair archive, and the Harness Editor proposes targeted module changes. The capabilities that serve the user thus also improve the system&#39;s coordination. Experiments on intelligence, agentic, and duplex benchmarks show that DuplexAgent combines continuous interaction with difficult reasoning and complex task execution, achieving stronger spoken-knowledge and executable-tool scores than the compared delegated systems while maintaining strong interruption response. A harness ablation further shows that this modular, verifiable loop outperforms the initial harness and repeated editing that lacks its diagnosis and repair archive.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 三天来第一篇真正的双工语音助手架构论文，且给出了一个正在成型的协作范式。</p>
+<hr>
+<h3 id="paper-2">2. Selective Listening: Mechanism-Guided Control of Audio Influence in Large Audio-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11196" rel="noopener noreferrer" target="_blank">2610.11196</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.LG, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yulin Sun, Kele Xu, Yong Dou</p>
+<p><strong>Affiliation</strong>: 1College of Computer Science and Technology, National University of Defense Technology | 2State Key Laboratory of Complex &amp; Critical Software Environment</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio-language models (LALMs) exploit multimodal evidence, yet task-irrelevant audio can alter text-reasoning decisions when listening is unnecessary. Aggregate Accuracy can hide this paired drift because audio-induced repairs and damages may cancel. Paired drift analysis and targeted interventions identify architecture-specific, intervention-sensitive late audio pathways as actionable control points. We introduce ICAP-Gate, which applies mechanism-guided, task-conditioned control to each model&#39;s pathway. Across four LALMs, two reasoning benchmarks, and environmental-sound and natural-speech interference, ICAP-Gate has lower point estimates for Influence Rate and Answer Flip than ungated inference in all 16 full-split model--condition evaluations. Fixed suppression degrades automatic speech recognition (ASR) across all four models, whereas ICAP-Gate matches ungated ASR performance by preserving the pathway for explicit audio-demand instructions. ICAP-Gate has lower paired-drift point estimates than mitigation prompting in all four evaluated settings and provides competitive stabilization relative to eight-sample Self-Consistency while using one generation per query; in controlled ARC measurements, Self-Consistency incurs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.0</mn></mrow><annotation encoding="application/x-tex">7.0</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">9.2\times</annotation></semantics></math></span> ungated latency. These results establish selective modality influence control as a design principle for robust multimodal reasoning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 本批方法论价值最高的一篇，也是 10-06/10-07 那条「指标系统性漏掉真实失效」线索最具体的第三例。</p>
+<hr>
+<h3 id="paper-3">3. DiffuPlex: Accelerating Full-Duplex Spoken Dialog Models via Rolling Masked Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12214" rel="noopener noreferrer" target="_blank">2610.12214</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Heeseung Kim</p>
+<p><strong>Affiliation</strong>: University of Seoul</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent full-duplex spoken dialog models enable simultaneous listening and speaking, but fine-grained models still advance their backbone autoregressively at every interaction frame. We introduce DiffuPlex, a rolling masked diffusion framework that reduces this sequential computation by predicting multiple future user and assistant frames in a single backbone wake. DiffuPlex consumes only a confident prefix of each predicted future while interaction continues at the original frame rate. As user speech arrives, it checks the corresponding user predictions and, when the interaction diverges, preserves already played assistant content while revising only the unplayed future. We consider two inference policies over the same predictor: DiffuPlex-LISTEN consumes multiple future frames when they predict assistant silence, whereas DiffuPlex-SPEAK can also consume predicted assistant speech. Across full-duplex interaction and spoken-language evaluations, DiffuPlex substantially reduces sequential backbone computation while largely preserving interaction behavior and general capability. DiffuPlex-LISTEN and DiffuPlex-SPEAK achieve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.46</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.46\times</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.59</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.59\times</annotation></semantics></math></span> deployment-path wall-clock speedups and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.61</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.61\times</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.80</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.80\times</annotation></semantics></math></span> Core LM speedups, with all measured backbone invocations completing within the 80ms interaction interval. Human evaluation shows that LISTEN preserves speech naturalness and conversational quality, while SPEAK retains conversational quality with some degradation in speech naturalness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把扩散用于全双工的时序推进，是对「逐帧自回归」这一架构默认的正面挑战。</p>
+<hr>
+<h3 id="paper-4">4. SteerablePlex: Can We Steer Full-Duplex Models?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12201" rel="noopener noreferrer" target="_blank">2610.12201</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Haolong Zheng, Maike Züfle, Dominik Macháček, Peter Polák, Xulin Fan, Xavier Sumba, Siyin Wang, Ondřej Klejch, Mark Hasegawa-Johnson</p>
+<p><strong>Affiliation</strong>: 1University of Illinois Urbana-Champaign, 2Karlsruhe Institute of Technology, | 3Charles University, 4Imperial College London, 5Tsinghua University, 6University of Edinburgh</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex speech models can listen and speak simultaneously, enabling natural interaction, but become increasingly difficult to control as the conversation history grows. When used as user simulators, this lack of control can cause them to deviate from prescribed scenarios and produce unreliable evaluation outcomes. We introduce SimIF-Bench (Simulator Instruction-Following Benchmark), which evaluates whether a conversational model stays within a prescribed scenario and completes multiple goals in the required order. The benchmark reveals that current open-source full-duplex models struggle to follow such constraints. We then introduce a Group Reward-Decoupled Normalization Policy Optimization (GDPO)-based training recipe that enables a full-duplex model to follow textual instructions during an ongoing conversation while maintaining its turn-taking ability. By connecting the resulting SteerablePlex to an asynchronous backend language model that monitors the conversation and provides instructions when needed, we build a more controllable full-duplex user simulator that follows multi-stage constraints more reliably than existing open-source models and GPT-Realtime.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 指出全双工模型作为「评测工具」本身的可靠性问题，是一个方法论层面的警报。</p>
+<hr>
+<h3 id="paper-5">5. Gated Memory: Admission-Controlled Memory Formation for Conversational AI</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11270" rel="noopener noreferrer" target="_blank">2610.11270</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.CL, cs.IR, cs.LG | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Preeti Saraswat, Divya Neelagiri, Ajay Manoj</p>
+<p><strong>Affiliation</strong>: Samsung Research America, Mountain View, CA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Personalized conversational AI relies on long-term memory systems that extract facts from user utterances and store them in persistent vector stores. Despite progress in retrieval, deduplication, and lifecycle management, the formation stage, the moment a fact is first written to storage has received almost no principled attention. We identify this as the binding constraint on memory quality in production systems. Critical contextual signals, such as the distinction between a permanent user attribute and a transient situation, exist only in the original utterance and are irreversibly lost the moment extraction produces a subject-relation-object triple. No downstream process can recover them. We propose Gated Memory, a lightweight, modular formation framework that interposes two decision checkpoints between conversation and storage: an admission gate that evaluates every candidate fact against the full utterance context before extraction runs, and a conditional enrichment stage that grounds admitted facts through an entity scope taxonomy with privacy constraints. The gate evaluates only the current exchange while using prior turns as read-only reference context, and produces a structured formation record. Admitted content is decomposed into atomic facts, each categorized, tagged with provenance (directly stated versus inferred), scoped to its condition of applicability, and grounded in resolved time and place, subject to a constraint that no entity absent from the context may be asserted. On the LoCoMo-10 benchmark with atypical emotional density in utterance data, Gated Memory achieves an overall +2.6% relative improvement in LLM-judge accuracy over a strong baseline with identical retrieval and generation, establishing formation quality as a measurable constraint on memory performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这是本项目日报连续第四天出现「记忆写入/形成」主题，且今天给出了最明确的定位。</p>
+<hr>
+<h3 id="paper-6">6. Local Prototype Reconstruction for Text-Compatible Speech-to-LLM Bridge Pretraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11159" rel="noopener noreferrer" target="_blank">2610.11159</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Xinnian Zhao, Chia-Hua Wu, Pu Wang, Hugo Van Hamme</p>
+<p><strong>Affiliation</strong>: †Institute of Information Science, Academia Sinica, Taiwan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech-to-LLM systems often connect a frozen speech encoder to a frozen large language model (LLM) through a small trainable bridge. The bridge is usually treated as plumbing, but it in fact defines the geometry of the speech-to-LLM interface, and the pretraining objective decides whether that interface provides a reusable initialization for downstream tasks. We study a transferable bridge through two complementary properties: global alignment with the text side, and local lexical manifold compatibility, where bridge embeddings remain close to the frozen LLM&#39;s input-embedding neighbourhoods. We make this property measurable with a fixed, head-free, timestamp-free diagnostic that applies to any objective, and show that next-word prediction (NWP) and sentence-level contrastive pretraining do not fully capture token-level lexical compatibility. We then introduce Local Prototype Reconstruction (LPR), a lightweight training-only regularizer that requires each aligned bridge token to be reconstructable from a small neighbourhood of frozen LLM token embeddings, with a hard single-prototype anchor as its limiting case. On multilingual ASR and speech translation, LPR improves transfer, with the largest gains on translation and low-resource adaptation. Crucially, our independent diagnostic correlates with downstream gains across objectives, suggesting that lexical manifold compatibility is predictive of reusability for speech-to-LLM bridges.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把「桥接模块是管道」这个默认假设直接推翻，并指出预训练目标决定初始化价值。</p>
+<hr>
+<h3 id="paper-7">7. SmoothConv and DuplexConv: Complementary Mandarin Multi-Party Conversational Speech Corpora for Speech Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11150" rel="noopener noreferrer" target="_blank">2610.11150</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Chengyou Wang, Mingchen Shao, Chunjiang He, Zeyu Zhu, Jierui Guo, Bingshen Mu, Zikai Liu, Hanke Xie, Yuhang Dai, Zhou Zhu, Lei Xie</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in large audio language models (LALMs) have driven the development of natural and intelligent speech interaction systems. Such systems need to model complex conversational behaviors, including turn-taking, overlapping speech, and speaker coordination. Multi-party conversations provide a realistic setting for studying these behaviors, yet existing Mandarin conversational corpora often lack synchronized participant-level speech tracks and comprehensive annotations. In this work, we introduce SmoothConv and DuplexConv, two complementary Mandarin multi-party conversational speech corpora totaling 2,100 hours. SmoothConv provides human-verified conversations for reliable analysis and evaluation, while DuplexConv offers large-scale automatically annotated conversations through a scalable pipeline for model training. Both corpora provide synchronized participant-level speech tracks and multi-dimensional fine-grained annotations. We further release the SmoothConv Benchmark and evaluate these resources on speech separation, multi-speaker automatic speech recognition (MSASR), and turn detection tasks. Experimental results demonstrate the utility of the proposed resources for multi-party speech interaction modeling. The datasets, benchmark, and related resources are publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 数据贡献，且直接对准 10-07/10-08 日报反复出现的多方话轮建模难题。</p>
+<hr>
+<h3 id="paper-8">8. STEMMA: Song-to-Stem Multi-Audio Reasoning for Large Audio Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11884" rel="noopener noreferrer" target="_blank">2610.11884</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hoyeol Sohn, Wonil Kim, Keunhyoung Kim, Sangeun Kum, Taehyoung Kim, Dongjoo Moon, Theerasak Charoenchob, Teeratep Weerapang, Jongpil Lee, Juhan Nam</p>
+<p><strong>Affiliation</strong>: 1 Graduate School of Culture Technology, KAIST, Daejeon, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music understanding often requires comparing excerpts and reasoning about relationships among songs, sections, and stems. However, existing large audio-language models (LALMs) and music question-answering datasets typically operate on single recordings or compare independently sampled tracks with no known production relationship. We introduce STEMMA, a multi-audio music question-answering framework built around production provenance: whether excerpts originate from the same track or section, and which stems belong to which mixtures. Because such relations are sparse under conventional audio-first sampling, STEMMA adopts a relation-first construction strategy: it first specifies a target relation and then queries the catalog for excerpts that satisfy it and hard negatives that do not. Labels are determined directly from catalog provenance rather than generated by a language model from metadata. We build STEMMA-Bench for evaluation and a track-disjoint training set, STEMMA-Instruct. Fine-tuning two LALMs on STEMMA-Instruct improves multi-audio reasoning, with the largest gains on structural relations directly determined by the catalog, while preserving single-audio music understanding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 指出既有音乐 QA 的一个根本缺陷：比较对象之间没有已知关系，答案因此不可判定。</p>
+<hr>
+<h3 id="paper-9">9. MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11156" rel="noopener noreferrer" target="_blank">2610.11156</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Jinbo Hu, Hang Su, Lichun Fan, Heinrich Dinkel, Gang Li, Zhanchen Dai, Yiru Zhang, Chang Liu, Peng Wang, Junnan Wu, Jian Luan, Cong Zou</p>
+<p><strong>Affiliation</strong>: Xiaomi Inc., China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio-language models (LALMs) have achieved strong performance in general audio understanding, yet most are designed for monaural input and discard the inter-channel cues essential for spatial perception. In contrast, existing spatial audio-language models are purpose-built for spatial tasks and fail to capitalize on the general understanding capabilities of monaural LALMs. We present MiDashengLM-Spatial, the first open-source end-to-end unified audio-language model, to our knowledge, which supports both general audio understanding and spatial awareness within a single architecture. It extends MiDashengLM with a spatial audio encoder, Spatial-Dasheng, integrated through a hierarchical semantic-to-spatial conditioning module that injects intermediate semantic representations into the spatial branch at multiple depths while preserving the original semantic pathway. To provide spatial audio-language supervision at scale, we develop a data synthesis pipeline that renders diverse spatial acoustic scenes with scene-level spatial descriptions and question-answer pairs. Experiments show that Spatial-Dasheng achieves strong performance on sound event localization and detection in real-world scenes, and that MiDashengLM-Spatial substantially outperforms existing LALMs on spatial understanding and reasoning benchmarks. Meanwhile, it remains competitive with state-of-the-art 8B-scale LALMs on diverse monaural benchmarks, demonstrating that spatial awareness can be acquired without compromising general audio understanding. The source code and model checkpoint are available at <a href="https://github.com/xiaomi-research/midashenglm-spatial" rel="noopener noreferrer" target="_blank">https://github.com/xiaomi-research/midashenglm-spatial</a> and <a href="https://huggingface.co/mispeech/midashenglm-spatial" rel="noopener noreferrer" target="_blank">https://huggingface.co/mispeech/midashenglm-spatial</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 明确指出一组模型各自强但都不完整的空缺，并尝试统一。</p>
+<hr>
+<h3 id="paper-10">10. EgoVoice: Proactive Spoken Assistance from Egocentric Multimodal Streams</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12248" rel="noopener noreferrer" target="_blank">2610.12248</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice | <strong>Categories</strong>: cs.CL, cs.CV, cs.SD | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Heeseung Kim</p>
+<p><strong>Affiliation</strong>: Department of AI, University of Seoul | and research prototypes like Google Project Astra</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Wearable augmented reality (AR) assistants are moving toward continuous real-world interaction, where they perceive the user&#39;s activity through first-person video and audio and provide timely spoken guidance without being explicitly asked. While proactive video assistants, spoken dialog systems, and egocentric task understanding have each advanced rapidly, existing systems do not address the joint problem of deciding when to speak and what to say from continuous first-person streams. We introduce EgoVoice, a framework for training and evaluating proactive egocentric spoken assistants. From HoloAssist video recordings of real human instructors, we construct clean audio streams through source separation and speech resynthesis, and convert each video session into a format where the model must decide at each moment whether to remain silent or provide spoken guidance. We fine-tune an omni-modal LLM with our data, and further improve its proactive intervention behavior with direct preference optimization. Experiments across closed and open-source models show that existing systems rarely produce well-timed, meaningful proactive interventions, while EgoVoice yields clear improvements in intervention timing, content relevance, and human preference over the zero-shot backbone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把「主动式」（不被询问就说话）与语音助手结合，是一个新的交互形态。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

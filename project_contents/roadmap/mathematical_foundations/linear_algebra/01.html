@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标量、向量、矩阵与张量 · 线性代数 01 · 学习笔记</title>
+  <style>
+    :root {
+      --ink:#162e50; --blue:#145bb5; --muted:#526884; --line:#c7d9ef;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f9ff; color:var(--ink); font:17px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+    main { width:min(1070px,91%); margin:auto }
+    a { color:var(--blue); text-underline-offset:4px }
+    nav a, aside a, footer a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid #1967cf; outline-offset:4px }
+    button,summary { font:inherit; cursor:pointer; color:var(--blue) }
+    button { background:white; border:1px solid #afc6e3; border-radius:6px; padding:5px 12px }
+    nav,footer { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:16px 0 }
+    nav { border-bottom:1px solid var(--line) }
+    nav a:last-child, footer a:last-child { margin-left:auto }
+    header { padding:34px 0 28px; border-bottom:1.5px solid var(--ink) }
+    .label { display:flex; gap:12px; align-items:center; font:bold 13px/1.5 Georgia,serif; color:var(--blue); letter-spacing:.13em }
+    .label::before { content:''; width:34px; height:2px; background:currentColor }
+    h1,h2,h3 { margin:0; font:700 26px/1.45 var(--serif); text-wrap:pretty }
+    h1 { font-size:clamp(31px,4.1vw,49px); margin:9px 0 11px; letter-spacing:.03em }
+    header p { margin:0; max-width:40em; font-size:18px; color:var(--muted); line-height:1.8 }
+    .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:6%; align-items:start; margin:32px 0 }
+    aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; font-size:14px; scrollbar-width:thin }
+    aside summary { font-weight:600; padding:3px 0 10px }
+    aside a { display:flex; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding:8px 4px; color:var(--muted); line-height:1.6 }
+    aside a[aria-current] { color:var(--blue); font-weight:700 }
+    aside i, h2 i { color:var(--blue); font-family:Georgia,serif; font-weight:400 }
+    aside i { flex:none }
+    h2 i { font-size:.86em; margin-right:14px }
+    section { scroll-margin-top:18px }
+    section + section { padding-top:26px; border-top:1px solid var(--line); margin-top:40px }
+    h3 { margin:26px 0 10px; font-size:21px }
+    p { margin:14px 0 }
+    strong { color:#104e95 }
+    code { font: .92em/1.6 var(--mono); background:#e6f0fc; padding:.09em .28em; border-radius:4px }
+    :is(p,li) code { display:inline-block; max-width:100%; vertical-align:baseline }
+    article ul { padding-left:1.4em }
+    article li + li { margin-top:8px }
+    pre { margin:15px 0; padding:18px 20px; color:#eff6ff; background:#142e4c; border-radius:8px; overflow:auto; line-height:1.55; font-size:16px }
+    pre code { padding:0; background:none; color:inherit }
+    pre .comment { color:#a9dcca }
+    blockquote { margin:21px 0; padding:1px 18px; border-left:3px solid #6598d5; background:#ebf3fe; font-size:16px; line-height:1.85 }
+    .scroll { margin:20px 0; overflow:auto }
+    table { border-collapse:collapse; width:100%; font-size:15px; white-space:nowrap; text-align:left }
+    th,td { padding:9px 12px; border-bottom:1px solid var(--line) }
+    th { color:#244e82; background:#e4effd }
+    td code { background:transparent; padding:0; font-size:1em }
+    figure,#lab { margin:23px 0; padding:24px; background:white; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:15px }
+    .row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:22px clamp(20px,4vw,50px) }
+    .swatches { width:225px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
+    .swatch { position:relative; background:var(--color); aspect-ratio:1.12; border:0; border-radius:5px; padding:0 }
+    .swatch.selected::after,.swatch[aria-pressed=true]::after { content:""; position:absolute; inset:5px; border:2px solid white; border-radius:3px; box-shadow:0 0 0 1px #112c4955 }
+    .bars { width:min(255px,100%); display:grid; gap:8px }
+    .bar { display:grid; grid-template-columns:18px 1fr 32px; gap:12px; align-items:center; font:16px/1.8 var(--mono) }
+    .bar span { height:10px; background:#ecf2fa; border-radius:2px }
+    .bar b { display:block; height:100%; border-radius:2px }
+    figcaption, .caption { font-size:14px; color:var(--muted); margin:14px 0 0 }
+    .matrix { position:relative; display:inline-grid; grid-template-columns:repeat(3,1fr); gap:3px 4px; padding:3px 8px; font:17px/1.8 var(--mono); vertical-align:middle }
+    .matrix::before,.matrix::after { content:""; position:absolute; top:0; bottom:0; width:7px; border:1.5px solid #496887 }
+    .matrix::before { left:0; border-right:0 }
+    .matrix::after { right:0; border-left:0 }
+    .matrix span { min-width:2.6em; border-radius:4px }
+    .hit { background:#fff0d8; color:#783800; font-weight:bold }
+    .mat-label { display:block; margin-bottom:8px; font-weight:600 }
+    .set { gap:20px }
+    .vector { display:inline-flex; gap:20px; align-items:center; font:italic 22px Georgia,serif }
+    .vector .matrix { font-style:normal; font-size:19px }
+    .vector small { display:block; font:14px/1.6 "Microsoft YaHei",sans-serif; color:var(--muted) }
+    #lab { text-align:left }
+    #lab h3 { margin:0; font-size:20px }
+    #lab .labelrow { display:flex; align-items:center; gap:8px; justify-content:space-between }
+    #reset { white-space:nowrap; border:none; padding:3px }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+    .controls button { flex:1; font:bold 15px var(--mono); min-height:42px }
+    .controls button[aria-pressed=true] { color:#fff; background:var(--blue); border-color:var(--blue) }
+    #lab .row { align-items:start; margin:16px 0 }
+    #lab .swatches { width:236px; grid-template-columns:22px repeat(3,1fr); text-align:center; font:14px/1.6 var(--mono); align-items:center; color:var(--muted) }
+    .readout { min-width:235px; text-align:center }
+    .readout p { margin:0 0 6px; line-height:1.85 }
+    .readout b { display:block; color:#134f91; font:600 18px/1.6 var(--mono); margin:0 0 9px }
+    .readout code { white-space:nowrap }
+    .answer { margin:10px 0 28px; border-left:2px solid #9abce5; padding-left:17px }
+    .answer summary { font-size:16px; font-weight:600 }
+    #sources { font-size:15px }
+    #sources ul { padding-left:1.35em }
+    #sources li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding-bottom:40px }
+    @media(max-width:960px) {
+      .layout { display:block; margin-top:16px }
+      aside { position:static; max-height:none; margin-bottom:20px }
+      main { max-width:770px }
+    }
+    @media(max-width:600px) {
+      body { font-size:16px; line-height:1.86 }
+      nav,footer { font-size:13px; gap:6px 10px }
+      header { padding:22px 0 }
+      header p { font-size:16px }
+      h1 { font-size:clamp(22px,6.8vw,34px); letter-spacing:0 }
+      h2 { font-size:22px }
+      h3 { font-size:19px }
+      .label { font-size:11px }
+      figure,#lab { padding:18px 12px }
+      .row { gap:15px }
+      pre { font-size:14px; padding:12px }
+      table { font-size:14px }
+      th,td { padding:7px 9px }
+      blockquote { font-size:15px; padding:1px 13px }
+      .readout { min-width:0 }
+    }
+    @media print {
+      nav, aside,footer,#reset { display:none }
+      .layout { display:block }
+      body { font-size:12pt; color:#000; background:white }
+      figure,#lab,table { break-inside:avoid; print-color-adjust:exact }
+      pre { white-space:pre-wrap; color:#111; background:none }
+      pre .comment { color:#333 }
+      .scroll { overflow:visible }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#linear-algebra">← 数学基础</a><span>/　线性代数</span><a href="../../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div class="label" lang="en">LINEAR ALGEBRA　/　CHAPTER 01</div>
+      <h1>标量、向量、矩阵与张量</h1>
+      <p>图中只有 6 个像素，为什么要用 18 个数来记录？想查上排中间那个橙色像素的红色分量，该读哪一个数？</p>
+
+    </header>
+    <div class="layout">
+      <aside><details open><summary>本章目录</summary>
+<a href="#image"><i>01</i>6 个像素，18 个数</a>
+<a href="#objects"><i>02</i>从一个数读到整张图</a>
+<a href="#indices"><i>03</i>怎样用下标找到 240？</a>
+<a href="#layout"><i>04</i>形状对了，颜色为什么还会错？</a>
+<a href="#data"><i>05</i>视频、音频、文本和点云的轴</a>
+<a href="#exercises"><i>06</i>练习与解答</a>
+<a href="#recap"><i>07</i>回到那 18 个数</a>
+<a href="#sources"><i>08</i>参考资料</a>
+      </details></aside>
+      <article>
+<section id="image">
+<h2><i>01</i>6 个像素，18 个数</h2>
+<p>下面是一张放大后的图片。每个色块是一个像素。先看上排中间的橙色，再看旁边的三根色条。</p>
+<figure><div class="row"><div class="swatches"><span class="swatch" style="--color:rgb(52,112,210)" aria-label="RGB 52,112,210" role="img"></span><span class="swatch selected" style="--color:rgb(240,144,48)" aria-label="RGB 240,144,48" role="img"></span><span class="swatch" style="--color:rgb(62,180,140)" aria-label="RGB 62,180,140" role="img"></span><span class="swatch" style="--color:rgb(136,86,204)" aria-label="RGB 136,86,204" role="img"></span><span class="swatch" style="--color:rgb(236,84,112)" aria-label="RGB 236,84,112" role="img"></span><span class="swatch" style="--color:rgb(28,54,96)" aria-label="RGB 28,54,96" role="img"></span></div><div class="bars"><div class="bar">R<span><b style="background:#d34b49;width:94.11764705882354%"></b></span>240</div><div class="bar">G<span><b style="background:#178560;width:56.470588235294116%"></b></span>144</div><div class="bar">B<span><b style="background:#316cce;width:18.823529411764707%"></b></span>48</div></div></div><figcaption>上排中间的橙色像素 · 每个通道的取值范围为 0–255</figcaption></figure>
+<p>这三根色条分别表示红（R）、绿（G）、蓝（B）三个<strong>通道</strong>的值。我们用这三个值来记录一个像素的颜色，每个值叫作一个分量。橙色像素的红色分量是 240，绿色是 144，蓝色是 48。</p>
+<p>图里有 2 行、3 列，共 2 × 3 = 6 个像素。每个像素用 3 个数，整张图就需要 <strong>6 × 3 = 18</strong> 个数。</p>
+<p>这里用的是每个通道占 8 位的 RGB 图像，通道值都是 0 到 255 之间的整数。我们数的是图片解码后有多少个颜色分量。文件压缩后占多少字节是另一个问题。</p>
+</section>
+<section id="objects">
+<h2><i>02</i>从一个数读到整张图</h2>
+<h3>标量 · 橙色像素的红色分量是多少？</h3>
+<p>只看红色，答案就是 <strong>240</strong>。这样一个单独的数叫作<strong>标量</strong>（scalar）。只知道这个数，还无法确定像素的颜色，因为绿色和蓝色分量都没给出。</p>
+<h3>向量 · 这个像素是什么颜色？</h3>
+<p>把绿色和蓝色分量补上，按红、绿、蓝的顺序排好。本章用这样一组有顺序的数来表示<strong>向量</strong>（vector）。把这个像素的颜色向量记作 v。</p>
+<figure><div class="vector">v = <span class="matrix"><span>240<small>红 R</small></span> <span>144<small>绿 G</small></span> <span>48<small>蓝 B</small></span></span></div></figure>
+<p>为什么要约定顺序？把首尾两个数交换，读成 <code>[48, 144, 240]</code>，红色分量就从 240 降到了 48，蓝色分量从 48 升到了 240。三个数一个都没丢，橙色却变成了蓝色。</p>
+<p>向量还可以画成箭头。把 R、G、B 想成三条坐标轴，从原点出发，沿三个轴的正方向分别走 240、144、48 个单位，就到达了代表这个橙色的点。从原点指向这个点的箭头，就是 v 的一种几何表示。</p>
+<h3>矩阵 · 整张图的红色分量怎样分布？</h3>
+<p>这次把目光从一个像素移到整张图。每个像素只取 RGB 中的第一个数，仍放在原来的行和列上。这样排成的数表叫作<strong>矩阵</strong>（matrix），记作 A。</p>
+<figure><div class="vector">A = <span class="matrix"><span>52</span> <span class="hit">240</span> <span>62</span> <span>136</span> <span>236</span> <span>28</span></span></div></figure>
+<p>矩阵的大小按<strong>行数 × 列数</strong>来写，所以 A 是 2 × 3 矩阵。第一行第二列的 240 来自橙色像素。沿这一列往下读，236 就是下排中间那个像素的红色分量。</p>
+<h3>张量 · 怎样同时保留位置和颜色？</h3>
+<p>同样的做法也能得到绿色矩阵和蓝色矩阵。看下面三张表，先在每张表里找到第一行第二列，再从左到右读出这三个数。</p>
+<figure class="row set"><div><span class="mat-label">红 R</span><span class="matrix"><span>52</span> <span class="hit">240</span> <span>62</span> <span>136</span> <span>236</span> <span>28</span></span></div><div><span class="mat-label">绿 G</span><span class="matrix"><span>112</span> <span class="hit">144</span> <span>180</span> <span>86</span> <span>84</span> <span>54</span></span></div><div><span class="mat-label">蓝 B</span><span class="matrix"><span>210</span> <span class="hit">48</span> <span>140</span> <span>204</span> <span>112</span> <span>96</span></span></div></figure>
+<p>读到的恰好是 240、144、48。沿着一张表读，可以看出某种颜色在整张图中的分布。固定一个位置，依次读三张表，又能找回这个像素的颜色。</p>
+<p>把这三张表合起来，记作 X。要在 X 中找到一个数，需要做三次选择。行有 2 种选择，列有 3 种选择，颜色通道也有 3 种选择。</p>
+<p>在深度学习里，我们常把这样按若干条轴组织的数值数组称为<strong>张量</strong>（tensor）。行、列、通道各是一条<strong>轴</strong>。一条轴上能选多少个位置，这条轴就有多长。</p>
+<p>按“行、列、通道”的顺序写出各轴的长度，就得到了 X 的<strong>形状</strong>（shape）<code>(2, 3, 3)</code>。前一个 3 说的是图片有三列，后一个 3 说的是每个像素有三个颜色分量。数一数一共有几条轴，就知道张量的<strong>阶</strong>。X 有三条轴，所以是三阶张量。</p>
+<blockquote>
+<p>本章沿用深度学习中把张量看作数组的用法。数学上还要讨论换一组基时，张量的分量怎样变换。这个问题留到学过基与坐标后再谈。</p>
+</blockquote>
+</section>
+<section id="indices">
+<h2><i>03</i>怎样用下标找到 240？</h2>
+<p>要告诉计算机“第一行、第二列、红色通道”，得先把这三个位置换成编号。位置的编号叫<strong>索引</strong>，也常叫下标。数学书里常从 1 开始编号，本章方括号里的数组索引遵循 Python 的习惯，从 0 开始。</p>
+<p>第一行的编号是 0，第二列的编号是 1。红色排在 RGB 的第一位，编号也是 0。按行、列、通道的顺序写下来，就能读出橙色像素的红色分量。</p>
+<p><strong><code>X[0, 1, 0] = 240</code></strong></p>
+<p>这里的等号表示两边的值相等。在 Python 中检验相等要写 <code>==</code>。</p>
+<p>如果想把一个位置上的所有颜色分量都取出来，就把最后的 0 换成冒号 <code>:</code>。冒号的意思是“这一条轴上的位置全都要”。从同一个 240 出发，有两种很有用的读法。</p>
+<ul>
+<li><code>X[0, 1, :]</code> 固定行和列，依次读出红、绿、蓝，得到一个像素的颜色 <code>[240, 144, 48]</code>。</li>
+<li><code>X[:, :, 0]</code> 只固定红色通道，保留所有行和列，得到刚才的红色矩阵 A。</li>
+</ul>
+<p>试着在下面的图里只换通道，先别换像素。猜一猜，哪一个结果会保持不变？</p>
+<div id="lab" role="group" aria-labelledby="lab-title">
+<div class="labelrow"><h3 id="lab-title">选一个像素，再选一个通道</h3><button type="button" id="reset">复位</button></div>
+<p class="caption">行、列从 0 开始编号。R、G、B 的编号依次为 0、1、2。</p>
+<div class="row"><div><div class="swatches"><span></span><span>0</span><span>1</span><span>2</span><span>0</span><button type="button" class="swatch" style="--color:rgb(52,112,210)" data-pixel="0" aria-label="行 0，列 0，RGB 52,112,210" aria-pressed="false"></button><button type="button" class="swatch" style="--color:rgb(240,144,48)" data-pixel="1" aria-label="行 0，列 1，RGB 240,144,48" aria-pressed="true"></button><button type="button" class="swatch" style="--color:rgb(62,180,140)" data-pixel="2" aria-label="行 0，列 2，RGB 62,180,140" aria-pressed="false"></button><span>1</span><button type="button" class="swatch" style="--color:rgb(136,86,204)" data-pixel="3" aria-label="行 1，列 0，RGB 136,86,204" aria-pressed="false"></button><button type="button" class="swatch" style="--color:rgb(236,84,112)" data-pixel="4" aria-label="行 1，列 1，RGB 236,84,112" aria-pressed="false"></button><button type="button" class="swatch" style="--color:rgb(28,54,96)" data-pixel="5" aria-label="行 1，列 2，RGB 28,54,96" aria-pressed="false"></button></div><div class="controls"><button type="button" data-channel="0" aria-pressed="true">R</button><button type="button" data-channel="1" aria-pressed="false">G</button><button type="button" data-channel="2" aria-pressed="false">B</button></div></div>
+<div aria-live="polite" aria-atomic="true" class="readout">
+<p>一个分量　<code id="address">X[0, 1, 0]</code></p><b id="scalar">240</b>
+<p>一个像素　<code id="pixel-address">X[0, 1, :]</code></p><b id="vector">[240, 144, 48]</b>
+<p>整个通道　<code id="plane-address">X[:, :, 0]</code></p><div id="plane"><span class="matrix"><span>52</span> <span class="hit">240</span> <span>62</span> <span>136</span> <span>236</span> <span>28</span></span></div>
+</div></div>
+<p class="caption">先点 G，再点 B。观察像素向量。然后选下排中间的像素，看看蓝色分量是多少。</p></div>
+<p>如果一直选着橙色像素，切换 R、G、B 时，单个分量和通道矩阵都会变。像素向量 <code>X[0, 1, :]</code> 始终是 <code>[240, 144, 48]</code>，因为冒号保留了全部通道。你可以点“复位”回到橙色像素，再比较下面四种取法。</p>
+<h3>三维向量为什么只有一条轴？</h3>
+<p><code>[240, 144, 48]</code> 有三个分量，所以它是一个三维向量。要从这三个数里选一个，只需要给出通道编号，所以存放它的一维数组只有一条轴。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>取出的对象</th>
+<th>写法</th>
+<th>形状</th>
+<th>轴数</th>
+<th>元素数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一个分量</td>
+<td><code>X[0, 1, 0]</code></td>
+<td><code>()</code></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>一个像素</td>
+<td><code>X[0, 1, :]</code></td>
+<td><code>(3,)</code></td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>红色矩阵</td>
+<td><code>X[:, :, 0]</code></td>
+<td><code>(2, 3)</code></td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>整张图片</td>
+<td><code>X</code></td>
+<td><code>(2, 3, 3)</code></td>
+<td>3</td>
+<td>18</td>
+</tr>
+</tbody></table></div>
+<p>表里最容易读错的是头两行。标量的形状写成 <code>()</code>，因为已经选定了一个数，不需要再指定位置。括号里没有轴的长度，手里仍然有一个值。</p>
+<p>向量的形状写成 <code>(3,)</code>。括号里只有一个长度 3，逗号是 Python 写单元素元组时用的标点。若把这三个数排成一行的矩阵，形状就成了 <code>(1, 3)</code>。排成一列则是 <code>(3, 1)</code>。这两种矩阵都有行、列两条轴，即使其中一条轴的长度只有 1。</p>
+<blockquote>
+<p>从标量到整张图，表中四行依次是零阶、一阶、二阶、三阶张量。轴的条数就是阶。要算数组里有多少个元素，把各轴的长度乘起来就行。以后还会学到矩阵的“秩”，它衡量最多能选出多少个线性独立的行向量或列向量。单看轴数无法确定矩阵的秩。</p>
+</blockquote>
+</section>
+<section id="layout">
+<h2><i>04</i>形状对了，颜色为什么还会错？</h2>
+<p>假设接收图片的程序要求先选颜色通道，再选行和列。像素的位置和颜色都得保留，只有查找顺序变了。原来先找橙色像素，再读它的红色分量。现在要先翻到红色矩阵，再找第一行第二列。</p>
+<p>用 H 表示高度、W 表示宽度、C 表示通道数。把这三个字母按轴的顺序排好，原来的布局叫 HWC，程序要求的布局叫 CHW。我们把换好轴的数组记作 Y。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>布局</th>
+<th>各轴含义</th>
+<th>形状</th>
+<th>橙色像素的红色分量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HWC</td>
+<td>行、列、通道</td>
+<td><code>(2, 3, 3)</code></td>
+<td><code>X[0, 1, 0]</code></td>
+</tr>
+<tr>
+<td>CHW</td>
+<td>通道、行、列</td>
+<td><code>(3, 2, 3)</code></td>
+<td><code>Y[0, 0, 1]</code></td>
+</tr>
+</tbody></table></div>
+<p>跟着 240 走一遍。它在 X 中的行号是 0，列号是 1，通道号是 0。把最后的通道号移到最前面，行号和列号依次跟上。于是 <code>X[0, 1, 0]</code> 里的 240 应该出现在 <code>Y[0, 0, 1]</code>。</p>
+<p>对图里其余的数也按这个顺序改写下标。用 h、w、c 分别表示行、列、通道的编号，这次<strong>轴置换</strong>应当满足</p>
+<p><strong><code>Y[c, h, w] = X[h, w, c]</code></strong></p>
+<h3>同一格里，240 怎么变成了 112？</h3>
+<p>先看看 Y 的第一行该放什么。固定红色通道和第一行，让列号从 0 变到 2。这样取到的是上排三个像素各自的红色分量，依次为 52、240、62。NumPy 的 <code>X.transpose(2, 0, 1)</code> 就是这样换轴的。参数里的 2、0、1 指原来的第 2、0、1 号轴，也就是通道、行、列。</p>
+<p>如果只告诉 NumPy 新形状，直接写 <code>X.reshape(3, 2, 3)</code> 呢？把这个结果记作 Z。按 NumPy 默认的 C 顺序读写时，最右边的下标变化最快。顺着前三个数看，就能找到问题。</p>
+<ul>
+<li>从 X 读数时，最右边是通道。先读 <code>X[0, 0, 0]</code>、<code>X[0, 0, 1]</code>、<code>X[0, 0, 2]</code>，取出的是左上角同一个像素的红、绿、蓝，依次为 52、112、210。</li>
+<li>往 Z 里填数时，最右边的下标仍然先变。这三个数依次填进 <code>Z[0, 0, 0]</code>、<code>Z[0, 0, 1]</code>、<code>Z[0, 0, 2]</code>。如果按 CHW 读取，程序就会把它们当成三个像素的红色分量。</li>
+</ul>
+<figure class="row"><div><span class="mat-label">置换轴 · Y[0, :, :]</span><span class="matrix"><span>52</span> <span class="hit">240</span> <span>62</span> <span>136</span> <span>236</span> <span>28</span></span></div><div><span class="mat-label">直接重排 · Z[0, :, :]</span><span class="matrix"><span>52</span> <span class="hit">112</span> <span>210</span> <span>240</span> <span>144</span> <span>48</span></span></div></figure>
+<p>看两张表中标出的那一格。正确换轴保留了橙色像素的红色分量 240。直接重排却把左上角像素的绿色分量 112 填到了这里。Y 和 Z 的形状都是 <code>(3, 2, 3)</code>，只检查形状就会漏掉这个错误。</p>
+<h3>用 Python 验证</h3>
+<p>读代码时，可以先看最后两条 <code>print</code> 语句。对照上图两张表的第一行，看看各自的输出来自哪些像素。想自己运行，准备好 Python 3 和 NumPy，复制下面整段代码即可。</p>
+<p><code>shape</code> 给出形状，<code>ndim</code> 给出轴数，<code>size</code> 给出元素总数。这里用 <code>uint8</code> 存颜色分量，它是取值范围为 0 到 255 的无符号 8 位整数。<code>tolist()</code> 让结果按 Python 列表显示。</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+<span class="comment"># 外层分行，每行有三个像素，每个像素按 R、G、B 排列</span>
+X = np.array([
+    [[52, 112, 210], [240, 144, 48], [62, 180, 140]],
+    [[136, 86, 204], [236, 84, 112], [28, 54, 96]]
+], dtype=np.uint8)
+
+print(X.shape, X.ndim, X.size)  <span class="comment"># (2, 3, 3) 3 18</span>
+print(X[0, 1, :].tolist())      <span class="comment"># [240, 144, 48]</span>
+print(X[:, :, 0].tolist())      <span class="comment"># [[52, 240, 62], [136, 236, 28]]</span>
+
+<span class="comment"># 新轴依次来自旧轴 2、0、1，即通道、行、列</span>
+Y = X.transpose(2, 0, 1)
+Z = X.reshape(3, 2, 3)
+print(Y[0, 0, :].tolist())      <span class="comment"># [52, 240, 62]</span>
+print(Z[0, 0, :].tolist())      <span class="comment"># [52, 112, 210]</span>
+
+assert Y.shape == Z.shape == (3, 2, 3)
+assert Y[0, 0, 1] == X[0, 1, 0] == 240
+assert Z[0, 0, 1] == 112
+</code></pre>
+<p>最后三行 <code>assert</code> 依次检查形状、正确换轴后的位置、直接重排后的位置。正常运行时，条件成立就继续执行，条件不成立才会报错。所以运行到最后没有新的输出，说明三项检查都通过了。</p>
+<p>选读 · 如果装了 PyTorch，可以接着运行下面这段。先把 X 转成张量，再用 <code>permute</code> 指定新的轴顺序，最后逐个元素与 NumPy 结果对照。</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+t = torch.from_numpy(X)
+y = torch.permute(t, (2, 0, 1))
+assert np.array_equal(y.numpy(), Y)
+</code></pre>
+</section>
+<section id="data">
+<h2><i>05</i>视频、音频、文本和点云的轴</h2>
+<p>一张图片有行、列、通道三条轴。把同样大小的 RGB 图片按时间排成一段视频，就多了一条“帧”轴。现在要找一个数，得先说清楚看第几帧。</p>
+<p>同样的读法也适用于其他数据。下面每行给出一种可能的排列方式。使用具体模型时，要先确认它要求的轴顺序。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>各轴含义</th>
+<th>示例形状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>视频</td>
+<td>帧、行、列、颜色通道</td>
+<td><code>(8, 224, 224, 3)</code></td>
+</tr>
+<tr>
+<td>立体声音频</td>
+<td>声道、采样时刻</td>
+<td><code>(2, 16000)</code></td>
+</tr>
+<tr>
+<td>文本向量序列</td>
+<td>词元位置、特征分量</td>
+<td><code>(12, 768)</code></td>
+</tr>
+<tr>
+<td>三维点云</td>
+<td>点的编号、坐标分量</td>
+<td><code>(1024, 3)</code></td>
+</tr>
+</tbody></table></div>
+<p>以表中的立体声音频为例，先选左声道或右声道，再从这个声道的 16000 个采样值里选一个。文本里，模型把文字切成叫作“词元”的单位。表中的 12 个词元，每个都用 768 个数表示。</p>
+<p>点云这一行值得再看一眼。每个点有 x、y、z 三个坐标。在 1024 个点中选一个，再从它的三个坐标中选一个，就能读出一个数。描述的是三维空间，记录这些点只用了两条轴。</p>
+</section>
+<section id="exercises">
+<h2><i>06</i>练习与解答</h2>
+<p>先在纸上写出答案，再展开核对。前两题可以用上面的索引实验和三张通道矩阵检查。</p>
+<h3>01 · 取出下排中间的蓝色分量</h3>
+<p>对于本章的 HWC 图片 X，应该写哪三个编号？如果只固定行和列，能读出哪三个数？</p>
+<details class="answer"><summary>展开解答</summary><p>下排是 1，中间列是 1，蓝色通道是 2。所以 <code>X[1, 1, 2]</code> 得到 112。把最后一个编号换成冒号，<code>X[1, 1, :]</code> 得到 <code>[236, 84, 112]</code>。</p>
+</details>
+<h3>02 · 只固定一条轴</h3>
+<p>先猜 <code>X[:, 1, :]</code> 的形状，再写出它的全部元素。它和 <code>X[:, :, 1]</code> 的形状一样吗？</p>
+<details class="answer"><summary>展开解答</summary><p><code>X[:, 1, :]</code> 固定中间列，保留行和通道。先读上排中间像素的 RGB，再读下排中间像素的 RGB，得到 <code>[[240, 144, 48], [236, 84, 112]]</code>。</p>
+<p><code>X[:, :, 1]</code> 固定绿色通道，保留行和列。直接读绿色矩阵，得到 <code>[[112, 144, 180], [86, 84, 54]]</code>。</p>
+<p>两者的形状都是 <code>(2, 3)</code>。前一张表的每一列代表一个颜色通道，后一张表的每一列代表图片中的一列像素。</p>
+</details>
+<h3>03 · 给视频加一条轴</h3>
+<p>把 4 段视频放在一起，每段有 8 帧。每帧和开头的小图一样，有 2 行、3 列、3 个颜色通道。把这 4 段视频作为一个批次，按“样本、帧、行、列、通道”排列，形状是什么？一共存了多少个颜色分量？</p>
+<details class="answer"><summary>展开解答</summary><p>形状是 <code>(4, 8, 2, 3, 3)</code>，共有五条轴。每帧 18 个分量，每段 8 × 18 = 144 个，四段合计 4 × 144 = <strong>576</strong> 个。</p>
+</details>
+<h3>04 · 检查一次换轴</h3>
+<p>同学说：“把 HWC 改成 CHW 后，形状对了，左上角的红色也还是 52，所以转换成功。”你能用本章的数据找出反例吗？</p>
+<details class="answer"><summary>展开解答</summary><p>直接重排得到的 Z 就是反例。它的形状是 <code>(3, 2, 3)</code>，第一个数也还是 52。可是检查上排中间的像素就会发现，<code>Z[0, 0, 1]</code> 是 112，原图里 <code>X[0, 1, 0]</code> 的值却是 240。</p>
+<p>找到一个不相等的位置，就足以说明转换有误。要确认这张图的所有分量都放对了位置，可以把 18 个数逐个对照，检查所有合法编号是否都满足 <code>Y[c, h, w] = X[h, w, c]</code>。</p>
+</details>
+</section>
+<section id="recap">
+<h2><i>07</i>回到那 18 个数</h2>
+<p>开头要找的是橙色像素的红色分量。按“行、列、通道”读，写作 <code>X[0, 1, 0]</code>。按“通道、行、列”读，写作 <code>Y[0, 0, 1]</code>。两种写法找到的都是 240。</p>
+<p>下次遇到陌生的数组，先给每条轴写上名字，再读它的长度。想取一个值，就给每条轴选一个编号。想保留整条轴，就在那个位置写 <code>:</code>。</p>
+</section>
+<section id="sources">
+<h2><i>08</i>参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.deeplearningbook.org/contents/linear_algebra.html">Goodfellow、Bengio 与 Courville，《Deep Learning》第 2 章 §2.1</a> · 标量、向量、矩阵与张量</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://numpy.org/doc/stable/user/basics.indexing.html">NumPy · Indexing on ndarrays</a> · 整数索引和切片</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://numpy.org/doc/stable/reference/generated/numpy.transpose.html">NumPy · transpose</a> 与 <a target="_blank" rel="noopener noreferrer" href="https://numpy.org/doc/stable/reference/generated/numpy.reshape.html">reshape</a> · 轴置换与重排</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://docs.pytorch.org/docs/stable/generated/torch.from_numpy.html">PyTorch · from_numpy</a> 与 <a target="_blank" rel="noopener noreferrer" href="https://docs.pytorch.org/docs/stable/generated/torch.permute.html">permute</a> · 张量转换与换轴</li>
+</ul>
+</section>
+      </article>
+    </div>
+    <footer><a href="../index.html#linear-algebra">← 线性代数目录</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+  <script>
+    const rgb = [[52,112,210],[240,144,48],[62,180,140],[136,86,204],[236,84,112],[28,54,96]];
+    const pixels = document.querySelectorAll('[data-pixel]');
+    const channels = document.querySelectorAll('[data-channel]');
+    let pixel = 1, channel = 0;
+    function showSelection() {
+      const row = Math.floor(pixel / 3), col = pixel % 3;
+      pixels.forEach((button, i) => button.setAttribute('aria-pressed', i === pixel));
+      channels.forEach((button, i) => button.setAttribute('aria-pressed', i === channel));
+      document.querySelector('#address').textContent = 'X[' + [row,col,channel].join(', ') + ']';
+      document.querySelector('#scalar').textContent = rgb[pixel][channel];
+      document.querySelector('#pixel-address').textContent = 'X[' + row + ', ' + col + ', :]';
+      document.querySelector('#vector').textContent = '[' + rgb[pixel].join(', ') + ']';
+      document.querySelector('#plane-address').textContent = 'X[:, :, ' + channel + ']';
+      document.querySelectorAll('#plane .matrix > span').forEach((cell,i) => {
+        cell.textContent = rgb[i][channel];
+        cell.classList.toggle('hit',i === pixel);
+      });
+    }
+    pixels.forEach((button,i) => button.addEventListener('click', () => { pixel = i; showSelection(); }));
+    channels.forEach((button,i) => button.addEventListener('click', () => { channel = i; showSelection(); }));
+    document.querySelector('#reset').addEventListener('click', () => { pixel = 1; channel = 0; showSelection(); });
+    showSelection();
+    const toc = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:960px)');
+    toc.open = !narrow.matches;
+    narrow.addEventListener('change', e => { toc.open = !e.matches; });
+    const entries = [...toc.querySelectorAll('a')];
+    const sections = entries.map(a=>document.querySelector(a.hash));
+    function highlight() {
+      let current = Math.max(0, sections.findLastIndex(s=>s.getBoundingClientRect().top <= 55));
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const index = entries.findIndex(a => a.hash === location.hash);
+        current = index >= 0 && sections[index].getBoundingClientRect().top >= 0 ? index : entries.length - 1;
+      }
+      entries.forEach((a,i) => {
+        if (i === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll',highlight,{passive:true});
+    addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>

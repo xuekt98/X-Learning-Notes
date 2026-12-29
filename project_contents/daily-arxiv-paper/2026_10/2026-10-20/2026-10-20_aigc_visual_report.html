@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-20 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-20">← Daily arXiv Digest</a><span>/</span><span>2026-10-20</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-20 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Text-to-Image Generative Modeling Without Language Pretraining</a>
+<a href="#paper-2">2. Dynamics-Aware Sparse Attention for Efficient Autoregressive Video Diffusion</a>
+<a href="#paper-3">3. TriTD: Tri-Partite Trajectory-Distribution Distillation for Real-Time Autoregressive Video Generation</a>
+<a href="#paper-4">4. Clean Forcing: Drift-Resistant Autoregressive Video Diffusion with a Frozen Base</a>
+<a href="#paper-5">5. PVBench: Quantifying Physical Plausibility in Video Generation with Object-Level Physical Measurements</a>
+<a href="#paper-6">6. RxGS: Relightable Gaussian Stylization via BRDF Decomposition</a>
+<a href="#paper-7">7. RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion</a>
+<a href="#paper-8">8. LEAP: Accelerating ODE-based Diffusion Sampling with Optimal Linear Leaps</a>
+<a href="#paper-9">9. Rethinking Sparse-View 3D Gaussian Splatting: A Few-Shot Learning Perspective on Overfitting Prevention</a>
+<a href="#paper-10">10. PoSTCache: From Forecasting to Postdictive Smoothing for Revisable Diffusion Caching</a></details></aside><article><h3 id="paper-1">1. Text-to-Image Generative Modeling Without Language Pretraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26863" rel="noopener noreferrer" target="_blank">2610.26863</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Keshigeyan Chandrasegaran, Yue Zhao, Armin W. Thomas, Ehsan Adeli, Jiajun Wu, Juan Carlos Niebles, Li Fei-Fei, Michael Poli</p>
+<p><strong>Affiliation</strong>: Keshigeyan Chandrasegaran1,2 Yue Zhao1 Armin W. Thomas2 | 1Stanford University | available at cs.stanford.edu/˜keshik/halcyon.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern text-to-image (T2I) systems use internet-scale language pretraining for text-conditioned image generation. We ask whether language pretraining is necessary for strong T2I generation. We introduce Halcyon, a family of early-fusion multimodal autoregressive models pretrained entirely from scratch on GPIC, a dataset of 100M image-text pairs. Halcyon-0.52B outperforms LlamaGen-XL/8 (48.0 vs. 63.3 gFD) with 18.2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> less pretraining compute. Further, Halcyon-1.6B outperforms JiT-T2I-XXL/8++ (35.3 vs. 41.0 gFD) with 275<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> less pretraining compute. Controlled experiments show that text-only pretraining does not improve T2I generation. Halcyon also learns image captioning by replacing caption dropout with I2T supervision, maintaining competitive T2I generation quality under the same pretraining budget. We show that strong T2I systems can be trained from scratch without internet-scale language pretraining. Code and models are available at <a href="https://cs.stanford.edu/~keshik/halcyon" rel="noopener noreferrer" target="_blank">https://cs.stanford.edu/~keshik/halcyon</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批最激进的一篇：它质疑整个领域最昂贵的那项前置投入。</p>
+<hr>
+<h3 id="paper-2">2. Dynamics-Aware Sparse Attention for Efficient Autoregressive Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26262" rel="noopener noreferrer" target="_blank">2610.26262</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yuanyu He, Zhuokun Chen, Yefei He, Zhiwei Tang, Jiasheng Tang, Yinghao Yu, Jianfei Cai, Bohan Zhuang</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University | 2Alibaba Group | 3Monash University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive Diffusion Transformers have emerged as a powerful paradigm for long video generation. However, they are often constrained by prohibitive computational overhead and substantial memory footprints. This inefficiency arises from dense computation mechanisms that allocate uniform processing resources across all spatiotemporal regions, failing to leverage the inherent temporal redundancy of video where motion is typically confined to sparse areas. In this paper, we propose Dynamics-Aware Sparse Attention (DASA), a unified framework that shifts from dense computation to sparse, motion-driven generation to eliminate both storage and computational redundancies. Inspired by video codec principles, our approach explicitly decouples video content into dynamic and static regions. To mitigate memory bottlenecks, we selectively compress the historical KV cache by retaining only dynamic features within the generated chunk. Furthermore, to reduce computational overhead, we employ a region-level computation allocation strategy based on localized dynamics. Additionally, a dynamics-guided distillation method is introduced to enhance performance via a lightweight distillation training process. Experiments on VBench demonstrate that our approach accelerates autoregressive video generation by 2.16x, while preserving high visual fidelity.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「均匀分配处理资源」被明确指认为自回归视频的浪费来源。</p>
+<hr>
+<h3 id="paper-3">3. TriTD: Tri-Partite Trajectory-Distribution Distillation for Real-Time Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26165" rel="noopener noreferrer" target="_blank">2610.26165</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Jia Li, Xurui Peng, Haowei Zhu, Tianyu Zhao, Jiexi Wang, Youwei Zheng, Yuxi Ren, Xinglong Wu, Xing Wang, Hayden Kwok-Hay So</p>
+<p><strong>Affiliation</strong>: 1The University of Hong Kong, 2ByteDance Seed, 3Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive (AR) video diffusion has emerged as a leading paradigm for efficient video generation, yet its practical deployment remains bottlenecked by the trade-off between generation quality and inference efficiency. We attribute this bottleneck to three error sources in AR rollouts: the base model error, the train-inference distribution mismatch, and the upstream error propagation. Building on this decomposition, we derive closed-form upper bounds on the per-step and cumulative errors, providing a principled basis for jointly optimizing generation quality and inference efficiency. Guided by this analysis, we propose TriTD, a Tri-Partite Trajectory-Distribution co-optimized distillation framework with three complementary modules. First, for ODE initialization, we adopt a Next-Node Trajectory Distillation (NTD) objective, which shortens the supervision horizon and admits a lower regression-error floor. Second, we introduce Chunk-Graded Noising (CGN), a monotonically non-decreasing per-chunk noising schedule that helps narrow the expected train-inference noise mismatch and removes redundant KV-cache updates, yielding substantial speedups at no quality cost. Third, we propose Orthogonal-Parallel DMD (OP-DMD), a distribution-matching loss that retains the original DMD supervision while introducing an additional regression constraint in the orthogonal subspace to suppress off-axis drift, improving both training stability and final generation quality. Extensive experiments show that TriTD consistently surpasses existing baselines in visual quality while reaching a real-time throughput of 26.8 FPS on a single H100 GPU, delivering a balanced quality-efficiency solution for interactive streaming video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「把瓶颈分解为三个误差来源」是本批 AR 视频系列里最结构化的一篇。</p>
+<hr>
+<h3 id="paper-4">4. Clean Forcing: Drift-Resistant Autoregressive Video Diffusion with a Frozen Base</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25634" rel="noopener noreferrer" target="_blank">2610.25634</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Wenqing Wang, Joonghyuk Shin, Jonathan Tremblay, Chan Hee Song, Yun Fu</p>
+<p><strong>Affiliation</strong>: 1Northeastern University | 2Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive (AR) video diffusion models generate streaming video of arbitrary length by conditioning each new chunk of frames on those already generated. However, they suffer from exposure bias, where a model trained on clean context must continue from its own imperfect outputs, and errors compound until quality collapses within seconds (drift). Existing methods either require cluster-scale base retraining, apply training-free inference corrections with inconsistent results, or train frozen-base correctors for sampling and cache errors. We instead find that drift is largely deterministic and therefore learnable, as holding the noisy state fixed while varying only the history reveals a counterfactual velocity gap that is ~95% systematic across noise seeds. Based on this observation, we introduce Clean Forcing, which trains a 5.9M-parameter LoRA corrector on the frozen base model to regress this gap, with a closed-loop stage that adds DAgger-style aggregation and a drift-contraction objective to expose the corrector to its own rollouts. Because the clean histories can be the base model&#39;s own single-shot generations, training needs no real videos, and the merged corrector adds no inference cost. In 50 s text-to-video generation, Clean Forcing reduces Δ-drift from +11.3 to +1.65 without real video and to -0.16 with 40 real clips, improving on the best published result of +3.57 with over 150x less data. Extensive experiments demonstrate that Clean Forcing outperforms prior methods in aesthetic quality and data efficiency with reduced drift for long-horizon video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「误差累积到数秒内崩溃」给暴露偏差一个明确的失效时间尺度。</p>
+<hr>
+<h3 id="paper-5">5. PVBench: Quantifying Physical Plausibility in Video Generation with Object-Level Physical Measurements</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26711" rel="noopener noreferrer" target="_blank">2610.26711</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video, world-model | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Kaiwei Chen, Moran Li, Zhenye Gan, Yabiao Wang, Chengjie Wang, Kexin Zhang, Yong Liu, Jiangning Zhang</p>
+<p><strong>Affiliation</strong>: 1APRIL Lab, Zhejiang University, 2Huazhong University of Science and Technology, 3Tencent Youtu</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent video generation models produce visually compelling outputs, yet their physical plausibility remains poorly measured. Physical plausibility asks whether generated objects obey geometry, kinematics, dynamics, and conservation laws. Existing benchmarks rely on coarse visual-language model judgments or target embodied world models rather than video generation itself. We introduce PVBench, a physical video benchmark that quantitatively measures the plausibility of generated videos across 46 dimensions organized into seven domains, spanning: i) instruction and semantic fidelity, ii) behavioral and causal consistency, iii) perceptual and temporal quality, iv) geometric and spatial consistency, v) material properties and field states, vi) kinematic and spatiotemporal persistence, vii) and mechanical plausibility with conservation laws. PVBench comprises 600 carefully crafted prompts, of which 30% involve physical embodied agents such as robot arms, humanoids, quadrupeds, and multi-agent systems. For challenging physically tractable dimensions, it pairs each with specialized vision models that derive verifiable, physically grounded measurements, such as object-level 6D pose, metric scale, surface normals, kinematics, and numerical conservation-law residuals. It thus avoids relying solely on subjective scoring, while supporting both text-to-video and image-to-video generation. Finally, we validate the agreement between automatic metrics and human judgments through human evaluation. Meanwhile, we evaluate mainstream open-source and closed-source models and present several insights. By releasing the benchmark, prompts, and calibration protocol, we aim to foster physically grounded video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这是本项目日报物理评测线索的最新一环，且用了「物体级物理测量」而非 VLM 判断。</p>
+<hr>
+<h3 id="paper-6">6. RxGS: Relightable Gaussian Stylization via BRDF Decomposition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25681" rel="noopener noreferrer" target="_blank">2610.25681</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Wanrong Hong, Liu Jiang, Mukesh Prasad, Jun Li</p>
+<p><strong>Affiliation</strong>: 1School of Computer Science, University of Technology Sydney, Sydney, | 2Department of Civil and Environmental Engineering, Stanford | University, Stanford, United State. | 3Australian Artificial Intelligence Institute, University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reference-based 3D scene stylization transfers the appearance of a reference image onto a reconstructed 3D scene while preserving scene geometry. Recent methods perform this transfer by optimizing the appearance representation of neural scene models including Neural Radiance Fields (NeRF) and 3D Gaussian Splatting (3DGS). These methods optimize an RGB appearance representation, in which a single per-point colour combines the effects of material reflectance, environment illumination, together with the shading it produces, and the viewing direction. When stylization modifies this combined colour, the illumination effects present during stylization are baked into the stored appearance, so the stylized scene cannot be rendered under different illumination. To address this limitation, we present RxGS, a relightable 3D scene stylization framework built on a Bidirectional Reflectance Distribution Function (BRDF)-aware 3D Gaussian representation. Rather than modifying a per-point RGB colour, RxGS optimizes only the diffuse albedo field recovered by inverse rendering, while leaving roughness, metallicity, surface normals, and the estimated environment lighting unchanged. As a result, the stylized scene keeps all the components a physically-based renderer needs other than the edited albedo, and can therefore still be relit. RxGS optimizes the albedo field using a nearest-neighbour feature matching loss together with a spatial smoothness prior over Gaussian centres. We evaluate the method using a Geometry Consistency Cost (GCC) based on optical-flow warping error. RxGS achieves the lowest GCC on all evaluated NeRF-Synthetic scenes and remains competitive on real-captured scenes, while additionally supporting relightable stylization, which existing reference-based 3D scene stylization methods do not provide.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「可重光照」要求外观表示携带材质信息而非纯反射。</p>
+<hr>
+<h3 id="paper-7">7. RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26244" rel="noopener noreferrer" target="_blank">2610.26244</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Tiange Xu, Kai Liu, Linghe Kong, Yulun Zhang</p>
+<p><strong>Affiliation</strong>: 1University of Cambridge, 2Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers generate high-quality videos but remain computationally expensive. Sparse attention and temporal caching reduce computation within and across denoising steps, respectively, offering a natural composition. However, predictions produced with sparse attention become sources for temporal reuse, coupling their errors along the sampling trajectory. We observe that improving the accuracy of these sources recovers fidelity without changing the reuse schedule, and that sparsification errors remain directionally aligned across nearby steps, suggesting that correction information can be shared rather than recomputed. These observations motivate RECAP, a training-free method that couples sparse attention with hierarchical caching through reciprocal correction, adaptively coordinated by online error feedback. Cached dense refinement corrects omitted interactions in current sparse estimates, while fresh sparse statistics track input changes and regulate the aging correction. The resulting predictions then renew the sources for whole-step prediction reuse, allowing prediction history to advance between dense refreshes. We evaluate RECAP on multiple video diffusion models against sparse-attention methods, caching methods, and their direct compositions. On HunyuanVideo at 720p 5-second generation, RECAP achieves a 3.05x speedup and outperforms all tested direct compositions in both fidelity and inference speed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「稀疏与缓存组合会耦合误差」——一个组合两种优化时的隐藏代价。</p>
+<hr>
+<h3 id="paper-8">8. LEAP: Accelerating ODE-based Diffusion Sampling with Optimal Linear Leaps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25918" rel="noopener noreferrer" target="_blank">2610.25918</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Haowei Zheng, Zhenyu Zhou, Jiawei Chen, Can Wang, Defang Chen</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models primarily rely on general-purpose ODE-based numerical methods for training-free accelerated sampling, but performance degrades with coarse time discretization. In this paper, we propose optimal linear leaps (LEAP), a specialized method grounded in theoretical and empirical investigations of sampling trajectory geometry. Built upon low-dimensionality and cross-trajectory consistency, LEAP formulates a supervised least-squares optimization problem within the local trajectory subspace, achieving a precise approximation of future states without model evaluations. Extensive experiments demonstrate that LEAP outperforms previous methods across diverse modalities, including text-to-image (Stable Diffusion 3.5, FLUX.1-dev) and image-to-3D (TRELLIS.2) generation. Furthermore, LEAP can be seamlessly integrated into existing solver-based methods, offering a plug-and-play enhancement for modern diffusion models. Code is available at <a href="https://github.com/zju-pi/LEAP" rel="noopener noreferrer" target="_blank">https://github.com/zju-pi/LEAP</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「通用 ODE 求解器不是扩散的最优选择」是一个具体的工程论断。</p>
+<hr>
+<h3 id="paper-9">9. Rethinking Sparse-View 3D Gaussian Splatting: A Few-Shot Learning Perspective on Overfitting Prevention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25887" rel="noopener noreferrer" target="_blank">2610.25887</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Lejia Ye, Bin Wu, Jingjing Gao, Yiyang Wu, Xiaohu Zhang</p>
+<p><strong>Affiliation</strong>: LEJIA YE∗, School of Aeronautics and Astronautics, Sun Yat-sen University, China | BIN WU∗, School of Aeronautics and Astronautics, Sun Yat-sen University, China | JINGJING GAO, School of Aeronautics and Astronautics, Sun Yat-sen University, China | YIYANG WU, School of Aeronautics and Astronautics, Sun Yat-sen University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse-view novel view synthesis (NVS) is essential for AR/VR and real-time communication applications, yet remains challenging when reconstructing 3D scenes from limited viewpoints. While 3D Gaussian Splatting (3DGS) excels in dense-view scenarios, it suffers from overfitting and geometry degradation under sparse inputs. Current approaches often tackle these problems from a local perspective, addressing either data quality or training regularization individually, lacking a unified and interpretable framework for systematic improvement. We introduce a new perspective that reframes sparse-view 3DGS from a few-shot learning viewpoint, treating each Gaussian primitive as a neuron and leveraging deep learning regularization techniques. Under this unified framework, our approach generates more effective supervision from scarce observations through two strategies: (1) data-related supervision enrichment via optical flow-guided pseudo-view synthesis and joint camera-scene optimization; and (2) training-time regularization via motion-aware dropout and early stopping, which suppress overfitting while preserving dynamic-scene stability. Extensive experiments on the SIGGRAPH Asia 2025 volumetric video challenge sparse-view dataset demonstrate significant improvements over state-of-the-art optimization-based and feed-forward baselines. Our system won first place in the sparse-view track of the SIGGRAPH Asia 2025 challenge.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「把过拟合当作少样本学习问题」是一个诊断角度的转换。</p>
+<hr>
+<h3 id="paper-10">10. PoSTCache: From Forecasting to Postdictive Smoothing for Revisable Diffusion Caching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25664" rel="noopener noreferrer" target="_blank">2610.25664</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Liwei Lan, Hui Chen, Jungong Han, Guiguang Ding</p>
+<p><strong>Affiliation</strong>: 1School of Software, Tsinghua University | 2BNRist, Tsinghua University | 3Department of Automation, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion and flow matching models achieve impressive visual generation quality but remain computationally expensive due to iterative sampling. Caching-based acceleration provides a practical training-free solution by reusing or predicting intermediate features. However, existing methods largely enforce a forward-only information flow: approximations produced for skipped model evaluations are immediately committed to the sampling trajectory and cannot benefit from feedback generated by later full-computation steps. We propose \textbf{PoSTCache} (\emph{Postdictive Smoothing Trajectory Cache}), a training-free and plug-and-play framework that reformulates diffusion caching as revisable trajectory inference. PoSTCache first uses an existing caching strategy to construct forward proposals for skipped steps. At a later full-computation step, the discrepancy between the refreshed prediction and its forward proposal yields a correction signal, which PoSTCache propagates backward to refine and reintegrate the preceding predictions. Viewing full-computation steps as sources of corrective feedback also changes how they should be selected. We therefore introduce the Posterior Variance Reduction (PVR) strategy, which estimates cross-timestep dependencies from offline denoising trajectories and selects anchors according to their expected reduction in surrogate trajectory uncertainty rather than local approximation error alone. Experiments on representative image and video generation models show that PoSTCache consistently improves the quality--efficiency trade-off over representative caching methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「只向前」被指出为缓存方法的一个结构性约束。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-20">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

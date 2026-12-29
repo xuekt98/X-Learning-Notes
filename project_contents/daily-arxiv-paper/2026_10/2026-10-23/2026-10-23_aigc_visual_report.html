@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-23 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-23">← Daily arXiv Digest</a><span>/</span><span>2026-10-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-23 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Direct Forcing: A Single-Stage Training Recipe for Few-Step Autoregressive Text-to-Video Generation</a>
+<a href="#paper-2">2. Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation</a>
+<a href="#paper-3">3. WorldForge V2: Eliciting Camera-Trajectory Alignment in Video Diffusion Models</a>
+<a href="#paper-4">4. Latent Space Jam: Layout Guided Video Synthesis</a>
+<a href="#paper-5">5. SciFusion: Physics-Guided Compositional Diffusion for Multimodal 3D Scientific Image Generation</a>
+<a href="#paper-6">6. Gate3DGen: A Pre-processing Model that Selectively Purifies Real-World Images for 3D Generation</a>
+<a href="#paper-7">7. GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching</a>
+<a href="#paper-8">8. R4DGS: Referring Segmentation in 4D Gaussian Splatting</a>
+<a href="#paper-9">9. One Evaluation Is Enough: Inversion-Free Image Editing with Trajectory Correction</a>
+<a href="#paper-10">10. A Unified Framework for Image-to-3D Part Generation via Variable Granularity</a></details></aside><article><h3 id="paper-1">1. Direct Forcing: A Single-Stage Training Recipe for Few-Step Autoregressive Text-to-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30861" rel="noopener noreferrer" target="_blank">2610.30861</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, autoregressive, few-step, single-stage-training | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Haojun Xu, Jie Huang, Xin Lu, Mingchen Zhong, Zihao Fan, Linjiang Huang, Si Liu</p>
+<p><strong>Affiliation</strong>: Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step autoregressive video generation enables low-latency streaming, yet prevailing training pipelines separate causal adaptation from distribution matching. Recent representation-based text-to-video methods retain this separation by starting from ODE-initialized checkpoints, even when the target distribution is defined directly by reference videos. We introduce Direct Forcing, a single-stage framework that uses reference videos both as paired examples of how a history continues and as a target population for self-generated rollouts. Causal Continuation Alignment learns paired spatiotemporal correspondence under reference histories, while Rollout Distribution Matching uses maximum mean discrepancy to align the representation distributions of self-generated and reference videos. Together, these complementary signals allow a pretrained video model to learn causal continuation and the target video distribution in a single training stage. Dynamic Gradient Balancing adapts the relative gradient contributions of continuation alignment and distribution matching during training. Starting from bidirectional Wan2.1-1.3B, Direct Forcing learns a four-step autoregressive generator in 250 updates without a separate initialization stage or online diffusion-score supervision, achieving 84.63 VBench Total and 86.01 Quality. Ablation studies further demonstrate the benefits of dynamic gradient balancing and reveal distinct representation preferences: deeper features benefit continuation alignment, whereas intermediate features yield better performance for rollout distribution matching.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 少步自回归视频生成的一体化训练配方：把「因果适配」和「分布匹配」从两段式流水线合并成单阶段，250 次更新就把 Wan2.1-1.3B 推到一个可流式的四步生成器。</p>
+<hr>
+<h3 id="paper-2">2. Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30926" rel="noopener noreferrer" target="_blank">2610.30926</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, MLLM-prior, factor-control, temporal-inference | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Songlin Yang, Zhe Wang, Xiaotong Zhao, Xi Wang, Ran Zhang, Shuai Li, Taiyi Wu, Songlian Li, Eric Liu, Alan Zhao, Anyi Rao</p>
+<p><strong>Affiliation</strong>: MMLab@HKUST, The Hong Kong University of Science and Technology; Tencent Video; LIX, École Polytechnique</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cinematic video generation requires both temporal inference from limited inputs (i.e., sparse rather than frame-by-frame guidance) and factor-aware control of character, scene, action, and camera. Multimodal large language models (MLLMs) offer useful priors for both capabilities, but their representations are not automatically actionable for video generation: a Video Diffusion Transformer (DiT) may bypass them through native conditioning pathways, and using them does not ensure either factor-aware control or generation-compatible temporal prediction. We propose Factor-Aware Predictive Learning (FAPL), which establishes effective MLLM latent use as a shared prerequisite and then targets the two capabilities with complementary learning signals. First, latent-only generator grounding trains the DiT with a frozen MLLM and connector, strengthening the DiT&#39;s use of MLLM latents for generation. Second, for factor-aware control, paired videos specify a target-factor change and non-target preservation, and factor-span replacement trains the DiT to realize this relationship in its output. Third, for temporal inference, text-only and text-plus-complete-video observations share a video target, and the trained DiT is then frozen while the MLLM and connector are optimized through it. This final stage trains limited-input representations for generation while retaining complete-observation reconstruction as a complementary training mode. Extensive experiments demonstrate our consistently better performance on three cinematic video generation tasks (i.e., sparse-to-video, factor-aware editing, and multi-shot generation) over baselines and validate FAPL&#39;s contributions to MLLM feature use, temporal control, and factor coordination.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 MLLM 先验真正「接上」到视频 DiT 上：先解决「用不用」，再解决「因子可控」与「稀疏时间推理」。</p>
+<hr>
+<h3 id="paper-3">3. WorldForge V2: Eliciting Camera-Trajectory Alignment in Video Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31640" rel="noopener noreferrer" target="_blank">2610.31640</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, camera-control, training-free-guidance, LoRA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Chenxi Song, Yanming Yang, Tong Zhao, Ruibo Li, Joey Tianyi Zhou, Chi Zhang</p>
+<p><strong>Affiliation</strong>: Westlake University; Beihang University; Singapore Management University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion models have learned rich 3D/4D priors, making them promising for scene generation and video re-rendering. However, their use in spatial tasks is limited by imprecise camera control, spatial and temporal inconsistencies, and entangled camera motion with scene dynamics. Existing approaches, such as task-specific fine-tuning and post-process warping, often introduce visual artifacts, generalize poorly, or incur high computational costs. We propose WorldForge V2 to achieve accurate camera control while preserving the generative capabilities of pretrained video models. We first develop a training-free guidance framework using warped references to iteratively refine generation along a target camera path. Optical-flow analysis identifies motion-related latent channels for selective guidance, helping separate motion control from appearance. A dual-path strategy further compares guided and unguided predictions to correct artifacts from imperfect references. Together, these components guide viewpoint changes while preserving scene appearance and object motion. To reduce refinement costs, v-cache approximates the correction using the preceding denoising prediction, avoiding an additional model evaluation. We further extend motion localization from latent channels to network blocks and introduce Trajectory LoRA, which concentrates adaptation on blocks most responsive to trajectory guidance. A two-stage training strategy teaches these adapters to denoise the states encountered during guided generation, using limited supervision effectively. This enables reliable camera control with very little training data, with a single training scene already supporting generalization to unseen scenes. Quantitative and qualitative evaluations across multiple datasets show that our method achieves state-of-the-art generation quality and trajectory accuracy in camera-controlled video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 训练无关的相机轨迹引导 + 把适应集中到少数网络块上：在不重训主干的前提下拿到可用的镜头控制。</p>
+<hr>
+<h3 id="paper-4">4. Latent Space Jam: Layout Guided Video Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30390" rel="noopener noreferrer" target="_blank">2610.30390</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-video, layout-control, training-free, cross-attention | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Asaf Joseph, Moshe Mandel, Ohad Fried</p>
+<p><strong>Affiliation</strong>: CANVAS Lab, Reichman University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Adding control to video generation often requires training, which demands additional computational resources, data, or architectural changes. We propose a training-free approach that utilizes pretrained video diffusion models to control object layout and motion using coarse layouts. Our method operates in two passes: first, it steers spatiotemporal placement through prompt-guided cross-attention to produce a coarse visual guide; second, this guide conditions the same model to generate a high-quality, layoutconsistent video. The approach enables coordinated motion with strong temporal consistency, supporting diverse trajectories and object interactions without additional training. Extensive experiments show that our method consistently outperforms prior work in overlap and trajectory accuracy, as well as visual quality across static, dynamic, and multi-object scene settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 两遍式训练无关布局控制：把「粗布局 → 精确布局」拆成可组合的两步，在预训练视频扩散上直接做。</p>
+<hr>
+<h3 id="paper-5">5. SciFusion: Physics-Guided Compositional Diffusion for Multimodal 3D Scientific Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30313" rel="noopener noreferrer" target="_blank">2610.30313</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, latent-diffusion, compositional-conditioning, physics-informed | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Luoxi Wang, Alessio Quercia, Hanno Scharr, Arya Bangun</p>
+<p><strong>Affiliation</strong>: Princeton University; Forschungszentrum Jülich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing 3D generative approaches are typically developed for individual imaging modalities, requiring substantial modality-specific data and limiting their ability to exploit shared structure across scientific imaging domains. We present SciFusion, a multimodal framework for unified 3D scientific image generation built on a latent diffusion backbone, with two key contributions. First, we introduce a compositional conditioning scheme that factorizes each modality into domain, object, and contrast representations. Sharing these factors across related modalities enables knowledge transfer across heterogeneous imaging domains and allows the factors to be recombined at inference time to synthesize unseen domain-object-contrast compositions in a zero-shot manner. Second, we incorporate domain-specific physics-informed objectives: Fourier spectral consistency for MRI, Radon projection consistency for CT, and multislice diffraction consistency for electron microscopy, to encourage generated samples to respect modality-dependent image formation processes. Extensive experiments across 15 medical and scientific imaging modalities demonstrate that SciFusion improves generation fidelity and cross-domain generalization over modality-specific and flattened multimodal conditioning strategies, while enabling zero-shot synthesis of unseen compositions without training on those target compositions. These results demonstrate that compositional, physics-guided conditioning provides a scalable framework for unified 3D scientific image generation, particularly for emerging modalities where large-scale training data are difficult to obtain.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「域 / 物体 / 对比度」拆成可组合因子，并给每个成像模态配一条物理约束：科学影像 3D 生成少见的统一化尝试。</p>
+<hr>
+<h3 id="paper-6">6. Gate3DGen: A Pre-processing Model that Selectively Purifies Real-World Images for 3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31649" rel="noopener noreferrer" target="_blank">2610.31649</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, pre-processing, degradation-aware-router, one-step | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Xiaolin Li, Zihao Huang, Fanpeng Meng, Chen Yang, Guanjun Wu, Kai Zhang, Jiemin Fang, Qi Tian</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Huawei Inc.; Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Single-image 3D generation has achieved high fidelity on curated benchmarks, yet degrades sharply on real-world images with uneven illumination, blur, and occlusions. Purifying such inputs requires deciding when to intervene and preserving the visual cues needed for 3D generation, while leaving clean inputs unchanged. We introduce Gate3DGen, a selective pre-processing model that gates image inputs to existing 3D generators without retraining them. A degradation-aware router bypasses inputs classified as clean and extracts features to guide purification of the remaining inputs. Conditioned on these features, a 3D-oriented one-step purifier purifies degraded inputs with spatial losses that encourage preservation of object identity, contours, and textural cues. To provide paired supervision, we construct a synthetic data engine that renders clean views of 3D assets and synthesises composite degradations. On the synthetic benchmark, the purifier improves image fidelity and downstream 3D geometry in only 2.3s on average, reducing TRELLIS.2 mesh distance by 61.5% relative to degraded inputs. VLM evaluation and human preferences on real photographs further support identity preservation and degradation correction. More demos and code are available at <a href="https://supra-3d.github.io/gate3dgen" rel="noopener noreferrer" target="_blank">https://supra-3d.github.io/gate3dgen</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 3D 生成的前置净化器：先判断「该不该动手」，再动手；不改 3D 生成器本身。</p>
+<hr>
+<h3 id="paper-7">7. GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31222" rel="noopener noreferrer" target="_blank">2610.31222</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-image, flow-matching, one-step, low-light-enhancement | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Ariel Lapid, Yuval Haitman, Reuven Peretz, Arnon Netzer, Idit Diamant</p>
+<p><strong>Affiliation</strong>: Arm AI Research (AAIR), Arm Ltd</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-light image enhancement (LLIE) aims to recover well-exposed and perceptually faithful images from severely degraded observations. Recent diffusion-based generative methods achieve strong perceptual quality by leveraging powerful image priors, but their iterative sampling incurs substantial computational cost, limiting practical deployment. Despite recent efficiency gains in generative LLIE, high-quality enhancement with a single function evaluation and low overall computation remains challenging, particularly under diverse real-world low-light conditions. We introduce GLOW-FM, a one-step latent flow-matching framework for efficient generative LLIE. GLOW-FM performs conditional transport in the latent space of a frozen Tiny-VAE and leverages Terminal Velocity Matching (TVM) to enable enhancement with a single function evaluation. Matched comparisons with alternative one-step objectives support TVM as an effective design choice, and, to the best of our knowledge, this is its first adaptation to image restoration and specifically to LLIE. Extensive experiments on challenging real-world benchmarks demonstrate that GLOW-FM achieves competitive image quality and state-of-the-art cross-dataset generalization while requiring only a single function evaluation and 34 GFLOPs for the small variant. These findings highlight the potential of GLOW-FM to bring generative LLIE closer to practical deployment through single-step inference and compact latent modeling. Code will be made publicly available upon publication.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把生成式低光增强压到<strong>一次函数求值</strong>：TVM 首次被用于图像恢复，小模型 34 GFLOPs 即可跑。</p>
+<hr>
+<h3 id="paper-8">8. R4DGS: Referring Segmentation in 4D Gaussian Splatting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30326" rel="noopener noreferrer" target="_blank">2610.30326</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-4D, referring-segmentation, language-grounding, training-free | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Bangpu Chen, Yaxuan Li, Shirui Peng, Xiangtian Si, Liuxin Chu, Xitong Cao, Hongbo Jin, Jiayu Ding</p>
+<p><strong>Affiliation</strong>: China University of Geosciences; Xinjiang University; University of Nottingham Ningbo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dynamic representations based on 4D Gaussian Splatting (4DGS) have shown strong capabilities in reconstruction and rendering, yet current methods remain limited in supporting complex natural-language referring in dynamic scenes. Existing 4D Gaussian methods are primarily designed for rendering-oriented dynamic modeling, while current semantic extensions often rely on scene-specific semantic optimization or are evaluated on relatively simple query settings. In this paper, we study Referring 4D Gaussian Splatting (R4DGS), a task for grounding temporally varying, multi-target or reasoning-intensive, and zero-target or distractor expressions in dynamic 4D scenes. To support this task, we introduce R4D-Bench-QA, a benchmark with structured query annotations. We further present ReferGaussian, a unified framework built upon 4DGS that converts low-level dynamic Gaussians into persistent, language-addressable entities for training-free referring inference. ReferGaussian organizes mask-supported Gaussian entities in an EntityBank, uses Multimodal Large Language Models (MLLMs) to decompose complex queries into trackable object phrases and structured referring constraints, and performs constraint-aware grounding without scene-specific semantic optimization. Experiments on R4D-Bench-QA and the 4D LangSplat protocol demonstrate improved temporal target selection and competitive spatiotemporal grounding without scene-specific semantic training. Project resources are available at <a href="https://chenbangpu.github.io/R4DGS/" rel="noopener noreferrer" target="_blank">https://chenbangpu.github.io/R4DGS/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 给 4D 高斯泼溅加上语言指代能力：把低层动态高斯变成可被语言寻址的持久实体。</p>
+<hr>
+<h3 id="paper-9">9. One Evaluation Is Enough: Inversion-Free Image Editing with Trajectory Correction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30827" rel="noopener noreferrer" target="_blank">2610.30827</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, image-editing, inversion-free, training-free, one-step | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Lifan Jiang, Taiyang Chen, Senlin cheng, Bolei Xu, Xiaobo Li, Can Ye, Dehai Zhao, Deng Cai, Boxi Wu</p>
+<p><strong>Affiliation</strong>: State Key Lab of CAD&amp;CG, Zhejiang University; Chongqing University of Posts and Telecommunications</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-image editing commonly relies on inversion and iterative sampling, while efficient one-step editors often stabilize a large update by estimating and averaging editing fields at multiple noise levels. We ask a stricter question: is a single temporal field evaluation sufficient for reliable inversion-free editing? Our answer rests on a previously underused duality in a variance-preserving (VP) one-step model: one source-target query at a shared noisy state simultaneously determines a local angular semantic tangent and a clean endpoint displacement. We integrate the tangent over the analytically known remaining VP angle to obtain a nominal one-step transport, and use the endpoint displacement to correct its long-horizon extrapolation through a constrained projection. This transport-first, correction-second construction yields Endpoint-Calibrated Transport (ECT), a closed-form, training-free editor requiring only one noise level, two text conditions packed into one denoiser batch, and one latent update. ECT requires no image inversion, trajectory integration, second temporal observation, or iterative optimization, and can be directly applied to pretrained epsilon-prediction VP one-step generators. Across the reported benchmark settings, ECT delivers stable gains in editing quality within an extremely short editing time.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 无反演图像编辑：只用一次噪声水平、一次去噪 batch、一次潜变量更新。</p>
+<hr>
+<h3 id="paper-10">10. A Unified Framework for Image-to-3D Part Generation via Variable Granularity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31671" rel="noopener noreferrer" target="_blank">2610.31671</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, part-generation, variable-granularity, gated-modulation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Qiwen Gu, Xin Zhou, Xiwu Chen, Zhongyang Zhu, Zhuo Zhang, Junqiao Zhao</p>
+<p><strong>Affiliation</strong>: Tongji University; Chongqing Afari Intelligent Drive Co., Ltd; Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable 3D part generation is pivotal for digital asset creation, yet existing methods lack the flexibility to accommodate diverse user workflows requiring varying levels of control. In this paper, we introduce FlexPart, a unified image-to-3D part generation framework that supports variable-granularity geometric conditions within a single model. By seamlessly integrating heterogeneous inputs, ranging from sparse points to dense bounding boxes and masks, via gated adaptive modulation, FlexPart unlocks a powerful cross-modal synergy. We also propose an asymmetric geometric guidance mechanism that leverages strong spatial priors to align representations across granularities, improving geometric consistency and facilitating inter-task synergy. Under mask conditioning on PartVerseXL, FlexPart reduces Part CD by 16.6% relative to TripoSG + SAM3D and by 10.5% relative to OmniPart, while maintaining competitive whole-mesh quality. The code can be found at <a href="https://github.com/Gucci233/FlexPart" rel="noopener noreferrer" target="_blank">https://github.com/Gucci233/FlexPart</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 一个模型吃下从稀疏点到密集掩码的所有几何条件，做可变粒度的图像到 3D 部件生成。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

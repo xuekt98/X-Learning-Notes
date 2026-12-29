@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-19 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-19">← Daily arXiv Digest</a><span>/</span><span>2026-10-19</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-19 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Grounded Credit Assignment in Reinforcement Learning for Multi-Turn Search Agents</a>
+<a href="#paper-2">2. Rethinking GRPO for Large Reasoning Model Safety Alignment</a>
+<a href="#paper-3">3. Batched Contextual Reinforcement II: Does RLVR Need Long Rollout Windows?</a>
+<a href="#paper-4">4. MGE-PO: Entropy-Aware Credit Assignment for Mathematical Reasoning</a>
+<a href="#paper-5">5. Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning</a>
+<a href="#paper-6">6. Distill Until Divergence: Error-Truncated Hindsight Distillation for Agentic RL</a>
+<a href="#paper-7">7. Reason-guided Human Reward Modeling for Preference-based Reinforcement Learning</a>
+<a href="#paper-8">8. Beyond Reward Scoring: Online Multi-Agent Preference Learning for Multimodal Response Generation</a>
+<a href="#paper-9">9. Language Models Learn to Improve Language Models</a>
+<a href="#paper-10">10. RECREG: Recovery-based Shielding for Regular Safety Properties in Reinforcement Learning</a></details></aside><article><h3 id="paper-1">1. Grounded Credit Assignment in Reinforcement Learning for Multi-Turn Search Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23148" rel="noopener noreferrer" target="_blank">2610.23148</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Qirui Liu, Hao Chen, Yi Wen, Weijie Shi, Yao Zhao, Xianhe Chen, Hao Zhao, Xing Tang, Weihong Luo, Yuyu Luo</p>
+<p><strong>Affiliation</strong>: 1South China University of Technology, 2FiT, Tencent, 3City University of Hong Kong, | 4The Hong Kong University of Science and Technology, 5Nanjing University, 6Imperial College London, | 7Shenzhen Technology University, 8The Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Outcome-reward reinforcement learning such as GRPO gives every token of a search-agent rollout the same advantage, although the rollout exercises two capabilities: finding evidence and using it. We show that accuracy improves without grounding: Search-R1 raises accuracy on all seven QA benchmarks, yet on Bamboogle the evidence-supported share of correct answers falls from 84.0% to 42.9%. We attribute this to GRPO&#39;s credit assignment: rollouts that retrieve answer-bearing evidence are favoured in aggregate only in proportion to their accuracy gain over the rest, a grounding gap that answering from memory or misusing evidence shrinks or reverses. To address this, we propose Grounded Credit Assignment (GCA), which uses verifiable sub-outcomes (evidence retrieval and answer correctness) to correct search and answer credit separately: a wrong answer is blamed more than the search that found the evidence, and a correct answer that bypasses retrievable evidence is credited less. Never negative on evidence-finding search, the correction does not shrink with the grounding gap; capped at 10% of each token&#39;s advantage, it never overrides the outcome signal. Without extra models, rollouts, or training stages, GCA improves average EM over Search-R1 by 5.7 (Qwen2.5-3B) and 6.3 points (Qwen3-30B-A3B) and raises this share from 76.9% to 93.4%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批最强的一篇，也是本项目日报审计线索中最锋利的一次：它证明一个旗舰 RL 方法可以在<strong>不使用证据</strong>的前提下刷高分数。</p>
+<hr>
+<h3 id="paper-2">2. Rethinking GRPO for Large Reasoning Model Safety Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23085" rel="noopener noreferrer" target="_blank">2610.23085</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Jiawei Chen, Yi Zhang, Jiawei Du, Zhonghou Lv, Tairan Chen, Junyuan Shang, Jinchang Hou, Xiao Yang, Yu Tian, Chenfu Bao, Chao Yu, Zhaoxia Yin</p>
+<p><strong>Affiliation</strong>: 1East China Normal University | 2Baidu Inc. | 5Stevens Institute of Technology | 6Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large reasoning models (LRMs) exhibit strong reasoning capabilities but remain vulnerable to unsafe outputs. While Group Relative Policy Optimization (GRPO) is widely used for safety alignment, its group-relative optimization may provide insufficient safety-directed learning signals. In this paper, we identify two failure modes: advantage collapse, where homogeneous rollout groups yield vanishing advantages, and unsafe diversification, where unsafe behaviors persist and become increasingly diverse. Our theoretical analysis reveals that behavioral consistency weakens within-group safety contrasts, while entropy regularization can diversify unsafe responses when relative signals vanish. To address these challenges, we propose Beacon, comprising Safety Signal Recovery (SSR) and Safety-Utility Decoupled Alignment (SUDA). SSR combines advantage-guided trajectory filtering and safe reference supervision to recover effective safety learning signals, while SUDA employs category-aware rewards and benign-only KL anchoring to mitigate over-refusal without compromising safety. Experiments across four Qwen3 and DeepSeek-R1-Distill variants and eight benchmarks show that our framework achieves the best average safety and reasoning performance, reducing average safety error by up to 32.83 percentage points while maintaining low over-refusal.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 GRPO 的问题从通用信用分配转到<strong>安全信号</strong>这一特定用途上，是一个新的角度。</p>
+<hr>
+<h3 id="paper-3">3. Batched Contextual Reinforcement II: Does RLVR Need Long Rollout Windows?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22887" rel="noopener noreferrer" target="_blank">2610.22887</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Bangji Yang, Hongbo Ma, Ruihan Guo, Jiajun Fan, Xi Zhu, Ge Liu</p>
+<p><strong>Affiliation</strong>: 2Tsinghua University | 3Rutgers University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long rollout windows make reinforcement learning with verifiable rewards (RLVR) expensive, yet simply shortening them can remove the correctness signal: when every single-problem rollout truncates before an answer, group-relative accuracy advantages vanish. As a technical continuation of Batched Contextual Reinforcement (BCR), we study how concurrent rewards relax this dependence on long windows. Concurrent Constraint Reinforcement (CCR) places three independently verifiable problems in one capped training completion. Correct answers completed before truncation retain credit, while a shared budget encourages shorter useful reasoning without an explicit length penalty. We connect this mechanism to conditional reward- and update-variance analyses and study 4B and 8B mathematical reasoning models. Against single-problem GRPO with a 32k window, CCR with an 8,000-token window reduces tokens per training step from 975,464 to 174,957 on 4B and from 793,832 to 165,788 on 8B, saving 82.1% and 79.1%, respectively. An 8B training trace shows increasing accuracy reward alongside shorter completions. Single-problem evaluations provide supporting evidence of retained reasoning quality. These results identify reward-preserving training structure as a practical route to lower per-step cost in short-window RLVR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它与本线 #1 构成一组必要的对照：那边说准确率可以不靠 grounding 提升，这边说截断 rollout 会让信号消失。</p>
+<hr>
+<h3 id="paper-4">4. MGE-PO: Entropy-Aware Credit Assignment for Mathematical Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23245" rel="noopener noreferrer" target="_blank">2610.23245</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Jihao Huang, Guangjia Chai, Zhirui Chen, Lei Wang, Yao Liu, Liu Qi, Pengjie Ding, Xinyang Liu, Chengxun Jia, Ling Shao, Hongyu Chen, Junchen Wan</p>
+<p><strong>Affiliation</strong>: while entropy controls its magnitude: lower-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>GRPO assigns the same group-relative advantage to equally rewarded responses within a question, leaving their generation uncertainty unused. We introduce MGE-PO, centered on four-quadrant (4Q) advantage shaping that combines verified correctness with rollout generation entropy. Correctness determines the sign of an additional correction, while entropy controls its magnitude: lower-entropy successes receive larger bonuses and higher-entropy failures receive larger penalties. An online entropy-based question curriculum supports this credit rule using cached rollout measurements. At the final checkpoint after eight training epochs on Qwen3-8B-Base, adding 4Q across three policy optimization settings yields absolute gains of 3.23-3.69% in six-benchmark macro avg@32 and 4.24-11.06% in macro pass@32. On Qwen2.5-7B-Base, the complete configuration raises four-benchmark macro avg@32 from 41.5% to 45.4%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「被同等奖励的响应之间仍有熵差异」是一个此前未被利用的免费信号。</p>
+<hr>
+<h3 id="paper-5">5. Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23181" rel="noopener noreferrer" target="_blank">2610.23181</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Heming Zou, Qi Wang, Yixiu Mao, Yun Qu, Yuyi Guo, Zeyuan Liu, Chenglin Li, Weijie Liu, Saiyong Yang, Xiangyang Ji</p>
+<p><strong>Affiliation</strong>: 1Tsinghua University, | 2Foundation Model Department, Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models. However, training agents over long-horizon interactions presents two challenges: using only terminal rewards makes turn-level credit assignment sparse and high-variance, while sequential mini-batch updates on a fixed rollout batch introduce policy staleness as the current policy drifts from the behavior policy. Existing approaches obtain denser credit via learned critics, process reward models, or on-policy distillation, but they rely on a value network, step-level annotations, or a stronger external teacher that increase training complexity. Meanwhile, importance sampling and clipping mitigate policy drift, but they do not specify a finite target that stops sequential updates from overshooting. In this work, we introduce TreeOPSD, a critic-free, tree-aware posterior self-distillation framework for long-horizon agentic reinforcement learning. Treating each interaction turn as a tree node, TreeOPSD branches alternative continuations from shared prefixes and recursively backs up terminal rewards into implicit turn-level credit. It then maps each credit to a closed-form, bounded teacher distribution parameterized by the likelihood ratio relative to the frozen behavior policy. Minimizing the divergence between this teacher and the student policy recovers the policy-gradient direction as the tangent at the behavior policy while bounding updates toward a finite target across sequential mini-batches. Empirically, TreeOPSD improves agentic capabilities across several competitive benchmarks and model scales, especially for long-horizon tasks, e.g., raising the average accuracy of Qwen3-30B-A3B-Thinking-2507 by 4.97 points over GRPO on the Deep Research setting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「稀疏高方差」与「顺序小批量」并列为两个挑战，是对该设定的一个清晰分解。</p>
+<hr>
+<h3 id="paper-6">6. Distill Until Divergence: Error-Truncated Hindsight Distillation for Agentic RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23048" rel="noopener noreferrer" target="_blank">2610.23048</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yibin Huang, Conghui Zhu</p>
+<p><strong>Affiliation</strong>: 1Faculty of Computing, Harbin Institute of Technology | subsequent decisions appropriately. Extending its | with ablation studies validating its selective</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon interaction requires agents to make multiple decisions in a changing environment. Outcome-based GRPO lacks fine-grained guidance for intermediate decisions. Recent methods distill completed trajectories into reusable skills and use hindsight-conditioned OPD to provide dense token-level credit. However, skill-induced probability shifts do not necessarily represent reward-aligned credit; especially after an erroneous action changes subsequent interaction states, skill-conditioned supervision may become mismatched with the current state. To address this mismatch, we propose \methodname{}, which routes two complementary hindsight skills according to trajectory outcomes and error boundaries: Positive skills capture successful workflows to reinforce successful trajectories and pre-error decisions, while Negative skills capture failure-specific corrections to target decisive errors. The post-error suffix is optimized exclusively by GRPO, retaining outcome-based learning without extending potentially mismatched hindsight supervision. Extensive experiments demonstrate competitive task performance and support effective fine-grained credit allocation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 指出 hindsight 蒸馏的一个具体副作用并做截断处理，是一个务实的修补。</p>
+<hr>
+<h3 id="paper-7">7. Reason-guided Human Reward Modeling for Preference-based Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23550" rel="noopener noreferrer" target="_blank">2610.23550</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Anshul Nayak, Shahil Shaik, Jonathan Smereka, Yue Wang</p>
+<p><strong>Affiliation</strong>: Yue Wang ∗ | ∗Clemson University, Clemson, SC 29631 USA (e-mail:</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) policies optimized for task rewards may produce behaviors that are efficient but misaligned with human expectations, safety preferences, or intent. This paper presents a reason-guided preference-based reinforcement learning (PbRL) framework that learns a human reward model from trajectory-level feedback. In addition to preference labels, the framework incorporates reason tags explaining why a behavior is preferred, enabling the learned reward to capture both human choices and their underlying rationale. Compared with preference-only reward learning, the reason-guided formulation provides additional supervision for learning human-aligned rewards and improves the interpretability of the resulting policy. The learned human reward is combined with the environment reward during policy optimization, allowing the agent to improve task performance while producing more interpretable, human- aligned, and preference-sensitive behavior</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「高效但不aligned」把任务奖励与人类偏好之间的落差摆到了明处。</p>
+<hr>
+<h3 id="paper-8">8. Beyond Reward Scoring: Online Multi-Agent Preference Learning for Multimodal Response Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23256" rel="noopener noreferrer" target="_blank">2610.23256</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: multi-agent-rl, rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Ziyun Zou, Jiwoo Hong, Yifan Lu, Shao Tang, Weiyi Wu, Aman Gupta, Jin Tian, Imran Razzak</p>
+<p><strong>Affiliation</strong>: 1Mohamed bin Zayed University of Artificial Intelligence | 3Dartmouth College</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal preference alignment often follows a score-based RLHF pipeline: a reward model is first trained to learn human preferences, then used to score on-policy responses and optimize the response model&#39;s generation. This turns preference supervision into a scalar signal for generation: a model may learn to produce answers with higher preference scores, but is rarely trained explicitly to learn the reasons underlying human preferences. We therefore ask whether making preference understanding an internal capability of the response model can improve its generation. To investigate this question, we propose \textbf{PrefMind}, an online dual-agent reinforcement learning framework with two trainable agents: a response Generator and a preference Critic. Given a pair of candidate responses, the agents analyze and discuss which response better aligns with human preference. Human labels supervise their judgments and corrections. For pairs on which both the Generator and revised Critic correctly identify the human-preferred response, the Generator produces an improved answer, and the Critic compares it against the original preferred response to provide a generation reward. Both agents are jointly updated from interactions sampled with their current policies. Through this process, \textbf{PrefMind} trains the Generator to understand human preferences via explicit judgment and correction, and to translate this understanding into better responses. Experiments across three model scales show improvements in both standalone preference judgment and downstream response generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「偏好监督被塌缩成标量」与 10-16 日报 RELAY（rubric 塌缩成单一奖励）完全同构。</p>
+<hr>
+<h3 id="paper-9">9. Language Models Learn to Improve Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23344" rel="noopener noreferrer" target="_blank">2610.23344</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Minhua Lin, Zijun Wang, Zewen Liu, Zhaotian Weng, Bing He, Zhan Shi, Benoit Dumoulin, Xiang Zhang, Suhang Wang, Hanqing Lu</p>
+<p><strong>Affiliation</strong>: 1The Pennsylvania State University 2UC Santa Cruz | 3Emory University 4UC Santa Barbara 5Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) are increasingly used to automate AI research, including language-model (LM) development, offering a potential path toward recursive self-improvement. However, turning experimental feedback into a learned ability to propose effective improvements across models faces two challenges. First, training such an ability with real feedback is expensive: reinforcement learning (RL) requires evaluating tens of thousands of proposals, each potentially requiring a full model-training run. Even at ten GPU-hours per run, reward collection alone would consume hundreds of thousands of GPU-hours, motivating a cheaper surrogate. Second, surrogate feedback can become unreliable as policy optimization favors overestimated proposals when the proposal distribution shifts. To address these challenges, we propose LM2LM, which trains LLMs with RL to generate effective LM improvement proposals. To provide scalable feedback, we use a research world model (RWM), a frozen LLM that predicts proposal gains from real experimental records provided in context, as the reward model for RL. To maintain feedback reliability, we periodically execute current-policy proposals ranked highly by the RWM and add their measured outcomes to its context. Across eight autoregressive and diffusion LM development environments, real-execution evaluations on held-out tasks show that LM2LM enables Qwen3.8-27B to outperform GPT-6-sol, even when GPT-6-sol is given 300 real experimental records in context, while requiring 33% lower data-generation cost. LM2LM also generalizes to a model family unseen during training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「自动化研究」从演示走向可学习能力，需要解决泛化到未见模型的问题。</p>
+<hr>
+<h3 id="paper-10">10. RECREG: Recovery-based Shielding for Regular Safety Properties in Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23445" rel="noopener noreferrer" target="_blank">2610.23445</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 48</p>
+<p><strong>Authors</strong>: Alexander W. Goodall, Francesco Belardinelli</p>
+<p><strong>Affiliation</strong>: Imperial College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In many real-world scenarios we need to consider formal requirements, such as safety and constraint compliance, to deploy Reinforcement Learning (RL) agents. In this paper we introduce RecReg, a safe RL framework capable of enforcing non-Markovian regular safety properties via recovery-based shielding. RecReg is a unified approach that supports different levels of a priori knowledge and safety guarantees. The paper primarily focuses on building the theoretical foundations for RecReg in the tabular setting, providing rigorous safety and convergence guarantees that are not present in related work. We provide an extensive set of empirical results using the MASA-Safe-RL library, and we outline an extension of RecReg to deep RL domains using SOTA model-based RL. Our empirical results demonstrate that RecReg achieves efficient learning and matches the theory in this paper.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「非马尔可夫正则属性」比常规安全约束更一般，也更难满足。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-19">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

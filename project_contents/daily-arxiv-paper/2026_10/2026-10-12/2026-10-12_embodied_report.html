@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-12 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-12">← Daily arXiv Digest</a><span>/</span><span>2026-10-12</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-12 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Beyond Actions: Learning Future Operation Targets for Vision-Language-Action Models</a>
+<a href="#paper-2">2. Grounded-Dreamer: Robot Learning from World Model Synthetic Data with Physical Grounding</a>
+<a href="#paper-3">3. Dream to Remember: Continual Steering of Generalist Robot Policies with World Models</a>
+<a href="#paper-4">4. Splat2Act: From Captured Scenes to Personalized VLA Manipulation</a>
+<a href="#paper-5">5. TAME-Nav: Temporal Asymmetric Mixture-of-Experts Distillation for Agile and Versatile Robot Navigation</a>
+<a href="#paper-6">6. AutoBio+: Benchmarking Dexterous Manipulation with Dynamic Experimental Phenomena in Realistic Laboratories</a>
+<a href="#paper-7">7. VICAR: Video Imitation with Contact-Aware Retargeting for Humanoid Interactive Skills</a>
+<a href="#paper-8">8. OGPO: Offline Goal-conditioned Policy Optimization for Recoverable Vision-Language-Action Models</a>
+<a href="#paper-9">9. Human2Dex: Dexterous Robot Learning from Wrist-Centric Human Demonstrations</a>
+<a href="#paper-10">10. Dual-Stream Memory for Vision-Language-Action Policies</a></details></aside><article><h3 id="paper-1">1. Beyond Actions: Learning Future Operation Targets for Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13212" rel="noopener noreferrer" target="_blank">2610.13212</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Min Lin, Bokai Zhou, Jianqi Lin, Kaiyuan Yang, Yicheng Chang, Junjie Yu, Xiaofan Liu, Jianhua Han, Rui Li, Shen Zhao, Xiaodan Liang</p>
+<p><strong>Affiliation</strong>: 1Sun Yat-sen University | 2Yinwang Intelligent Technology Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Actions specify what a robot should execute, but do not describe what those commands will achieve. Vision-language-action (VLA) policies nevertheless learn primarily by predicting action chunks from images, language, and state. We introduce Action--Future Coupled Effect Learning (AFCE), which makes a future-grounded physical Effect the policy&#39;s primary prediction target. An offline tokenizer constructs temporally ordered Effect tokens from demonstrated actions, realized robot responses, and sparse visual transitions. Reconstruction objectives encourage the representation to retain executable detail and observed physical change. A flow-matching VLA predicts Effects from current images, instruction, and robot state, while a state-conditioned decoder converts them into action chunks. Embodiment-specific interfaces allow single- and dual-arm tasks to share the Effect model. On DexJoCo, AFCE achieves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50.97</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">50.97\%</annotation></semantics></math></span> overall success, improving over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> and UVT by 11.82 and 15.21 percentage points, respectively. It leads on all five bimanual tasks, highlighting the value of Effect supervision for coordinated dexterous manipulation. The project page is available at <a href="https://afceproject.github.io/AFCE-Web/" rel="noopener noreferrer" target="_blank">https://afceproject.github.io/AFCE-Web/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 这是 10-08 日报「预测精度/动作相关性/目标达成度是三个不同的量」那条线的第五次延续，且给出了最直接的修法。</p>
+<hr>
+<h3 id="paper-2">2. Grounded-Dreamer: Robot Learning from World Model Synthetic Data with Physical Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13164" rel="noopener noreferrer" target="_blank">2610.13164</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Feng Jiang, Shu Chen, Yuanfei Wang, Yuan Li, Zhenhao Shen, Jiaqi Liang, Yang Chen, Lei Wei, Chen Xie, Ruihai Wu</p>
+<p><strong>Affiliation</strong>: 1Peking University | 2Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Scaling robot manipulation policies requires large amounts of diverse, action-labeled data, yet collecting such data in the real world remains expensive and difficult to scale. Existing methods either depend on human teleoperation, rely on simulation with limited visual realism, or use human videos that lack embodiment-specific annotations. In this paper, we introduce Grounded-Dreamer, a framework for synthesizing physically grounded robot manipulation data with video world models while avoiding human teleoperation demonstrations. Grounded-Dreamer combines the visual realism of generative video models with simulator physics engines. Starting from a small set of real images depicting robot task initial states, our method automatically reconstructs task-relevant objects and camera geometry, aligns them in simulation, and collects physically valid trajectories. These trajectories are used to post-train both a video world model and an inverse dynamics model, enabling the generation of visually realistic robot manipulation videos and corresponding robot actions from real images. To filter physically implausible rollouts, Grounded-Dreamer replays generated trajectories in the reconstructed simulation and retains only those that successfully complete the tasks. The real-world robot policies are trained solely on the grounded synthetic trajectories without any human demonstrations. Empirical results in real-world tasks demonstrate that Grounded-Dreamer can synthesize physically grounded data and substantially facilitate policy learning without requiring human teleoperation effort.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把三类既有数据来源各自的缺口列清，并逐一对应，是一篇结构清晰的数据方法论论文。</p>
+<hr>
+<h3 id="paper-3">3. Dream to Remember: Continual Steering of Generalist Robot Policies with World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13816" rel="noopener noreferrer" target="_blank">2610.13816</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Bahey Tharwat, Iman Nematollahi, Marvin Alles, Xingyuan Zhang, Akshay L Chandra, Abhinav Valada</p>
+<p><strong>Affiliation</strong>: 2Technical University of Munich | on large demonstration corpora (Chi et al., 2025; Lipman et al., 2023; Black et al., 2024; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generalist robot policies are trained with imitation learning and are bounded by the quality and coverage of their demonstrations. Reinforcement learning can improve and extend them, either by fine-tuning the policy weights or by training a small module to steer the input noise of a frozen generative policy. When tasks arrive sequentially, both approaches suffer from catastrophic forgetting. Fine-tuning on a task degrades prior tasks, and steering only shifts forgetting to the shared steering module. We propose Dream to Remember (D2R), which continually steers a frozen generalist policy toward new tasks, while retaining its earlier skills. As the steering module learns a new task, a frozen pretrained world model rehearses prior tasks through imagined rollouts, anchoring the module to its earlier behavior without a replay buffer or new data. When the world model is faithful enough, D2R learns the new task entirely in imagination. Otherwise, it learns the task in the environment while using the world model only to rehearse prior tasks. On CALVIN, D2R improves eight tasks in sequence entirely in imagination, raising average success from 63.7% to 74.8%, while LoRA fine-tuning on the same sequence drops it to 11.7%. With a frozen off-the-shelf generalist policy and world model, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">π_0</annotation></semantics></math></span> and A2World, D2R learns unseen LIBERO-90 tasks in the environment while keeping <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">π_0</annotation></semantics></math></span>&#39;s performance on the LIBERO suites it was fine-tuned on, even though the world model is not accurate enough for policy optimization. Finally, on a real Franka robot, D2R improves three tasks in sequence entirely in imagination while retaining the earlier improvements.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「任务顺序到来」这一设定把灾难性遗忘从理论问题变成了部署必然事件。</p>
+<hr>
+<h3 id="paper-4">4. Splat2Act: From Captured Scenes to Personalized VLA Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13945" rel="noopener noreferrer" target="_blank">2610.13945</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Xiaomeng Ye, Krishna Jaganathan, Gyubeum Lim, Gunjan Chhablani, Muhammad Zubair Irshad, Zsolt Kira</p>
+<p><strong>Affiliation</strong>: 1Institute for Robotics and Intelligent Machines, Georgia Institute of | USA. 3Toyota Research Institute, Cambridge, MA, USA. Emails: {xye87,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A user who brings a generalist manipulation policy into their home or office wants it to pick up their objects from their shelves, counters, and tables. Yet even a strong generalist like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> achieves 0% pickup success in our captured deployment scenes without adaptation, and collecting real demonstrations in every user&#39;s environment is prohibitively expensive. We present Splat2Act, an automated real-to-sim-to-real pipeline that personalizes a pretrained vision-language-action (VLA) policy to a specific scene and object set using only a handheld phone scan and images of the user&#39;s objects. Unlike prior real-to-sim work that reconstructs individual tabletops, Splat2Act operates on building-scale indoor environments: it builds a photorealistic digital twin with 3D Gaussian Splatting and collision geometry, automatically discovers tabletop and non-tabletop receptacles, constructs feasible pickup tasks, and generates successful demonstrations with a privileged simulation oracle, with only scene and object capture required from a human. Applied to 101 scanned campus environments with a median navigable area of 104.87 m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span> and 7 receptacles, the pipeline yields 852 receptacles and over 68,000 pickup demonstrations. We fine-tune <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> in two stages: Stage 1 adapts to hundreds of public object assets, drawn either from the deployment scene alone or from all 101 scenes; Stage 2 personalizes to the user&#39;s own objects on the deployment scene&#39;s receptacles. Our strongest personalized policy reaches 62.5% aggregate pickup success in the target scene. Deployed on a real Stretch 3, the same policy achieves 63.9% success on a 12-task subset, closely tracking its 66.7% simulated success on those tasks. These results suggest that automated real-to-sim-to-real training can personalize VLA manipulation policies using only simulation-oracle data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「0% 成功率」这个数字把个性化适配的必要量化到了极致。</p>
+<hr>
+<h3 id="paper-5">5. TAME-Nav: Temporal Asymmetric Mixture-of-Experts Distillation for Agile and Versatile Robot Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12877" rel="noopener noreferrer" target="_blank">2610.12877</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Lingjie Zhang, Jun Xue, Shanze Wang, Haoyu Xi, Xinming Zhang, Xiaoyu Shen, Wei Zhang</p>
+<p><strong>Affiliation</strong>: 1 Shanghai Jiao Tong University, Shanghai, China. | 2 Eastern Institute of Technology, Ningbo, China. | Polytechnic University, Hung Hom, Kowloon, Hong Kong. | 4 University of Science and Technology of China, Hefei, China.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agile and reliable navigation is a core capability for embodied robots navigating complex spatial constraints and dynamic interactions. However, a single policy often struggles to accommodate the distinct decision-making demands of diverse scenarios. We present TAME-Nav, an asymmetric Teacher-Student navigation framework built around a temporal soft mixture of experts (Soft-MoE). The Teacher combines clean observations with causally maintained dynamic-obstacle tracks to construct privileged representations, while the Student learns complementary navigation features from corrupted observation histories through temporal encoding, soft expert routing, and latent distillation. Procedural scenario generation and parallel task-level simulation broaden training coverage, while deployment-informed asymmetric domain randomization supports sim-to-real transfer. Across in-distribution and unseen compositional scenarios, TAME-Nav achieves higher success rates, lower collision rates, and higher navigation scores than representative baselines. On a real quadruped robot, it completes all twenty trials across local-trap escape and narrow-passage navigation with sudden dynamic obstacles, with only one minor contact.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「单一策略难以满足各异场景」这一诊断直接指向专家混合，且是非对称（师生）的设计。</p>
+<hr>
+<h3 id="paper-6">6. AutoBio+: Benchmarking Dexterous Manipulation with Dynamic Experimental Phenomena in Realistic Laboratories</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13643" rel="noopener noreferrer" target="_blank">2610.13643</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai <code>[wild-card]</code> | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Xuanye Wu, Yue Shi, Yongcan Yang, Yiqun Wang, Zhaoqi Wan, Dayu Xia, Jiezhang Cao, Xiangfei Li, Yao Mu, Guangtao Zhai</p>
+<p><strong>Affiliation</strong>: Experimental Phenomena in Realistic Laboratories | 1Shanghai AI Laboratory | 2Huazhong University of Science and Technology | 3Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automating biological laboratories requires robots to perform dexterous tool interactions under realistic visual conditions while handling dynamic experimental phenomena, presenting significant challenges for robotic manipulation. To enable systematic evaluation under these conditions, we introduce AutoBio+, a simulation benchmark and framework for dexterous manipulation in realistic biological laboratory environments. AutoBio+ comprises 14 tasks across 4 robot embodiments, spanning functional tool use, precision manipulation, language-conditioned visual grounding, and instrument operation. We introduce controllable dynamic experimental phenomena, including flames, vapor, and bubbles, to capture the evolving visual conditions of laboratory procedures. To further enhance environmental realism, we develop a hybrid rendering pipeline that integrates interactive simulated foreground objects with Gaussian-splatting backgrounds reconstructed from 6 real laboratory scenes. For efficient large-scale data generation and evaluation, we further build a parallel simulation framework on top of mjlab, proposing Parallel Finite-State Machine (PFSM) and integrating batched rendering with decoupled trajectory replay for demonstration generation and model-independent closed-loop policy evaluation. Our evaluation reveals substantial variation in policy performance across tasks, exposing distinct strengths and weaknesses of current manipulation policies. Real-world experiments further demonstrate a reduced sim-to-real gap, supporting the validity of AutoBio+ for realistic manipulation evaluation. Supplementary materials are available at <a href="https://autobio-plus.github.io/AutoBioPlus" rel="noopener noreferrer" target="_blank">https://autobio-plus.github.io/AutoBioPlus</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「动态实验现象」被明确列为评测维度，说明静态环境基准已不足以区分方法。</p>
+<hr>
+<h3 id="paper-7">7. VICAR: Video Imitation with Contact-Aware Retargeting for Humanoid Interactive Skills</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13079" rel="noopener noreferrer" target="_blank">2610.13079</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Dvij Kalaria, Bike Zhang, S. Shankar Sastry</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley | Project website: ember-center-berkeley.github.io/VICAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Third-person human videos offer a scalable alternative to task-specific reward engineering, teleoperation, and manually scripted demonstrations for humanoid loco-manipulation. Recent video-to-humanoid systems have shown that noisy human motion, object trajectories, and contacts can be extracted from unstructured videos and refined into deployable skills. However, a key gap remains for contact-rich imitation: the task is often defined by world-frame contacts whose poses, timing, and speed must survive embodiment mismatch and runtime scene changes. Towards this, we present VICAR (Video Imitation with Contact-Aware Retargeting), a pipeline for learning humanoid interactive skills from third-person human videos. The system first recovers human motion, reconstructs task-relevant obstacles from monocular video, and then retargets the motion to a humanoid while preserving global contact poses, motion speed, and collision clearance. Unlike retargeting methods that only remove penetration or preserve local interaction geometry, our formulation represents user-specified contact poses and collision clearance as high-priority Lagrangian penalty terms and optimizes the full motion to remain smooth through contact-rich transitions. The resulting motions are used to train a contact-conditioned motion generator whose inputs include movable contact points enabling runtime adaptation to new contact positions. We demonstrate the framework on ten diverse third-person video skills, including six table-tennis serves, three object-pickup tasks, and ladder climbing, and deploy the learned skills on hardware. These results suggest that contact-preserving retargeting is a practical step toward humanoids that learn useful interactive behavior by watching humans.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 接触感知是关键——视频里看不出接触力，这是视频模仿的根本信息缺口。</p>
+<hr>
+<h3 id="paper-8">8. OGPO: Offline Goal-conditioned Policy Optimization for Recoverable Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12914" rel="noopener noreferrer" target="_blank">2610.12914</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai, rl-algorithm | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Xule Gao, Xi Wang, Zehua Zang, Rui Wang, Changwen Zheng, Chuxiong Sun</p>
+<p><strong>Affiliation</strong>: 1 National Key Laboratory of Space Integrated Information System | 2 Institute of Software, Chinese Academy of Sciences | 3 University of Chinese Academy of Sciences | 4 Wangxuan Institute of Computer Technology, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models have shown strong promise in robotic manipulation, yet their post-training still predominantly relies on trajectory-level supervised imitation over robot demonstrations. While effective for learning feasible actions, this paradigm supervises policies to reproduce expert actions at each step, biasing them toward demonstration-specific action paths and providing limited guidance for recovering toward task-progress states once execution deviates from demonstrated trajectories. To address this limitation, we propose OGPO, an Offline Goal-conditioned Policy Optimization framework for recoverable VLA post-training. Instead of treating offline demonstrations merely as step-wise action labels, OGPO adaptively relabels trajectories with semantic key states and constructs goal-conditioned process rewards to optimize the policy for reaching these task-progress states. In this way, OGPO shifts VLA post-training from trajectory-level action imitation to key-state reachability learning, enabling policies to acquire a more robust ability to complete goal states from feasible off-demonstration states without requiring additional online interaction. Experiments on LIBERO and MetaWorld show that OGPO consistently improves VLA policy performance over standard supervised fine-tuning. Moreover, evaluations on LIBERO-Plus and our proposed LIBERO-ReAct, a mid-execution perturbation benchmark, further demonstrate that OGPO achieves stronger robustness and goal-directed recoverability under distribution shifts and recoverable off-demonstration states.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 指出轨迹级模仿使策略「偏向演示特定的」解，而非找到最优解——这是模仿学习的一个基本局限。</p>
+<hr>
+<h3 id="paper-9">9. Human2Dex: Dexterous Robot Learning from Wrist-Centric Human Demonstrations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13119" rel="noopener noreferrer" target="_blank">2610.13119</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Jiachen Zhang, Yuanyuan Li, Shaqi Luo</p>
+<p><strong>Affiliation</strong>: Academy of Artificial Intelligence, Beijing, China.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Collecting dexterous manipulation demonstrations for each robot hand requires repeated task-specific data acquisition. We ask whether one shared corpus of natural human demonstrations can instead serve as a reusable data interface for different dexterous hands, without collecting task demonstrations on each target robot. We present Human2Dex, a wrist-centric human demonstration interface that separates shared human observation and motion semantics from embodiment-specific execution. It aligns observations through local hand-appearance adaptation and a shared 21-point hand representation with consistent structural semantics across human and robot observations. It constructs executable supervision by retargeting fused human hand motion to each target hand, and introduces the Grasp-Pocket Interaction Representation (GPIR) to express tracked objects relative to a hand-centered Functional Grasp Pocket. The corpus is converted into separate training sets for Linker O6 and Wuji, while action labels, normalization, training, and diffusion-policy checkpoints remain hand-specific. Across six real-world tasks, Human2Dex achieves 109/120 (90.8%) successes on Linker O6 and 97/120 (80.8%) on Wuji. Across both hands, Human-Raw achieves 63/240 (26.3%) successes, whereas the complete Human2Dex configuration achieves 206/240 (85.8%). These results support the use of wrist-centric human demonstrations as a reusable interface across calibrated dexterous hands while retaining embodiment-specific policy learning. The project website is publicly available at <a href="https://human2dex.pages.dev/" rel="noopener noreferrer" target="_blank">https://human2dex.pages.dev/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把「每只手都要采数据」这个问题重新表述为「能否有一个可复用的数据接口」。</p>
+<hr>
+<h3 id="paper-10">10. Dual-Stream Memory for Vision-Language-Action Policies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13262" rel="noopener noreferrer" target="_blank">2610.13262</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Yang Wang, Ping Liu, Ruiyu Wang, Xuhua Chen, Lingfeng Zhang, Tao Zhang</p>
+<p><strong>Affiliation</strong>: 1Magic-Lab Team, Magiclab Robotics Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Memory-dependent manipulation requires a policy to track execution state and recover visual evidence that is no longer observable. We propose dual-stream memory for vision-language-action policies, assigning these requirements to complementary representations. A task-agnostic Gated DeltaNet compresses history into one temporal token, supervised by progress prediction and action-conditioned feature reconstruction. A task-conditioned retriever retains frames above a fixed relevance threshold; linear multi-scale fusion encodes each frame into sixteen spatial tokens. We then freeze the temporal compressor and jointly optimize retrieval and policy learning. Across sixteen RoboMME tasks, the complete model achieves 49.22% mean success versus 44.51% for the published FrameSamp+Modul reference, improving fourteen tasks and all four suite means. On four real-robot tasks, mean success reaches 62.5% versus 37.5%, with the largest gains on repeated actions requiring execution-stage discrimination. These results support combining execution context with selective visual access, while failures under cup swaps expose persistent identity tracking as an unresolved requirement.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把「跟踪状态」与「恢复证据」分配给两种不同表示，是记忆设计上的正确分工。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-12">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

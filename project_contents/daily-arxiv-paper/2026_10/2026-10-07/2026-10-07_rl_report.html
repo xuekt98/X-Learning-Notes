@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-07 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-07">← Daily arXiv Digest</a><span>/</span><span>2026-10-07</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-07 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. QF3: Fast Flow RL with Filtered Q-Gradients</a>
+<a href="#paper-2">2. Reinforcement Learning for Hierarchical Reasoning Rewards: Minimax-Optimal Rates with Transformers</a>
+<a href="#paper-3">3. Variance-Averse $n$-Step Offline Reinforcement Learning for Sparse Long-Horizon Environments</a>
+<a href="#paper-4">4. Reinforcement Learning with Segment Reward Feedback under Linear Function Approximation</a>
+<a href="#paper-5">5. Cooperating with Future Collaborators: Multi-Agent RL under Staggered Participation</a>
+<a href="#paper-6">6. Independent Multi-Agent Reinforcement Learning with Counterfactual Semantic-Social World Models</a>
+<a href="#paper-7">7. LSC-DPO: Learning-Signal-Controlled Direct Preference Optimization</a>
+<a href="#paper-8">8. VETTA: Coordinating Turn- and Token-Level Credit Assignment for Multi-Turn LLM Agents</a>
+<a href="#paper-9">9. FC-SWE: Failure-Conditioned RL for Long-Horizon Software Engineering Agents</a>
+<a href="#paper-10">10. Revisiting Temporal Regularization for Smooth Control in Deep Reinforcement Learning</a></details></aside><article><h3 id="paper-1">1. QF3: Fast Flow RL with Filtered Q-Gradients</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08789" rel="noopener noreferrer" target="_blank">2610.08789</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rl-algorithm, sim-to-real | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Chung Min Kim, Brent Yi, David McAllister, Hongsuk Choi, Himanshu Gaurav Singh, Jinkun Cao, Ken Goldberg, Pieter Abbeel, Carmelo Sferrazza, Angjoo Kanazawa</p>
+<p><strong>Affiliation</strong>: 1UC Berkeley | 2Amazon FAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow policies have become a standard policy class for learning robot behaviors from demonstrations, but reinforcement learning is still critical for improving pre-trained flow policies or learning them from scratch through interaction. We introduce QF3 (Fast Flow RL with Filtered Q-Gradients), an online off-policy RL algorithm that trains a flow policy with flow matching plus the critic&#39;s action gradient, backpropagated through a one-step prediction of the flow&#39;s output. To keep updates where the critic and this prediction are reliable, QF3 applies the critic gradient only to action dimensions that stay near the replay action. To our knowledge, QF3 is the first off-policy flow RL method to train humanoid locomotion policies from scratch and transfer them zero-shot to hardware. Paired with a high-throughput off-policy training recipe, it trains humanoid locomotion and motion-tracking policies with a 10x wall-clock speedup over FPO++, a recent on-policy flow RL method. We further apply QF3 to fine-tune pretrained flow-based manipulation policies on both ABC-Sim and Robomimic tasks. These results suggest that QF3 can both learn robot policies from scratch and refine those acquired from demonstrations. Website: <a href="https://qf3-rl.github.io/" rel="noopener noreferrer" target="_blank">https://qf3-rl.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批 RL 线最强：真正解决流策略 RL 慢的问题，且有真机零样本部署。</p>
+<hr>
+<h3 id="paper-2">2. Reinforcement Learning for Hierarchical Reasoning Rewards: Minimax-Optimal Rates with Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08561" rel="noopener noreferrer" target="_blank">2610.08561</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 50</p>
+<p><strong>Authors</strong>: Naoki Nishikawa, Taiji Suzuki</p>
+<p><strong>Affiliation</strong>: The University of Tokyo, RIKEN AIP</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) has become a standard tool for post-training language models on reasoning tasks, where the policy is updated by reward feedback while exploring the space of responses. Despite its empirical success, theoretical understanding of RL post-training remains limited, in particular of why on-policy exploration combined with a neural reward model is effective. In this paper, we address this question by modeling the reward as a hierarchical function on the response space: the reward consists of infinitely many local components, each of which becomes relevant only after the preceding ones have been resolved. We show that a natural Transformer-based actor--critic algorithm, which alternates between sampling from the current KL-regularized policy, fitting a Transformer critic to the observed rewards, and updating the policy, achieves the minimax optimal rates in the query budget and in the regularization strength up to logarithmic factors, and is minimax optimal for a fixed number of prompts. In contrast, we prove that sampling from the fixed reference distribution, as in offline reward modeling, can limit regret decay to a logarithmic rate. These results show that on-policy exploration progressively zooms in on the region where the reward is concentrated, and quantify its benefit for RL post-training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 解释&#39;在策略 + 学习到的奖励&#39;为何有效，而不是再提出一个算法。</p>
+<hr>
+<h3 id="paper-3">3. Variance-Averse <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>-Step Offline Reinforcement Learning for Sparse Long-Horizon Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07899" rel="noopener noreferrer" target="_blank">2610.07899</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Guhyeon Kang, Minhae Kwon</p>
+<p><strong>Affiliation</strong>: Sungkyunkwan University, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative actors are transforming offline reinforcement learning (RL) by enabling expressive policy classes that model complex action distributions. However, this expressiveness also exposes a key challenge in heterogeneous datasets: generative policies can reproduce unreliable action modes whose return distributions exhibit high variance, occasionally yielding high returns by chance but lacking consistency. Consequently, maximizing the expected <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>-value alone is insufficient for identifying reliable actions. We propose VAN-Flow (Variance-Averse <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>-step Flow), a framework that promotes reliable actions in generative offline RL. VAN-Flow combines (i) a categorical distributional critic, (ii) a variance-averse expectation operator that smoothly reweights atom probabilities to favor actions with both high returns and low dispersion, and (iii) a flow-matching generative actor guided via rejection sampling. Unlike CVaR or mean-variance objectives, the operator redistributes probability mass over the categorical return distribution without hard truncation or auxiliary penalty terms. Across more than 40 tasks from D4RL and OGBench, VAN-Flow consistently outperforms strong baselines, with the largest gains in long-horizon and high-variance regimes where reliable action selection becomes critical.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把生成式离线 actor 的问题重述为方差问题而非分布偏移问题，这是一个会改变目标函数的选择。</p>
+<hr>
+<h3 id="paper-4">4. Reinforcement Learning with Segment Reward Feedback under Linear Function Approximation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08271" rel="noopener noreferrer" target="_blank">2610.08271</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 102</p>
+<p><strong>Authors</strong>: Fengxu Liu, Siwei Wang, Gal Dalal, Shie Mannor, Yihan Du</p>
+<p><strong>Affiliation</strong>: 1National University of Singapore. | 2Microsoft Research Asia. | 3NVIDIA Research. | 5ESD, Singapore University of Technology and Design.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Classical reinforcement learning (RL) assumes that a reward is observed for every visited state-action pair. However, in real-world applications such as autonomous driving, such fine-grained feedback can be costly or difficult to collect, whereas trajectory-level feedback may be too sparse for efficient learning. To provide a general feedback model bridging these two extremes and handle large state spaces, we study RL with segment reward feedback under linear function approximation. Our work answers how the granularity of segment feedback and the choice of segmentation influence learning. For equal-length segments with known transitions, we design algorithms $\bitssegd$ and $\edlinucbsegd$ for binary and sum feedback types, respectively. They adopt posterior sampling with planning to achieve computational efficiency and the E-optimal experimental design to attain near-optimality. Nearly matching lower bounds are established. For equal-length segments with unknown transitions, we develop a unified $\seglsvits$ framework with two instantiations for binary and sum feedback, which carefully integrates the posterior estimated reward parameters into least-squares value iteration. These results reveal a fundamental insight: under binary feedback, increasing the number of segments significantly reduces the regret through an exponential factor, while surprisingly, under sum feedback, the granularity of segments does not affect learning much. Finally, to investigate whether segmenting according to state-action features can further expedite learning, we design an algorithm $\uneqsegbitsd$ that allows arbitrary segmentations. The resulting regret bound shows that under the usual elliptical potential analysis, the influence of state-action features on the regret appears only through logarithmic factors, and equal segmentation achieves the best performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 补上稠密奖励与轨迹级奖励之间缺失的中间档，102 页理论。</p>
+<hr>
+<h3 id="paper-5">5. Cooperating with Future Collaborators: Multi-Agent RL under Staggered Participation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07578" rel="noopener noreferrer" target="_blank">2610.07578</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: multi-agent-rl | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Jianglin Qiao, Siyi Hu, Thien Hoang Nguyen, Zehong Cao, Salah Sukkarieh</p>
+<p><strong>Affiliation</strong>: 1ACFR, The University of Sydney, Sydney, Australia | 2School of EECMS, Curtin University, Bentley, Australia | 3School of CSIT, Adelaide University, Adelaide, Australia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In cooperative Multi-Agent Reinforcement Learning (MARL), agents are often trained under concurrent participation, while in many tasks some agents act earlier and leave task-relevant information that becomes useful to agents participating later. We study this setting as staggered participation (SP), which introduces a cross-time, cross-agent learning dependency because an early action may affect the return through the information it provides and the later policy that uses it. Learning under SP therefore requires both identifying what information is useful for future decisions and learning how later agents should use it. We propose Staggered Participation Learning (SPL), a training-time augmentation that addresses these two parts with prospective acquisition supervision for earlier agents and outcome-supervised receiver learning for later agents. We evaluate SPL across multiple policy-based MARL backbones, environments, and staggered-participation patterns. Across 60 MPE/RWARE backbone setting comparisons, SPL achieves higher observed mean task completion in every case, with an average difference of 14.1%. The gains also extend to eight-agent teams and a physics-based UAV-UGV environment in Isaac Lab, providing evidence across algorithmic, temporal, and embodied settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 训练时并发、部署时错位，是一个真实的训练-部署分布错配。</p>
+<hr>
+<h3 id="paper-6">6. Independent Multi-Agent Reinforcement Learning with Counterfactual Semantic-Social World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07704" rel="noopener noreferrer" target="_blank">2610.07704</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: multi-agent-rl, world-model | <strong>Categories</strong>: cs.LG, cs.MA | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Fernando Martinez, Tao Li, Yingdong Lu, Juntao Chen</p>
+<p><strong>Affiliation</strong>: Information Sciences, Fordham University, New York, NY, 10023, USA (e-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fully decentralized multi-agent reinforcement learning (MARL), also referred to as independent learning, requires each agent to learn and act using only its local information and experience, without a centralized critic or inter-agent communication. Such a stringent information structure renders the conventional reward signal ambiguous. A poor return may result from an ineffective ego action, an incompatible teammate response, or an effective opponent response, yet scalar rewards alone do not reveal which explanation is responsible. We argue that agents can learn more effectively by prospectively comparing the consequences of candidate actions rather than diagnosing failures only from realized returns. We introduce CASTLE (Counterfactual Action-conditioned Semantic Tokens for Local Execution in Decentralized MARL), an offline-training, online-in-context guidance framework with two complementary world models. A Local Dynamics World Model, offline pre-trained over agents&#39; local trajectories, summarizes the agent&#39;s local trajectory dynamics and partial observability, while a Semantic-Social World Model predicts compact short-horizon task and social consequences for each candidate ego action. The latter is trained from counterfactual simulator rollouts that expose plausible teammate and opponent responses to alternative actions taken from the same logged rollout state. During online learning and execution, both world models remain frozen and are queried by agents using only locally available information. Their prediction logits provide in-context guidance to an independent PPO policy. Across 30 matched seeds on Tag, Spread, and Adversary in the benchmark multi-particle environments, our proposed CASTLE achieves the highest mean final score among the evaluated methods, exceeding the strongest baseline on each task by 10.67, 6.46, and 0.33 normalized points, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用世界模型来解决独立学习固有的奖励歧义，是 credit assignment 的一个非常规解法。</p>
+<hr>
+<h3 id="paper-7">7. LSC-DPO: Learning-Signal-Controlled Direct Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07592" rel="noopener noreferrer" target="_blank">2610.07592</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Yang Qu, Yusheng Han, Chengjia Feng, Handan Liu</p>
+<p><strong>Affiliation</strong>: 1Northeastern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Direct Preference Optimization (DPO) has become a standard reward-model-free approach for aligning language models with preference data. However, as the scaled preference margin grows during training, the logistic DPO loss becomes progressively less sensitive to further changes. We study DPO from a loss-level geometric perspective and identify the sigmoid factor as a learning signal that characterizes the local sensitivity of the objective. Based on this view, we propose Learning-Signal-Controlled Direct Preference Optimization (LSC-DPO), which dynamically regulates the learning signal near a target regime. A log-space analysis establishes conditions for stable tracking of the target learning-signal regime. Experiments on AlpacaEval 2, MT-Bench, and Anthropic-HH show that LSC-DPO consistently improves over DPO and strong preference-optimization baselines. We further find that different coefficient initializations induce distinct transient learning-signal trajectories even when their later signal levels become similar. Based on this observation, we derive a signal-budget compensation rule that adjusts the target learning signal to compensate for these transient differences. The resulting compensation substantially reduces performance variation across coefficient initializations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 先诊断饱和机制再控制它，比启发式补丁更值得注意。</p>
+<hr>
+<h3 id="paper-8">8. VETTA: Coordinating Turn- and Token-Level Credit Assignment for Multi-Turn LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08402" rel="noopener noreferrer" target="_blank">2610.08402</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Jiaju Chen, Min Yang, Jinghua Piao, Xiaochong Lan, Xu Xia, Xiangnan He, Yong Li</p>
+<p><strong>Affiliation</strong>: 3Shandong University | 4Tsinghua University | 5Southeast University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-turn LLM agents often receive sparse task feedback across several interactions, while generating each response token by token. This creates two related credit-assignment questions: which responses helped achieve the outcome, and which generation decisions mattered within each response? Existing methods typically focus on only one level: turn-level methods evaluate complete responses but do not distinguish the decisions within them; token-level methods can propagate feedback across turns but do not explicitly model credit for each response. These complementary limitations motivate learning credit at both levels and coordinating it in a single policy update. We introduce VETTA, a credit assignment method that jointly learns turn- and token-level values through separate heads on a shared lightweight critic. VETTA computes advantages along both temporal sequences and combines each turn advantage with a within-response-centered token residual for PPO updates. Furthermore, to reduce value-learning cost, the critic retains only early Transformer blocks from the pretrained checkpoint used to initialize the actor. On two challenging agent benchmarks, ALFWorld and WebShop, VETTA improves success rates over PPO by 37.5% and 22.3%, respectively, with Qwen2.5-1.5B-Instruct and achieves success rates of 95.5% and 76.0%, respectively, with Qwen2.5-7B-Instruct. Critic-depth comparisons further show strong task performance with substantially lower critic-side computation. These results suggest that a compact shared critic can coordinate turn- and token-level credit to improve agent performance while keeping value estimation efficient. Code is available at <a href="https://github.com/Jiaju-Chen/VETTA-official" rel="noopener noreferrer" target="_blank">https://github.com/Jiaju-Chen/VETTA-official</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把两个已有的 credit assignment 层级协调起来，价值取决于组合是否超过简单叠加。</p>
+<hr>
+<h3 id="paper-9">9. FC-SWE: Failure-Conditioned RL for Long-Horizon Software Engineering Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07898" rel="noopener noreferrer" target="_blank">2610.07898</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.LG, cs.SE | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Jia Liufu, Bin Hu, Linglin Jing, Terry Kong, Yuki Huang, Ashwath Aithal, Wenming Yang, Jun Yang</p>
+<p><strong>Affiliation</strong>: 1NVIDIA, 2Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Repository-level software engineering (SWE) is a challenging long-horizon setting: agents must reason over extended interactions, use tools, and adapt to stateful environments. Recent work trains SWE agents with reinforcement learning methods such as Group Relative Policy Optimization (GRPO), which independently sample multiple trajectories per issue, test the resulting patches, and compare terminal rewards within a fixed group. However, this training setup does not reuse verifier feedback from failed patches as context for subsequent attempts, even though this feedback contains valuable diagnostic information about what went wrong. Training on recovery trajectories is challenging because the preceding outcome determines whether the next trajectory is generated, while the failed execution determines its conditioning context. We introduce FC-SWE, a failure-conditioned RL framework that incorporates recovery attempts into policy training. After a patch fails verification, FC-SWE restores the repository to its original task state and uses the failed patch and verifier feedback as context for a recovery trajectory. FC-SWE adapts GRPO to these chains of complete, multi-turn tool-use trajectories through two mechanisms. Trajectory-local rewards preserve each attempt&#39;s verifier outcome, preventing recovery success from rewarding an earlier failed patch. Active-set advantage estimation forms a comparison group from all initial and recovery trajectories actually executed for the same issue, so failed attempts remain in the group while unexecuted attempts are excluded. On all 500 SWE-bench Verified tasks under a verifier-assisted protocol, FC-SWE with Qwen3.5-4B and SWE-agent achieves 41.7% Resolved@1 and 52.8% Resolved@2, compared with 38.9% and 48.5% for GRPO. Although trained with at most two attempts per chain, FC-SWE reaches 70.7% Resolved@11 under an eleven-attempt test-time budget.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 失败条件化让每次尝试的验证器反馈跨尝试复用，是长时程智能体训练的数据效率杠杆。</p>
+<hr>
+<h3 id="paper-10">10. Revisiting Temporal Regularization for Smooth Control in Deep Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07910" rel="noopener noreferrer" target="_blank">2610.07910</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: rl-algorithm, sim-to-real | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: SungJae Ahn, Jeong Woon Lee, Kyoleen Kwak, Hyoseok Hwang</p>
+<p><strong>Affiliation</strong>: 1College of Software, Kyung Hee University.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deep Reinforcement Learning policies can produce nonsmooth action oscillations that hinder deployment on physical robots. Existing architectural and penalty-based approaches seek spatial smoothness by directly reducing sensitivity to changes in state inputs, but their broad constraints can degrade task performance as stronger smoothing is pursued. Temporal regularization instead constrains action differences along observed transitions, but has been considered unable to provide the spatial smoothness needed under observation noise. We revisit this assumption by proving that the temporal penalty bounds the expected action differences between current states sharing a next state, revealing a spatial effect that empirically extends to spatial smoothness. Building on this finding, we propose Conditioning for Action using only Temporal Smoothness (CATS), which combines a temporal penalty with linear ramp-up. We highlight temporal regularization&#39;s ability to provide spatial smoothness while better preserving task performance than explicit spatial regularization. Through linear ramp-up, CATS allows the policy to learn rewarding behavior before progressively smoothing its actions, improving return preservation and both temporal and spatial smoothness. Experiments in both simulation and the real world show that CATS substantially reduces action oscillation without degrading task performance, with little computational overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 一篇重新检视领域既有假设的短文：时间正则化到底能不能给出空间平滑。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-07">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

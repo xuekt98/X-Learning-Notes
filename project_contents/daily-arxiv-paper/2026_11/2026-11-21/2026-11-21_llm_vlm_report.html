@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-21 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-21">← Daily arXiv Digest</a><span>/</span><span>2026-11-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-21 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. Chorus: Shared N-gram Embeddings with Layer-wise Adaptation</a>
+<a href="#paper-2">2. Beyond Replacement: Levenshtein Editing for Diffusion Language Models</a>
+<a href="#paper-3">3. Semantic Context Handoff with On-Demand Evidence for Long-Horizon Agents</a>
+<a href="#paper-4">4. Late Entry in Looped Language Models</a>
+<a href="#paper-5">5. Clover-35B-A3B-Preview Technical Report</a>
+<a href="#paper-6">6. On-Policy Morphing into Hybrid Attention Models</a>
+<a href="#paper-7">7. Atomic MathReasoner: Instance-Level Composition of Atomic Reasoning Skills for Mathematical LLMs</a>
+<a href="#paper-8">8. RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression</a>
+<a href="#paper-9">9. VR-SparseQuant: Accurate FP4 Quantization with 2:4 Sparsity on Vera Rubin</a>
+<a href="#paper-10">10. Efficient and Robust Drafting with Multi-Token Prediction</a>
+<a href="#paper-11">11. DTS: Delta-Based Tile Scoring for Efficient Long-Context Sparse Attention</a>
+<a href="#paper-12">12. FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models</a>
+<a href="#paper-13">13. Bits, Not Boxes: Label-Free Layer Selection for Visual Localization in VLMs</a>
+<a href="#paper-14">14. MobileWeave: Program-First Synthesis of Dependency-Linked Tasks for Training Mobile GUI Agents</a>
+<a href="#paper-15">15. Recurrent Vision Language Models Solve the Shell Game</a>
+<a href="#paper-16">16. WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding</a>
+<a href="#paper-17">17. ReSynth: Constructing Synthetic Supervision for Multi-Image Understanding</a>
+<a href="#paper-18">18. EgoWitness: Benchmarking Instance-Level Spatial Memory and Reasoning in Egocentric Video Streams</a></details></aside><article><h3 id="paper-1">1. Chorus: Shared N-gram Embeddings with Layer-wise Adaptation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23386" rel="noopener noreferrer" target="_blank">2611.23386</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, ngram-embedding, layer-wise-adaptation, embedding-table-scaling, memory-efficient-optimizer, DualverseAI | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Stephen Chung; Wenyu Du</p>
+<p><strong>Affiliation</strong>: DualverseAI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language models can gain capacity at little computational cost from n-gram embedding tables: large tables of learned vectors for short sequences of consecutive tokens, which are looked up and added to the model&#39;s input or to its intermediate layers. Recent designs commonly use a separate n-gram embedding table for each layer, which makes the tables costly in memory and prevents layers from sharing what they learn. However, a single shared table gives every layer the same embedding, leaves no room for layer-wise preferences, and performs poorly in practice. We propose Chorus, in which one set of n-gram embedding tables serves the whole network and every layer reads it in its own way. Each layer maps the refined embedding through its own projection layer, after rescaling its components by factors computed from its current hidden state. Chorus matches the quality of existing n-gram methods with 87% smaller tables: with 1.2B table parameters it predicts text better than FactorEngram and DeepSeek&#39;s Engram do with 9.6B. It outperforms Engram, TN-gram and FactorEngram in every setting where we compared them, across table sizes from 20M to 9.6B parameters. We also show that the recently proposed memory-efficient optimizer Ember works well with Chorus, saving 99.2% of table-optimizer memory compared with AdamW without degrading training performance. These results enable further scaling of n-gram embedding tables along the table-size axis by reducing memory use and allowing shared knowledge to be reused across layers.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: Chorus 用一套共享 n-gram 嵌入表服务全网络、每层经自己的投影层读取，表规模比逐层独立表小 87%，1.2B 表参数即可胜过 Engram 与 FactorEngram 的 9.6B 配置。</p>
+<hr>
+<h3 id="paper-2">2. Beyond Replacement: Levenshtein Editing for Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23750" rel="noopener noreferrer" target="_blank">2611.23750</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, diffusion-language-model, sequence-editing, post-training, self-correction, Southern University of Science and | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Shuaidi Wang; Zhuocheng Gong; Xuejie Liu; Jianguo Li; Yu Zhang</p>
+<p><strong>Affiliation</strong>: Southern University of Science and Technology; Inclusion AI, Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion language models (DLMs) offer a flexible alternative to autoregressive models, enabling any-order infilling. While most existing decoding methods treat decoded tokens as fixed, some recent models allow previously decoded tokens to be revised only by replacing them with alternative tokens, a paradigm we refer to as replacement-only editing (ROE). Although ROE can correct individual tokens, it is inefficient for sequence shifts caused by missing or extra tokens and struggles when errors occur across many positions. To address these limitations, we propose LED (Levenshtein Editing for Diffusion Language Models), a post-training framework that extends ROE with insertion and deletion, enabling Levenshtein-style refinement of generated sequences. It uses two training designs. First, it reconstructs edit supervision on the fly during supervised fine-tuning using longest-common-subsequence alignment, enabling insertion and deletion learning without manually annotated labels. Second, it adopts multi-stage training, where the state from one stage becomes the input to the next, exposing the model to its earlier errors and enabling it to correct them. When applied to the 16B-parameter LLaDA2.1-Mini Base, LED raises the average score across twelve benchmarks from 54.86 to 57.10 under confidence-guided decoding while increasing tokens per forward from 6.14 to 7.05, whereas under confidence-free decoding it raises the average score from 27.52 to 47.19. We further show that LED achieves higher pass@k at large k than thresholded decoding without editing, demonstrating improved generation diversity and revealing the diversity potential of DLMs without confidence guidance. LED also improves robustness to large block sizes, raising the average score from 36.97 to 51.34 at block size 128. Together, these results suggest that LED supports more robust self-correction in DLMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: LED 把扩散语言模型的替换式编辑扩成插入加删除的 Levenshtein 编辑，用最长公共子序列对齐自动构造编辑监督，在 16B 的 LLaDA2.1-Mini Base 上把无置信度解码均分从 27.52 提到 47.19。</p>
+<hr>
+<h3 id="paper-3">3. Semantic Context Handoff with On-Demand Evidence for Long-Horizon Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24357" rel="noopener noreferrer" target="_blank">2611.24357</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, long-horizon-agent, context-management, evidence-recovery, swe-bench, Minjiang University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Guolong Zheng; Chen Hou; Xu Yang; Jianshan Zhang; Tao Huang</p>
+<p><strong>Affiliation</strong>: Minjiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Traditional long-horizon LLM agents often hand off context through full-history prompting, retaining all previous action--observation interactions. As execution proceeds, this history keeps growing, increasing inference cost and potentially degrading accuracy. Existing methods control this growth by preserving compact conclusions while removing earlier observations, but doing so can discard evidence that later becomes relevant. We introduce Semantic Context Handoff (SCH), whose central abstraction is state--evidence separation: a compact semantic state carries the agent&#39;s current interpretation, while supporting action--observation evidence remains separately addressable and can re-enter context when later execution makes it relevant, without separate summarization or retrieval-model calls. Empirically, SCH improves long-horizon agent performance while substantially reducing context cost. In a controlled 150-task SWE-bench study, SCH&#39;s evidence recovery improves Pass@1 from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">80.0\%</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>86.9</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">86.9\%</annotation></semantics></math></span> at essentially unchanged token use and execution time. In the complete-system comparison, SCH achieves 86.9% Pass@1 while using 43% fewer tokens and 41% less wall-clock time than the strongest baseline by task performance. Across models and benchmarks, SCH consistently reduces token use relative to full-history prompting while remaining competitive with or improving upon the evaluated baselines. Trajectory analysis confirms that SCH recovers evidence from substantially earlier parts of the interaction history rather than merely preserving a recent context window.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: SCH 用状态与证据分离的交接机制替代全历史提示，在 150 任务 SWE-bench 上把 Pass@1 从 80.0% 提到 86.9%，同时比最强基线 PACT 少用 43% token、少 41% 墙钟时间。</p>
+<hr>
+<h3 id="paper-4">4. Late Entry in Looped Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24576" rel="noopener noreferrer" target="_blank">2611.24576</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, looped-language-model, test-time-compute, kv-cache, wake-verification, Nanyang Technological University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Ziqi Jin; Jiaxi Li; Weiwen Xu; Aixin Sun</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Singapore University of Technology and Design; The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Looped language models deepen reasoning at a compact parameter count by iterating a shared layer stack T times per token, turning recurrence depth directly into sequential decoding latency. Conventional early-exit decoding halts after initial passes without cache completion, truncating cached key-value states of past tokens to shallow depth. We study the opposite strategy, late entry, where new tokens skip initial passes and enter directly into the final K &lt; T passes over a deep context cache. Once lightweight fine-tuning resolves hidden-state norm mismatch at the entry boundary, deep cached context substitutes for skipped token-local passes, allowing late entry to outperform matched early exit across model families and pass budgets. To turn this asymmetry into wall-clock speedups without stalling to build deep caches, candidate blocks verify through only the final K passes on the critical path while previously committed tokens complete passes 1 -&gt; T alongside subsequent steps at zero extra serial calls. Projecting these finished T-pass wake states inside the existing output GEMM (Wake verification, governed by logit-margin tolerance tau in [0, inf]) unifies greedy-exact T-pass decoding (tau = 0, matching K = T block decoding within bf16 reduction order), margin-gated verification (tau &gt; 0), and non-rollback lossy late entry (tau = inf) inside a single static CUDA graph. On Ouro-2.6B (T = 4), K = 2 Wake reaches 5.2x greedy-exact speedup at tau = 0 (+26% over K = 4 block decoding on GSM8K) and 6.8x at tau = inf (+16.9 points over trained early exit at matched speed). Scaling test-time recurrence across T in {8, 16, 32, 64} on Huginn-3.5B cuts K = T/4 rollbacks 21.5x with depth, driving greedy-exact (tau = 0) speedups to 6.1x (T = 32) and 8.4x (T = 64, +153% over K = 64 block) and tau = inf speedups to 10.6 to 12.5x.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 晚入场让新 token 跳过前序 pass 直接接入末段 K 层并复用深上下文 KV 缓存，在 Ouro-2.6B 上 K=2 的 Wake 验证取得 5.2 倍贪心精确加速，Huginn-3.5B 上 T=64 时达 8.4 倍。</p>
+<hr>
+<h3 id="paper-5">5. Clover-35B-A3B-Preview Technical Report</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24636" rel="noopener noreferrer" target="_blank">2611.24636</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, diffusion-language-model, gated-delta-net, mixture-of-experts, block-diffusion, DiffuSpace Technical Team | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: DiffuSpace Technical Team</p>
+<p><strong>Affiliation</strong>: DiffuSpace Technical Team</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated Delta Networks to block diffusion by combining recurrent memory of previously generated context with bidirectional softmax attention inside the current block. Historical memory readout competes with current-block tokens in a shared softmax, with learnable block-size calibration and a separate, zero-initialized right-context convolution branch. Clover leads the seven evaluated agent metrics, including 73.6 on SWE-bench Verified and 51.7 on Terminal-Bench 2.1. On internal agent workloads, it reaches a reported generation speed of 680 tokens/s using one NVIDIA GB300 GPU at BF16 precision and batch size one. We organize the evaluation around model quality, drafting and verification costs, and deployment under constrained memory. We also describe a decision-model variant that generates answers to related questions in one denoising pass. On an internal set of 500 groups, joint prediction raises question accuracy from 90.37% to 93.88% and all-correct group accuracy from 65.4% to 77.0%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: Clover 把 Gated Delta Network 改造成块扩散的 BD-GDN，35B 总参 3B 激活的 dMoE 结构在七项 Agent 指标上领先，SWE-bench Verified 得 73.6、Terminal-Bench 2.1 得 51.7，单卡 GB300 达 680 tokens/s。</p>
+<hr>
+<h3 id="paper-6">6. On-Policy Morphing into Hybrid Attention Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24809" rel="noopener noreferrer" target="_blank">2611.24809</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, hybrid-attention, layer-selection, linear-attention, model-conversion, Fudan University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Disen Lan; Xuanda Wang; Jianbin Zheng; Huafeng Kuang; Wei Tang; Yu Cheng</p>
+<p><strong>Affiliation</strong>: Fudan University; ByteDance Seed; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hybrid attention models combine full and linear attention to achieve a better quality--efficiency trade-off. Converting pretrained Transformers into such models requires identifying which layers should retain full attention under a prescribed budget. We identify two off-policy mismatches in FlashMorph&#39;s layer selection: (i) continuous branch interpolation and teacher-forced hidden states differ from discrete hybrid computation; and (ii) frozen model weights fail to account for parameter adaptation during subsequent recovery. We introduce FlashMorph2, an on-policy layer-selection method that (I) evaluates sampled discrete hybrid architectures end to end using their own hidden states, and (II) jointly optimizes layer-selection scores and model weights under the recovery objective to reflect post-adaptation performance. Experiments across Qwen3 model scales and linear-attention variants show that FlashMorph2 consistently outperforms existing layer-selection methods, improving average scores over FlashMorph by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>2.42</mn></mrow><annotation encoding="application/x-tex">+2.42</annotation></semantics></math></span> points on RULER, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1.08</mn></mrow><annotation encoding="application/x-tex">+1.08</annotation></semantics></math></span> on LongBench, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>0.76</mn></mrow><annotation encoding="application/x-tex">+0.76</annotation></semantics></math></span> on recall-intensive tasks, while completing layer selection in only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.72</mn></mrow><annotation encoding="application/x-tex">0.72</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.57</mn></mrow><annotation encoding="application/x-tex">3.57</annotation></semantics></math></span> GPU hours across 0.6B--8B models, demonstrating high efficiency and scalability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: FlashMorph2 把层选择改为在策略评估，用离散混合结构自身隐状态端到端打分并联合优化选择分数与权重，在 RULER 上比 FlashMorph 高 2.42 分，0.6B 到 8B 模型选层仅耗 0.72 到 3.57 GPU 小时。</p>
+<hr>
+<h3 id="paper-7">7. Atomic MathReasoner: Instance-Level Composition of Atomic Reasoning Skills for Mathematical LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24846" rel="noopener noreferrer" target="_blank">2611.24846</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, math-reasoning, lora-experts, skill-composition, router, [unverified] | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jiashu Li; Tianyu Gao; Qinglong Liu; Jinping Wang; Ye Wei; Zhiqiang Gao</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most existing approaches enhance mathematical reasoning in large language models (LLMs) as a monolithic capability, despite the fact that different mathematical problems require different reasoning skills. Recent work has explored a more fine-grained perspective by decomposing mathematical reasoning into atomic skills and developing specialized modules for individual capabilities. However, how to effectively utilize these atomic abilities remains underexplored. To address this challenge, we propose Atomic MathReasoner (AMR), an instance-level framework for composing atomic reasoning skills. AMR first trains a library of capability-specific LoRA experts and performs gradient-free optimization over held-out validation subsets to discover a diverse set of low-loss composition prototypes. It evaluates the preference of each prototype using the token-level negative log-likelihood of reference solutions, filters ambiguous assignments through a confidence margin, and distills the resulting pseudo-labels into a lightweight router. During inference, the router selects an appropriate composition prototype for each problem, enabling problem-specific utilization of atomic skills without costly online optimization. Experiments on the AtomicMath benchmark across general and mathematics-specialized LLMs demonstrate consistent improvements. On Qwen2.5-Math-Instruct-7B, AMR increases average field accuracy from 64.4% to 68.1% at Level 1 and from 59.3% to 63.7% at Level 2, while improving average logical reasoning performance from 39.4% to 46.8%. These results demonstrate that effectively composing specialized atomic skills provides a promising approach to strengthening mathematical reasoning in LLMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: AMR 先训练一批能力专属 LoRA 专家，再无梯度搜索组合原型并蒸馏成轻量路由，在 Qwen2.5-Math-Instruct-7B 上把 Level 1 均分从 64.4% 提到 68.1%，逻辑推理均分从 39.4% 提到 46.8%。</p>
+<hr>
+<h3 id="paper-8">8. RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25433" rel="noopener noreferrer" target="_blank">2611.25433</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, kv-cache-compression, reasoning-model, vllm-plugin, cuda-kernel, Georgia Institute of Technology | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Payman Behnam; Elaheh Sobhani; Saad Amin; Yahya Hassan; Daniyal Khan; Biswadeep Chakraborty; Tanish Patwa; Souvik Kundu; Alexey Tumanov</p>
+<p><strong>Affiliation</strong>: Georgia Institute of Technology, USA; Independent Researcher, USA; Annapurna Labs, Amazon, USA; Mercuria Energy Americas, USA; Google, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>KV cache compression is critical for large reasoning models, where most of the cost comes from long generated reasoning traces rather than the input prompt. These traces often contain redundant and low-utility tokens due to looping, self-verification, and corrections. However, such tokens may still receive high attention scores, making it difficult to remove them without harming the reasoning process. We propose RoCoKV, a KV cache compression method designed for large reasoning models. RoCoKV introduces two key components. First, uncertainty-guided adaptive pruning adjusts the compression strength based on the model&#39;s confidence, allocating more memory during uncertain phases and applying stronger pruning when the model is confident. Second, redundancy-aware token selection reduces the impact of tokens that are highly similar to recent reasoning content, encouraging the model to retain more informative and diverse tokens. Beyond the algorithm, we co-design RoCoKV with the serving stack: we develop fused three-phase CUDA decode kernels and integrate them into vLLM as a drop-in plugin that preserves its paged KV layout and CUDA graph capture, turning algorithmic savings into real end-to-end speedups. Extensive experiments across three reasoning benchmarks and two reasoning models demonstrate that RoCoKV consistently improves reasoning accuracy under constrained KV cache budgets, achieving higher accuracy compared to state-of-the-art KV cache compression methods. For DeepSeek-R1-Distill-Llama-8B in vLLM, RoCoKV achieves a 1.27X speedup and 38% higher throughput on AIME25, the most challenging evaluated reasoning benchmark, and a 1.43X speedup and 45% higher throughput on the long synthetic benchmark, compared with Full-KV.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: RoCoKV 用不确定性引导的自适应剪枝加冗余感知打分，按模型置信度动态调整压缩强度，作为 vLLM 插件把 DeepSeek-R1-Distill-Llama-8B 在 AIME25 上加速 1.27 倍、吞吐提升 38%。</p>
+<hr>
+<h3 id="paper-9">9. VR-SparseQuant: Accurate FP4 Quantization with 2:4 Sparsity on Vera Rubin</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25717" rel="noopener noreferrer" target="_blank">2611.25717</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, fp4-quantization, structured-sparsity, vera-rubin, moe-inference, Nebius Applied AI | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Samir Khaki; Wei-Chen Wang; Song Han; Ryan Hanrui Wang</p>
+<p><strong>Affiliation</strong>: Nebius Applied AI; Massachusetts Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In recent years, GPUs have incorporated increasingly specialized support for low-precision computation, from Hopper&#39;s FP8 to Blackwell&#39;s FP4 Tensor Cores. Precision formats have evolved alongside this hardware, from MXFP4 and NVFP4 on Blackwell to E2M1 FP4 with direct UE5M3 block scaling on Vera Rubin, which we term as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mrow><mi mathvariant="bold-italic">V</mi><mi mathvariant="bold-italic">R</mi><mi mathvariant="bold-italic">F</mi><mi mathvariant="bold-italic">P</mi><mn mathvariant="bold">4</mn></mrow></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{VRFP4}</annotation></semantics></math></span>. These advances help serve larger language models at lower cost, but four-bit activation quantization can substantially degrade model quality. We introduce VR-SparseQuant, which uses Vera Rubin&#39;s elementwise 2:4 sparsity to recover accuracy while retaining native FP4 execution. By allowing two sparse streams to overlap, we use the same FP4 value budget as dense quantization to refine activations with larger errors. Offline scale-ratio calibration avoids runtime search, while a shared-weight GEMM accumulates both streams efficiently. On Nemotron-3-Nano-30B-A3B, VR-SparseQuant reduces WikiText-2 perplexity from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mn mathvariant="bold">6.85</mn></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{6.85}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mn mathvariant="bold">5.57</mn></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{5.57}</annotation></semantics></math></span> versus dense RTN W4A4. Including activation preparation, our native Rubin kernels for VRFP4 achieve up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mrow><mn mathvariant="bold">3.1</mn><mo mathvariant="bold-italic">×</mo></mrow></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{3.1\times}</annotation></semantics></math></span> GEMM and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mrow><mn mathvariant="bold">2.7</mn><mo mathvariant="bold-italic">×</mo></mrow></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{2.7\times}</annotation></semantics></math></span> MoE speedup over BF16. To the best of our knowledge, this is the first study of adaptive activation quantization using Vera Rubin&#39;s elementwise 2:4 structured sparse FP4 instructions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: VR-SparseQuant 用 Vera Rubin 的逐元素 2:4 稀疏把一个激活拆成两路稀疏 FP4 流，在 Nemotron-3-Nano-30B-A3B 上把 WikiText-2 困惑度从 6.85 降到 5.57，原生内核相对 BF16 达 3.1 倍 GEMM 与 2.7 倍 MoE 加速。</p>
+<hr>
+<h3 id="paper-10">10. Efficient and Robust Drafting with Multi-Token Prediction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25813" rel="noopener noreferrer" target="_blank">2611.25813</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, multi-token-prediction, speculative-decoding, clustered-vocabulary, edge-inference, Google | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Filippo Galgani; Ziwei Ji; Omri Homburger; Ganesh Jawahar; Michelle Ramanovich; Ivan Korotkov; Luciano Martins; Utku Evci; Edouard Yvinec; Pooja Consul; Vivek Kumar; Tal Schuster</p>
+<p><strong>Affiliation</strong>: Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speculative decoding has emerged as a critical technique for accelerating Large Language Model (LLM) inference by decoupling generation into a drafting phase and a parallel verification phase. A crucial challenge is therefore designing a drafter that is both lightweight and accurate enough to approximate the predictions of the target model. We present a highly optimized Multi-Token Prediction (MTP) architecture that extends existing backbone LLMs to efficiently produce high-quality drafts. Built around a single shared drafting head, our approach features three core architectural optimizations: target activation injection to anchor semantic planning, zero-copy KV-cache cross-attention to bypass prefill compute and reduce memory overhead, and an efficient clustered vocabulary projection to reduce the cost of full-vocabulary decoding. Testing these improvements with the Gemma 4 model family, our G-MTP shows out-of-the-box speedups for both large server-side setups (up to 3.1<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>) and smaller models targeting memory-constrained on-device environments (up to 2.3<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on H100 and up to 2.2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on a smartphone GPU). In addition, we present parameter-efficient fine-tuning recipes for G-MTP that keep the drafter aligned with the backbone LLM under domain shift, requiring up to 1.83<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> fewer target forward passes than tuning only the backbone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: G-MTP 用共享 4 层起草头加目标激活注入、零拷贝 KV 交叉注意力与聚类词表投影改造 Gemma 4，服务器端加速最高 3.1 倍，H100 端侧 2.3 倍、手机 GPU 2.2 倍。</p>
+<hr>
+<h3 id="paper-11">11. DTS: Delta-Based Tile Scoring for Efficient Long-Context Sparse Attention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25938" rel="noopener noreferrer" target="_blank">2611.25938</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, sparse-attention, long-context, prefill-acceleration, training-free, Leiden Institute of Advanced Computer | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Emre Uğur; Jiawen Qi; Qinyu Chen</p>
+<p><strong>Affiliation</strong>: Leiden Institute of Advanced Computer Science (LIACS), Leiden University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) increasingly need to process long documents and codebases, making long-context attention a major prefill bottleneck. Block sparse attention reduces computation by skipping unimportant blocks of the attention matrix, but scoring blocks accurately can itself be expensive. We propose Delta-Based Tile Scoring (DTS), a training-free, content-adaptive tile scoring method for sparse block attention. DTS selects query and key anchors according to local vector changes, using fewer representatives in redundant regions while retaining more detail in heterogeneous regions. To accelerate anchor selection, parallel delta packing partitions the query and key sequences into tile-aligned chunks and performs bounded local scans over these chunks concurrently. The selected tiles are then computed using the original query, key, and value vectors. On LLaMA-3.1-8B-Instruct, DTS keeps average RULER and LongBench scores within 0.10 percentage points of full attention, with RULER evaluated up to 128K tokens. At 128K tokens, DTS reduces measured scoring-pipeline latency by 38% compared with XAttention. On four NVIDIA H100 GPUs, it achieves a 3.3<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> prefill speedup over a PyTorch full-attention baseline using FlashAttention-2 at 512K tokens.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: DTS 用局部向量变化选取 query 与 key 锚点并做并行 delta 打包，在 LLaMA-3.1-8B-Instruct 上 RULER 与 LongBench 均分与全注意力相差不超过 0.10 个百分点，512K 长度下 4 张 H100 取得 3.3 倍 prefill 加速。</p>
+<hr>
+<h3 id="paper-12">12. FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26020" rel="noopener noreferrer" target="_blank">2611.26020</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, prefix-caching, hybrid-language-model, vllm, ttft-optimization, School of Computer Science | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Zekun Wang; Yizhuo Wang</p>
+<p><strong>Affiliation</strong>: School of Computer Science, Beijing Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hybrid language models combine self-attention with recurrent layers whose in-place state updates restrict prefix reuse to exact saved positions. Saving states on a coarse grid wastes reusable prefixes, whereas existing fine-grained exact caches must cut the prefill forward pass at each mid-prompt checkpoint, adding scheduler steps that outweigh the reuse gains under load. We observe that across multi-turn chat, agent loops, document question answering, and tree search, prefix reuse almost always ends at structural boundaries predictable in advance, such as turn ends and known branch points. We present FrontierReplay, a prefix caching system that materializes exact checkpoints at these boundaries without cutting the prefill. While the forward pass runs uncut, FrontierReplay logs a short window of recurrent-layer inputs and invokes a cross-layer, state-only replay kernel to build the target state 6-37x cheaper per token than full recomputation without host synchronization. A frontier-aware retention policy prioritizes active anchors and proven branches while lending dead checkpoint slots to the attention KV cache. Across diverse hybrid architectures, model scales, and workloads, FrontierReplay delivers clear gains over existing exact caches, lowering median time to first token (TTFT) by 16-89% (up to 8.9x), raising 80% service-level objective (SLO) capacity by up to 1.73x, and improving goodput by up to 4.26x (3.67x at larger scales). Compared with approximate replay methods, FrontierReplay delivers up to 1.54x higher goodput while preserving exact task accuracy, avoiding the up to 17% accuracy drop suffered by approximation on long contexts.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: FrontierReplay 在可预判的结构边界上免切断 prefill 地物化精确检查点，跨层只重放状态的核比整段重算每 token 便宜 6 到 37 倍，TTFT 中位数下降 16% 到 89%、goodput 最高提升 4.26 倍。</p>
+<hr>
+<h3 id="paper-13">13. Bits, Not Boxes: Label-Free Layer Selection for Visual Localization in VLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23432" rel="noopener noreferrer" target="_blank">2611.23432</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-grounding, layer-selection, attention-sink, training-free, University of British Columbia | <strong>Categories</strong>: cs.CV, stat.ME | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Haisheng Fu; Gexin Huang; Haikai Zhao; Jie Liang; Zhenman Fang; Jingning Han; Xiaoxiao Li</p>
+<p><strong>Affiliation</strong>: University of British Columbia; Simon Fraser University; University of Minnesota–Twin Cities; Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Attention maps cheaply show where a vision-language model (VLM) looks, but attention sinks make them unreliable for localization. Contrasting the question with a generic prompt suppresses sinks, yet only some layers localize the queried object. Existing methods find these layers with box annotations or fixed rules. We show that attention itself can identify them. A question changes how much a head attends to the image and where this attention goes. The two effects separate exactly, and the second, measured in bits on unlabeled questions, indicates which layers localize. WhereBits turns these where-to-look bits into a layer prior and combines it with per-head contrastive scores. Its three design constants were fixed once on labeled COCO data, and a new model or resolution needs only unlabeled questions. Across eight VLMs, WhereBits matches the pointing accuracy of box-tuned layers on COCO and RefCOCO and ranks target tokens better. This advantage holds on a held-out model family and at higher resolutions. Its COCO pointing accuracy is 0.72, against 0.22 for mean attention. In training-free zoom-in, its crops raise V* accuracy by 6.0 points under forced-choice evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: WhereBits 用无标注问题测得注意力落点位置的比特数作为层先验，再与逐头对比分数结合选层，在 COCO 上把指向准确率做到 0.72，而均值注意力只有 0.22。</p>
+<hr>
+<h3 id="paper-14">14. MobileWeave: Program-First Synthesis of Dependency-Linked Tasks for Training Mobile GUI Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23860" rel="noopener noreferrer" target="_blank">2611.23860</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, gui-agent, task-synthesis, mobile, program-synthesis, University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Ziyi He; Xian Wu; Qiyuan Chen; Haitao Li; Cehao Yang; Yinghao Zhu; Xichen Zhang; Xiao Chen; Yushi Feng; Lequan Yu</p>
+<p><strong>Affiliation</strong>: The University of Hong Kong; LIGHTSPEED; The Hong Kong University of Science and Technology (Guangzhou); The Hong Kong University of Science and Technology; The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Native mobile GUI agents require large-scale training trajectories covering both individual app functions and multi-goal workflows within and across apps, which makes automatic task synthesis a promising way to scale training data. Existing synthesis pipelines, however, produce each task as free-form text, leaving implicit how its subgoals depend on one another. This matters because composition is a skill in its own right: a policy may complete each subtask of a workflow on its own, yet fail to chain these subtasks into the complete workflow. We present MobileWeave, which instead synthesizes every task as an executable program derived from the app implementations of a controllable simulator. MobileWeave abstracts each app into a typed capability graph with semantic types shared across apps, composes atomic programs into single- and cross-app composite programs through explicit value and object dependencies, and verifies each program by native execution, deriving both its instruction and its completion check from the same program. Trained on teacher trajectories collected for these tasks and on recovery supervision at the policy&#39;s own stalls, MobileWeave-8B improves its base model by 26.7 points on MobileGym and by 8.6, 21.3, and 17.6 points on AndroidWorld, AndroidLab, and MobileWorld, with comparable gains at 4B. Beyond these gains, we find that composition is learnable from task structure: explicit dependencies between subgoals act as a training signal that teaches a policy to compose skills it already masters. We release data, model, and code at <a href="https://maxxnotmarx.github.io/MobileWeave/" rel="noopener noreferrer" target="_blank">https://maxxnotmarx.github.io/MobileWeave/</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: MobileWeave 从可控制模拟器的应用实现抽象出带类型的能力图，把任务合成改为可执行程序并在原生执行中验证，8B 模型在 MobileGym 上比基线高 26.7 分、AndroidLab 高 21.3 分。</p>
+<hr>
+<h3 id="paper-15">15. Recurrent Vision Language Models Solve the Shell Game</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25210" rel="noopener noreferrer" target="_blank">2611.25210</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, recurrent-vlm, object-tracking, video-reasoning, attention-cache, Johns Hopkins University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Dingqiang Ye; Jiacong Xu; Wen Zhang; Yiqun Mei; Vishal M. Patel</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tracking a hidden object through a video is effortless for humans, yet it remains a bottleneck for vision language models (VLMs). In the shell game, where a ball is hidden under one of several identical cups that are then swapped, VLMs that answer directly stay near chance, thinking models fail on long games, and fine-tuning learns only the lengths it has seen. We argue that the limit is serial computation: each swap must be composed with the last result, and a VLM of fixed depth has only a fixed number of state transitions for it. To address this, we propose RecurrentVLM, which makes every attention layer of a pretrained VLM recur over time by computing the keys and values of finished frame groups from the layer&#39;s own output. With a single answer token, RecurrentVLM reaches 100% on VET-Bench and 99.6% on MET-Bench, and 99% on 50-swap games after training on at most 30 swaps. We also observe several interesting phenomena: length generalization emerges suddenly at an aha moment; without recurrence, each swap costs an attention layer; the ball&#39;s state forms in the first four attention layers; and recurrence keeps the latest state at the cost of details of earlier moments. These results suggest that recurrent VLMs are a potential solution for tracking the states of unobserved objects in video. Code will be released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: RecurrentVLM 让预训练 VLM 的每个注意力层随时间循环，用该层自身输出计算已结束帧组的 key 与 value，在 VET-Bench 上达 100%、MET-Bench 上达 99.6%，训练不超过 30 次交换即在 50 次交换游戏上达 99%。</p>
+<hr>
+<h3 id="paper-16">16. WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26409" rel="noopener noreferrer" target="_blank">2611.26409</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, omni-modal, video-understanding, hybrid-thinking, multimodal-pretraining, WeChat Vision | <strong>Categories</strong>: cs.CV, eess.AS | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Changli Tang; Jie Yang; Tianyi Wang; Lei Li; Daoze Zhang; Zijie Xin; Zhan Liu; Li Li; Jinchang Xu; Fengyun Rao; Chao Zhang; Jing Lyu</p>
+<p><strong>Affiliation</strong>: WeChat Vision, Tencent Inc.; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video understanding, particularly with accompanying audio, remains a central challenge in multimodal intelligence. In this report, we introduce \textbf{WeMM-Video}, a family of Chinese-English bilingual omni-modal foundation models spanning 2B, 4B, 9B, and 35B-A3B variants. Centering on joint audio-visual perception and reasoning, WeMM-Video unifies text, image, audio, and video processing within a hybrid-thinking paradigm, seamlessly supporting both a non-thinking instruct mode for fast, direct responses and a thinking mode for explicit step-by-step reasoning. The models are trained on a large-scale multimodal corpus of approximately 1.2 trillion tokens through progressive pre-training and a multi-stage post-training pipeline incorporating multi-teacher OPD, anti-repetition MrDPO, and specialist RL. Evaluated across more than 120 benchmarks, WeMM-Video demonstrates superior performance in omni-modal video understanding and reasoning, while maintaining highly competitive capabilities across general audio, silent video, image, and text tasks. Specifically, in omni-modal video evaluations, our flagship WeMM-Video-35B-A3B establishes a new open-source state of the art, substantially outperforming proprietary models such as Qwen3.5-Omni-Flash and Seed2.0-Mini-0428 while narrowing the gap with the strong Gemini-3.0-Flash, and our compact WeMM-Video-9B surpasses the larger open-source Qwen3-Omni-30B-A3B-Instruct. We publicly release the WeMM-Video family along with our evaluation and reproduction pipeline to foster further research and development in the open-source community.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: WeMM-Video 是 2B 到 35B-A3B 的中英双语全模态视频基础模型，用约 1.2 万亿 token 语料渐进预训练并叠加多教师 OPD 与抗重复 MrDPO 后训练，在 120 多个基准上完成评测。</p>
+<hr>
+<h3 id="paper-17">17. ReSynth: Constructing Synthetic Supervision for Multi-Image Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23996" rel="noopener noreferrer" target="_blank">2611.23996</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, multi-image-understanding, synthetic-supervision, grpo-training, visual-relation, qwen-vl, ZJU | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yilin Wang; Xin Yu; Xinyi Guo; Xiangxi Zheng; Dongxing Mao; Linjie Li; Zhengyuan Yang; Alex Jinpeng Wang</p>
+<p><strong>Affiliation</strong>: ZJU; Columbia; CSU; NJU; UW</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>People often understand the world by comparing different views of it. Vision-language models (VLMs), however, receive these views as separate images and still struggle to relate them. One problem is data. Training on these tasks requires groups of images with a known relationship: the same object from different viewpoints, or the same scene before and after a change. Such examples are hard to collect at scale from existing photo collections. We introduce ReSynth, which turns single-image perception and controllable image generation into cross-image relational supervision. Localized editing produces before-and-after pairs, viewpoint generation produces multiple views of the same instance, and verified scene contents support comparisons of counts and attributes. ReSynth combines Qwen3-VL-8B&#39;s captioning, grounding, and counting capabilities with Qwen-Image-2.1&#39;s generation and editing capabilities. It verifies single-image facts such as object counts and attributes, then combines these facts to construct multi-image QA. Using GRPO on approximately 440K ReSynth questions, with no real images during training, Qwen2.5-VL-7B and Qwen3-VL-8B improve by 17.73 and 6.10 average points on BLINK, MUIRBench, and VLM2-Bench, while single-image performance is broadly preserved on Qwen2.5-VL-7B and improves across all four evaluated benchmarks on Qwen3-VL-8B. Notably, this supervision enables the 8B perception model itself to outperform Qwen3-VL-235B on BLINK and MUIRBench.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: ReSynth 把单图感知与可控生成拼成跨图关系监督，用约 440K 条纯生成图像的多图题做 GRPO（奖励 = 0.9×答案正确率 + 0.1×格式），Qwen2.5-VL-7B 在 BLINK/MUIRBench/VLM2-Bench 上平均从 53.9 涨到 71.6 分（+17.73），Qwen3-VL-8B 涨 6.10 分并在 BLINK/MUIRBench 上超过 Qwen3-VL-235B，是本 direction 里多模态 RL 的直接证据。</p>
+<hr>
+<h3 id="paper-18">18. EgoWitness: Benchmarking Instance-Level Spatial Memory and Reasoning in Egocentric Video Streams</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25849" rel="noopener noreferrer" target="_blank">2611.25849</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, egocentric-video, spatial-memory, agent-rl, grpo-training, benchmark, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Zhengru Fang; Zehao Liu; Mingyu Tsoi; Yaoyu Zhu; Junlong Li; Fengmao Lv; Sijie Cheng; Yuanliang Sun; Fang Yang; Jun Zhang</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; Tsinghua University; Southeast University; The Hong Kong Polytechnic University; Southwest Jiaotong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recalling where and when an object was last seen and who saw it requires recognizing it across days and people. Existing long-video benchmarks focus on events, object categories, or relative locations, leaving instance-level spatial memory largely untested in multimodal models. To address this gap, we present EgoWitness, a benchmark for instance-level spatial memory and reasoning in egocentric video. Its 8,453 human-verified questions span approximately 324 hours of week-long and short-horizon recordings and test seven abilities, from recognizing an object or room to recalling who saw it and reasoning about room visits. Over one million reviewed masks of 34 registered landmarks and 21 movable-object labels are linked through room timelines. Among twelve direct vision-language models (VLMs), open-weight models reach at most 46.97% accuracy, and none exceeds 35% on identifying who saw an object last. We therefore propose EgoClue, a spatial-memory agent that retrieves candidate intervals, verifies instance identity, and computes spatial and temporal relations with five tools. Two-stage training with supervised fine-tuning (SFT) and Group Relative Policy Optimization (GRPO) raises its 4B controller from 23.64% to 72.65% accuracy on 1,320 held-out questions. Evidence-trace synthesis matches the best direct VLM at 74.85% on week-long questions and achieves 80.56% in environments excluded from training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: EgoWitness 用 8453 个人工核验问题、约 324 小时第一视角录像立起实例级空间记忆基准，并给出五工具（Memory/Video/Image/Topology/Timeline）的 EgoClue 智能体：SFT+GRPO 把 4B 控制器在 1320 道留出题上从 23.64% 抬到 72.65%，去掉 Video 工具掉 25.68 分，是 llm_vlm_rl 里少见的「基准 + 工具型 RL」闭环。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-02 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-02">← Daily arXiv Digest</a><span>/</span><span>2026-11-02</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-02 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. A Better Critic Matters for Distribution Matching Distillation</a>
+<a href="#paper-2">2. Optimizing Stochastic Policy Geometry for Few-Step Flow Reinforcement Learning</a>
+<a href="#paper-3">3. Latent Reasoning in Continuous Space for Unified Multimodal Models</a>
+<a href="#paper-4">4. Coarse-Graining Optimal Transport for Rollout-Free Post-Training of Flow Matching</a>
+<a href="#paper-5">5. Scout-Refine-Correct: Teaching Flow Models to Refine Their Own Samples</a>
+<a href="#paper-6">6. MATS: A Multi-Agent Framework for Controllable and Reflective Tumor Synthesis</a>
+<a href="#paper-7">7. StrictPRMBench: A Replayable Evaluation Benchmark for Auditing Fixed-Score PRM Aggregation</a>
+<a href="#paper-8">8. When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity</a>
+<a href="#paper-9">9. ART of PIV: Agentic Real-Time Particle Image Velocimetry for Active Flow Control</a>
+<a href="#paper-10">10. OT-CAL: Optimal-Transport-Guided Adaptive Sample Selection for Efficient Visual Learning</a></details></aside><article><h3 id="paper-1">1. A Better Critic Matters for Distribution Matching Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42135" rel="noopener noreferrer" target="_blank">2610.42135</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, distillation, critic, step-aware, few-step-generation, joint-scaling, Adobe | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Zongze Wu; Xianbang Wang; Zhengyang Geng; Mingdeng Cao; Zhoutong Zhang; Richard Zhang; Eli Shechtman; Ruiming Cao</p>
+<p><strong>Affiliation</strong>: Adobe</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution Matching Distillation (DMD) trains a few-step student using the difference between a teacher&#39;s score and an online critic&#39;s estimate of the student distribution&#39;s score. We investigate what the critic needs, in capacity and in information, to provide a reliable training signal. On the capacity side, controlled experiments across seven SiT model sizes on ImageNet show that increasing teacher size while keeping a small critic fixed can degrade student quality and cause training collapse. Scaling the critic alongside the teacher, a strategy we call joint scaling, prevents collapse in our experiments and allows the student to benefit from larger teachers. On the information side, rather than forcing the critic to model a step-agnostic mixture of student outputs, we introduce a step-aware critic (STAC) that conditions on the student&#39;s generation step to estimate step-specific scores. Together, joint scaling and STAC consistently improve few-step distillation across class-conditional ImageNet generation, text-to-image generation with SDXL and FLUX.2, and text-to-video generation with Wan2.1.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 系统回答 DMD 的 critic 需要多大容量、该看到什么信息，给出 joint scaling 与 step-aware critic 两个答案。</p>
+<hr>
+<h3 id="paper-2">2. Optimizing Stochastic Policy Geometry for Few-Step Flow Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41949" rel="noopener noreferrer" target="_blank">2610.41949</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, flow-matching, few-step-generation, policy-geometry, GRPO, closed-form, Beihang | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Zhuguanyu Wu; Congjia Chen; Ruihao Gong; Yang Yong; Shiqiao Gu; Yi Xu; Xianglong Liu</p>
+<p><strong>Affiliation</strong>: Beihang University; SenseTime Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step flow models generate samples through a handful of large denoising transitions. Applying GRPO to such models requires introducing stochasticity into the denoising transitions, and when a single transition spans a wide range of noise levels, the choice of the resulting stochastic policy becomes a major factor in optimization. Recent constructions constrain the policy to preserve the target flow coefficients, but this constraint admits a family of policies and offers no criterion for choosing among them. We introduce Geo-FSRL (Geometry-Optimized Few-Step Reinforcement Learning), built on a selection principle: at a fixed conditioning state and timestep pair, choose the admissible policy that minimizes the conditional KL divergence induced by any given nonzero velocity-output update. Within a coefficient-preserving family of isotropic Gaussian transitions, this criterion reduces to minimizing a single scalar geometry factor that determines the conditional KL for every velocity-output update. The same factor governs velocity-space Fisher information and conditional transition log-likelihood-ratio variance. We derive the unique closed-form optimizer within this family, shared across all nonzero update magnitudes and directions, with transition coefficients determined by both the source and target noise levels. Because the minimized geometry factor still varies across timesteps, we further adopt gradient-scale matching from prior work and derive closed-form policy-gradient and KL weights that normalize explicit score scales and reference-KL curvature. Geo-FSRL trains on the original few-step schedule and retains the deterministic solver at inference. Our method achieves higher final reward scores than Flow-GRPO and Flow-CPS on both image generation and video generation models under the 4-step setting. Code is available at <a href="https://github.com/ModelTC/LightX2V/tree/main/lightx2v_rl" rel="noopener noreferrer" target="_blank">https://github.com/ModelTC/LightX2V/tree/main/lightx2v_rl</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把少步流模型的随机策略选择变成一个有唯一闭式解的几何优化问题，从根本上替代试不同噪声注入方式。</p>
+<hr>
+<h3 id="paper-3">3. Latent Reasoning in Continuous Space for Unified Multimodal Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42149" rel="noopener noreferrer" target="_blank">2610.42149</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, latent-reasoning, unified-multimodal, information-gain-reward, test-time-scaling, RL, KAIST | <strong>Categories</strong>: cs.CL, cs.CV, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Byungwoo Jeon; Yoonwoo Jeong; Hyunseok Lee; Minsu Cho; Jinwoo Shin</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified Multimodal Models (UMMs) achieve remarkable success on diverse multimodal understanding and generation tasks, yet they still struggle to effectively leverage language-based chain-of-thought reasoning for image generation. As a result, existing reasoning-augmented UMMs often fail to inherit the test-time scaling and fine-grained controllability observed in large language models. We attribute this failure to a fundamental modality mismatch: reasoning is performed in a discrete token space, whereas image generation operates in a continuous space. To bridge this gap, we introduce a Latent Reasoning framework in Continuous space (LARC), which alleviates the token-level bottleneck by reasoning over continuous hidden states. Specifically, the training framework consists of two stages: (i) curriculum supervised fine-tuning (SFT), and (ii) information-gain reinforcement learning (RL). First, the curriculum SFT stage gradually converts token-level reasoning into latent reasoning. Subsequently, the information-gain RL stage self-evolves latent reasoning without ground truth supervision. Experiments across diverse text-to-image generation benchmarks show that LARC consistently improves generation quality, prompt following, and compositional fidelity. Notably, LARC achieves state-of-the-art performance on GenEval with a 7%p gain over BAGEL and demonstrates clear test-time scaling behavior, outperforming token-based generation under both parallel and sequential test-time scaling strategies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把思维链从离散 token 搬到连续隐空间，并用信息增益奖励让隐式推理自演化出测试时扩展能力。</p>
+<hr>
+<h3 id="paper-4">4. Coarse-Graining Optimal Transport for Rollout-Free Post-Training of Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41269" rel="noopener noreferrer" target="_blank">2610.41269</a> | <strong>Score</strong>: 8.6 (relevance 8.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, flow-matching, optimal-transport, coupling, rollout-free, few-step-generation, KTH Royal | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Soon Hoe Lim; Aditi Gupta; Michael W. Mahoney; N. Benjamin Erichson</p>
+<p><strong>Affiliation</strong>: KTH Royal Institute of Technology; Nordita; University of California at Berkeley; International Computer Science Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow matching depends critically on the coupling used to pair source and target samples. Optimal transport (OT) couplings can reduce velocity conflict and straighten trajectories; but, in practice, challenges remain: the source comes from a continuous distribution, only a finite number of target samples data are accessible, and the neural network has finite capacity. For these reasons, making the coupling more OT-like may not consistently improve sampling quality, in particular in the low number-of-function-evaluation (NFE) regime. Motivated by this, we introduce ReCouple, a controllable framework that constructs coarse-grained OT couplings, to better understand rollout-free OT-based post-training. We also consider extensions of this basic framework: ReCouple+ extends this toward the continuous-source setting by increasing source resolution, converging to semi-discrete OT in the appropriate limit; and ReCouple++ further adds spatial regularization, motivated by the observation that straight trajectories need not correspond to spatially simple velocity fields. Empirical validation demonstrates the effectiveness of these methods, and it reveals an NFE-dependent interplay between coupling optimality, neural realizability, and generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把 flow matching 的 OT 耦合做成可控的粗粒度近似，用它厘清耦合最优性、神经网络可实现性与生成质量三者的取舍。</p>
+<hr>
+<h3 id="paper-5">5. Scout-Refine-Correct: Teaching Flow Models to Refine Their Own Samples</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41598" rel="noopener noreferrer" target="_blank">2610.41598</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, flow-matching, inference-time-refinement, self-conditioning, best-of-N, training-recipe, FusionBrain | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Sergey Karpukhin; Aibek Alanov</p>
+<p><strong>Affiliation</strong>: FusionBrain; HSE University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The quality of image generation models trained with diffusion or flow matching is largely fixed by the training budget: at inference, the only available lever is the number of sampling steps, and additional steps improve quality only up to a point. We present a training recipe, Scout-Refine-Correct (SRC), that instead gives a flow-matching generator a genuine inference-time refinement capability. At each sampling step the model takes a scout rollout -- <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> steps ahead along its own trajectory -- extrapolates a full-sample estimate, and feeds that estimate back to itself as a self-conditioning signal before taking the real step. This can be repeated for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> refinement rounds. Two correction losses, applied during training at states the model&#39;s own rollouts actually reach rather than only on the ground-truth path, teach the model to use this signal to reach new samples instead of collapsing to a suboptimal one. On ImageNet-256, SRC improves LightningDiT-B from FID<del>14.5 to FID</del>7.26 at NFE<del>550, matching a privileged best-of-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> baseline that uses an oracle FID verifier to choose among samples. SRC uses no external verifier, no reward signal, and, after ablation, almost no extra parameters over the base architecture. Combining SRC with best-of-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> improves the result further, to FID</del>3.81 at NFE~4400, showing that the two axes are complementary. We ablate the main design choices -- the architectural pathway for the scout signal, the scout horizon, each correction loss, and the training schedule to demonstrate key working components of training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用「侦察—精修—纠正」配方让 flow 模型在推理时真正能自我改进，而不是只能靠加采样步数。</p>
+<hr>
+<h3 id="paper-6">6. MATS: A Multi-Agent Framework for Controllable and Reflective Tumor Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41159" rel="noopener noreferrer" target="_blank">2610.41159</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, medical-imaging, controllable-synthesis, closed-loop-verification, multi-agent, dataset, Fudan | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Zhongnan Shi; Keyang Zhou; Siyi Li; Qichao Ying; Xinchen Ma; Shuyi Gong; Wei Tang; Sheng Li; Zhenxing Qian</p>
+<p><strong>Affiliation</strong>: Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Synthesizing realistic tumors on medical images helps address data scarcity for clinical AI. Existing diffusion-based methods, however, lack fine-grained attribute-level controllability, closed-loop quality verification, and awareness of which morphological patterns are underrepresented in the target distribution. We present MATS, a multi-agent framework for text-controllable, cross-organ tumor synthesis. Given a target disease, MATS first profiles its morphological distribution over a fine-grained attribute space covering tumor geometry and appearance, and constructs a generation plan that amplifies underrepresented subtypes while keeping common ones dominant. It then localizes the target organ, proposes anatomically valid placement, and executes two-stage diffusion to produce the tumor mask and render texture, each conditioned on the corresponding attributes. A closed-loop reflective mechanism verifies attribute alignment at three checkpoints throughout synthesis and provides targeted feedback to guide re-generation when misalignment is detected. Trained exclusively on a single-source pancreatic neuroendocrine tumor dataset, MATS consistently improves downstream segmentation both in-domain and across LiTS, KiTS, and MSD-Pancreas benchmarks, whereas most prior generative augmentation methods fall below real-only training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 以属性分布画像驱动生成、并在三个检查点闭环校验的可控肿瘤合成，补位进入本线以提供奖励式质量校验的邻近方向。  [wild-card=yes] MATS 用多智能体闭环做可控肿瘤合成，奖励式质量校验与合成闭环相邻，但论文本身不含 RL 优化，补位计入。</p>
+<hr>
+<h3 id="paper-7">7. StrictPRMBench: A Replayable Evaluation Benchmark for Auditing Fixed-Score PRM Aggregation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41333" rel="noopener noreferrer" target="_blank">2610.41333</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, process-reward-model, score-aggregation, best-of-N, evaluation-audit, bootstrap, Independent Researcher | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Pengfei Zheng</p>
+<p><strong>Affiliation</strong>: Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Process reward models (PRMs) score reasoning steps, but best-of-N selection also requires a rule that aggregates those scores. We study that rule as a separate evaluation object. StrictPRMBench fixes mathematical reasoning pools, scorer evidence, and the source trace of a deletion intervention, so that different reducers face the same recorded selection problem. Across seven scoring checkpoints and two benchmarks, the stored N=32 outcomes give higher deletion-induced selection instability for product than geometric mean (GM) in all 14 cells. The equal-cell difference is +0.0965; a shared-problem bootstrap, conditional on these checkpoints and frozen pools, gives a 95% interval of [0.0846,0.1086]. A pre-injection-defined sensitivity excludes replacement slots that are either reducer&#39;s clean winner and retains 4,459 of 4,622 cell-problem records. The retained difference is +0.0986 [0.0875,0.1098]. Effects are heterogeneous: the two Qwen cells have positive percentile-bootstrap intervals on retained support but two-sided exact paired p-values of 0.0625 and 0.0703. Clean-pool Qwen accuracy does not detect a product advantage, but this is not an equivalence result. We provide versioned outcome records, CPU reanalysis, and an explicit evidence-availability contract. The contribution is a diagnostic evaluation protocol and a reproducible audit of recorded selector behavior, not a new PRM, a universally optimal reducer, or evidence of deployment-wide harm. Raw-score replay and outcome-record reanalysis are distinguished: missing primary edited-score vectors limit independent evaluation of new reducers under the same stress.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 PRM 分数的聚合规则当成独立评估对象做可复现审计，补位进入本线以覆盖选择式评测这一侧。  [wild-card=yes] StrictPRMBench 审计过程奖励模型分数聚合规则，PRM 与 BoN 选择机制属生成式奖励建模家族但场景是数学推理，补位计入。</p>
+<hr>
+<h3 id="paper-8">8. When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41970" rel="noopener noreferrer" target="_blank">2610.41970</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, test-time-scaling, candidate-selection, world-action-model, pre-registered-audit, efficiency, Carnegie Mellon | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Jun Liu; Dajie Sun; Zhenglun Kong; Zhenjiang Fan; Peiyan Dong; Fan Yang; Wenbin Zhangg; Geng Yuan; Xue Lin; Yanzhi Wang; Dong Huang</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; UC Berkeley; Harvard University; Stanford University; MIT</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World-action models increasingly apply test-time scaling, spending extra inference computation on candidate selection and adaptive allocation to improve control. Such gains are credible only when candidates carry exploitable signal, nominal compute savings become real speedup, and evaluation stays reliable. We audit all three on Cosmos Policy and RoboCasa with a premise-first, pre-registered methodology. On clean data, a learned value selector is 1.66 pp worse than random; a hindsight oracle gains only 1.40 pp, with an episode-level interval spanning zero; and 82% of states show identical candidate outcomes, leaving little selection headroom. Token pruning cuts per-forward FLOPs by up to 47% but yields at most a measured 1.15<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> end-to-end speedup on the deployed path (1.25<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on a decode-excluded path), short of a 1.5<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> target, and our adaptive-allocation experiment is inconclusive under a power gate. We further identify and fix a silent rendering corruption whose rate rises sharply along compute-heavy planning paths while leaving the official direct-policy result unaffected, and release a detector, fix, and scripts. These findings show why test-time scaling should be audited as a chain of premises (decision signal, realized efficiency, evaluationintegrity) rather than by success rate alone. Conclusions are scoped to the tested configuration.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 以「前提链」方式审计测试时搜索，指出世界动作模型上的候选选择与算力节省都缺少可信前提。  [wild-card=yes] 世界动作模型的测试时搜索与候选选择审计，是 Best-of-N 式的推理期扩展但不含策略优化，补位计入。</p>
+<hr>
+<h3 id="paper-9">9. ART of PIV: Agentic Real-Time Particle Image Velocimetry for Active Flow Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41304" rel="noopener noreferrer" target="_blank">2610.41304</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, agentic-selection, measurement-pipeline, reward-driven-control, active-flow-control, latency-budget, ETH Zurich | <strong>Categories</strong>: cs.AI, cs.CV, physics.flu-dyn | <strong>Pages</strong>: 47</p>
+<p><strong>Authors</strong>: Antonio Terpin; Francesco Banelli; Alan Bonomi; Raffaello D&#39;Andrea</p>
+<p><strong>Affiliation</strong>: ETH Zurich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Particle image velocimetry (PIV) measures fluid motion from images of tracer particles, but its accuracy depends on choices throughout the estimation pipeline, including image preprocessing, flow estimation, and postprocessing. These choices are typically left to expert tuning, and a fixed configuration can become less accurate as conditions change. This matters especially when PIV supplies feedback for real-time control, where measurements must be both accurate and fast, and flow conditions vary. We introduce ART of PIV -- short for Agentic Real-Time and also a nod to the art of tuning a PIV pipeline -- which automates pipeline choice for each image pair. A learned agent selects a configuration according to a chosen measurement objective from a library assembled for a specified speed budget. Across cross-correlation, classical optical-flow, and learning-based estimators, ART of PIV reduces average end-point error (AEPE) by 12.2-22.4 % relative to the best single estimator at matched speed, with gains extending to 1000-4000 image pair/s. In a simulated local velocity regulation task, it reduces mean normalized closed-loop cost by 13.24-13.59 percentage points relative to a tuned fixed estimator, with the same classical controller in both cases. In a tabletop water channel, we illustrate two ways to tune ART of PIV for a fluidic pinball of three rotating cylinders: selecting between complementary optical-flow tunings for accuracy, and selecting regions of interest with coherent rotation or shear using a common flow estimator. For the first variant, we train a DreamerV3 reinforcement learning controller directly in the physical world and demonstrate tracking of a prescribed flow field in the wake of a fluidic pinball.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 让学习到的 agent 按测速目标逐帧挑选 PIV 估计器，把流场测量与主动流控接到同一套反馈回路上。  [wild-card=yes] PIV 的 agentic 实时流场估计与主动流控，用反馈回路优化测量配置，属 RL 邻接但非生成式内容模型，补位计入。</p>
+<hr>
+<h3 id="paper-10">10. OT-CAL: Optimal-Transport-Guided Adaptive Sample Selection for Efficient Visual Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41677" rel="noopener noreferrer" target="_blank">2610.41677</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, AIGC-rl, sample-selection, optimal-transport, curriculum, compute-efficiency, informativeness-features, Purdue | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Suryansh Talukdar; Jin Soung Yoo</p>
+<p><strong>Affiliation</strong>: Purdue University Fort Wayne</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deep neural networks for image recognition are typically trained using mini-batches, with a forward pass to compute predictions and losses followed by a more computationally expensive backward pass to update model parameters. However, not all training samples contribute equally to learning, suggesting that computation can be reduced by performing backward passes only on informative samples. The challenge is that sample informativeness changes throughout training: difficult samples may be valuable early on, improving samples become important later, and class diversity becomes increasingly relevant toward the end. Existing methods often rely on fixed selection rules or computationally expensive per-sample gradient calculations. We propose OT-CAL, an adaptive data selection method that automatically adjusts its sampling preferences during training. OT-CAL represents each sample using five informativeness features, including difficulty, learnability, and uncertainty. A curriculum vector describes the currently preferred sample characteristics, and optimal-transport-based matching assigns selection weights according to how closely samples match this target. The curriculum vector is then updated using the selected samples, forming a feedback loop that adapts without a manually defined schedule. Experiments on three standard visual learning benchmarks show that, when selecting 50% of each mini-batch, OT-CAL improves performance by 1.3--2.1 points over AdaSelection while achieving 1.18--1.24 times faster training than full-data training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用最优传输式的课程向量自动改写样本偏好，只对信息量高的样本做反向传播，补位进入本线以覆盖加权采样一侧。  [wild-card=yes] OT 引导的自适应样本选择以降低视觉学习算力，是最优传输式选择方法但不含生成模型 RL，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-02">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

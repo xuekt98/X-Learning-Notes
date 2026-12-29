@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-30 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-30">← Daily arXiv Digest</a><span>/</span><span>2026-10-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-30 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models</a>
+<a href="#paper-2">2. Array-Agnostic High-Order Ambisonics Encoding via Diffusion Posterior Sampling</a>
+<a href="#paper-3">3. What Makes a Good Audio Prompt for Zero-Shot TTS? Learning Prompt Selection from Synthesis Outcomes</a>
+<a href="#paper-4">4. SonoWorld4D: From One Video to a 4D Audio-Visual Scene via Diffusion Synchronization</a>
+<a href="#paper-5">5. AKDQ: Adaptive Key-Delta Quantization for Low-Bitrate RVQ-based Neural Speech Codecs</a>
+<a href="#paper-6">6. Reading-Level Verification of Kanji Words in Japanese Financial Speech Synthesis</a>
+<a href="#paper-7">7. Toward Complete Speaker Anonymization: a Streaming Cascaded System for Voice Privacy and PII Removal</a>
+<a href="#paper-8">8. Automated Parameter Sensitivity Ranking in Audio Synthesis</a>
+<a href="#paper-9">9. Personalising Parametric Audio Effect Recommendation for Vocals from Parameter-only Style Priors</a>
+<a href="#paper-10">10. Structured Pruning of Feedback Delay Networks</a></details></aside><article><h3 id="paper-1">1. Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40505" rel="noopener noreferrer" target="_blank">2610.40505</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, sparse-autoencoder, mechanistic-interpretability, feature-steering, zero-shot-tts, auto-interpretability, University of Texas at Austin | <strong>Categories</strong>: cs.CL, cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Anuj Diwan; David Harwath; Eunsol Choi</p>
+<p><strong>Affiliation</strong>: University of Texas at Austin; New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice-cloning TTS models synthesize an unseen speaker&#39;s voice from brief speech prompts, but it remains unclear which acoustic properties they represent and use. We introduce a feature-based interpretability framework for autoregressive voice-cloning TTS models, analyzing features from sparse autoencoders (SAEs), PCA, and random directions via sparse probing, steering, and quantitative auto-interpretability. We focus on Qwen3-TTS and extend probing and steering to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span> additional models to test generalization across architectures. These models encode concepts like pitch, energy, noise, and accent, but sparse prediction and steering are effective only for some concepts. Strong probing does not always translate to steering or vice-versa. SAEs are useful for sparse probing of human-labelled concepts and novel-concept discovery, while PCA is competitive for dense probing and steering. Auto-interpretability finds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>684</mn></mrow><annotation encoding="application/x-tex">684</annotation></semantics></math></span> automatically validated SAE features in Qwen3-TTS covering speaker clusters, speaking style, and recording conditions beyond known concepts. Overall, we perform a comprehensive interpretability study of autoregressive voice-cloning TTS models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把可解释性工具箱整体搬进自回归 voice-cloning TTS，并量化了 probing 与 steering 之间的错位，是这条线上方法学味道最重的一篇。</p>
+<hr>
+<h3 id="paper-2">2. Array-Agnostic High-Order Ambisonics Encoding via Diffusion Posterior Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39185" rel="noopener noreferrer" target="_blank">2610.39185</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, ambisonics, spatial-audio, diffusion-posterior-sampling, array-agnostic, zero-shot, Ben-Gurion | <strong>Categories</strong>: eess.AS, eess.SP | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Amit Milstein; Nir Shlezinger; Boaz Rafaely</p>
+<p><strong>Affiliation</strong>: Ben-Gurion University of the Negev</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Ambisonics provides a device-independent representation of three-dimensional sound fields; however, extracting these coefficients from practical microphone array recordings remains strongly dependent on array geometry, acoustic transfer functions, and spatial sampling resolution. This pipeline is typically divided into two distinct tasks: encoding, which entails reconstructing the physically resolvable spatial components, and upscaling, which requires generating higher-order coefficients. Model-based approaches often fail on irregular arrays due to ill-conditioned transfer matrices, whereas conventional neural encoders remain strictly tied to the specific acquisition setup seen during training. Furthermore, existing upscaling methods usually assume ideal low-order inputs, ignoring device-specific array artifacts. We present ADEUPS, a unified framework that couples an array-independent Ambisonic diffusion prior with an explicit physical acquisition model during inference, enabling zero-shot encoding and upscaling across diverse array configurations. We train our prior using an order-masking strategy and perform inference via score blending, which we demonstrate to be crucial for solving the underlying inverse problem. Through extensive numerical evaluations across various array geometries, we show that ADEUPS consistently outperforms task- and array-specific baselines. Finally, we conduct subjective listening tests to confirm the perceptual effectiveness of our approach.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把高阶 Ambisonics 的编码与升阶统一成一次扩散后验采样，并靠显式物理采集模型实现跨阵列的 zero-shot 迁移。</p>
+<hr>
+<h3 id="paper-3">3. What Makes a Good Audio Prompt for Zero-Shot TTS? Learning Prompt Selection from Synthesis Outcomes</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40372" rel="noopener noreferrer" target="_blank">2610.40372</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, zero-shot-tts, prompt-selection, word-error-rate, speaker-similarity, reference-clip, Hebrew | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Arnon Turetzky; Yossi Adi</p>
+<p><strong>Affiliation</strong>: The Hebrew University of Jerusalem</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Zero-shot text-to-speech (TTS) models clone a target voice from a short reference clip, commonly referred to as the prompt. In practice, the prompt has to be cut from a longer recording of the speaker, so which part to use must be chosen. To understand what makes a good prompt, we analyze hundreds of thousands of outputs synthesized by four TTS models from candidate prompts of YouTube recordings. The choice of prompt substantially changes intelligibility, naturalness and speaker similarity. Standard predicted-quality scores capture mainly the naturalness part but miss most of the intelligibility gain. We find that the models largely agree on which prompt yields the highest measured speaker similarity, but much less on which prompt yields intelligible speech. We propose a small network that learns from the outputs a TTS model produced to rank a recording&#39;s candidate prompts from their audio alone. Without synthesizing anything at selection time, it picks prompts that lower the word error rate on held-out recordings by a third (Qwen3-TTS) to two fifths (F5-TTS) relative to a randomly chosen prompt, more than predicted quality achieves and nearly as much as synthesizing a dozen test sentences from every candidate first.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它问的是零样本 TTS 落地里最琐碎也最致命的问题——参考音频该剪哪一段，并且给出了不用合成就能选段的解法。</p>
+<hr>
+<h3 id="paper-4">4. SonoWorld4D: From One Video to a 4D Audio-Visual Scene via Diffusion Synchronization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40640" rel="noopener noreferrer" target="_blank">2610.40640</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, 4d-audio-visual, spatial-audio, diffusion-synchronization, monocular-video, sound-field, University of Maryland | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Derong Jin; Xiyi Chen; Ming C. Lin; Ruohan Gao</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent progress in visual scene generation has extended beyond static 3D scenes toward the more challenging problem of generating dynamic 4D scenes from minimal input. However, sound, despite being intrinsically coupled with dynamic objects and events, remains largely unmodeled in prior work. We introduce Video-to-4DAVScene, a new task that turns a video into an explorable, time-varying 4D audio-visual scene, and present the SonoWorld4D framework for this task. Given a monocular video, our method generates a 360 static background, reconstructs explicit motion trajectories of dynamic, sound-emitting foreground objects, and synthesizes a physically-grounded sound field consistent across multiple sources through dual-space audio diffusion synchronization. The resulting 4D scene supports real-time novel-view visual and spatial audio rendering. Evaluation on real-world dynamic scenes and a user study demonstrates SonoWorld4D generates 4D audio-visual scenes with perceptually realistic, physically grounded spatial audio consistent with scene geometry and visual content.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把视频里的声音从贴在画面上的素材变成有物理依据的空间声场，是这条线上少见的从单目视频出发的 4D 音频-视觉联合生成。</p>
+<hr>
+<h3 id="paper-5">5. AKDQ: Adaptive Key-Delta Quantization for Low-Bitrate RVQ-based Neural Speech Codecs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39885" rel="noopener noreferrer" target="_blank">2610.39885</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, neural-codec, rvq, bitrate-reduction, key-delta, streaming, University of Science and Technology of China | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Xiao-Hang Jiang; Yang Ai; Zhen-Hua Ling; Ji Wu</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-bitrate speech coding is essential for bandwidth-constrained channels and on-device applications, but conventional residual vector quantization (RVQ)-based codecs employ a fixed number of codebooks per frame regardless of content. Adjacent speech frames often exhibit strong similarity, and quantizing them independently with the same scheme results in redundant encoding, thereby wasting bitrate. Therefore, we propose Adaptive Key-Delta Quantization (AKDQ), which replaces the fixed per-frame VQ allocation of RVQ with an adaptive frame-wise key-or-delta policy. AKDQ is a plug-in strategy that requires no modification to the codec&#39;s encoder-decoder backbone. Specifically, in AKDQ, each frame is classified as either a key-frame (K-frame) quantized with all VQs, or a delta-frame (D-frame) quantized with only a few VQs on a delta correction from the previous reconstruction, thereby reducing bitrate. The K/D decision is made by a budget-aware causal scheduler through a bit-bank mechanism, keeping the system streamable with no additional lookahead. Experiments on both causal and non-causal codec families demonstrate that AKDQ effectively reduces bitrate redundancy. For instance, on DAC, using AKDQ at 1.5 kbps achieves reconstruction quality comparable to using the baseline RVQ at 2.0 kbps, saving 25% of the bitrate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它不改编码器解码器骨架，只换 RVQ 的码字分配策略就砍掉四分之一码率，是对神经语音 codec 管线最省事的改造。</p>
+<hr>
+<h3 id="paper-6">6. Reading-Level Verification of Kanji Words in Japanese Financial Speech Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39168" rel="noopener noreferrer" target="_blank">2610.39168</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, japanese-tts, kanji-reading, ctc-verification, voice-cloning, quality-gate, Best AI Co. | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Cheng Zhang</p>
+<p><strong>Affiliation</strong>: Best AI Co., Ltd., Tokyo, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-shot voice cloning makes it cheap to produce daily Japanese financial commentary with several synthetic speakers, but kanji words with more than one reading, such as the word for &quot;market&quot; (shijo vs. ichiba) or &quot;overall trend&quot; (taisei vs. oze), are still misread. A common quality gate transcribes each synthesized sentence with automatic speech recognition (ASR), converts both the input and the transcript to kana, and regenerates on mismatch. We show that this gate is unreliable in both directions: when the audio contains a misreading, the ASR language model frequently writes the expected kanji back, hiding the error, and when the audio is correct, ordinary recognition errors trigger needless regeneration. We propose a reading-level check that scores the expected reading and its confusable alternatives with a connectionist temporal classification (CTC) hiragana recognizer and flags a word when an alternative explains the audio better. On 540 utterances from three voice-cloned production voices covering 30 financial terms, with misreadings injected under controlled conditions, the transcript-based gate detected 78.9% of misreadings at a 44.4% false-alarm rate, whereas the proposed check detected 91.7% at 5.0% (AUC 0.990). On natural kanji input, it caught a front-end error that the transcript-based gate missed for one voice, and reduced regeneration requests from 38.9% to 6.1% of sentences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它指出业里常用的 ASR 回检在两个方向都不可靠，并给出一个把误读检出率与误报率同时压下来的读音级校验器。</p>
+<hr>
+<h3 id="paper-7">7. Toward Complete Speaker Anonymization: a Streaming Cascaded System for Voice Privacy and PII Removal</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39754" rel="noopener noreferrer" target="_blank">2610.39754</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-privacy, speaker-anonymization, pii-removal, streaming-cascade, attacker-eer, Center for Language and Speech Processing | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Stanisław Kacprzak; Thomas Thebaud; Najim Dehak</p>
+<p><strong>Affiliation</strong>: Center for Language and Speech Processing, Johns Hopkins University; AGH University of Krakow; AMIAD</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present a cascade streaming voice privacy system, consisting of ASR, NLP, and TTS modules. By leveraging recent improvements in all three aspects of speech and language processing, we show that such a system is capable of achieving a result comparable to state-of-the-art offline voice privacy systems, while providing controllable capabilities of content protection beyond voice. With an estimated utterance-onset end-to-end latency of 717 ms, the presented system preserves speech content with 11% WER on Librispeech, while detecting PII with a 69% SLU F1 score and achieving up to 47.66% EER against a semi-informed attacker.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把语音匿名化拆成 ASR、NLP、TTS 三段串起来，既保内容又能单独删 PII，还给出接近离线 SOTA 的流式延迟。</p>
+<hr>
+<h3 id="paper-8">8. Automated Parameter Sensitivity Ranking in Audio Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38740" rel="noopener noreferrer" target="_blank">2610.38740</a> | <strong>Score</strong>: 6.7 (relevance 6.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, dsp-synthesis, parameter-sensitivity, sobol, spectral-fingerprint, measure-validate, Bahçeşehir | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Ogulcan Kibar; Baris Ozcan</p>
+<p><strong>Affiliation</strong>: Bahçeşehir University; Balıkesir University; Burhaniye Vocational School</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Software synthesizers expose dozens of coupled controls, many of them redundant or perceptually inert at typical operating points. This paper presents a two-stage, measure-and-validate framework that ranks parameters by their influence on the audio output and then checks that ranking against an independent, variance-based experiment. Every rendered clip is normalized to -23 LUFS and described by five spectral fingerprints, so that gain shifts cannot masquerade as timbral change. The Sweep Test scores each parameter by spectral deviation over a 101-step sweep; the Sobol Test scores it by summed per-cell variance over a 128-point Sobol excitation. Across five architecturally distinct synthesizers (TorchSynth, Pyo, Pedalboard, Csound, and FluidSynth) spanning 48 to 76 parameters, the two tests agree at Spearman ρ= 0.82-0.96 (p-values \le 7.2 \times 10^{-15}) on the four engines that render deterministically, and at ρ= 0.32 on the one with process-level render noise--a diagnostic of that engine rather than of the method. The strong correlations survive reducing the Sobol budget from 128 to 32 points, and the complete analysis costs a one-time offline budget of about 66,000 renders.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它给出的是一套可复用的合成器参数体检方法：先用扫描打分，再用独立实验验证排序，让「旋钮值多少」不再靠耳朵拍脑袋。</p>
+<hr>
+<h3 id="paper-9">9. Personalising Parametric Audio Effect Recommendation for Vocals from Parameter-only Style Priors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38696" rel="noopener noreferrer" target="_blank">2610.38696</a> | <strong>Score</strong>: 6.7 (relevance 6.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-effects, style-prior, personalization, recommendation, label-shift, C4DM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Soumya Sai Vanka; Hayato Yamakawa; Kazunobu Kondo; Yu Takahashi; György Fazekas</p>
+<p><strong>Affiliation</strong>: C4DM, Queen Mary University of London; RDD, Yamaha Corporation</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio effect recommendation has mostly modelled style through reference audio and audio-domain losses. Because the parameter-to-audio map of parametric effects is many-to-one, such systems can match a reference without reflecting how a given engineer works. We instead model an engineer&#39;s style as a distribution over effect-chain parameters, which matches the data engineers can realistically share: console recalls store parameters without the audio they were applied to. Under a label-shift assumption, a personalised recommendation follows in closed form from a generic content model, a parameter population model and an engineer prior, with no paired engineer audio and no tuned weights. For vocal chains, the content signal is small but real, and concentrated in high-frequency EQ, dynamics and reverb. A forced-choice test with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn></mrow><annotation encoding="application/x-tex">14</annotation></semantics></math></span> listeners found that the style-prior and content-only recommendations were distinguishable (89.3%), with results consistent with prior width affecting the balance between style and content, while parameter-space cosine does not predict perceived difference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把「工程师的风格」建模成参数分布而不是参考音频，于是只用调音台 recall 就能做个性化效果推荐。</p>
+<hr>
+<h3 id="paper-10">10. Structured Pruning of Feedback Delay Networks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38768" rel="noopener noreferrer" target="_blank">2610.38768</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, feedback-delay-network, reverberation, structured-pruning, vectorized-kernels, dsp-efficiency, AudioLab | <strong>Categories</strong>: eess.AS, eess.SP, math.NA | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Facundo Franchino; Karolina Prawda</p>
+<p><strong>Affiliation</strong>: AudioLab, University of York; Massachusetts Institute of Technology; Aalto University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feedback delay networks (FDNs) are recursive filter structures used to synthesise artificial reverberation. Their feedback matrix governs both energy exchange between delay lines and the computation required at every sample, making its design central to balancing an FDN&#39;s acoustic performance and implementation efficiency. In this work, we develop an FDN-specific structured pruning method that connects these acoustic and computational concerns, allowing high-order dense orthogonal designs to be fitted to efficient implementations. The feedback matrix is replaced by stages of fixed permutations and small orthogonal blocks. We characterise connectivity growth with the network depth and derive exact conditional block updates for matrix fitting, followed by refinement against the reference FDN magnitude response. The resulting factors admit direct vectorised evaluation, with arithmetic cost and coefficient storage scaling linearly with network size for fixed block size and depth. On an Apple M2, the selected staged kernels achieve feedback-multiplication speedups over dense BLAS ranging from approximately threefold to over twentyfold across the tested network sizes, while substantially reducing coefficient storage. Objective metrics and listening tests indicate that the proposed staged approximations closely preserve the spectral and temporal character of their dense references. An analysis of processor utilisation and register reuse explains why execution time depends on more than the operation count. Finally, block size and depth provide practical control over response fidelity, storage, and real-time cost, allowing acoustic design to precede the choice of an efficient implementation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它把混响网络的声学设计和高维正交反馈矩阵的计算开销接上，让稠密设计能直接落到实时内核上。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

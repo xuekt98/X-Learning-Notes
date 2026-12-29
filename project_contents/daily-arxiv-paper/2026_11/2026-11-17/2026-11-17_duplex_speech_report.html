@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-17 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-17">← Daily arXiv Digest</a><span>/</span><span>2026-11-17</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-17 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>12</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 12 篇</summary><a href="#paper-1">1. Latency, Speech Recognition and Turn-Taking in Voice Agents for Spanish Phone Negotiation: An Externally Measured Comparison of Pipecat, LiveKit and GPT-Live</a>
+<a href="#paper-2">2. FEND: Far-End Detection in Outbound Voice AI Calls</a>
+<a href="#paper-3">3. FineSpeaker: Reliable Speaker Representation Learning at Fine Temporal Resolution</a>
+<a href="#paper-4">4. Marimba: A System One Model for Speech</a>
+<a href="#paper-5">5. A Systematic Study of Cross-Token Transfer for Data-Efficient Non-Verbal Text-to-Speech</a>
+<a href="#paper-6">6. Beyond Controllability: Speaker Diversity in Instruction-Guided Text-to-Speech</a>
+<a href="#paper-7">7. Why Do Low-Activity Speakers Disappear in Speaker Diarization? Decomposing Lost Speakers and What Training-Free Fixes Can Recover</a>
+<a href="#paper-8">8. Scaffolding Self-Transduction with Alignment Attention Mask for Aligner-Encoder ASR</a>
+<a href="#paper-9">9. Convolutional VocalTrax: Replacing Backpropagation Through Time with Convolution in Differentiable Articulatory Synthesis</a>
+<a href="#paper-10">10. eDIAR: Training-Free Open-Speaker Streaming Diarization for Long Meetings and Large Archives via e-means</a>
+<a href="#paper-11">11. Human-Likeness and Conversational Preference Diverge for Synthesized Agent Speech in Customer-Service Calls</a>
+<a href="#paper-12">12. Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards</a></details></aside><article><h3 id="paper-1">1. Latency, Speech Recognition and Turn-Taking in Voice Agents for Spanish Phone Negotiation: An Externally Measured Comparison of Pipecat, LiveKit and GPT-Live</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19118" rel="noopener noreferrer" target="_blank">2611.19118</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, voice-agent-latency, cascade-vs-native, turn-taking, backchannel, spanish-negotiation, AI Lab | <strong>Categories</strong>: cs.AI, cs.CL, cs.SD | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Jovan Popoca Moran; Eduardo de Avila-Armenta; Raúl Alejandro Aquino-Ibarra; Jorge Octavio Nicolás-Díaz; Umberto Leon-Dominguez</p>
+<p><strong>Affiliation</strong>: AI Lab, Freight Technologies Inc.; Tecnológico de Monterrey, School of Engineering and Sciences; School of Psychology, University of Monterrey</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A voice agent that negotiates by phone must answer quickly, understand spoken amounts and cope with a caller who talks over it. We compared three architectures for such an agent, negotiating freight rates in Spanish: two cascades (speech recognition, language model and speech synthesis) orchestrated by Pipecat and by LiveKit Agents, and GPT-Live, an OpenAI speech model that listens and speaks without separate stages. A program played the carrier with the same 47 recordings of one speaker for all agents, without the telephone network, in 77 calls per architecture over five negotiation scenarios, and measured latency on the listener&#39;s side with a validated instrument. Median latency to the content response was 2,616.0 ms (Pipecat), 3,090.0 ms (LiveKit) and 2,444.8 ms (GPT-Live); the confidence interval of GPT-Live&#39;s 171.2 ms advantage over Pipecat includes zero. According to its own timestamps, GPT-Live began to answer 800 ms after the end of the line, close to the 0.8 s published by OpenAI; most of the remaining wait, about 1,367 ms and nearly constant, is the audio&#39;s round trip through OpenAI&#39;s service. A tool call added 0.9-1.1 s in every architecture, more than any difference between them, and the frameworks&#39; self-reported latency fell short of the listener&#39;s wait by 9% (Pipecat) and 22% (LiveKit). Word error rates were low (6.03, 4.93 and 1.47%), but the error on amounts was 13.01% and 12.61% in the cascades, against 2.86% in GPT-Live. With default settings, Pipecat and LiveKit stopped at almost every backchannel and often took it as the carrier&#39;s answer: an &quot;ok&quot; spoken over the agent ended in a registered agreement in 3 of 15 Pipecat calls, 2 of 15 LiveKit calls and no GPT-Live call (descriptive counts, not tested). Latency should therefore be measured on the listener&#39;s side, and a cascade needs safeguards for spoken amounts and backchannels.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 用同一套 47 条录音、每架构 77 通电话在听者侧实测三种语音代理架构：内容响应中位延迟为 Pipecat 2616.0 ms、LiveKit 3090.0 ms、GPT-Live 2444.8 ms，GPT-Live 相对 Pipecat 的 171.2 ms 优势置信区间含 0，说明真正的差距不在延迟而在金额识别错误率（两个级联 13.01%、12.61% 对 GPT-Live 2.86%）与 backchannel 误判（3/15、2/15 通电话把插话的 ok 记成成交）。</p>
+<hr>
+<h3 id="paper-2">2. FEND: Far-End Detection in Outbound Voice AI Calls</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18050" rel="noopener noreferrer" target="_blank">2611.18050</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, answering-machine-detection, far-end-classification, speech-cadence-features, voice-ai-agent, outbound-calls, Observe.AI | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Abhishek Kumar; Suraj Agrawal; Aashraya Sachdeva</p>
+<p><strong>Affiliation</strong>: Observe.AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>When a conversational Voice AI agent places an outbound call, the far end may be a live person, a voicemail greeting, an interactive voice response (IVR) system, or increasingly another AI system answering on the callee&#39;s behalf. Standard Answering Machine Detection (AMD) reports only whether a human or a machine picked up, a design meant for human call centres, where one machine is as uninteresting as another. That single bit does not tell a Voice AI agent what to do, since leaving a voicemail message, navigating an IVR and holding a short exchange with another AI are three different actions and a two-valued label cannot distinguish them. In 1,000 randomly sampled calls from our own outbound deployment, a live person answered 48.1%, a voicemail system 44.6%, an AI 6.9% and an IVR 0.4%. Our proposed framework, FEND, reads the far end&#39;s audio and its streaming transcript and runs one detector for each automated class (voicemail, IVR, AI callee), with human the default when nothing fires, returning a single label within 20 seconds. On a public benchmark the voicemail components reach 100% accuracy without ever misclassifying a live human, where Asterisk&#39;s AMD misclassifies 30 to 66% of them. For the AI callee, acoustic features do not transfer across recording conditions, but speech timing does, separating AI from human at 0.952 ROC-AUC, because synthesised speech leaves far shorter gaps between words. On production traffic, separating a live person from any automated far end reaches F1 0.979, and only 2.9% of live people are given an automated label, the error that matters most for an agent acting on the result.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把外呼场景的远端判定从传统 AMD 的一位标签改成四分类（真人/语音信箱/IVR/AI 代接）：自有部署随机采样的 1,000 通电话中真人 48.1%、语音信箱 44.6%、AI 代接 6.9%、IVR 0.4%；公共基准上信箱组件达到 100% 准确且从不误伤真人，而 Asterisk app_amd 默认把 65.8% 的真人判成机器；AI 代接这一类靠说话节奏而非频谱拿到 0.952 ROC-AUC。</p>
+<hr>
+<h3 id="paper-3">3. FineSpeaker: Reliable Speaker Representation Learning at Fine Temporal Resolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15288" rel="noopener noreferrer" target="_blank">2611.15288</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, speaker-verification, frame-wise-representation, generative-disentanglement, speaker-diarization, short-duration, Peking University | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yongkang Yin; Wenhao Yang; Lichun Fan; Jian Luan; Hang Su; Yuexian Zou</p>
+<p><strong>Affiliation</strong>: Peking University; ADSPLAB, School of ECE, Peking University, Shenzhen, China; Guangdong Provincial Key Laboratory of Ultra High Definition Immersive Media Technology, Shenzhen Graduate School, Peking University; MiML Plus, Xiaomi Inc., Beijing, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speaker representation learning is fundamental to speech processing tasks such as speaker verification and diarization. Although long-context speaker encoders can produce stable and discriminative embeddings, short-duration verification and diarization require finer-grained temporal representations. Short temporal contexts limit the available speaker evidence and make speaker identity difficult to disentangle from phonetic and acoustic variability. This creates a temporal resolution-representation reliability trade-off: speaker representations should maintain local within-speaker consistency, between-speaker discriminability and remain sensitive to speaker changes at fine temporal resolution. Accordingly, we propose a framework for reliable speaker representation learning at fine temporal resolution. FineSpeaker first constructs resolution-controllable frame-wise speaker representations through mean pooling over an adjustable n-frame window, enabling flexible control of representation granularity. It then introduces a speaker encoder with local temporal modeling that exploits short-range speaker context to improve the stability and discriminability of short-duration and frame-wise representations. Furthermore, we develop a generative disentanglement strategy for optimizing frame-level speaker representations, combining VAE-based probabilistic modeling with flow matching to characterize speaker-related variation and suppress non-speaker interference. Experiments demonstrate competitive full-utterance performance, improved fine-grained speaker verification on VoxCeleb and CN-Celeb, and strong zero-shot diarization results, highlighting the benefits of balancing temporal resolution and representation reliability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 做分辨率可控的帧级说话人表征：在可调 n 帧窗（约 20 ms/帧）均值池化之上加 MSC+TCN 局部时序建模，并用 VAE 概率建模加 flow matching 做训练期解耦；VoxCeleb1-O 上 0.5 秒短语音 EER 9.12%（ReDimNet-B4 为 11.25%），帧级 2f EER 4.74%（ERes2NetV2 为 18.10%），全句 EER 0.6699 仅次于 ReDimNet-B4 的 0.5744，而 FLOPs 只有 3.1G 对 7.2G。</p>
+<hr>
+<h3 id="paper-4">4. Marimba: A System One Model for Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18330" rel="noopener noreferrer" target="_blank">2611.18330</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, typed-decision-interface, turn-end-detection, frozen-asr-features, calibration, speaker-change, charcot.ai | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Solano Amadori</p>
+<p><strong>Affiliation</strong>: charcot.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech applications require decisions about term presence, turn completion, and language within an audio window. We present Marimba, an interface for typed speech decisions built on frozen Qwen3-ASR 0.6B features. Lexical questions use zero-shot scoring of ASR transcripts; non-lexical questions use a question-conditioned head and a separate layer-18 turn-end readout. Language identification uses the ASR model&#39;s own language scores. On private conversational test sets, decoder AUROC is 0.80-0.92; on public read speech it is 0.92-0.97. Speech Commands four-way accuracy is 0.93; binary lexical ECE is at most 0.08. Personal-information detection, which passes the greedy transcript to a private, curated PII pipeline, reaches item-level F1 0.904 on synthetic Brazilian Portuguese speech (1.000 on reference transcripts). Layer-12 speaker readouts detect speaker change with AUROC 0.966-0.980 on AMI and VoxConverse, above an ECAPA baseline, and count speakers (0, 1, 2, or 3+) more accurately than pyannote 3.1. The turn-end readout reaches AUROC 0.930 versus Smart Turn v3.2 at 0.982 on Smart Turn&#39;s own test set. On a subset of ICSI meetings labeled by next speaker, AUROC is 0.716 versus 0.712; the paired confidence interval includes zero.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把冻结的 Qwen3-ASR 0.6B 特征做成统一的 typed speech decision 接口，词条问题走零样本打分、非词条问题走条件头、turn-end 另设 layer-18 读出：turn-end 读出在 Smart Turn v3.2 自测集上 AUROC 0.930 对 0.982（配对差 −0.052，95% CI −0.075~−0.032），但在 ICSI 的 1,728 个窗口上 0.716 对 0.712 基本打平；说话人变化检测 AUROC 0.966–0.980，高于 ECAPA 基线。</p>
+<hr>
+<h3 id="paper-5">5. A Systematic Study of Cross-Token Transfer for Data-Efficient Non-Verbal Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19145" rel="noopener noreferrer" target="_blank">2611.19145</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, non-verbal-vocalization, data-scaling, laughter-transfer, cosyvoice, whisper-d-eval, Meta | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jing Pan; Haibin Wu; Minxue Niu; Florian Metze; Yuzong Liu</p>
+<p><strong>Affiliation</strong>: Meta, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Non-verbal vocalizations (NVs), such as laughter and breath, carry affective cues that words alone do not convey. Yet NV data remains scarce because speech annotation pipelines often omit or normalize these events. Existing work has improved NV text-to-speech through model design and data curation, but whether one NV token can help a model learn another has received little systematic study. We investigate this cross-token transferability in a controlled CosyVoice 2 setup. We first trace a laughter-only scaling curve, then hold laughter at 200 or 1,600 examples while adding breath, sigh, cough, lip-smack, or neutral speech. With only 200 laughter examples, adding 3,200 cough examples raises end-to-end laughter F1 from 0.170 to 0.529, surpassing the 0.495 obtained from 1,600 laughter examples alone. At the 1,600-example anchor, cough reaches 0.695, nearly matching 6,400 laughter examples (0.697). Waveform-level Whisper-D scoring and a semantic-token transcriber show consistent trends. Cross-token transfer therefore offers a complementary route to low-resource NV generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 在固定 CosyVoice 2 配方下系统检验非言语事件之间的跨 token 迁移：只有 200 条笑声时加入 3,200 条咳嗽样本，把波形级 laughter F1 从 0.170 抬到 0.529，胜过单用 1,600 条笑声的 0.495；1,600 条锚点时咳嗽达 0.695，几乎等于 6,400 条笑声的 0.697；而同样体量的中性语音对照只有 0.032，说明增益来自事件间共享的呼吸与声门结构。</p>
+<hr>
+<h3 id="paper-6">6. Beyond Controllability: Speaker Diversity in Instruction-Guided Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19030" rel="noopener noreferrer" target="_blank">2611.19030</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, instruction-guided-tts, speaker-diversity, vendi-score, mpcd, bias-audit, National Taiwan University | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yi-Cheng Lin; Jia-Kai Dong; Kuan-Yu Chen; Szu-Chi Chen; Jian-Jiun Ding; Sung-Feng Huang; Yusuke Hirota; Hung-yi Lee</p>
+<p><strong>Affiliation</strong>: National Taiwan University; NVIDIA; Artificial Intelligence Center of Research Excellence, National Taiwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-guided text-to-speech (ITTS) lets users specify voice properties in natural language. Applications from conversational AI character voices to synthetic training data for downstream speech models depend on the system producing many distinct voices when the same broad category is requested repeatedly. No prior work audits whether ITTS outputs are in fact diverse, either compared to real speech or across attribute values. We evaluate seven open-source ITTS systems using speaker embeddings whose representational capacity we independently validate. Every system produces speaker distributions markedly narrower than real speech. Furthermore, female prompts produce less diverse voice pools than male prompts across most systems. In contrast, accent and emotion prompts barely alter speaker diversity in most systems, but reveal a strong controllability bias toward North American English and neutral speech. These results show that diversity and controllability capture complementary weaknesses, neither of which alone is sufficient to evaluate ITTS. Our code and data are available at <a href="https://github.com/dlion168/ITTS-Speaker-Diversity" rel="noopener noreferrer" target="_blank">https://github.com/dlion168/ITTS-Speaker-Diversity</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 首次把指令引导 TTS 的说话人多样性与真实语音正面对照：7 个开源 ITTS 系统在 3 万条 Emilia 英文句子上的 Vendi 全部低于真实语音基线 68.3，Qwen3-TTS 的女性提示多样性只有男性的 59%（16.6 对 28.1）；而 7 个系统里 6 个的性别控制 per-class recall 高于 0.88——可控性高并不等于声音多样。</p>
+<hr>
+<h3 id="paper-7">7. Why Do Low-Activity Speakers Disappear in Speaker Diarization? Decomposing Lost Speakers and What Training-Free Fixes Can Recover</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19160" rel="noopener noreferrer" target="_blank">2611.19160</a> | <strong>Score</strong>: 6.6 (relevance 6 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, speaker-diarization, low-activity-speakers, training-free, windowed-re-inference, nemotron-3, Independent Researcher | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 4</p>
+<p><strong>Authors</strong>: Fumiaki Yamaguchi</p>
+<p><strong>Affiliation</strong>: Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speaker diarization can drop people who speak only a little from its output entirely, and such losses barely affect the diarization error rate (DER), which measures the fraction of misattributed time. We examine Nemotron-3, an end-to-end diarization model with eight output slots, on 990 recordings from four corpora, and count lost speakers by how they were lost (overlap, merge, miss). Nine in ten lost speakers are low-activity speakers with less than 10 s of total speech, and the cause splits by the number of speakers in the recording. In recordings with nine or more speakers, merges and misses caused by running out of slots dominate; re-running the model on short windows only for recordings that fill all eight slots, without any training, reduces these losses from 228 to 101 speakers, while extra output speakers grow from 5 to 50. In recordings with up to eight speakers, 60% of the losses are speakers hidden under someone else&#39;s speech, and none of the training-free methods we tried reduced them.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 拆解八槽端到端 diarization 里「丢失的说话人」：在 Nemotron-3 的 990 条录音上，≤8 人录音丢失 485 人（14.0%）中 425 人（88%）总发言不足 10 s；≥9 人录音用 120 秒窗重跑加全局分配把丢失从 228 降到 101、DER 从 20.10% 降到 14.99%，代价是多余说话人从 5 涨到 50；≤8 人录音里 61% 的丢失是被人声盖住的重叠，尝试的四种免训练方法一个都没救回来。</p>
+<hr>
+<h3 id="paper-8">8. Scaffolding Self-Transduction with Alignment Attention Mask for Aligner-Encoder ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15087" rel="noopener noreferrer" target="_blank">2611.15087</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, aligner-encoder, forced-alignment, attention-mask, librispeech, wer, NTT | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Jaeyoung Lee; Masato Mimura</p>
+<p><strong>Affiliation</strong>: NTT, Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end ASR systems must jointly solve speech- text alignment and token prediction from sequence-level super- vision. We study this problem in Aligner-Encoder ASR, where alignment is performed inside encoder self-attention and can thus be directly intervened on with an attention mask. We use forced alignment to build an attention mask that confines selected encoder self-attention heads to a narrow window around the alignment path. The mask is faded out over training, leaving a deployable model with an unmodified inference architecture; alternatively, kept active at training and inference, it serves as an oracle that measures recognition performance once alignment is externally resolved. On LibriSpeech, the faded alignment mask improves test-clean/test-other WER from 3.9/6.4 to 3.5/5.9 over an Aligner baseline. The oracle masks are far stronger, reaching 1.2/2.9 WER, which can be thought of as an upper- bound accuracy in the 100M-class Conformer regime without an external language model. This indicates that alignment inference is a major bottleneck in Aligner-Encoder ASR, and suggests that improved alignment mechanisms might yield substantial accuracy gains for end-to-end ASR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把外部强制对齐路径做成编码器自注意力掩码，为 Aligner-Encoder 的自转导过程搭脚手架：掩码在训练中淡出后 LibriSpeech test-clean/test-other WER 从 3.9/6.4 降到 3.5/5.9，长句（&gt;17 s）桶从 11.7% 降到 9.3%；保持生效的 oracle 掩码更到 1.2/2.9，可视为 100M 级 Conformer 无外部语言模型的上限。</p>
+<hr>
+<h3 id="paper-9">9. Convolutional VocalTrax: Replacing Backpropagation Through Time with Convolution in Differentiable Articulatory Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17181" rel="noopener noreferrer" target="_blank">2611.17181</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, articulatory-synthesis, differentiable-signal-processing, pink-trombone, waveguide, acoustic-inversion, Smule Labs | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Yongyi Zang; Debasish Ray Mohapatra; Randal Leistikow; Perry R. Cook</p>
+<p><strong>Affiliation</strong>: Smule Labs; University of British Columbia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>VocalTrax recovers interpretable articulatory controls from a recording by gradient descent through a differentiable Pink Trombone synthesizer. Its vocal tract is a Kelly-Lochbaum waveguide updated twice per audio sample, so every gradient step backpropagates through a long recurrence, which is slow on GPUs. We propose Convolutional VocalTrax, which computes the exact frequency response of the same waveguide and applies it as a causal convolution. We assume that the tract is stationary within 5.8 ms blocks and that its lossy impulse response can be truncated after 93 ms. Gradients then pass through FFTs and a short recursion along the tract instead of through time. On 600 AudioMNIST recordings, the tract forward and backward pass runs 47 to 63 times faster on an A100 GPU, and a classifier trained only on real speech recognizes our reconstructions more often than those of VocalTrax (14.5% vs. 10.0%), although the log-mel distance to the target is 11% higher. Parameters fitted with our model keep this gain when rendered by the original VocalTrax (13.8%).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把 Pink Trombone 声道的精确频响做成块因果卷积，替掉逐样本 BPTT：梯度只经过 FFT 与 43 步声道递归，A100 上声道前反向快 47–63 倍（原来 1 秒音频反向要 0.74 s、1000 步拟合 1 秒片段约 24 分钟）；600 条 AudioMNIST 上只训真人语音的分类器对其重建识别率 14.5%，高于原版 VocalTrax 的 10.0%，代价是 log-mel 距离高 11%。</p>
+<hr>
+<h3 id="paper-10">10. eDIAR: Training-Free Open-Speaker Streaming Diarization for Long Meetings and Large Archives via e-means</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18529" rel="noopener noreferrer" target="_blank">2611.18529</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, streaming-diarization, open-speaker, e-means, training-free, speaker-linking, KAIST AI | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Kyudan Jung; Jihwan Kim; Minwoo Lee; Eunji Shin; Jaegul Choo</p>
+<p><strong>Affiliation</strong>: KAIST AI; Ewha W. University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Meetings last up to an hour, and nobody knows in advance how many people will speak. Neural diarizers with a fixed number of output slots, such as Streaming Sortformer and Nemotron-3, are accurate and run online, but they cannot name more speakers than they have slots. We remove this limit without retraining. The slot head keeps deciding who is active and when speech overlaps, and speaker embeddings are clustered inside a single slot, with the official e-means algorithm, only after every slot has been used. In the streaming system, re-clustering is confined to a bounded window, labels are revised for a few seconds, and identities are anchored to the slots of the head. The resulting system has no limit on the number of speakers and stays accurate when speakers outnumber the slots, where fixed-slot models break down. On meetings that grow to an hour it stays far more accurate than Streaming Sortformer, which accumulates errors, and its cost per update does not grow with the meeting. The same recipe turns the four-slot Streaming Sortformer into an open-speaker system. Across recordings, e-means makes it affordable to link the speakers of a large archive frame by frame, a task that arises when conversational corpora are prepared, and it reaches the clustering quality of Lloyd&#39;s <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>-means several times faster. The method needs little tuning, and e-means runs with its default recipe from a few hundred to more than a million embeddings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 不改训任何模型，只在固定槽位模型的槽位用尽后用 e-means 拆分槽位，把流式 diarization 变成开放说话人：1.04 s 流式下 VoxConverse DER 5.8%（Nemotron-3 八槽头 6.4%、Streaming Sortformer 四槽 14.1%），20 人时错误约为头的三分之二；45 分钟会议里 Sortformer 从 23% 崩到 57%，而本方法始终比头低约半个百分点。</p>
+<hr>
+<h3 id="paper-11">11. Human-Likeness and Conversational Preference Diverge for Synthesized Agent Speech in Customer-Service Calls</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16051" rel="noopener noreferrer" target="_blank">2611.16051</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, listening-test, tts-evaluation, conversational-preference, prosody, naturalness-metrics, Fluid Concepts Research | <strong>Categories</strong>: cs.CL, cs.HC, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jeffrey M. Girard; Antony D&#39;Avirro; Jason Z. Zheng; Jacqueline R. Vertino; Benjamin Peloquin</p>
+<p><strong>Affiliation</strong>: Fluid Concepts Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Listeners can judge an agent&#39;s speech on how human it sounds (human-likeness) and on how much they would want to talk to it (conversational preference). Listening tests rarely ask about conversational preference, so the relation between the two judgments is unclear. We compared them in paired-choice tests on 120 turns that actors improvised as customer-service representatives. On each trial, two agents spoke the same turn. In Study 1, both agents came from six commercial text-to-speech systems, each with eight voices. In Study 2, one was the actor&#39;s original recording and the other a system. Some systems ranked higher on human-likeness, and others on conversational preference. Listeners chose systems over actors in 19% of human-likeness trials but 36% of conversational preference trials (and 49% for the most preferred system). On both judgments, variation among a system&#39;s voices was about three-quarters of that between systems. Of three automatic naturalness scores, two predicted lower human-likeness, and none predicted conversational preference. In this setting, listeners tended to favor faster speech and fewer pauses between clauses on both judgments, and more pitch variation for conversational preference. Thus, measuring only human-likeness or testing one voice per system can misjudge which agents listeners would rather talk to.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 在 120 条客服转写、6 个商用 TTS 系统各 8 个音色上做配对选择，对比「像真人吗」与「更愿意聊吗」两种判断：系统被真人选中的比例在 human-likeness 上平均 19%，在 conversational preference 上升到 36%（Cartesia 达 49%，与真人持平）；两种判断给出的系统排名会互换（Rime 68%→49%，Google 33%→49%）。</p>
+<hr>
+<h3 id="paper-12">12. Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19136" rel="noopener noreferrer" target="_blank">2611.19136</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, rlvr, streaming-asr, multi-talker, onset-latency, grpo, Meta | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jing Pan; Ruizhi Li; Ju Lin; Jing Zheng; Florian Metze</p>
+<p><strong>Affiliation</strong>: Meta, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM-based architectures offer strong generalization and instruction-following capabilities for streaming automatic speech recognition (ASR), but multi-talker use introduces coupled transcription, attribution, and latency challenges. Our wearable setting requires real-time transcription of a conversation between a near-field device wearer and a far-field partner. Because partial hypotheses are rendered on persistent sides of a dialogue UI, speaker roles cannot be permuted and each speaker tag must precede its turn. These sparse tags are weakly optimized by supervised fine-tuning (SFT), while committing to a leading tag can delay the text that follows. We therefore post-train a streaming LLM-based ASR model with reinforcement learning with verifiable rewards (RLVR), combining a fixed-role Speaker-Attributed WER (SA-WER) grader with a turn-level onset-delay reward. On an eight-direction multi-talker cohort, SA-WER RL reduces SA-WER from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20.51</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">20.51\%</annotation></semantics></math></span> for SFT to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13.14</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">13.14\%</annotation></semantics></math></span>. Adding the delay objective reduces onset <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">p50</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">65\%</annotation></semantics></math></span> (from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.918</mn><mtext> </mtext><mtext>s</mtext></mrow><annotation encoding="application/x-tex">0.918\,\text{s}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.320</mn><mtext> </mtext><mtext>s</mtext></mrow><annotation encoding="application/x-tex">0.320\,\text{s}</annotation></semantics></math></span>) and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mn>90</mn></mrow><annotation encoding="application/x-tex">p90</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>44</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">44\%</annotation></semantics></math></span> (from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.389</mn><mtext> </mtext><mtext>s</mtext></mrow><annotation encoding="application/x-tex">1.389\,\text{s}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.780</mn><mtext> </mtext><mtext>s</mtext></mrow><annotation encoding="application/x-tex">0.780\,\text{s}</annotation></semantics></math></span>) relative to SA-WER-only RL, while achieving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.70</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">12.70\%</annotation></semantics></math></span> SA-WER. These results demonstrate that fixed-role recognition quality and streaming responsiveness can be improved jointly.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 本批唯一一篇 RL 真正作用在语音模型上的工作：固定角色的 SA-WER 可验证奖励把 SFT 的 20.51% 降到 13.14%（角色互换错误由 3.2%/5.0% 降到 0.5%/0.3%），再叠加轮次 onset 延迟奖励后 p50 从 0.918 s 降到 0.320 s（−65%）、p90 从 1.389 s 降到 0.780 s（−44%），同时 SA-WER 进一步到 12.70%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-17">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

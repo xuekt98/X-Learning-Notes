@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-01">← Daily arXiv Digest</a><span>/</span><span>2026-12-01</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-01 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Scaling Mixture-of-Experts Image Generators with Better Representations</a>
+<a href="#paper-2">2. Scene-Graph Steering for Video Diffusion Models</a>
+<a href="#paper-3">3. Semantic Detour Flow: Pixel Diffusion that Decides Semantics First</a>
+<a href="#paper-4">4. Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a>
+<a href="#paper-5">5. Memento: Long-Horizon Reasoning in Video Generation by Writing States into Pixels</a>
+<a href="#paper-6">6. KLI-Quant: Task-Sensitive W4A4 Quantization for Diffusion Models via Decoupled Activation and Weight Error Control</a>
+<a href="#paper-7">7. Semantic Delta Tokens for Autoregressive Video Generation</a>
+<a href="#paper-8">8. Training-free steering of video diffusion models for functional object interaction</a>
+<a href="#paper-9">9. Mixture of Looped Modalities</a>
+<a href="#paper-10">10. Less Noise, More Motion: Revisiting Human Motion Diffusion</a>
+<a href="#paper-11">11. Geometric Decomposition of Generative Feature Shift with an Application to Classifier-Free Guidance Scheduling</a>
+<a href="#paper-12">12. Give Me a Brake! Bridging Implicit and Explicit Energy Landscapes with Conformal Equilibrium Matching</a>
+<a href="#paper-13">13. FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing</a>
+<a href="#paper-14">14. One Worse Image Flips the Winner: Candidate-Set Sensitivity of Multimodal Judges and Swap-Pair Rewards for Image Generation</a>
+<a href="#paper-15">15. VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training</a></details></aside><article><h3 id="paper-1">1. Scaling Mixture-of-Experts Image Generators with Better Representations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.41781" rel="noopener noreferrer" target="_blank">2611.41781</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, mixture-of-experts, representation-alignment, text-to-image, scaling, sparsity, NVIDIA | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Junchen Liu; Wei Xiong; Ruofan Liang; Xuanchi Ren; Zian Wang; Yifan Lu; Sanja Fidler; Jialiang Wang; Shalini De Mello; Haithem Turki</p>
+<p><strong>Affiliation</strong>: NVIDIA; University of Toronto</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser&#39;s intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 稀疏 MoE 图像生成器此前在专家数从 256 扩到 1024 时 FID 几乎不动，本文用冻结视觉编码器对齐中间特征打破该平台期：ImageNet 256×256 上无引导 FID 最多降 23%，80 epoch 达到无引导 1.32、有引导 0.98，11.2B 参数只激活 10% 仍在 GenEval 与 QBench 上超过同规模像素基线。</p>
+<hr>
+<h3 id="paper-2">2. Scene-Graph Steering for Video Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.37241" rel="noopener noreferrer" target="_blank">2611.37241</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-diffusion, scene-graph, spatial-relations, training-free, guidance, Computer Science | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Leonardo Stoppani; Donald Shenaj; Davide Bacciu</p>
+<p><strong>Affiliation</strong>: Department of Computer Science, University of Pisa</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph Scorer Module that scores every edge directly from cross-attention, so all relations are optimized through a single joint loss. We also observe that existing text-to-video benchmarks are not designed to evaluate multiple relations jointly, making it difficult to identify individual relation failures or assess whether all relations hold in the same video. To address this, we introduce multi-relation prompts and a global preference score based on pairwise VLM judgments. On CogVideoX-5b, GraphSteer improves the T2V-CompBench spatial score from 0.545 to 0.631 and multi-relation per-edge accuracy from 0.225 to 0.392. Finally, we show that GraphSteer transfers zero-shot to different video generation architectures, including Wan2.2-A14B and HunyuanVideo, without retraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 多关系可控视频生成长期依赖 LLM 预先给框，本文用 Graph Scorer Module 直接从交叉注意力给每条边打分，把多条空间关系压进一次联合损失且只需引导去噪前 8 步：CogVideoX-5b 上 T2V-CompBench 空间分从 0.545 提到 0.631、逐边准确率从 0.225 提到 0.392，并零样本迁移到 Wan2.2-A14B 与 HunyuanVideo。</p>
+<hr>
+<h3 id="paper-3">3. Semantic Detour Flow: Pixel Diffusion that Decides Semantics First</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.38522" rel="noopener noreferrer" target="_blank">2611.38522</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, pixel-space, flow-matching, semantic-features, text-to-image, dino-v2, Rutgers University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Quan Dao; Tuan Pham; Anh Nguyen; Duc Vu; Quyen Tran; Stephan Mandt; Dimitris Metaxas</p>
+<p><strong>Affiliation</strong>: Rutgers University; University of California, Irvine; Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models trained in semantic latent spaces converge much faster than pixel-space models, but rely on decoders that limit fine details. We attribute this gap to the denoising target at high noise: the posterior mean of pixels is blurry, whereas that of self-supervised features forms a semantic prototype that preserves content. Motivated by this observation, we propose Detour, a pixel-space flow that follows frozen DINOv2 features at high noise before transitioning to pixels at low noise. A single network trained with a unified velocity loss learns semantics near noise and fine details near data, while sampling follows a pixel-space ODE without an encoder or decoder. On ImageNet, with the same network and 20 training epochs, Detour reduces FID-10k from 92.8 to 38.8 compared to standard pixel flow, achieving FID-50k scores of 1.43 at 256x256 and 1.59 at 512x512 with longer training. The path requires no class labels and extends naturally to text-to-image generation: with matched networks, Detour achieves comparable text alignment with 1.5x fewer training iterations. A 3.3B model achieves GenEval / DPG-Bench scores of 0.88 / 87.4 at 1024x1024 and 0.90 / 87.8 at 512x512, outperforming the compared pixel-space models at both resolutions while preserving fine textures and rendered text that semantic latent decoders may lose. Code are available at <a href="https://github.com/quandao10/detour-flow" rel="noopener noreferrer" target="_blank">https://github.com/quandao10/detour-flow</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 本文指出语义 latent 扩散收敛快是因为高噪阶段后验均值是语义原型而非模糊像素，据此让像素流在高噪段沿冻结 DINOv2 特征走、低噪段再落回像素：同网络 20 epoch 把 ImageNet FID-10k 从 92.8 降到 38.8，长训后 FID-50k 达 1.43（256）与 1.59（512），3.3B 模型在 1024 分辨率拿到 GenEval 0.88、DPG 87.4。</p>
+<hr>
+<h3 id="paper-4">4. Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.39838" rel="noopener noreferrer" target="_blank">2611.39838</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, on-policy-distillation, diffusion, multi-teacher, editing, efficiency, National University of Singapore | <strong>Categories</strong>: cs.AI, cs.CL, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Wei Chow; XiuYu Zhang; Yuxiang Wei; Bo Chen; Yingshuo Wang; Xian Sun; Yifei Dong; Xuan Zhang; Meng Chu; Pengyu Li; Xin Li; Dongyue Lu</p>
+<p><strong>Affiliation</strong>: National University of Singapore; The Hong Kong Polytechnic University; University of California, Berkeley; Duke University; University of Washington</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation combines diffusion specialists into one student by supervising the student&#39;s own denoising trajectories. Yet its transfer mechanisms remain unclear. We study on-policy distillation across text-to-image generation, image editing, and multi-image composition through controlled comparisons and trajectory interventions. Transfer is selective, and neither teacher scores nor teacher resemblance consistently tracks student task gains. Sparse methods lead at equal training time whereas dense methods lead at equal condition exposure, with query count per trajectory explaining 83.0% of the equal-data lead. Early high-noise steps capture 80.2% of the final edit direction in image editing, whereas 5.75x wider late solver steps favor low-noise supervision in generation. Narrow single-route reinforcement learning without cross-route regularization increases teacher target scores by up to 28.2% yet reduces student held-out editing by up to 42.5%, whereas joint reinforcement learning preserves a broader task profile with online rewards. Grounded in these mechanisms, we propose PrefixOPD, an efficient on-policy distillation method that aligns supervision with task-specific trajectory dynamics. PrefixOPD pairs low-noise generation queries with step-1 prefix editing rollouts and initialization-referenced target extrapolation, skipping 81.8% of editing forwards while preserving the full-rollout stop-gradient update. Over full-rollout distillation, PrefixOPD reduces active training time by 44.5% while improving text-to-image generation by 3.7%, overall eight-route editing by 9.3%, and the three-route editing diagnostic suite by 15.5%, and outperforms equal-compute baselines by up to 17.4% across backbones and mixtures, surpassing equal-data extrapolation at nearly half the cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 本文先做机制诊断再提方法：每条轨迹的查询数解释了等数据量领先的 83.0%，编辑侧早期高噪步已锁定 80.2% 的最终编辑方向，据此提出的 PrefixOPD 跳过 81.8% 编辑前向、主动训练时间减少 44.5%，同时文生图提升 3.7%、八路编辑提升 9.3%、三路编辑诊断提升 15.5%，等算力下最高领先基线 17.4%。</p>
+<hr>
+<h3 id="paper-5">5. Memento: Long-Horizon Reasoning in Video Generation by Writing States into Pixels</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40215" rel="noopener noreferrer" target="_blank">2611.40215</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-diffusion, long-horizon-reasoning, state-memory, chain-of-passes, lora-finetune, Rice University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Minghao Tian; Yifei Wang; Feng Wang; Chen Wei; Alan Yuille</p>
+<p><strong>Affiliation</strong>: Rice University; Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models can solve reasoning problems in pixels, but their success collapses as the reasoning horizon - the number of dependent steps a problem takes - grows. A single generation denoises all frames jointly, so no intermediate result is fixed before the steps that depend on it are computed. We propose Memento. Its visible cache renders the hidden state of the process - a running sum, the pose of an object, the velocity of a ball - into the frame. Its chain of passes generates the video in short passes, each conditioned only on the last frame of the previous pass and the unchanged instruction, so every pass starts from a frame that shows everything computed so far and takes only the next step. Memento requires no architectural change, only image-to-video fine-tuning on videos rendered with a task-specific cache; at inference the model receives just the first frame and the instruction, and writes and reads the cache itself. On six procedurally generated tasks in arithmetic, spatial and physical reasoning, with the horizon controlled, Memento raises average success at horizon 4 from 0.16 for standard single-pass generation to 0.66 on Wan2.2-TI2V-5B, and retains 0.54 at horizon 8, where the single pass falls to 0.07; the gains at horizon 4 carry over to LongCat-Video. Gains are largest where a plain frame hides the whole state and smallest on the physical tasks, where it hides only the velocity. With the training instances and the number of frames held fixed, the cache without the chain and the chain without the cache both fall short of Memento on every task and on both base models tested.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 单次联合去噪让视频模型在长程推理上崩溃：horizon 4 平均成功率仅 0.16、horizon 8 跌到 0.07。本文把过程状态写进画面并改为短程多趟生成，horizon 4 提到 0.66（Wan2.2-TI2V-5B）与 0.70（LongCat-Video），horizon 8 仍保留 0.54，且只需 LoRA 微调、无需改架构。</p>
+<hr>
+<h3 id="paper-6">6. KLI-Quant: Task-Sensitive W4A4 Quantization for Diffusion Models via Decoupled Activation and Weight Error Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40827" rel="noopener noreferrer" target="_blank">2611.40827</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, w4a4-quantization, diffusion, video-generation, low-rank-bypass, fused-kernel, University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Mo Song; Sen Dong; Ruiliang Zhou; Zhijie Yang; Yan Wang; Yuanzhe Li; Qinqin Chen; Jingyu Xin; Kang He; Chengru Song; Hayden Kwok-Hay So</p>
+<p><strong>Affiliation</strong>: The University of Hong Kong; KlingAI Research; Peking University; Shanghai Jiao Tong University; Dalian University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have become the leading approach to high-fidelity image and video generation, but their large memory footprint and long sampling latency make deployment costly. Quantizing both weights and activations to 4 bits (W4A4) substantially reduces both, but makes generation quality hard to preserve. At this aggressive precision, keeping a small high-precision low-rank branch to absorb outliers, as in SVDQ, has proven effective. Such methods, however, still fall short for two reasons: their calibration objective, the layer output error, fails to reflect the error in the network output of the denoising step (the step output error), and their bypass allocation primarily targets weight reconstruction rather than transmitted activation error. We propose KLI-Quant, a W4A4 post-training quantization framework for diffusion models that addresses both limitations. First, KLI-Quant weights the calibration objective by downstream sensitivity, estimated from a frozen full-precision model, so that the objective tracks the step output error rather than the layer output error. Second, it retains this low-rank bypass but regroups the deployed layer error into an activation term that depends on the bypass but not on residual quantization codes, and a weight term measured under quantized inputs. This grouping defines complementary targets for two-stage calibration, first allocating the bypass against activation error and then calibrating the residual weights under quantized inputs. We further provide efficient W4A4 kernels for the resulting two-branch layer. On MiniMax-H3, KLI-Quant achieves state-of-the-art video generation quality among the evaluated W4A4 methods, while achieving a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.12</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.12\times</annotation></semantics></math></span> average GEMM speedup and a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.93</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.93\times</annotation></semantics></math></span> end-to-end speedup over BF16.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: W4A4 部署扩散模型的瓶颈是质量守不住，本文指出层输出误差并不等于去噪步输出误差，并把旁路分配改为按激活误差而非权重重建来做：MiniMax-H3 上取得 3.12 倍 GEMM 与 1.93 倍端到端加速，HunyuanVideo 与 Wan2.2 上 LPIPS 比最强基线再降 4.7–10.8%，四步输出 MSE 相对权重 SVD 分配低 20.39%。</p>
+<hr>
+<h3 id="paper-7">7. Semantic Delta Tokens for Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40891" rel="noopener noreferrer" target="_blank">2611.40891</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-video, motion-decoupling, tokenizer, physics, diffusion-renderer, Nanyang Technological University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Liyu Jia; Mingyuan Zhang; Wang Lin; Weijia Wu; Xiaoyu He; Hanwang Zhang</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Zhejiang University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive (AR) generation is essential for long videos, as each segment builds on the last. AR diffusion models entangle motion with appearance and model physics poorly. Agents separate them only via slow tool calls. Prior decoupled designs train tokenizers for reconstruction and confine causality to short clips. We decouple motion from appearance with semantic delta tokens: an AR model predicts motion as tokens, which a diffusion model renders. Our tokens have three properties. (1) Semantic: predicting semantic feature evolution, not reconstructing appearance, makes them easier to learn. (2) Chunk-level: chunks are encoded independently, enabling chunk-wise causal generation of long videos. (3) Delta: encoding only inter-frame change, 32 tokens per chunk suffice, nearly 50x fewer than a 480p frame&#39;s roughly 1,500 SigLIP tokens. Built on these tokens, we present DeTAR, which pairs the renderer with a vision-language model reasoning natively from the first frame, optionally with video or text. Extensive experiments show that DeTAR captures physical dynamics, generates well beyond five-second training clips, transfers motion zero-shot, and enables fine-grained temporal control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 本文把自回归推理与扩散渲染彻底解耦：每 chunk 只要 32 个语义 delta token，比 480p 帧的 1,404–1,680 个 SigLIP token 少约 50 倍，因此能逐 chunk 因果生成远超 5 秒训练片段的长视频；VBench-Long 上 33 帧总分 0.620、121 帧 0.480，均高于 Cosmos-1-AR-5B 的 0.423，Physics-IQ 的 IQ 分数达 48.1。</p>
+<hr>
+<h3 id="paper-8">8. Training-free steering of video diffusion models for functional object interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.41195" rel="noopener noreferrer" target="_blank">2611.41195</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-diffusion, motion-heads, training-free, object-flow, robotics, Fondazione Bruno Kessler | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Jaime Corsetti; Francesco Giuliari; Davide Boscaini; Fabio Poiesi</p>
+<p><strong>Affiliation</strong>: Fondazione Bruno Kessler; University of Trento</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion models (VDMs) can turn an image and a task description into a video whose 3D object flow can be converted into robot actions for functional interaction. Yet when a spatial reference identifies the target among distractors, e.g. &quot;open the middle drawer of the cabinet&quot;, they often move the wrong object or several at once. We observe that a small set of attention heads, which we call motion heads, reveals early in the denoising process whether and in which direction the target will move. We build on this in Steer2Flow, a training-free method that steers a VDM by first segmenting candidate instances and selecting the target with Set-of-Mark prompting. It then probes the motion heads after 15% of denoising and restarts from new noise if the target shows no coherent motion. Lastly, a latent lock freezes the scene to the starting image and lets only the target move along the probed direction. On FunFlow, a benchmark we built with 178 spatial interactions in 63 indoor SceneFun3D scenes and ground-truth 3D object flows, Steer2Flow raises the whole-image object flow F1 score of HunyuanVideo over Dream2Flow from 13.4 to 27.3, above the 21.7 of the proprietary Omni-Flash, and comes within 2.6 points of it within the target mask.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 带空间指代的指令常让视频扩散模型动错物体，本文发现去噪前 15% 的少数注意力头就能读出目标是否移动及方向，据此做免训练引导：在自建 FunFlow（63 个 SceneFun3D 场景、178 个交互）上把 HunyuanVideo 整图 3D 物体流 F1 从 13.4 提到 27.3，超过专有 Omni-Flash 的 21.7，背景静止率从 25.4% 提到 52.2%。</p>
+<hr>
+<h3 id="paper-9">9. Mixture of Looped Modalities</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.41582" rel="noopener noreferrer" target="_blank">2611.41582</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, mixture-of-transformers, looped-transformer, multimodal, text-to-image, depth-allocation, VISLab | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Pedro M. P. Curvo; Mohammad Mahdi Derakhshani; Gertjan J. Burghouts; Jan-Willem van de Meent; Cees G. M. Snoek</p>
+<p><strong>Affiliation</strong>: VISLab; AMLab; TNO, Intelligent Imaging; University of Amsterdam</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal transformers usually pass every token through the same blocks the same number of times. Mixture-of-Transformers relaxes this by giving each modality its own weights, yet all modalities still share one depth. Looped transformers make that depth adjustable at inference by reusing their blocks, but a looped multimodal core still advances every modality together. Combining the two, we introduce Mixture of Looped Modalities (MoLo), a generative transformer that unties depth across modalities by reusing each modality&#39;s core weights on its own depth grid, while joint attention lets an advancing modality read the others&#39; latest state. Because training samples the grids independently and supervises every pass of the generated modality toward its own target, one checkpoint runs any number of loops per modality without retraining. We train one model with 188M trainable parameters for text-to-image and image-to-text generation with continuous flows and ask where depth helps. In both directions, the generated modality improves with more loops, whereas the conditioning modality needs at most one. On five prompt-following benchmarks, MoLo, which also performs image-to-text generation, has a higher average than 13 of 15 published text-to-image generators, including all four above 6B parameters, while using under 3% of their parameters.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: MoT 让各模态参数解耦但共用同一深度，本文进一步让各模态在自己的深度网格上循环、推理时再决定分配：188M 可训练参数的单模型在五个提示跟随基准上平均 66.1 分，高于 15 个已发表文生图模型中的 13 个，含全部四个超过 6B 参数的模型，而参数量不到它们的 3%。</p>
+<hr>
+<h3 id="paper-10">10. Less Noise, More Motion: Revisiting Human Motion Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.38246" rel="noopener noreferrer" target="_blank">2611.38246</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, human-motion, flow-matching, prediction-target, jerk, humanml3d, University of British Columbia | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Setareh Cohan; Michiel van de Panne</p>
+<p><strong>Affiliation</strong>: University of British Columbia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion and flow matching human motion models require three coupled design choices: the motion representation (raw joint positions, engineered redundant features, or autoencoder latents), the prediction target (velocity, noise, or clean motion), and the loss space. Current works inherit their prediction targets and loss objectives from image generation or set them for convenience and rely on redundant or latent representations, which can help hide unwanted generative noise at the cost of error-prone processing, lossy reconstruction, and challenges in applying spatial control. Raw joint positions are a simpler representation, but we observe that standard velocity and noise prediction models operating on them produce motion jitter and bone-length fluctuations that metrics such as FID fail to capture. We conduct a systematic study on this design space and train a flow-matching Transformer with all nine prediction-loss combinations on the HumanML3D and KIT-ML datasets. We find that clean motion prediction is key to producing high-quality predictions for diffusion models trained on raw joint position data. This matches the FID of velocity prediction with half the Jerk (a proxy for jitter), converges in half the training iterations, and performs well even at 5M parameters. When combined with a logit-normal timestep sampler and simple Euler solver, it lowers HumanML3D FID by 40% over prior raw-motion diffusion methods at three to four times fewer network evaluations. This advantage vanishes when applied to autoencoder latent motion features, which supports our hypothesis that the relative advantage of clean motion prediction stems from the intrinsic low-dimensional nature of plausible human motion data. <a href="https://setarehc.github.io/LessNoiseMoreMotion/" rel="noopener noreferrer" target="_blank">https://setarehc.github.io/LessNoiseMoreMotion/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 本文在 HumanML3D 与 KIT-ML 上把九种「预测目标×损失」组合全部训完，发现原始关节位置上干净运动预测（x-prediction）最优：FID 0.087、Jerk 62.4 m/s³，优于基线 v-prediction 的 0.134 与 103.4；配 logit-normal 采样与简单 Euler 后相对既有原始动作扩散方法 FID 低 40%，网络评估次数少三到四倍。</p>
+<hr>
+<h3 id="paper-11">11. Geometric Decomposition of Generative Feature Shift with an Application to Classifier-Free Guidance Scheduling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36791" rel="noopener noreferrer" target="_blank">2611.36791</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, bures-wasserstein, feature-shift, guidance-schedule, diagnostics, sdxl, Electrical and Computer Engineering | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Jihyoung Yi; Zhou Wang</p>
+<p><strong>Affiliation</strong>: Department of Electrical and Computer Engineering, University of Waterloo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative interventions reshape feature distributions in ways that distance alone does not capture: two image collections can lie equally far from a reference yet redistribute feature variation differently. We decompose the squared Bures-Wasserstein (BW) distance between feature second-moment operators into spectral and organizational energies. These measure displacement within and across reference eigenspaces, respectively, and sum exactly to the squared distance. For trace-one operators, we derive a lower bound on spectral energy determined by distance alone. In controlled Gaussian mixtures at comparable BW distances, coverage imbalance produces predominantly spectral displacement, while mode merging and spurious-mode addition produce predominantly organizational displacement at the tested bandwidth. On CIFAR-10, we predict whether incoming images belong to a class already present in the reference collection or to a previously absent class. At fixed replacement fractions, adding spectral allocation features to a DINOv2 baseline with BW distance, Vendi diversity, Gaussian MMD<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>, and replacement-weighted CMMD reduces held-out Brier error by 16.6%, with only a small predictive gain at matched BW distance. Spectral share also falls as the reference contains more distinct images per class, under both fixed replacement and matched BW distance. In SDXL, tracking spectral energy above the lower bound identifies an early response to classifier-free guidance and suggests a schedule to test. With only five guided updates in each schedule, applying guidance at the start rather than the end of the middle-noise interval increases final requested-category detection from 43.9% to 68.2%. Code is available at <a href="https://github.com/jihyoungyi/bw-geometry" rel="noopener noreferrer" target="_blank">https://github.com/jihyoungyi/bw-geometry</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 本文把特征二阶矩的 Bures-Wasserstein 距离平方精确分解为谱能量与组织能量，二者之和恰为距离，据此既能诊断生成器到底变窄还是变乱（CIFAR-10 上留出 Brier 误差降低 16.6%），又能指导 CFG 时刻：在中噪区间只做 5 次引导，把引导放在区间前段使目标类别检出率从 43.9% 升到 68.2%。</p>
+<hr>
+<h3 id="paper-12">12. Give Me a Brake! Bridging Implicit and Explicit Energy Landscapes with Conformal Equilibrium Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36846" rel="noopener noreferrer" target="_blank">2611.36846</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, equilibrium-matching, energy-based, implicit-field, conformal-metric, image-generation, Graduate School of Information Science | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Lorenzo S. Querol; Hideaki Hayashi; Hajime Nagahara</p>
+<p><strong>Affiliation</strong>: Graduate School of Information Science and Technology, The University of Osaka; D3 Center, The University of Osaka</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Equilibrium matching (EqM) is a generative modeling framework that learns a single time-invariant field that vanishes at the data. It admits two parameterizations: implicit EqM, which directly predicts the field, and EqM with an explicit energy (EqM-E), which parameterizes the field as an energy&#39;s gradient. EqM-E provides the scalar energy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> that makes energy-based models useful, but performs worse than implicit EqM. We show that this gap stems from the symmetry of the fields representable by EqM-E, which prevents it from fully expressing the field required by the EqM objective. Based on this insight, we propose conformal EqM (CEqM), which factorizes the field as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi mathvariant="normal">∇</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">m\nabla E</annotation></semantics></math></span>. The positive gain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> is predicted by adding a scalar-output head to the EqM-E network, without changing the training objective or sampler. It can be interpreted as the reciprocal of the conformal metric on the energy&#39;s Riemannian gradient, acting as a brake on gradient descent during sampling, thereby restoring the vanishing field and step-size robustness of implicit EqM. At EqM-B/4, CEqM improves FID from 60.2 (EqM-E) and 59.0 (implicit EqM) to 46.1. It stays within 1.5 FID of implicit EqM at EqM-B/2 and on CIFAR-10, and within 2.7 on CIFAR-100, while keeping the benefits of an explicit energy, such as out-of-distribution detection and energy composition.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 显式能量的平衡匹配（EqM-E）比隐式 EqM 差，根源是梯度场没有旋转分量、无法表达 EqM 目标所需的场；本文把场分解为 m∇E 并用标量增益头预测 m，不改训练目标与采样器，EqM-B/4 上 FID 从 EqM-E 的 60.18 与隐式 EqM 的 59.00 降到 46.07，CIFAR-10 上从 8.20 降到 5.32。</p>
+<hr>
+<h3 id="paper-13">13. FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.37258" rel="noopener noreferrer" target="_blank">2611.37258</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, flow-editing, inversion-free, wiener-filter, frequency, source-consistency, Sookmyung Women&#39;s University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Soyun Lee; Chaewon Park; Sehwa Lee; Tae-Kyun Kim; Kibeom Hong</p>
+<p><strong>Affiliation</strong>: Sookmyung Women&#39;s University; KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inversion-free text-guided image editing with pretrained rectified-flow models modifies real images without costly inversion or image-specific optimization. However, errors accumulated along the sampling trajectory cause preserved content to drift from the original image. Existing remedies mitigate this drift with a constant or time-scheduled scalar correction, treating every frequency component as equally reliable, which locks editing into a rigid trade-off between source fidelity and editability. We propose FCEdit, an inversion-free editing framework that calibrates this endpoint correction across time and frequency. A closed-form Wiener gain, built from a spectral prior on the latent and an uncertainty model of the learned flow, determines how far each frequency component of the correction should be trusted. This gain recovers prior scalar schedules as frequency-flat special cases. An energy-guided soft decomposition further allocates editing and correction signals without external masks or extra network evaluations. On PIE-Bench, FCEdit substantially improves source consistency while maintaining competitive editability, reducing background LPIPS by 12% relative to the strongest baseline. It is also the most preferred method in a human study.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 无反演流式编辑用常数或时间调度标量做源保持校正，等于假设所有频率同样可信，把源保真与可编辑性锁死在固定权衡上；本文用闭式 Wiener 增益按时间与频率校准该校正，PIE-Bench 上相对最强源保持基线 FIA-Edit 把背景 LPIPS 再降 12%，相对 FlowEdit 把结构距离从 23.45 降到 10.14，人评三项均排第一。</p>
+<hr>
+<h3 id="paper-14">14. One Worse Image Flips the Winner: Candidate-Set Sensitivity of Multimodal Judges and Swap-Pair Rewards for Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.38264" rel="noopener noreferrer" target="_blank">2611.38264</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, multimodal-judge, candidate-set-sensitivity, grpo, best-of-n, reward-design, University of Southern California | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 47</p>
+<p><strong>Authors</strong>: Yu Chang; Anzhe Cheng; Puquan Pan; Heng Ping; Peiyu Zhang; Shahin Nazarian; Paul Bogdan</p>
+<p><strong>Affiliation</strong>: University of Southern California</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal large language models judge text-to-image generation, both to pick the best of several samples and to reward the generative model during fine-tuning. Pointwise judging rates each image alone, too coarsely to separate close candidates, whereas listwise judging shows all candidates in one message so that the judge can compare them. We find that adding an image that loses to two candidates, A and B, in two-image comparisons can switch the listwise pick from A to B, an effect we call candidate-set sensitivity. On each of five open-weight judges, such images change the winner in 22-31 percentage points more candidate sets than near-identical copies of one worse image, a control for chance. The flaw also appears among the rollouts of one GRPO group, where exchanging a rollout that loses every comparison changes the listwise pick among the others. To pick better samples and train better generative models with the same judge, we propose Swap-Pair, which keeps the direct comparison of listwise judging but never shows the judge a third image. It asks about each pair in both orders, drops a candidate whenever some rival beats it and also beats every candidate it beats, and ranks the rest by wins. Adding such a candidate thus provably leaves the winner unchanged, and candidate-set sensitivity all but disappears on every judge. In best-of-N selection, the Swap-Pair pick scores higher on HPSv2.1 and under human ratings than the pick of any other way of asking the judge. As the GRPO reward, Swap-Pair trains a better generative model than the pointwise, listwise and one-order pairwise rewards of the same judge, with an HPSv2.1 win rate over the base model 11.4 points above that of the listwise reward. People prefer its images, and the lead is larger after longer training and holds at the batch size of a published configuration, on FLUX.1-dev and on benchmarks that no reward optimises.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 本文给出多模态裁判的首个候选集敏感性测量：加入一张在两两比较中都输给 A、B 的弱图，就能让 listwise 获胜者从 A 变成 B，五个开源裁判上比近似重复图对照多翻转 22–31 个百分点的候选集；据此提出的 Swap-Pair 在 best-of-8 中拿到可达 HPSv2.1 增益的 64.2%（listwise 47.5%、pointwise 43.1%），作 GRPO 奖励时胜率比 listwise 高 11.4 个百分点。</p>
+<hr>
+<h3 id="paper-15">15. VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40610" rel="noopener noreferrer" target="_blank">2611.40610</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, post-training, endpoint-distillation, reward-model, diffusion-rl, few-step, HKU | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Hanzhong Guo; Jie Wu; Shen Nie; Zilyu Ye; Jiahang Cao; Zhe Zhang; Qinghao Ye; Jie Liu; Yu Gao; Xionghui Wang; Jean Ponce; Yizhou Yu</p>
+<p><strong>Affiliation</strong>: HKU; Seed; RUC; SUST; CUHK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as scalar weights without differentiating through the sampler makes optimization indirect and sample-inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign improve efficiency by backpropagating differentiable rewards, but rely on truncated or partially detached surrogate paths that deviate from multi-step inference; consequently, increasing reward along the surrogate path does not guarantee higher quality on full inference rollouts. We propose Value-assisted Reinforcement Learning (VaRL), an on-policy endpoint-distillation framework that learns a differentiable approximation to the current policy&#39;s remaining denoising trajectory. In each round, a frozen snapshot of the current policy generates complete trajectories, from which a student velocity model learns scheduler-consistent endpoint predictions at intermediate states. The policy is then updated through a single local denoising step composed with the student endpoint map and a differentiable reward model, keeping the backward path short while anchoring supervision to recent full rollouts. Under local endpoint-accuracy and smoothness conditions, we bound the discrepancy between the student-induced adjoint and the full-rollout reward gradient. On FLUX.1-dev, VaRL achieves 0.4229 on HPSv2.1 and 78.58 on GenEval while maintaining stable reward growth over more than 10,000 updates. On Wanx-T2V-14B, our 20-step model achieves aesthetic and motion GSB gains of 44.33% and 33.33% over the pretrained model and consistently outperforms a ReFL-style baseline. Finally, simply averaging the trained teacher and student weights yields competitive 4-step and 8-step generators without extra distillation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 直接反传可微奖励的 ReFL 类方法依赖截断或部分断开的替代路径，替代路径上奖励上升并不保证完整 rollout 质量上升；本文用学生端点预测逼近当前策略剩余去噪轨迹并把奖励梯度接回一次局部更新，FLUX.1-dev 上 HPSv2.1 达 0.4229、GenEval 达 78.58 且超过 10,000 次更新奖励稳定，Wanx-T2V-14B 上 GSB 提升 44.33% 与 33.33%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-01">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-08 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-08">← Daily arXiv Digest</a><span>/</span><span>2026-12-08</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-08 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>16</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 16 篇</summary><a href="#paper-1">1. A Geometric Analysis of Density and Amplitude Coupling in Classifier-Free Guidance</a>
+<a href="#paper-2">2. OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling</a>
+<a href="#paper-3">3. Self-Cleaning Diffusion Models</a>
+<a href="#paper-4">4. CoordAE: Representing Images as Coordinates for $E^4$fficient Reconstruction and Generation</a>
+<a href="#paper-5">5. Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation</a>
+<a href="#paper-6">6. Hands-on Policy Distillation for Diffusion</a>
+<a href="#paper-7">7. Inference-Time Self-Aligned Drift for Few-Step Flow Matching</a>
+<a href="#paper-8">8. How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies</a>
+<a href="#paper-9">9. GLOSS-Relight: Geometry-Anchored Lighting Conditioning for One-Step Video Relighting with Source-Guided Temporal Stabilization</a>
+<a href="#paper-10">10. EditableWorlds: Editing Infinite Diffusion Worlds Without Retraining</a>
+<a href="#paper-11">11. CycleDrift: One-Step Unpaired Image Translation with Drifting Models</a>
+<a href="#paper-12">12. GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion</a>
+<a href="#paper-13">13. ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</a>
+<a href="#paper-14">14. A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models</a>
+<a href="#paper-15">15. SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</a>
+<a href="#paper-16">16. Code Any Shape: Feedforward 3D Program Generation from a Single Image</a></details></aside><article><h3 id="paper-1">1. A Geometric Analysis of Density and Amplitude Coupling in Classifier-Free Guidance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05170" rel="noopener noreferrer" target="_blank">2612.05170</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, classifier-free-guidance, density-decoupling, oversaturation, guidance-scale, flow-matching, Rice University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Nicolas Zilberstetin; Kuldeep Purohit; Mojtaba Sahraee-Ardakan; Yuyang Hu; Hossein Talebi; Peyman Milanfar; Mauricio Delbracio</p>
+<p><strong>Affiliation</strong>: Rice University; Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Classifier-Free Guidance (CFG) is an essential tool for conditional generation with diffusion and flow-matching models, but at the high guidance scales where prompt alignment is strongest, it has two side effects. First, it changes the density of the samples, i.e., their likelihood under the model, and with it their level of detail, so that density controls can no longer set the detail independently of guidance. Second, it oversaturates the image. We show that guidance directly changes the density only through its component along the conditional score and, as previously observed, oversaturates the image through its component along the clean-image estimate, which increases the amplitude of that estimate. Existing methods correct at most one of these components, and since the two directions are not orthogonal, correcting one after the other partly undoes the first. We therefore project the update orthogonally to both at once, which yields Density-Decoupled CFG (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext>D</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{D}^2</annotation></semantics></math></span>-CFG), in which the guidance scale controls prompt alignment without directly changing the density, and a separate quantile parameter controls the sample density. We prove that the decoupling is exact for Gaussian data and verify it with exact likelihoods in linear diffusion models of ImageNet. At high guidance scales on SDXL and SD3.5, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext>D</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{D}^2</annotation></semantics></math></span>-CFG reduces oversaturation while matching or slightly improving prompt alignment, and improves FID at the highest scales, with no additional network evaluations. On SD3.5, the projection must be paired with a spherical retraction that controls norm growth; the retraction accounts for most of the improvement, and the projection adds a smaller gain on top.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: CFG 的密度漂移与过饱和分别来自沿条件 score 和沿干净图估计的两个分量，本文一次性正交投影同时去掉两者、把密度交给分位数 q 单独控制；在 D=12,288 的 ImageNet 线性扩散模型上用精确似然验证解耦，在 SDXL 的 MS-COCO 5k 上 w=20 时 FID 由 25.29 降到 24.79、饱和度由 32.44% 降到 31.40%，且不增加网络调用。</p>
+<hr>
+<h3 id="paper-2">2. OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09231" rel="noopener noreferrer" target="_blank">2612.09231</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, any-to-any, 3d-tokenization, multimodal-masking, novel-view-synthesis, vq-vae, Swiss Federal Institute of Technology | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Jason Toskov; Oriol Barbany; Rishubh Singh; Jinya Sakurai; Efe Tarhan; Oğuzhan Fatih Kar; Roman Bachmann; Amir Zadeh; Jesse Allardice; Chuan Li; Carme Torras; Afshin Dehghan</p>
+<p><strong>Affiliation</strong>: Swiss Federal Institute of Technology Lausanne (EPFL); IRI, CSIC–UPC; Apple; Lambda AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The physical world is spatially three-dimensional, yet existing large-scale multimodal models are often built mostly around 1D, 2D and 2.5D modalities. To move toward a more complete and actionable understanding of physical reality, methods that natively model and generate across 1D, 2D, and 3D modalities are desirable. We present OmniDiMM, an any-to-any foundation model trained on diverse 3D including meshes, Gaussian splats, voxels, and NeRFs; 2D such as images; and 1D modalities like text. We develop tokenizers for diverse 3D modalities, such as triplanes of NeRF weights, UDFs, and 3DGS, that convert them into discrete tokens, which enables multimodal masked modeling for joint training. Out of the box, OmniDiMM can directly perform standard tasks such as novel-view image synthesis and 3D generation from images, where it matches or outperforms existing specialized methods. As an any-to-any model, it can also convert between different 3D representations, such as NeRF weights and UDFs, and generate various 3D modalities from 2D inputs, including DINOv2 features and surface normals. Joint training across 3D modalities also leads to improved transfer performance on downstream tasks such as grasping, classification, and object pose prediction. We scale to 1T tokens across 1M objects and a 1B-parameter model. Pretrained models, training code, and the multimodal dataset are available on the project page at <a href="https://omnidimm.epfl.ch/" rel="noopener noreferrer" target="_blank">https://omnidimm.epfl.ch/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 自建 7 种 3D 模态 tokenizer 把 NeRF 权重、UDF、3DGS、体素等压成离散 token，把 1D 文本、2D 图像与 3D 表示统一进一个掩码建模目标；在 Objaverse-XL 的 1M 物体子集上以 1T token 训练 1B 参数模型，每步由 512 个条件 token 预测 512 个目标 token，可直接做新视角合成与从图像生成 3D。</p>
+<hr>
+<h3 id="paper-3">3. Self-Cleaning Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09537" rel="noopener noreferrer" target="_blank">2612.09537</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, heterogeneous-data, transport-map, ood-data, noise-injection, diffusion-training, MIT | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Adrian Rodriguez-Munoz; Adam Klivans; Antonio Torralba; Constantinos Daskalakis; Giannis Daras</p>
+<p><strong>Affiliation</strong>: MIT, Department of Electrical Engineering and Computer Science; UT Austin, Department of Computer Science</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Self-Cleaning Diffusion, a principled and effective framework for training diffusion models from heterogeneous data. In many domains, high-quality data is scarce or expensive to collect, while low-quality and out-of-distribution (OOD) data is abundant. Leveraging these ubiquitous samples is critical for scaling generative models. Still, principled techniques remain elusive, leaving practitioners to rely on simple heuristics such as high-quality finetuning or explicit quality conditioning. Self-Cleaning Diffusion bridges this gap by decoupling data correction from prior learning. We first train a transport map between the abundant OOD and the limited in-distribution samples. We then train an unconditional generative prior on a mixture of the few in-distribution samples and noisy versions of the transported points. Crucially, this noise injection prevents learning errors in the transport map from propagating to the generative prior. Theoretically, we demonstrate that transporting OOD samples towards the empirical proxy reduces the distance to the underlying distribution under mild assumptions. Empirically, we achieve state-of-the-art results across a diverse range of settings, from mitigating synthetic corruptions to increasing diversity and transcending dataset quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把数据纠错与先验学习解耦：先用传输映射把大量 OOD 样本搬到干净分布附近，再把搬过的点加噪后与少量干净样本混合训练无条件扩散，噪声阻断传输误差回传；在 90% 雾化 ImageNet 上 FID 由仅用搬运的 11.12 降到 10.19，与全干净训练只差 0.06 个 FID 点。</p>
+<hr>
+<h3 id="paper-4">4. CoordAE: Representing Images as Coordinates for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>E</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">E^4</annotation></semantics></math></span>fficient Reconstruction and Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10521" rel="noopener noreferrer" target="_blank">2612.10521</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, coordinate-representation, autoencoder, feature-grid, few-step-sampling, flow-matching, Shenzhen University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Weichen Yang; Sifan Zhou; Yiwei Gao; Linrui Xu; Ping Nie; Xin Meng; Ming Li; Richard Yu</p>
+<p><strong>Affiliation</strong>: Shenzhen University; Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ); Southeast University; The Chinese University of Hong Kong Shenzhen; Central South University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers have advanced image generation through scalable architectures, improved learning objectives, and representation alignment. However, preserving more image detail in higher-dimensional latents can make their distributions harder to learn, while compensating with larger generators and longer training increases computational cost. This trade-off motivates image representations that support expressive decoding with compact generative variables. We introduce CoordAE, an image autoencoder that represents images as continuous sampling coordinates in shared learned feature grids. A flow-based Diffusion Transformer generates the coordinates, after which local bilinear interpolation constructs features for image decoding. This design places grid-based feature construction outside the iterative generative process and allows decoding features to expand without increasing the coordinate dimension. Multiple grid reads provide feature capacity at a fixed coordinate budget, while Gaussian coordinate perturbation trains reconstruction around encoded sampling locations. We examine the resulting quality--resource trade-offs through an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>E</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">E^4</annotation></semantics></math></span> perspective covering representation size, generator parameter count, training budget, and sampling cost. Reconstruction and generation ablations support the proposed design, complemented by visualizations of sample evolution during training. On ImageNet at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>256</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">256^2</annotation></semantics></math></span> resolution, CoordAE achieves a gFID of 1.67 with a 130M generative model and gFID of 1.45 with only 10 steps of sampling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 图像不压成 latent 向量而是压成共享特征网格上的连续采样坐标，由流匹配 DiT 只生成坐标、再用双线性插值构造解码特征；ImageNet 256×256 上 130M 生成器 gFID 1.67，接近验证集自身的 1.68，只用 10 步采样就到 1.45。</p>
+<hr>
+<h3 id="paper-5">5. Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10531" rel="noopener noreferrer" target="_blank">2612.10531</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, image-to-video, motion-planning, physics-consistency, counterfactual-prompts, video-generation, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Ruoliu Yang; Baiang Li; Xin Lin; Wei Xiong; Felix Heide</p>
+<p><strong>Affiliation</strong>: Nanjing University; Princeton University; UC San Diego; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image-to-video (I2V) generation predicts how a scene evolves from an image and a text prompt. Current I2V models often generate incorrect motion despite realistic frames. On PisaBench, objects generated by Wan2.2-I2V-A14B take a median of 1.60,s to fall half of the real drop, against 0.23,s in the real videos. Five open-source models show three further failures: Inertia, ignoring opposite prompts; Confabulation, inventing hands or objects; and Entanglement, coupling camera and object motion. We attribute all four to one missing decision: no component explicitly decides which object moves and where it goes. MoPlan makes this decision before generating pixels. Stage 1 predicts a motion plan: the displacement of every first-frame object over four seconds in first-frame coordinates without camera motion. It learns from measured real motion, simulated motion and counterfactual pairs in which only the text decides which object moves. Stage 2 fine-tunes a video generator to follow measured plans, and Stage 3 adapts it to predicted plans with a trajectory reward. Under the same generation protocol, MoPlan cuts the half-fall time of Wan2.2-I2V-A14B from 1.60,s to 0.28,s and raises its Physics-IQ Verified score from 31.8 to 41.4, the highest among the methods we compare. It also improves \wanA on RigidBench and leads Morpheus in physical invariance (0.781).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「哪个物体往哪动」的决策从像素生成里抽出来，先在首帧坐标系预测未来 4 秒的逐物体位移，再让视频生成器按测得/预测的计划渲染；PisaBench 上 Wan2.2-I2V-A14B 落下一半真实落差的中位时间从 1.60 s 缩到 0.28 s，Physics-IQ Verified 从 31.8 升到 41.4。</p>
+<hr>
+<h3 id="paper-6">6. Hands-on Policy Distillation for Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10977" rel="noopener noreferrer" target="_blank">2612.10977</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, policy-distillation, long-trajectory, jump-backpropagation, geneval, teacher-student, ByteDance | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Kuanning Wang; Tianyi Xu; Chuyu Shen; Shengqian Li; Yanwei Fu; Qi Dong; Xu Cai</p>
+<p><strong>Affiliation</strong>: ByteDance; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study cross-space long-trajectory distillation, a setting that has received limited research attention despite its substantial potential to advance diffusion models across both pretraining and post-training. In this setting, diffusion students inherit generative skills from pretrained teachers while preserving their original sampling schedules. Nonetheless, backpropagating supervision from generated samples through long denoising trajectories remains challenging, as increasing computation alone does not ensure steady convergence, a limitation also well known in Reinforcement Learning (RL) when optimizing rewards on final outputs. We present Hands-on Policy Distillation (HOPD), which achieves stable learning even with a small backward budget by matching distributions in teacher space. At its core is Additive Jump Backpropagation (AJB), a novel method that approximates trajectory outputs with bounded error using sparsely selected rollout steps and propagates supervision through independent local gradients. Moreover, AJB extends to and improves conventional step distillation and RL. Experiments demonstrate effective knowledge transfer even between vastly different models, e.g., from 22B LTX-2.5 to a 1.3B Wan2.1 student. Notably, incorporating HOPD during pretraining boosts the GenEval score to 66.55% in just 9 additional GPU-hours, while standard pretraining from the same checkpoint hovers around 37.73% despite about ten times as much compute. Our project page is available at <a href="https://sressers.github.io/HOPD" rel="noopener noreferrer" target="_blank">https://sressers.github.io/HOPD</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 跨空间长轨迹蒸馏：AJB 从 N 步学生 rollout 里稀疏挑 K 个离散步近似终点、只回传独立局部梯度，让 22B 的 LTX-2.5 能教 1.3B 的 Wan2.1；预训练阶段只加 9.85 GPU 小时就把 GenEval 从 29.69% 抬到 66.55%，而普通流匹配续训花 93.22 GPU 小时才到 37.73%。</p>
+<hr>
+<h3 id="paper-7">7. Inference-Time Self-Aligned Drift for Few-Step Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11580" rel="noopener noreferrer" target="_blank">2612.11580</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, few-step-sampling, flow-matching, stochastic-refinement, ou-transition, inference-time, South China University of Technology | <strong>Categories</strong>: cs.CV, cs.LG, stat.ML | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Shigui Li; Jian Xu; Wei Chen; Junmei Yang; Fei Wang; Daiguo Zhou; Delu Zeng</p>
+<p><strong>Affiliation</strong>: South China University of Technology; MiLM Plus, Xiaomi Inc.; AIP, RIKEN</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow Matching (FM) provides an efficient formulation for continuous-time generative modeling through deterministic transport. However, coarse ordinary differential equation (ODE) inference can suppress variation in the generated distribution when sampling is reduced to only a few steps. Stochastic differential equation (SDE) sampling offers a source of random fluctuations, but simply adding isotropic noise to a coarse update cannot generally restore the lost covariance. To improve few-step generation, we propose Self-Aligned Drift (SADrift), an inference-time framework that combines a velocity-history drift correction with local stochastic refinement. Specifically, SADrift forms the drift from the difference between the current velocity and a moving average of past predictions, and integrates it with Gaussian fluctuations through an exact local Ornstein--Uhlenbeck transition whose noise scale is calibrated from the model&#39;s response to previous sampling perturbations. For linear FM, we quantify the covariance omitted by a population Euler step and relate it to velocity changes along the flow. By accounting for stochastic history and calibration bias, we derive conditions for reducing the leading local covariance error. The refinement requires no retraining, external guidance models, or additional neural function evaluations (NFE). On ImageNet-256 with pretrained SiT-XL/2, SADrift reduces Euler FID from 8.35 to 3.82 at 10 NFE and achieves FID 2.00 with Heun2 at 20 steps. It also improves VBench temporal consistency scores on few-step video generation with a distilled Wan2.1 pipeline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 少步流匹配采样会把分布方差压没，本文用当前速度与历史均值之差构造漂移修正，再按模型对采样扰动的响应标定噪声尺度，用局部 Ornstein-Uhlenbeck 转移注入随机性；ImageNet-256 上 SiT-XL/2 的 Euler FID 在 10 NFE 从 8.35 降到 3.82，无需重训也不增加 NFE。</p>
+<hr>
+<h3 id="paper-8">8. How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11710" rel="noopener noreferrer" target="_blank">2612.11710</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, test-time-scaling, compositional-generation, adaptive-routing, prompt-adherence, cost-allocation, Carnegie Mellon University | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Shantanu Jaiswal; Mihir Prabhudesai; Nikash Bhardwaj; Zheyang Qin; Amir Zadeh; Chuan Li; Katerina Fragkiadaki; Deepak Pathak</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; Lambda</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scaling is bottlenecked by verifier and editor reliability, and that adaptive routing can recover much of the benefit of fixed hybrid policies at lower average cost in a proof-of-concept study on Qwen-Image. Together, our findings provide practical guidance for scaling test-time compute in visual generative models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把测试期算力当成预算分配问题，系统对比深度、并行广度、逐步构造、迭代精修与混合策略；8 步 Qwen-Image-2.1-Turbo 加 3.4B 激活的 Inkling 2 Mini 组成的混合策略在 GenEval2 上得 82.5、超过 GPT-Image-2.6 的 80.2，每 prompt 成本还低 35%–71%。</p>
+<hr>
+<h3 id="paper-9">9. GLOSS-Relight: Geometry-Anchored Lighting Conditioning for One-Step Video Relighting with Source-Guided Temporal Stabilization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03474" rel="noopener noreferrer" target="_blank">2612.03474</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-relighting, lighting-control, one-step-generation, temporal-consistency, geometry-anchored, Transsion | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Runqi Meng; Zonghao Lin; Anqi Tang; Ziyang Zong; An Yan; Yingfang Zhu; Fengjie Zhu; Leilei Cao</p>
+<p><strong>Affiliation</strong>: Transsion; University of Electronic Science and Technology of China; Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video relighting modifies scene illumination while preserving the content and motion of the source video. Text provides an intuitive way to specify lighting direction and atmosphere, yet achieving spatially accurate illumination changes and temporal consistency under scene motion remains challenging. We present GLOSS-Relight, a text-guided framework that integrates geometry-anchored lighting conditioning, one-step generation, and source-guided temporal stabilization. Specifically, we propose a Geometry-Anchored Relative Lighting Buffer (GeAR-Buffer) that combines first-frame geometry with text-specified lighting parameters to encode source-relative illumination changes and directional surface responses. Conditioned on the GeAR-Buffer, our one-step relighting model then predicts the relit latent directly from the source latent in a single diffusion transformer evaluation. Finally, source-guided temporal stabilization exploits optical flow from the source video to align neighboring relit frames, suppress residual flicker, and selectively restore high-resolution details. We evaluate GLOSS-Relight on two benchmarks. On the 300-case paired benchmark, GLOSS-Relight improves PSNR by 5.96 dB and reduces LPIPS by 47.1% relative to the strongest evaluated baseline on both metrics, using lighting recipes fitted to the first reference frame. On 120 unpaired DAVIS cases, qualitative results demonstrate control over lighting direction and atmosphere using only the source video and a text prompt. For 81-frame clips, GLOSS-Relight achieves a 2.85x speedup in model inference over the fastest evaluated baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 文本指定光照后先在首帧几何上合成相对光照缓冲，编码源相对照明变化与方向性表面响应，再让单个 diffusion transformer 一步预测重光照 latent，最后用源视频光流对齐相邻帧；300 组配对基准上 PSNR 比最强基线高 5.96 dB、LPIPS 低 47.1%，81 帧片段的模型推理快 2.85 倍。</p>
+<hr>
+<h3 id="paper-10">10. EditableWorlds: Editing Infinite Diffusion Worlds Without Retraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05581" rel="noopener noreferrer" target="_blank">2612.05581</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, world-editing, training-free, local-editing, edit-history, cache-reuse, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.AI, cs.CV, cs.GR | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Vardhan Dongre; Chirag Jitendra Chandnani; Songwen Chen; Ryan A. Rossi; John Reid; Dilek Hakkani-Tür</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign; Zillow</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models can generate large and diverse worlds, but making persistent edits to specific regions remains difficult. We introduce EditableWorlds, a training-free framework for making local, persistent edits to diffusion-generated worlds using natural language. EditableWorlds represents a world with a seed and an ordered edit history. It updates the desired region while reusing unaffected content and recomputing only the parts needed for the edit. In terrain experiments, EditableWorlds meets the fidelity criterion against full regeneration on the four scored edit families and roughly halves the median boundary score of feathered pasting. In terrain comparisons, EditableWorlds preserves every pixel outside the edit footprint, while full regeneration changes a median of 96.7% of those pixels by at least one metre. Replay matches from-scratch output in all 100 tested edit histories. Local updates regenerate about 81% to 99% fewer windows than full regeneration across the tested edit sizes. We also study the trade-off between following an edit closely and preserving the character of the generated terrain. We extend the approach to a Stable Diffusion canvas and use edited Minecraft worlds to study embodied-agent learning. EditableWorlds offers a practical way to create and modify persistent worlds without retraining the underlying model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把生成的世界表示成「种子加有序编辑历史」的函数，自然语言改一处时只重算受影响的窗口、其余复用缓存，无需重训底层模型；地形实验里完整重生成会改动编辑区外 96.7% 的像素（按至少 1 米变化计），而局部更新保留区外像素并少重算 81%–99% 的窗口。</p>
+<hr>
+<h3 id="paper-11">11. CycleDrift: One-Step Unpaired Image Translation with Drifting Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07383" rel="noopener noreferrer" target="_blank">2612.07383</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, unpaired-translation, one-step-generation, cycle-consistency, drifting-models, real-time, Computer Vision Center | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Diego Hernández Antón; Serkan Sulun; Yuanzhi Zhu; Muhammad Atif Butt; Joost van de Weijer</p>
+<p><strong>Affiliation</strong>: Computer Vision Center; Universitat Autònoma de Barcelona; École Polytechnique</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cycle consistency unlocked unpaired image translation; however, diffusion models cannot leverage it directly due to the prohibitive cost of backpropagating through iterative denoising steps. In contrast, recent drifting models generate images in a single function evaluation without adversarial losses, making end-to-end cycle constraints computationally practical. We therefore introduce CycleDrift, combining diffusion-grade visual quality with efficient one-step generation for unpaired translation. We realize CycleDrift by coupling two single-step generators under cycle consistency and a non-adversarial distribution-matching objective. As this results in deterministic mappings, we further propose CycleDrift-Z to enable multimodality by conditioning on discrete latent codes, interpolable for intermediate styles. Lightweight encoders recover these latents during training, eliminating the discriminators and regularization terms continuous approaches use for latent codes. Across six translation tasks on AFHQ and CelebA-HQ, CycleDrift matches the realism of the state-of-the-art diffusion translator in both metrics and user preference while running <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>296</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">296\times</annotation></semantics></math></span> faster. Furthermore, CycleDrift-Z achieves diverse, code-consistent translations without sacrificing quality or speed. The code is available at <a href="https://github.com/Diiego-HA/CycleDrift" rel="noopener noreferrer" target="_blank">https://github.com/Diiego-HA/CycleDrift</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 把两个单步 drifting 生成器在循环一致性约束下耦合，绕开对迭代去噪反传的高昂代价，得到一步输出、非对抗式的配对图像翻译；AFHQ 与 CelebA-HQ 的六个翻译任务上真实度与 SOTA 扩散翻译器 CycleDiff 相当，速度快 296 倍（每张 30.4 ms）。</p>
+<hr>
+<h3 id="paper-12">12. GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08438" rel="noopener noreferrer" target="_blank">2612.08438</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, 3dgs-repair, geometric-diffusion, sparse-view, novel-view-synthesis, multi-view-consistency, University of Maryland | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Tanushree Banerjee; Inbum Park; Pranav Asthana; Abhinav Shrivastava; Matthias Zwicker</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; Vamana AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse-view 3D Gaussian splatting (3DGS) renders often suffer from floaters, blur, and missing geometry. Diffusion models adapted to refine 3DGS renders can mitigate such artifacts. However, refiners built on single-view or video diffusion models lack explicit geometric supervision and can hallucinate content inconsistent with the training views. We introduce GeoFix, which instead refines renders in the latent space of a geometric foundation model trained on multi-view 3D reconstruction tasks. This provides a geometry-aware representation for relating the degraded render to the training views. GeoFix also warps all training views into the target camera and uses the resulting pixel-aligned image, together with the nearest training views, to guide refinement. Our approach achieves state-of-the-art performance across a range of metrics and datasets, with the highest PSNR on the held-out DL3DV test set (20.44 vs. 18.13 dB for the best prior method) and on six unseen datasets, with the largest gains on nuScenes (19.89 vs. 17.54 dB) and RealEstate10K (23.36 vs. 21.17 dB).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 不在单视图或视频扩散里修 3DGS 渲染，而是在多视图重建训练出的几何基础模型隐空间里做扩散精修，并把所有训练视角 warp 到目标相机做像素对齐引导；留出的 DL3DV 测试集上 PSNR 达 20.44 dB，而最好的先前方法是 18.13 dB。</p>
+<hr>
+<h3 id="paper-13">13. ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10888" rel="noopener noreferrer" target="_blank">2612.10888</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-editing, 3d-proxy, planning-rendering-decoupling, coding-agent, zero-shot-transfer, Peking University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yuanhong Zheng</p>
+<p><strong>Affiliation</strong>: Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While modern video editors reliably handle conventional spatial and appearance edits, even frontier closed-source systems struggle on harder tasks requiring temporal choreography, causal reasoning, or reference-guided structural transfer. End-to-end text-to-pixel editors entangle spatio-temporal planning with pixel synthesis, impeding multi-step motion and 3D physical changes from text alone. We present ProxyEditor, which decouples planning from rendering via executable 3D visual proxies: a multimodal coding agent plans timing, motion trajectories, physical contacts, and target geometry in explicit 3D code, rendering a proxy video conditioning a pretrained video generator for photorealistic, source-consistent synthesis. Rather than reconstructing full 3D scenes, which is redundant and cost-prohibitive for source-grounded editing, we leverage the source video&#39;s invariant appearance to model only the edit-local structural delta. We therefore design a structured Edit-Local Proxy Compiler via a plan-compile-verify-patch pipeline cutting proxy cost over 20x below full-scene reconstruction, paired with a video generator adapted for structural rendering. Trained solely on temporal corpus ProxyTemp-5K, ProxyEditor improves open-weight INT8 MiniMax-H3 on OmniEdit-Bench by 27.2% overall, 93.2% on temporal, and zero-shot by 45.8% on reasoning and 25.1% on reference, surpassing commercial editors including MiniMax-H3 (Proprietary), Wan 3.0, and Seedance 2.5. Rather than scaling multi-domain corpora per task, our results point to a modular paradigm where low-cost 3D programs handle open-world planning and a video generator learns general structural rendering once.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 用多模态 coding agent 在显式 3D 代码里规划时间、运动轨迹与物理接触，再渲染成代理视频喂给视频生成器；只在 ProxyTemp-5K（5352 条单轨时序编辑）上训练，就在 OmniEdit-Bench 上把开源 INT8 MiniMax-H3 提升 27.2%，代理编译成本从每段 5.65 美元降到 0.280 美元。</p>
+<hr>
+<h3 id="paper-14">14. A Twin Knows What Pixels Don&#39;t: Video Generators as Physically Grounded Robot World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08422" rel="noopener noreferrer" target="_blank">2612.08422</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, flow-dpo, video-world-model, digital-twin, contact-reward, policy-ranking, University of Chinese Academy of Sciences | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Chen Chen; Chaonan Ji; Hanzhuo Huang; Xiaoqiang Liu; Guoxin Zhang; Pengfei Wan</p>
+<p><strong>Affiliation</strong>: University of Chinese Academy of Sciences; ShanghaiTech University; KlingAI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Action-conditioned video world models learn robot dynamics through pixel reconstruction. In manipulation, however, physical contact occupies only a tiny fraction of the image: shifting a gripper by a few millimeters can turn a grasp into a miss, yet recorded demonstrations observe only a single executed outcome. We present TwinWM, which pairs a pretrained video generator with a calibrated digital twin during training while running purely from camera images and joint actions at test time. We adapt a 33B video-audio generator into a camera-aware multi-view robot world model by injecting joint actions through its stereo audio pathway. Executing identical actions in the twin, including counterfactual edits never run on the real robot, supplies both balanced trajectories under scarce real data and ground-truth contact states for Twin Preference Optimization (TwinPO). TwinPO recovers 3D gripper and object motion from predicted views and updates a rank-128 LoRA adapter via contact-weighted Flow-DPO. On our AgileX Piper workcell, TwinWM outperforms TwinWM (SFT) by raising held-out placement recall from 48.1% to 64.8% and lifting real-image recall fivefold (10.0% to 50.0%), while cutting grasp-offset lift-curve error by 73%, halving closed-loop rendering bias, and raising five-policy ranking against the twin from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.616</mn></mrow><annotation encoding="application/x-tex">ρ=0.616</annotation></semantics></math></span> to 0.895. Across four external real-robot benchmarks from Interactive World Simulator, TwinWM consistently improves counterfactual accuracy over rigid, deformable, granular, and planar pushing tasks. Finally, on a dark Franka FR3 rig with only 33 real demonstrations, two-stage twin grounding raises dark real-robot agreement from 55.0% to 85.0%, eliminates real-init closed-loop false placements (56.5% to 0.0%), triples realized policy success in the twin (7.1% to 21.4%), and unlocks statistically significant nine-policy ranking (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.77</mn></mrow><annotation encoding="application/x-tex">ρ=0.77</annotation></semantics></math></span>, 95% CI <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0.12</mn><mo separator="true">,</mo><mn>0.89</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0.12, 0.89]</annotation></semantics></math></span>).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 把 33B 视频生成器改造成相机感知的多视角机器人世界模型，训练时用标定数字孪生执行同样的关节动作并提供接触真值，再用接触加权的 Flow-DPO 做偏好优化；AgileX Piper 上留出放置召回从 48.1% 提到 64.8%，真实图像召回从 10.0% 提到 50.0%。</p>
+<hr>
+<h3 id="paper-15">15. SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11205" rel="noopener noreferrer" target="_blank">2612.11205</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, diffusion-rl, agent-in-the-loop, prompt-skills, rubric-skills, geneval, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Junyi Wu; Yuchao Gu; Junyu Chen; Wenhang Ge; Song Han; Han Cai</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion reinforcement learning (RL) improves image generation during post-training by using reward feedback to correct generation errors and enhance visual quality. Prior work has largely focused on reward models and optimization algorithms, while often relying on fixed, handcrafted training prompts and scoring criteria. Static supervision falls behind when training tasks no longer expose the model&#39;s errors or rubrics fail to distinguish them. To bridge this gap, we introduce SAIL-RL, a training-time harness for diffusion RL that uses rollout feedback to adapt training prompts and rubrics to the model&#39;s evolving weaknesses. To achieve this, SAIL-RL co-evolves Prompt Skills and Rubric Skills, reusable strategies for task construction and evaluation. The agent reviews groups of generated images alongside their question-level scores to decide which requirements future prompts should emphasize and which errors their rubrics should penalize. Experiments on FLUX.2 and Z-Image show that SAIL-RL consistently outperforms RL with fixed, handcrafted prompts and rubrics throughout training. With the same RL optimization algorithm, SAIL-RL achieves higher final scores on FLUX.2 than fixed supervision on both CVTG word accuracy (59.53 vs. 41.73) and GenEval2 GM (39.92 vs. 36.10), highlighting the potential of incorporating agents into the RL post-training loop.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 扩散 RL 若用人工固定的训练提示与评分标准，模型变强后这些信号就不再暴露错误；SAIL-RL 让 agent 读成组生成图与分项得分，共同演化 Prompt Skills 与 Rubric Skills；FLUX.2 上 CVTG 词准确率 59.53 对固定监督的 41.73，GenEval2 GM 39.92 对 36.10。</p>
+<hr>
+<h3 id="paper-16">16. Code Any Shape: Feedforward 3D Program Generation from a Single Image</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11712" rel="noopener noreferrer" target="_blank">2612.11712</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, 3d-program-generation, geometry-language, execution-rewards, single-pass, vision-language-model, Johns Hopkins University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Zehan Zheng; Wei Cao; Chenlong Wang; Xingrui Wang; Esther Xu Fei; Jianwen Xie; Yaoyao Liu; Jieneng Chen; Alan Yuille</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University; University of Illinois Urbana-Champaign; Lambda; Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most 3D shapes are represented as meshes or other dense formats, which are unstructured and difficult to edit. Code offers a compelling alternative: programs express shapes as structured, editable compositions of parametric operations and can be generated autoregressively by leveraging the priors of large language models. However, existing image-to-program methods are either restricted to mechanical CAD models or rely on iterative render-and-compare agents that incur high inference costs. To bridge this gap, we present Code-Any-Shape, a vision-language model that generates image-aligned 3D programs in a single forward pass. Specifically, we introduce GeoFunc, a unified general-purpose geometry language, and construct CAS-600K, a large-scale corpus of 617K image-3D-code triplets spanning 19.8K categories across five domains, alongside the CAS-Bench evaluation benchmark. Trained on this data via supervised fine-tuning and reinforcement learning with hierarchical execution-grounded rewards, Code-Any-Shape demonstrates strong visual-geometric alignment. Extensive experiments show that it surpasses frontier proprietary models in geometric accuracy, matches agent-based methods at roughly 200x lower cost, and achieves state-of-the-art performance on CAS-Bench and three external benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 用 GeoFunc 这种统一几何语言把 3D 形状写成可执行程序，再让视觉语言模型单次前向从单张图直接生成程序；CAS-600K 含 617K 个经执行校验的图-程序三元组、覆盖 19.8K 类别，CAS-Bench 上单图 Chamfer 距离 0.02 内成功率 80.7%，比最强闭源模型的 47.5% 高 33.2 个百分点。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-08">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

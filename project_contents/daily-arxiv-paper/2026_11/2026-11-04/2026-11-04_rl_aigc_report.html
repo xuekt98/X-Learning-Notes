@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-04 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-04">← Daily arXiv Digest</a><span>/</span><span>2026-11-04</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-04 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. StepX-OPD: Rethinking Multi-Teacher On-Policy Distillation in Diffusion Models</a>
+<a href="#paper-2">2. PATTS: Parallel-Aware Test-Time Scaling for Thought-Image Generation in Multimodal Discrete Diffusion LLMs</a>
+<a href="#paper-3">3. Density-Aware Reward Scaling: A Reinforcement Learning Framework for Reward-Proportional Sampling</a>
+<a href="#paper-4">4. Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling</a>
+<a href="#paper-5">5. Multi-Objective Generative Optimization via Expected Hypervolume Fine-Tuning</a>
+<a href="#paper-6">6. Bidirectional Centered Score Matching for Discrete Diffusion Distillation</a>
+<a href="#paper-7">7. Perturb, Repair, Verify: Self-Play Vision-Language Verifiers for Compositional Understanding</a>
+<a href="#paper-8">8. Denoising Is Stein: Moment Access and a Resource Hierarchy for Learning Hidden Structure in Diffusion Models</a>
+<a href="#paper-9">9. Policy Network Diffusion</a>
+<a href="#paper-10">10. Seeing Through the Illusion: Test-Time Scaling for World Action Models</a></details></aside><article><h3 id="paper-1">1. StepX-OPD: Rethinking Multi-Teacher On-Policy Distillation in Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04386" rel="noopener noreferrer" target="_blank">2611.04386</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, on-policy-distillation, step-distillation, few-step-diffusion, text-to-image, multi-teacher, StepFun | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Chenru Wang; Xuanyang Zhang; Yucheng Han; Wenbo Nie; Wei Cheng; Xianfang Zeng; Gang YU; Chi Zhang</p>
+<p><strong>Affiliation</strong>: StepFun; Westlake University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A deployable text-to-image diffusion model must hold several capabilities at once, such as instruction following, text rendering and human preference, and must sample in a few steps. Capabilities and few-step sampling are built in separate stages: a full-step model first consolidates capabilities through multi-teacher on-policy distillation, then serves as a fixed teacher for step distillation. Every full-step model we evaluate scores lower once compressed, and the second stage cannot begin until the first finishes. We introduce StepX-OPD, which merges the two stages: one student acquires every capability while learning to sample in a few steps, so frozen specialists supervise it on the states its own rollout visits rather than on a longer trajectory it never runs. Because a decomposition of the rollout&#39;s KL weights velocity mismatch most heavily near the clean end, we also regress the student&#39;s velocity on the low-noise part of the rollout. Separately, we find that capability integration makes models write prompt words into images on prompts that never asked for text, and we give a variant that lowers it. We evaluate on SD3.5-Medium and FLUX.1-dev across instruction following, text rendering, image quality and human preference. On both architectures, StepX-OPD attains the highest normalized average score among the four-step methods compared and exceeds the forty-step Flow-OPD model, and on SD3.5-Medium it trains with about 37% fewer GPU-hours than sequential DiffusionOPD followed by step distillation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把「多教师能力整合」与「步数蒸馏」从两阶段接力合成一次训练，是它能进本线前 10 的主因：冻结的专长教师直接在被压学生自己的 rollout 状态上给监督，四步采样下 SD3.5-Medium 与 FLUX.1-dev 的归一化均分达 0.8901 与 0.8902，都超过 40 步的 Flow-OPD，训练还省下约 37% GPU 小时。对做文生图 RL 后训练的人，它还给出一个反直觉事实：能力整合后的模型一压到四步就掉分（80 步 DiffusionOPD 的 0.9022 → 四步 DiffusionOPD+TDM 的 0.8403），因此后训练与少步化应该同期设计，而不是串行接力。</p>
+<hr>
+<h3 id="paper-2">2. PATTS: Parallel-Aware Test-Time Scaling for Thought-Image Generation in Multimodal Discrete Diffusion LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04948" rel="noopener noreferrer" target="_blank">2611.04948</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, test-time-scaling, discrete-diffusion, multimodal-llm, geneval, verifier-search, Australian National University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yasong Dai; Zeeshan Hayder; David Ahmedt-Aristizabal; Hongdong Li</p>
+<p><strong>Affiliation</strong>: Australian National University; CSIRO Data61; Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Test-time scaling (TTS) improves generative models by allocating additional inference-time computation to sampling, search, and verification. Existing image generation approaches, however, typically rank completed images or image-centric intermediate states. We study TTS for parallel multimodal discrete diffusion language models, in which reasoning tokens and image tokens are decoded jointly within a single generation trajectory. We first diagnose a limitation of conventional final-image selection: on GenEval, a CLIP-style image-prompt score is weakly aligned with within-prompt compositional correctness, leaving substantial headroom between verifier selection and oracle selection. We then propose PATTS, a novel parallel-aware TTS framework that searches over intermediate thought-image states using cross-modal verifier signals. PATTS uses a state-dependent reliability weight, derived from model-internal trajectory diagnostics, to modulate the influence of external semantic verification during generation. In the fixed N=32 evaluation on MMaDA-Parallel, the PATTS reaches a GenEval score of 0.844, compared with 0.628 without TTS, 0.787 for Best-of-N, and 0.810 for FKD. These results show that reliability-aware trajectory verification can improve test-time selection for parallel thought-image co-generation under the evaluated search budget. Our code release is at <a href="https://github.com/Ringo-Star/PATTS.git" rel="noopener noreferrer" target="_blank">https://github.com/Ringo-Star/PATTS.git</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把推理期扩展搬到并行多模态离散扩散 LLM 上，并证明关键不在采样数而在验证信号是否匹配当前解码状态：固定 N=32 时 GenEval 达 0.844，明显高于 Best-of-N 的 0.787 与 FKD 的 0.810，且作者诊断出 CLIP 式图文分数与提示内组合正确性只有弱相关。对做生成模型 RL 后训练的人，它是「后训练做不出的能力可以用推理期搜索补」的正面证据；但边界同样清楚——固定搜索预算下上限仍受验证器质量制约。</p>
+<hr>
+<h3 id="paper-3">3. Density-Aware Reward Scaling: A Reinforcement Learning Framework for Reward-Proportional Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04792" rel="noopener noreferrer" target="_blank">2611.04792</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-shaping, grpo, diversity, text-to-image, prompt-adaptation, National University of Singapore | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Ria Shekhawat; Abhijeet Sinha; Yingtao Zhu; Dianbo Liu</p>
+<p><strong>Affiliation</strong>: National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning objectives that maximize expected return can concentrate probability mass on a small subset of high-reward outcomes, limiting diversity when multiple distinct solutions are desirable. We introduce Density-Aware Reward Scaling (DARS), a simple reward-processing mechanism that promotes reward-proportional sampling in continuous outcome spaces while retaining standard policy-gradient training. DARS estimates the local density of outcomes within each on-policy rollout group and inversely scales rewards by this density. The method requires no learned density model, auxiliary objective, critic, or modification to the underlying policy-gradient objective. In a controlled multimodal navigation task, DARS-GRPO avoids the single-mode collapse exhibited by GRPO and closely recovers the target mode allocation. Applied to text-to-image prompt adaptation, DARS-GRPO consistently improves image and prompt diversity across datasets, Policy LMs, and reward settings while maintaining good semantic alignment. These results show that density-aware reward scaling provides a lightweight way to improve coverage of diverse high-reward outcomes within existing reinforcement-learning pipelines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它用一条极轻的改写把「RL 后训练把多样性磨光」这个问题从目标函数层面挪到奖励处理层面：不改策略梯度目标、不加 critic、不训密度模型，只在每个 on-policy rollout 组内估计局部密度并反向缩放奖励。多模态导航上把 GRPO 的模式坍缩基本抹平（模式 TV 距离 0.750→0.014、最小模式质量 0.000→0.236），文生图提示适配上图像 Vendi 从 8.76 提到 13.04 而 CLIP 对齐保持 0.24 不变，对正在做文生图 GRPO/DPO 的团队是几乎可以直接抄的补丁。</p>
+<hr>
+<h3 id="paper-4">4. Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04916" rel="noopener noreferrer" target="_blank">2611.04916</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, video-generation, reward-model, prompt-enhancement, mllm, technical-report, Kling Team | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Kling Team; Dong Chen; Jialu Chen; Xinlong Chen; Yifan Dai; Haotian Dong; Binzong Geng; Yushuo Guan; Minghui Guo; Guanlin He; Guanxiao He; Jingyun Hua</p>
+<p><strong>Affiliation</strong>: Kling Team</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation has progressed from isolated clips to coherent short-form audiovisual sequences, and the bottleneck is shifting from rendering to semantic control. This report summarizes the observations and insights on multimodal understanding gained from successive generations of Kling. We argue that generation quality is the projection of multimodal understanding through the entire data--conditioning--alignment--evaluation chain, and we examine this chain module by module. Kling-MLLM, a shared multimodal foundation model that unifies image, video, audio, synchronized audio--video, and interleaved inputs, is specialized for each downstream module. Because a DiT is trained on far fewer training samples than a language model, we treat captioning as a semantic contract that maximizes description density, and extend it to reference-grounded captioning that makes reference bindings explicit. Prompt enhancement translates user intent into this caption distribution: basic PE is derived from captions of compelling videos and refined with text-level and generator-in-the-loop reinforcement learning, while agentic PE refines the story and retrieves compelling examples. We show that a reliable text encoder comes from perceptual training rather than from stronger language ability, and that candidates can be screened from text alone before end-to-end training. Reward modeling pairs a general reward model for explainable, localized critiques with a decision reward model for fast multidimensional scoring, treating perceptual bandwidth as a first-class design parameter. Finally, we review task-specific automatic evaluation, focusing on protocols that expose scoring shortcuts and help trace failures to their upstream source. We hope these lessons offer practical guidance for building the understanding stack behind controllable video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 这是少见的把工业视频生成系统的「理解栈」整条链摊开的技术报告，而链上每段都对应一次生成模型的后训练：Kling-MLLM 统一图像、视频、音频、音视频同步与交错输入后被专门化成字幕、提示增强、文本编码器、奖励模型，提示增强用文本级与生成器在环的强化学习精修，奖励建模拆成可解释可定位点评的通用奖励模型与快速多维打分的决策奖励模型。对做生成式 RL 的读者，它给出的是 reward model 分工与评估协议这类工程结论，而不只是模型分数。</p>
+<hr>
+<h3 id="paper-5">5. Multi-Objective Generative Optimization via Expected Hypervolume Fine-Tuning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05207" rel="noopener noreferrer" target="_blank">2611.05207</a> | <strong>Score</strong>: 8.1 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, multi-objective, hypervolume, flow-matching, discrete-diffusion, molecule-design, Mohamed Bin Zayed University of | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Juan Guevara; Riccardo De Santi; Andreas Krause; Raul Astudillo</p>
+<p><strong>Affiliation</strong>: Mohamed Bin Zayed University of Artificial Intelligence; ETH Zurich; ETH AI Center</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Scientific discovery requires plausible designs spanning useful trade-offs among competing properties: a molecule with strong binding affinity, for example, may be difficult to synthesize. Pretrained generative models, e.g., flow and diffusion generators, provide a foundation for proposing such designs, but steering them toward high-quality, complementary trade-offs remains challenging. Inference-time search incurs high per-sample costs, while fine-tuning typically relies on fixed per-candidate rewards that do not capture how designs complement one another. We introduce Hypervolume Fine-Tuning (HVFT), which adapts a single pretrained generator to maximize the expected hypervolume of its samples while controlling departure from the pretrained distribution. Expected hypervolume jointly rewards candidate quality and collective trade-off coverage. Nonetheless, we show that it cannot be expressed as the expectation of a fixed per-candidate reward and therefore cannot be optimized directly with standard techniques. A key observation of this work is that its first variation corresponds to the expected marginal hypervolume contribution of a candidate, which yields a tractable adaptive reward via an unbiased estimator based on model samples. HVFT uses this reward to decompose the objective into a sequence of KL-proximal scalar-reward subproblems. We establish concavity, relative smoothness, and convergence guarantees for the resulting distributional procedure. Across therapeutic-peptide and molecular design tasks spanning discrete diffusion and continuous flow-matching models, HVFT achieves state-of-the-art expected hypervolume and trade-off coverage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它正面处理了一个此前没人碰的硬障碍：期望超体积无法写成固定逐样本奖励的期望，所以标准 RL 技术根本用不上；解法是一阶变分等于候选的期望边际超体积贡献，由此构造基于模型样本的无偏自适应奖励，再把目标分解成一串 KL 近似的标量奖励子问题。在三个治疗性肽段任务上 100-超体积达 11.67 / 11.23 / 11.57，同时把被 TR2D2 压垮的多样性从 9.08 拉回 64.78，是本批次多目标生成后训练方向最有方法论含量的一篇。</p>
+<hr>
+<h3 id="paper-6">6. Bidirectional Centered Score Matching for Discrete Diffusion Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04279" rel="noopener noreferrer" target="_blank">2611.04279</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, discrete-diffusion, distillation, score-matching, parallel-decoding, few-step, Shanghai Academy of AI for Science | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Peng Tu; Baoyou Chen; Haoyuan Xia; Zilong Dong; Weihao Yuan; Siyu Zhu</p>
+<p><strong>Affiliation</strong>: Shanghai Academy of AI for Science; Shanghai Innovation Institute; Fudan University; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Discrete diffusion models with parallel decoding are often distilled using token-wise KL objectives. Although token-wise KL exactly matches the corresponding product-form block distributions, its probability-space optimization geometry and teacher-only candidate truncation may provide insufficient supervision under aggressive few-step distillation. Concrete Score Matching (CSM) provides an alternative within-position objective by aligning relative logit geometry, but its complete pairwise form incurs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi mathvariant="script">V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(|\mathcal{V}|^2)</annotation></semantics></math></span> complexity. We propose Bidirectional Centered Score Matching (BCSM), an efficient within-position distillation objective that constructs an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(K)</annotation></semantics></math></span> bidirectional active set, reduces pairwise comparisons to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><msup><mi>K</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(K^2)</annotation></semantics></math></span>, and factorizes them into an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(K)</annotation></semantics></math></span> objective. We further introduce cross-timestep transition alignment. Experiments demonstrate strong quality--efficiency trade-offs, including up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6\times</annotation></semantics></math></span> NFE reduction with a 16.9% relative HumanEval gain and a 15.1% relative MMMU gain at single-step inference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 补位说明：本批次「生成式内容模型的 RL」（扩散/流匹配 RL、生成式奖励模型）的硬供给只有 5 篇，其余 5 个名额按契约用相邻工作补位，本文属于「生成内容模型方向但不含 RL」的离散扩散蒸馏。它对 AIGC 方向仍有信息量：少步蒸馏失败往往不是学生容量不足而是监督几何不对——BCSM 用 O(K) 双向活跃集做几何对齐，单步 NFE=1 下 MMMU 达 35.67，反超未蒸馏学生 32 步时的 32.14，这恰是扩散 RL 做少步化时同样会撞上的问题。  [wild-card=yes] 该论文是离散扩散语言模型的分数匹配蒸馏目标，属生成模型训练方法但不含 RL，补位计入。</p>
+<hr>
+<h3 id="paper-7">7. Perturb, Repair, Verify: Self-Play Vision-Language Verifiers for Compositional Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05158" rel="noopener noreferrer" target="_blank">2611.05158</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, self-play, verifier, vision-language, compositional, reward-model, University of Southern California | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zijun Huang; Yingjun Du; Cees G. M. Snoek</p>
+<p><strong>Affiliation</strong>: University of Southern California; VisLab, University of Amsterdam</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language verifiers judge whether an image faithfully matches a textual description, yet existing training pipelines typically rely on static supervision from stronger external judges or curated hard-negative data. Such supervision requires external generation or annotation, is teacher-bounded, and is difficult to adapt as model failures evolve. We introduce PROVE (Perturb-and-Repair Optimization for Vision-Language Evaluation), a self-play framework that trains verifiers through a closed perturb-verify-repair-verify loop. Starting from a known-correct image-caption pair, a Mutator introduces a typed perturbation over objects, attributes, counts, or relations. The verifier then judges the perturbed caption and provides textual feedback, which a Repairer uses to recover a faithful caption for re-verification. These two verification rounds produce structured rewards for informative mismatches and visually grounded repairs. Since perturbation, verification, and repair are role-conditioned behaviors of the same evolving multimodal backbone, updating the shared parameters also improves the verifier itself. Experiments show that PROVE improves fine-grained compositional verification across model scales and families and strengthens visual-detail robustness on the reference backbone, with limited, benchmark-dependent changes on broader multimodal tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 补位说明：本批次生成式内容模型 RL 的硬供给只有 5 篇，本文按契约以「生成内容模型方向但不含 RL」的相邻工作补位，落在生成式奖励模型这一侧。它的信息量在于奖励模型可以自举：PROVE 用同一块 Qwen3.5-2B 跑扰动-验证-修复-再验证闭环，组合理解均分从 83.22 提到 86.85，且消融显示固定难负例（85.02）和外部评审蒸馏（86.29）都不如闭环自博弈，映射到生成式 RL 就是「用生成式奖励模型替代人工偏好标注」的同一条路。  [wild-card=yes] 该论文是自博弈训练的视觉-语言验证器，属奖励/验证器方向但面向理解任务而非生成后训练，补位计入。</p>
+<hr>
+<h3 id="paper-8">8. Denoising Is Stein: Moment Access and a Resource Hierarchy for Learning Hidden Structure in Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04043" rel="noopener noreferrer" target="_blank">2611.04043</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, score-learning, theory, moments, hidden-component, sample-complexity, Microsoft | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 75</p>
+<p><strong>Authors</strong>: Rui Wang</p>
+<p><strong>Affiliation</strong>: Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study score learning from denoising pairs when the data contain a hidden non-Gaussian component. If covariance reveals the component, its subspace can be recovered directly. If covariance is isotropic, the first distinguishing moment has order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>k</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">k^\ast</annotation></semantics></math></span>, and the learner must extract that moment from clean points and their noisy views. Correlations in the denoising loss are Stein discrepancies against a baseline; for polynomial fields they determine exactly the corresponding moment differences. Averaging fresh noisy views conditional on a clean point gives an exact moment query on the clean distribution. In the covariance-matched regime, orientation-independent dictionaries satisfying an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>4</mn></msup><mi mathvariant="normal">/</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L^4/L^2</annotation></semantics></math></span> condition need order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mrow><msup><mi>k</mi><mo>∗</mo></msup><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">d^{k^\ast-1}</annotation></semantics></math></span> features, and the stated dot-product kernel ridge models need the same power in samples. Small-step online SGD on one unit has this exponent up to logarithms. A two-stage learner uses the curvature of a smoothed denoising loss to recover the hidden direction, then sharpens it and fits a scalar readout. For every even <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>k</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">k^\ast</annotation></semantics></math></span>, it obtains a fixed score gain over the Gaussian baseline from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>d</mi><mrow><msup><mi>k</mi><mo>∗</mo></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mi>log</mi><mo>⁡</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(d^{k^\ast/2}\log d)</annotation></semantics></math></span> clean points. In the covariance-visible regime, the frozen-feature threshold occurs at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>J</mi></msup><mi mathvariant="normal">/</mi><mi>J</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">d^J/J!</annotation></semantics></math></span>, while projection onto principal components makes the fitted-model, score-risk and generated-law distributions independent of ambient dimension. In the covariance-matched experiments, the measured partial-trace overlaps are consistent with the proposed spectral transition. A width-8 network trained with clean-point reuse shows a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d^2</annotation></semantics></math></span>-like training-set threshold over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">d=64</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>192</mn></mrow><annotation encoding="application/x-tex">192</annotation></semantics></math></span>, with fixed validation and calibration overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 补位说明：本批次生成式内容模型 RL 只有 5 篇硬供给，本文按契约以「不含 RL 的扩散学习理论」补位。它对 AIGC 方向的信息量在资源与可辨识性层面：协方差匹配时学到一个隐藏结构需要 d^{k*-1} 阶特征、两阶段学习器用 O(d^{k*/2} log d) 个干净样本就够，这些量级可以直接用来判断在生成模型上做偏好对齐时，钱该花在更大模型、更多采样还是更多监督数据上。  [wild-card=yes] 该论文是扩散模型分数学习的刻画与资源层级理论，属生成模型学习理论但不含 RL，补位计入。</p>
+<hr>
+<h3 id="paper-9">9. Policy Network Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04614" rel="noopener noreferrer" target="_blank">2611.04614</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, parameter-generation, diffusion, latent-autoencoder, rl-policy, generalization, Tencent | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jiate Liu; Deheng Ye</p>
+<p><strong>Affiliation</strong>: Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have shown remarkable progress in AI-generated content, including images and videos. In this paper, we explore whether diffusion models can generate the parameters of policy networks in reinforcement learning (RL), and whether the generated policies exhibit generalization capabilities. To achieve this, we propose Diffusion-based Conditional Policy Network Parameter Generation (DPPG), which consists of a Transformer-based autoencoder and a task-conditioned diffusion model. The autoencoder achieves a high compression rate by patchifying network parameters, while the task-conditioned diffusion model generates corresponding parameters conditioned on different environments. Our experiments demonstrate that, with a single unified DPPG model, we can synthesize high-quality policies across a diverse set of tasks from different environment domains, including Classic Control, Atari games, and MuJoCo. Additionally, our method can generate networks with a larger number of parameters compared to previous approaches. Furthermore, we find that in previously unseen environments, DPPG can generate parameters that achieve faster convergence and reach competitive performance, showcasing the potential future applications of parameter generation via diffusion.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 补位说明：本批次生成式内容模型 RL 的硬供给只有 5 篇，本文按契约以「RL 方向与生成模型方向相反」的镜像用法补位——扩散在这里生成的是 RL 策略网络的参数，而不是被 RL 优化。它对 AIGC 方向的信息量在压缩与结构保持：Transformer 自编码器把可生成参数量压到 pdiff 的约 100 倍仍能产出可用策略，而 MuJoCo 上 HalfCheetah 从原始 5079 掉到 1949，说明压缩后结构保不住的任务上收益会反转，这与生成模型少步蒸馏后掉分是同一类现象。  [wild-card=yes] 该论文是用扩散模型生成 RL 策略网络参数，方向与本线相反（扩散服务 RL 而非 RL 服务生成模型），补位计入。</p>
+<hr>
+<h3 id="paper-10">10. Seeing Through the Illusion: Test-Time Scaling for World Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03585" rel="noopener noreferrer" target="_blank">2611.03585</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, test-time-scaling, world-action-model, candidate-selection, inverse-dynamics, frozen-model, Huawei Technologies Canada | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Cheikh Ahmed; Mahdi Mostajabdaveh; Milad Yazdani; Zirui Zhou</p>
+<p><strong>Affiliation</strong>: Huawei Technologies Canada; University of British Columbia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World action models (WAMs) jointly generate actions and imagined futures, but a plausible prediction need not be realized by its co-generated action. We introduce WISE (\emph{World Action Inference Scaling through Evaluation}), a pre-execution selector that scores each sampled rollout on action validity and temporal regularity, inverse-dynamics consistency between the proposed action and the imagined motion, and instruction-conditioned task progress, and executes the highest-scoring candidate while keeping the WAM frozen. With four candidates per decision, WISE raises closed-loop success from 6.0% to 24.0% on RoboLab with Cosmos~3 Edge and from 75.1% to 78.3% mean success on LIBERO with DreamZero, and exceeds the best existing selector in aggregate by 4.0 and 0.9 points. Component ablations and agreement analyses show that the three scores rank candidates differently and that task progress carries the largest weight in the fused decision.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 补位说明：本批次生成式内容模型 RL 只有 5 篇硬供给，本文按契约以「不含 RL 的推理期扩展」补位，落在世界动作模型的候选选择上。它对本线的启发很直接：生成式模型做多采样后选择时，若没有专门的一致性判据，选出来的往往只是视觉上更顺的那个；WISE 用动作有效性、逆动力学一致性和指令进度三项分数把选择标准从美学偏好换成物理自洽，RoboLab 闭环成功率因此从 6.0% 提到 24.0%，而模型全程冻结。  [wild-card=yes] 该论文是世界动作模型的推理期候选选择器，属推理期扩展但面向机器人控制而非内容生成，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-04">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

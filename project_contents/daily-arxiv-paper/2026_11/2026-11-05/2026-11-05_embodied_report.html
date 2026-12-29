@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-05 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-05">← Daily arXiv Digest</a><span>/</span><span>2026-11-05</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-05 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models</a>
+<a href="#paper-2">2. Ctrl-F: Force as an Interface for Humanoid Loco-Manipulation</a>
+<a href="#paper-3">3. Robocasa-Mem: Benchmarking Environment and Process Memory in Long-Horizon Mobile Manipulation</a>
+<a href="#paper-4">4. Open-HumanScale: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models</a>
+<a href="#paper-5">5. Learning Object-Centric Motion Priors from Human for Robotic Dexterous Manipulation</a>
+<a href="#paper-6">6. $A^3$-VLA: Automatic Perception-Guided Attention Alignment for Robot Manipulation</a>
+<a href="#paper-7">7. Playing Soccer Like Humans Do: Learning Versatile and Agile Humanoid Soccer via Latent Motion Priors</a>
+<a href="#paper-8">8. DreamX: Video Diffusion Model is a Universal Latent Action Learner</a>
+<a href="#paper-9">9. ReactWorld: Structuring Interaction Responses for Embodied Video Generation</a>
+<a href="#paper-10">10. Beyond Infraction Scores: Failure-Boundary Profiles for Closed-Loop Evaluation of Driving and Robot Navigation Agents</a></details></aside><article><h3 id="paper-1">1. Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05847" rel="noopener noreferrer" target="_blank">2611.05847</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied, jepa-world-model, latent-planning, temporal-metric, goal-cost, University of Electronic Science and | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Ruilong Yu; Fei Ye</p>
+<p><strong>Affiliation</strong>: University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint-Embedding Predictive Architectures (JEPAs) support planning by comparing predicted latent states with an encoded goal. For this comparison to guide temporal progress, states closer in time to the goal should receive lower costs. However, training representations for prediction and distribution regularization does not directly enforce this ordering. We examine this mismatch in flat LeWorldModel (LeWM) by analyzing how its Euclidean goal cost changes with temporal separation. Our analysis identifies conditions under which states at different long offsets receive similar average costs, weakening their temporal distinction. To learn the missing ordering explicitly, we introduce Time-to-Goal (T2G), a lightweight metric trained on latent triples from offline trajectories. A margin ranking loss encourages smaller distances for temporally nearer states, requiring no rewards or policy labels. The learned metric then replaces the Euclidean planning cost while the JEPA encoder and predictor remain frozen. Diagnostics on AntMaze and FourRoom show that T2G preserves stronger temporal contrast and improves near--far ranking at long offsets. Across four navigation and manipulation benchmarks, T2G improves the average planning success rate from 32.7% (flat LeWM) to 63.0% and approaches or even surpasses the performance of the hierarchical H-JEPA baselines. These results show that learning temporal ordering for the goal cost can substantially improve latent planning even with a flat world model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本线最高分：只加 0.18M 参数的度量网络替换欧氏目标代价，四个导航与操作基准的平均规划成功率就从扁平 LeWM 的 32.7% 提到 63.0%，逼近甚至超过需要 10.79M 参数的层级 H-JEPA，改动小、收益大。</p>
+<hr>
+<h3 id="paper-2">2. Ctrl-F: Force as an Interface for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05507" rel="noopener noreferrer" target="_blank">2611.05507</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied, force-command, humanoid-loco-manipulation, motion-force-tracking, hierarchical-planner, University of California | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Mengjie Zhao; Yuxin Chen; Yiyang Shao; Chuye Hong; Jiakang Chen; Koushil Sreenath; Masayoshi Tomizuka</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid motion tracking has scaled to general policies that reproduce diverse human motion, but the resulting behavior is in free-space: the tracker knows where the body should be, not how it should interact with the environment. Other work makes the object part of the objective, yet abstracts that interaction to contact or geometry, which leaves the demanding cases under-explored. We argue that force is a natural command channel between motion imitation and object interaction, one that specifies not just where to make contact but how hard. We present Ctrl-F, a hierarchical motion-force framework that augments motion tracking with an explicit force command, a 3-D force at each designated contact body such as a hand or a foot. The hierarchical framework comprises: (1) A unified motion-force controller tracks the reference motion while applying the commanded force to the world. (2) A high-level force planner that issues a force command online based on object state and proprioception observations. In simulation and on hardware, Ctrl-F completes loco-manipulation that demands large, sustained interaction force and adjusts its command online as the load changes, both out of reach of a force-blind tracker. On hardware, Ctrl-F demonstrates hand-based dragging, pushing, and lifting, as well as foot-based kicking, successfully manipulating boxes weighing up to 20kg in pushing and kicking tasks where the force-blind baseline fails, while adapting online to additional loads introduced mid-task.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把力提升为一等命令通道，硬件结果够硬：真机推箱与踢球任务能操控重达 20 公斤的箱体，而力盲基线全部失败，且能在任务中途加入额外负载时在线调整力指令。</p>
+<hr>
+<h3 id="paper-3">3. Robocasa-Mem: Benchmarking Environment and Process Memory in Long-Horizon Mobile Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06475" rel="noopener noreferrer" target="_blank">2611.06475</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied, mobile-manipulation, memory-benchmark, behavior-conditioned-evaluation, vla-controller, University of Science and Technology of | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Sihang Chen; Chen Ye; Wei Chen; Xiaohan Lei; Zhipeng Tang; Sha Zhang; Yuan Zhang; Zixuan Chen; Jiajun Deng; Houqiang Li; Yanyong Zhang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Tongji University; The Chinese University of Hong Kong; Anhui University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In the real world, mobile manipulation robots must perform complex object interactions and make multi-step decisions, often relying on task-relevant information that is no longer observable. However, existing benchmarks provide limited evaluation of such memory-dependent decision-making in mobile manipulation. To address this gap, we introduce RoboCasa-Mem, a new benchmark comprising nine mobile manipulation tasks that require agents to use interaction history at key decision points. Specifically, the tasks are grouped into two categories of memory: One is environment memory, which captures spatial locations, object attributes, and object relationships. The other is process memory, which captures single-task progress and multi-task scheduling. Particularly, we introduce Behavior-Conditioned Evaluation. For tasks with multiple valid execution paths, instead of fixing a single target or trajectory, the evaluator derives later task constraints from the robot&#39;s earlier actions. This allows us to evaluate whether later behavior is consistent with the robot&#39;s own interaction history while reducing shortcuts based on fixed target assignments. We provide 1,800 successful demonstrations for policy training. We also develop a baseline on our benchmark, namely Hierarchical Memory-Augmented Policy(HMAP). Its high-level planner uses structured entity and process memories to generate subtasks. Its low-level VLA controller uses subgoal-conditioned queries to incorporate VGGT-Omega geometry into action generation. Together, RoboCasa-Mem and HMAP baseline support systematic evaluation of memory-dependent behavior and the development of memory-aware mobile manipulation policies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 长程记忆这条线唯一的基准型工作：九个任务、五类记忆、1,800 条成功演示，并用行为条件评测从机器人自身历史推出后续约束；HMAP 基线把 π0.5 的平均成功率从 16.2% 提到 24.2%，真机 10 次试验完成 8 次而 π0.5 只有 2 次。</p>
+<hr>
+<h3 id="paper-4">4. Open-HumanScale: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06817" rel="noopener noreferrer" target="_blank">2611.06817</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied, egocentric-pretraining, data-scaling-law, world-action-model, human-robot-transfer, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 53</p>
+<p><strong>Authors</strong>: Juncheng Ma; Jiaxin Li; Jiankai Tu; Bo Liang; Guodong Lv; Yufan Deng; Junzhe Tang; Liangzhu Yang; Chen Bian; Zicong Cao; Baohao Zhu; Jianxin Bi</p>
+<p><strong>Affiliation</strong>: Peking University; National University of Singapore; MIT; UC Santa Barbara; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Egocentric human video offers a scalable source of manipulation priors for robot learning, yet translating raw data scale into generalizable robot policies demands rigorous data curation and training recipes. We introduce Open-HumanScale, the first fully open recipe for scaling egocentric pretraining to 50,000 hours, anchored by Open-HumanScale-50K---a curated egocentric video corpus densely annotated with hand motion and natural language. Leveraging this corpus, we systematically investigate pure human pretraining via closed-loop simulation evaluations and uncover an empirical log-linear scaling law linking pretraining data hours to downstream robot success rates. Grounded in these findings, we develop HumanWAM-Vanilla, a world--action model pretrained exclusively on 50k hours of egocentric human video. Upon robot post-training, HumanWAM-Vanilla reaches 92.08% success on RoboTwin 2.0 Clean2Clean and 68.88% on Clean2Random, alongside a 14.17% mean success rate and a 19.00 mean progress score on RoboDojo. To push the capability frontier further, we explore joint human--robot pretraining with HumanWAM-Goal, a visual-goal-conditioned world--action model. Hybrid data scaling unlocks broad zero-shot generalization across both simulation and physical benchmarks, propelling post-trained RoboTwin 2.0 performance to new state-of-the-art levels: 92.70% on Clean2Clean and a substantial leap to 84.60% on Clean2Random. On physical robots, HumanWAM-Goal further exhibits emergent embodied in-context learning, dynamically adapting its manipulation behavior to unseen visual goals without parameter updates. To support reproducible scaling research in embodied AI, we open-source the Open-HumanScale-50K corpus, data curation and pretraining pipelines, alongside the pretrained and post-trained HumanWAM checkpoints, inference code, and simulation evaluation suites.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 规模路线的代表：5 万小时第一人称语料的完全开放配方，HumanWAM-Vanilla 后训练在 RoboTwin 2.0 Clean2Clean 达 92.08%、Clean2Random 68.88%，换成人机混合数据的 HumanWAM-Goal 再推到 92.70% 与 84.60%，并给出对数线性缩放律。</p>
+<hr>
+<h3 id="paper-5">5. Learning Object-Centric Motion Priors from Human for Robotic Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05979" rel="noopener noreferrer" target="_blank">2611.05979</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, dexterous-manipulation, human-object-interaction, motion-prior, sim-to-real, State Key Lab of CAD&amp;CG | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zhengdong Hong; Guofeng Zhang</p>
+<p><strong>Affiliation</strong>: State Key Lab of CAD&amp;CG, Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Manipulating diverse objects with multi-fingered dexterous hands is challenging due to the high dimensionality and complex dynamics. Human-Object Interaction (HOI) datasets provide rich knowledge about task information and embodied interactions. Instead of solely imitating the human demonstrations, our method learns to holistically predict future hand-object states by leveraging these datasets. The predicted future states of the object can serve as a general-purpose reward term for reinforcement learning, reducing reliance on task-specific reward engineering and enhancing generalization across tasks. We conduct extensive experiments on three manipulation tasks in simulation and the real world. Our approach outperforms existing SOTA methods in both success rate and generalizability on novel objects. Furthermore, we validate the cross-embodiment compatibility of our methods by successfully deploying the skills on different robot hands.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 思路与同类不同：不模仿动作而是从人类-物体交互数据预测未来手-物状态当作通用奖励，YCB 抓取仿真平均成功率 0.84、真机 0.77，显著高于最好基线 HOP 的 0.59 与 0.48，还能跨手型部署。</p>
+<hr>
+<h3 id="paper-6">6. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">A^3</annotation></semantics></math></span>-VLA: Automatic Perception-Guided Attention Alignment for Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06447" rel="noopener noreferrer" target="_blank">2611.06447</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, vla-model, attention-alignment, perception-guidance, contrastive-learning, School of Computer Science and Technology | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Shengzhe Zhang; Qi Zhang; Dazhong Shen; Chao Wang; Shaopeng Zhai; Hui Xiong</p>
+<p><strong>Affiliation</strong>: School of Computer Science and Technology, University of Science and Technology of China; Shanghai AI Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language-Action Models (VLAs) enable robots to perform manipulation tasks by leveraging Vision-Language Models (VLMs) to process visual observations and language instructions. However, the action prediction objective itself lacks fine-grained task-specific perceptual supervision, making it prone to relying on task-irrelevant visual shortcuts, leading attention away from target objects and key interaction areas, thereby limiting its operational performance and generalization ability. To address this, we propose Automatic Perception-Guided Attention Alignment for Robot Manipulation (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">A^3</annotation></semantics></math></span>-VLA), a framework that derives task-specific visual guidance from the manipulation process itself. Specifically, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">A^3</annotation></semantics></math></span>-VLA first generates heuristic candidate regions for target objects and the robot from interaction-induced visual changes, and refines them with a visual segmentation model offline. These regions serve as explicit perceptual guidance through two complementary objectives: an attention allocation loss that encourages sufficient focus on task-critical regions when language or robot state tokens query the visual input, and a contrastive learning loss that aligns the representations of candidate target regions with language instructions while separating them from task-irrelevant regions. Extensive experiments on simulated and real-world manipulation tasks demonstrate that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">A^3</annotation></semantics></math></span>-VLA consistently improves multiple VLA backbones, with an average success rate gain of 6.5% - 25.2% across benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 诊断清楚 VLA 的注意力跑偏问题并给出自动补救：从交互引起的视觉变化生成候选区域再离线精修，多个 VLA 骨干在基准上平均成功率提升 6.5% 到 25.2%，且不需要人工标注目标框。</p>
+<hr>
+<h3 id="paper-7">7. Playing Soccer Like Humans Do: Learning Versatile and Agile Humanoid Soccer via Latent Motion Priors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06564" rel="noopener noreferrer" target="_blank">2611.06564</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, humanoid-soccer, latent-motion-prior, skill-conditioned-policy, sim-to-real, University of Science and Technology of | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Haoyu Shao; Yunshen Wang; Jingze Zhang; Shaohang Zhu; Yong-Lu Li; Tianzhu Zhang; Baoxiong Jia; Siyuan Huang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; State Key Laboratory of General Artificial Intelligence, BIGAI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid soccer requires a robot to seamlessly combine agile locomotion, ball manipulation, and impact-rich contact dynamics across a continuous, dynamic behavioral spectrum. Yet existing approaches either cover only a limited set of skills, or forego motion priors entirely and produce unnatural behaviors, leaving the combination of a unified skill set and human-like motion quality unaddressed. We present soccerbot, a hierarchical reinforcement learning framework that resolves both limitations through a structured latent motion prior distilled from large-scale human soccer motion capture data. By constraining policy learning within this dynamically plausible motion manifold, a single skill-conditioned policy naturally learns to perform moving, dribbling, trapping, and kicking in a unified formulation, while inherently producing human-like motion and fluid transitions during commanded skill switching. Augmented by robustness-oriented simulation design, soccerbot transfers zero-shot to the Unitree G1 humanoid robot, demonstrating agile, natural, and robust execution of the full soccer skill repertoire under real-world conditions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 统一技能集这条线唯一入选：从人类足球动捕蒸馏约 2.5 小时结构化潜在运动先验，单一技能条件策略覆盖移动、盘带、停球与射门，仿真踢球成功率 97.04%、盘带 89.88%，零样本迁到 Unitree G1 后移动速度误差仅从 19.14% 升到 21.53%。</p>
+<hr>
+<h3 id="paper-8">8. DreamX: Video Diffusion Model is a Universal Latent Action Learner</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05377" rel="noopener noreferrer" target="_blank">2611.05377</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, latent-action, video-diffusion, cross-embodiment, action-interface, KAIST | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jisoo Kim; Chaehyun Kim; Junsu Kim; Jiho Park; Seongchan Kim; Eunbeen Hong; Soowon Son; Fu-En Yang; Seungryong Kim</p>
+<p><strong>Affiliation</strong>: KAIST; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning a universal action representation from video requires modeling dynamics that are consistent across different executions of the same action yet invariant to changes in embodiment and appearance. Existing latent action models infer actions from visual transitions, but their representations often entangle the underlying action with irrelevant visual variations, limiting transfer across embodiments. We introduce DreamX, which repurposes a pretrained video diffusion model as a universal latent action learner. Our approach extracts compact latent actions from the video model&#39;s rich spatiotemporal features, compressing each latent video frame by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mrow><mn mathvariant="bold">300</mn><mo mathvariant="bold-italic">×</mo></mrow></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{300\times}</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mrow><mn mathvariant="bold">1,200</mn><mo>→</mo><mn mathvariant="bold">4</mn></mrow></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{1{,}200 \rightarrow 4}</annotation></semantics></math></span> tokens). In addition, by leveraging the video model&#39;s generative prior, these latent actions capture action-relevant dynamics disentangled from visual appearance. The resulting latent space serves as a shared action interface across embodiments (human and robot), environments, and action parameterizations. On LARY-Bench, DreamX achieves state-of-the-art performance among latent action models. Moreover, actions encoded in one setting remain effective in another: the latent space supports any-to-any video transfer and zero-shot action transfer across diverse embodiments and environments. Furthermore, this shared interface also enables policy learning in a compact latent action space, reducing the computational cost of video-diffusion-based policies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 通用动作接口这条线代表作：把预训练视频扩散模型改造成潜在动作学习器，每帧潜在动作从 1,200 压到 4 个 token 即 300 倍压缩，LARYBench 上动作回归归一化 MSE 平均 0.17、动作分类准确率 69.67%，优于 DiLA 的 0.38 与 62.25%。</p>
+<hr>
+<h3 id="paper-9">9. ReactWorld: Structuring Interaction Responses for Embodied Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06120" rel="noopener noreferrer" target="_blank">2611.06120</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, embodied-video-generation, interaction-response, world-model, physical-consistency, Huawei Technologies Co. | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Hanwei Liu; Huijia Zhang; Hanzhang Wang; Guangyu Liu; Hanbei Zhan; Linjie Hu; Bin Xiao; Xuan Zhou; Dong Zhang</p>
+<p><strong>Affiliation</strong>: Huawei Technologies Co., Ltd.; Tongji University; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embodied video world models predict scene changes caused by robot actions, yet generated object responses may remain inconsistent with task intent and contact dynamics. Critical responses in embodied scenes often concentrate in local regions and specific time intervals. Inspired by chain-of-thought reasoning, we introduce ReactWorld, an embodied video generation model guided by structured interaction anticipation. In the generation backbone&#39;s feature space, an interaction response field predictor anticipates how the interaction will unfold, explicitly describing participant roles, future motion response intensity, and local motion changes. A response feedback adapter forms increments to object features from the difference between the object branch&#39;s outputs with predicted and zeroed local dynamics inputs. It also converts predicted displacements into positional biases for temporal attention. These two mechanisms guide object feature updates and information retrieval across frames, respectively. Through interaction anticipation and generative feedback, ReactWorld achieves an average score of 77.51 on RBench, outperforming PhysisForcing by 3.29 points with improvements in all nine categories. On EZS-Bench, it achieves a Domain score of 86.98 and an average score of 81.87.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 具身视频生成里把交互显式结构化的代表作：在骨干特征空间预测参与者角色、局部运动强度与时间区间，RBench 平均 77.51、比 PhysisForcing 高 3.29 分且九个类别全面提升，EZS-Bench 领域分 86.98、平均 81.87。</p>
+<hr>
+<h3 id="paper-10">10. Beyond Infraction Scores: Failure-Boundary Profiles for Closed-Loop Evaluation of Driving and Robot Navigation Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06453" rel="noopener noreferrer" target="_blank">2611.06453</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied, closed-loop-evaluation, driving-benchmark, decision-accuracy, failure-analysis, Social Chaos Lab | <strong>Categories</strong>: cs.CV, cs.RO, cs.SE | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Milan Bulat; Gino Ardelean; Ellington Kirby</p>
+<p><strong>Affiliation</strong>: Social Chaos Lab; valeo.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Closed-loop driving benchmarks in CARLA rank agents by a driving score that multiplies route completion by an infraction penalty. This score does not distinguish an agent that stops in front of an obstacle from one that pushes past it. In a corridor closed by two parked cars, for example, one agent that drives through with contact averages 52.2 on the blocked widths, while the agents that stop average between 37.8 and 40.6. We propose failure-boundary profiles, an evaluation in which each scenario family varies one measured factor, such as corridor width or the time gap in oncoming traffic, and each variant is certified from measurement as one where the agent should proceed or one where it should stop. Along this axis we estimate two curves per agent, commitment (the probability of attempting the passage) and competence (the probability of passing without contact), and locate where each crosses one half, with intervals that account for the simulator&#39;s run-to-run variance. The certified labels also give a summary metric, decision accuracy, which credits clean passes on passable variants and stops on blocked ones. We evaluate seven driving agents on seven CARLA families. The rule-based expert reaches a decision accuracy of 0.74 and TFv6, the highest-scoring learned agent, 0.60. Agents with similar driving scores fail in different ways, and agents that reliably stop at a blocked corridor still rarely wait for a gap in oncoming traffic. We also apply the method, unchanged, to a warehouse robot in Isaac Sim. The navigation policy we test stops at blocked gaps in only one of three families, and two fine-tuned versions of it pass more gaps cleanly but no longer stop at all.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 专门打掉单一分数排名的评测工作：分数制会把硬闯窄走廊的智能体排在会停车的智能体之上（52.2 对 37.8 到 40.6），失败边界剖面给出的决策准确率里规则专家 0.74、最高分学习智能体 TFv6 只有 0.60。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-05">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

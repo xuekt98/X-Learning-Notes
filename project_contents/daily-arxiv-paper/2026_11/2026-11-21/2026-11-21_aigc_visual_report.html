@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-21 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-21">← Daily arXiv Digest</a><span>/</span><span>2026-11-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-21 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>17</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 17 篇</summary><a href="#paper-1">1. Spark-H3: Adaptive Block Sparse Attention for Video Diffusion Models</a>
+<a href="#paper-2">2. Text Lives in the Guidance: Preventing Silent Text Rewriting in Cached Diffusion Transformers</a>
+<a href="#paper-3">3. Streaming-AAA: Streaming AAA Game Video Generation at High Resolution, High Frame Rate, and Low Latency</a>
+<a href="#paper-4">4. ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step</a>
+<a href="#paper-5">5. UltraTex: Aligning Physical Knowledge for High-Fidelity PBR Texture Generation</a>
+<a href="#paper-6">6. Autoregressive View Model</a>
+<a href="#paper-7">7. Layer-Matched Sparse Attention for Low-Redundancy 3D Reconstruction</a>
+<a href="#paper-8">8. EyeDiT: Anatomy-Grounded Multi-Modal Eye Generation and Simulation</a>
+<a href="#paper-9">9. DAWN: Robust Neural Blind Deconvolution via Alternating Wiener Guidance</a>
+<a href="#paper-10">10. AesDistill: Distilling Generative Aesthetics for Image Color Enhancement</a>
+<a href="#paper-11">11. From Restoration to Redrawing: Revitalizing Ancient Chinese Characters by SVG Code Generation and Editing</a>
+<a href="#paper-12">12. DetailScale-SR: Decoupling Restoration and Continuous Detail Control for Real-World Super-Resolution</a>
+<a href="#paper-13">13. RL Post-Training in Diffusion Transformers Is Activation Steering</a>
+<a href="#paper-14">14. CANDOR: Contrastive Self-Denoising Rewards for Label-Free Text-to-Image Post-Training</a>
+<a href="#paper-15">15. Keystone: Judging Previews at Key Steps for Test-Time Search in Diffusion Models</a>
+<a href="#paper-16">16. Reinforcing Few-Step Diffusion Models via Shadow Posterior Matching</a>
+<a href="#paper-17">17. EVA-RSI: Recursive Self-Improvement of Video Evaluators for Judging Temporal Quality</a></details></aside><article><h3 id="paper-1">1. Spark-H3: Adaptive Block Sparse Attention for Video Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24256" rel="noopener noreferrer" target="_blank">2611.24256</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, block-sparse-attention, video-diffusion, training-free, attention-reweighting, speedup, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zecheng Tang; Jiaye Fu; Youtian Lin; Xinyao Rao; Liuxuan Sun; Jian Zhang; Yao Yao; Wei Li</p>
+<p><strong>Affiliation</strong>: Peking University; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long video sequences make attention a substantial cost in video diffusion models. Block sparse attention (BSA) reduces this cost by computing selected blocks exactly while compressing the remaining blocks. However, fixed token grouping can place tokens with dissimilar attention preferences in the same group, while uniform key averaging can underestimate the attention mass of compressed blocks. We introduce Spark-Attn, a training-free BSA method comprising Spark-Reblock and Spark-Reweight. Spark-Reblock recursively groups tokens by attention preference while preserving regular block shapes for efficient GPU execution. Spark-Reweight uses the global mean query as an anchor to construct attention-weighted key-value representations and logit biases for the compressed blocks, calibrating their attention mass. We instantiate Spark-Attn in MiniMax-H3 as Spark-H3. At 10% exact-block density, Spark-H3 delivers a 2.49<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> DiT speedup and reaches 24.81 dB PSNR against the corresponding dense outputs on MiniMax-H3 (20 denoising steps, 345 frames, 1344<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>768). Increasing the density to 20% further improves PSNR to 26.76 dB while still achieving a 2.26<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> DiT speedup. These results demonstrate that Spark-H3 achieves a state-of-the-art quality-efficiency trade-off for training-free BSA on video diffusion models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: Spark-Reblock 递归按注意力偏好重分组 token，召回率在 10%/20% 精确块密度下分别提升 18.33 和 14.58 个百分点；Spark-H3 在 10% 密度拿到 2.49× DiT 加速与 24.81 dB PSNR，20% 密度进一步到 26.76 dB 与 2.26× 加速，并比相近密度的 PISA 高 4.61 dB。</p>
+<hr>
+<h3 id="paper-2">2. Text Lives in the Guidance: Preventing Silent Text Rewriting in Cached Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25382" rel="noopener noreferrer" target="_blank">2611.25382</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, feature-caching, text-rendering, classifier-free-guidance, diffusion-transformer, acceleration, [unverified] | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Kun Zhou; Wenmian Yang; Zhensheng Wang; Weijia Jia</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers (DiTs) now render long, legible text in images, and feature caching is a standard way to accelerate them. Caches are judged by image-level metrics, which do not check whether the rendered text is still correct. We find that caching silently rewrites this text. On Z-Image, TaylorSeer at 2.9x fewer FLOPs lowers word accuracy from 62% to 46%, while ImageReward and CLIP Score barely change. Sampling with fewer steps at the same compute keeps almost all of this text, so the loss comes from how the cache predicts the skipped steps. Decomposing the cache error along classifier-free guidance (CFG), we trace this loss mainly to the guidance term, the difference between the conditional and unconditional predictions, which caches extrapolate worst on text. Correcting the guidance inside the text alone recovers most of the lost text. We therefore propose GuideCache, which recomputes both CFG branches only on the tokens with the largest predicted guidance error, using the guidance terms that the cache already stores. At 2.4x fewer FLOPs, GuideCache restores full-compute prompt fidelity on Z-Image and Qwen-Image, and on Z-Image it renders text as well as or better than ToCa, TeaCache, and FasterCache while staying much closer to the full model&#39;s output. GuideCache works with caches of any order, and on top of fewer sampling steps it keeps more text than step reduction at a higher speedup. These results suggest that acceleration methods for text-rendering models should be evaluated on the text they render.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: TaylorSeer 在 2.9× 更少 FLOPs 下把 Z-Image 的词准确率从 62% 压到 46%，而 ImageReward 与 CLIP Score 几乎不动；GuideCache 只在文本 token 上重算 CFG 两支，2.4× 更少 FLOPs 就恢复了全算力下的提示词保真度。</p>
+<hr>
+<h3 id="paper-3">3. Streaming-AAA: Streaming AAA Game Video Generation at High Resolution, High Frame Rate, and Low Latency</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26040" rel="noopener noreferrer" target="_blank">2611.26040</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, streaming-video-generation, real-time-interaction, distillation, kv-cache, diffusion-forcing, Tencent AIPD | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zhihao Hu; Jianqi Ma; Jun Zhang; Jiayang Bai; Haifeng Shi; Yanxiang Zhuang; Zhongqian Sun; Weidong Zhang; Wei Yang</p>
+<p><strong>Affiliation</strong>: Tencent AIPD</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable streaming video generation offers a promising route toward interactive game simulation, yet existing methods remain far from practical gameplay. They often fail to jointly achieve high visual fidelity, high frame rates, and low interaction latency, resulting in poor responsiveness and degraded user experience. We present Streaming-AAA, a new paradigm for controllable infinite generation of AAA-quality game videos. Our system generates 1080p gameplay videos at 43 FPS with 198 ms end-to-end latency interaction on merely NVIDIA A800 GPUs, while supporting long-horizon play without severe temporal degradation or collapse. Streaming-AAA is built upon three key designs. First, we redesign the VAE architecture for efficient high-resolution decoding, enabling real-time synthesis at 1080p. Second, we pretrain the diffusion model using diffusion forcing and significantly extend the temporal training horizon, allowing the model to capture long-term dependencies and maintain persistent memory. Third, we perform post-training distillation and memory compression to improve inference efficiency while retaining visual quality and temporal consistency. Experiments show that Streaming-AAA substantially improves visual fidelity, frame rate, latency, and long-term stability over prior controllable video generation approaches, enabling a significantly more playable experience for interactive AAA game video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在仅一张 NVIDIA A800 上把 1080p 游戏视频做到 43 FPS 与 198 ms 端到端交互延迟：VAE 空间压缩 16 倍、时空总压缩 4×16×16，再用 Diffusion Forcing 预训练加 DMD 蒸馏对齐到 2 步生成并配合混合长短时 KV cache。</p>
+<hr>
+<h3 id="paper-4">4. ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26389" rel="noopener noreferrer" target="_blank">2611.26389</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-diffusion, decision-centric-training, planning, corrective-finetuning, multi-step-reasoning, S-Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Kaiwen Zhang; Yiming Gao; Zeqi Xiao; Xintao Wang; Pengfei Wan; Kun Gai; Xingang Pan</p>
+<p><strong>Affiliation</strong>: S-Lab, Nanyang Technological University; KlingAI Research; CUHK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current leading video generation models can synthesize highly realistic videos, while still frequently violating physical and logical constraints in multi-step reasoning and planning, even after training with large-scale reasoning data or existing diffusion RL methods. We attribute these failures to the conventional video training paradigm, which treats a solution as a fixed-length clip rather than a chain of decisions. We present ViDecide, a decision-centric framework that trains video diffusion models to predict state transitions causally and decide when to stop, with a decision-focused training schedule. We further propose Corrective Fine-tuning (CFT), which corrects failed decisions by mapping their noise to the model&#39;s own successful continuations, achieving stable improvement without policy-gradient optimization. Across abstract games, planning tasks, and a new benchmark of multi-step robot planning, ViDecide achieves an average strict success rate of 83.8%, far above 23.3% for standard fine-tuning and 67.8% for the strongest prior method, and generalizes to larger puzzles and unseen layouts. Our framework therefore unlocks greater potential for video generation models as reliable reasoners and planners in the visual world. Project page: <a href="https://kevin-thu.github.io/ViDecide" rel="noopener noreferrer" target="_blank">https://kevin-thu.github.io/ViDecide</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把视频训练目标从固定长度片段改成因果状态转移加视觉 EOS，平均严格成功率从标准微调的 23.3% 提到 83.8%，比最强先前方法的 67.8% 高 16 个点；RoboTwin 2.0 上 78.0% 对 63.9%。</p>
+<hr>
+<h3 id="paper-5">5. UltraTex: Aligning Physical Knowledge for High-Fidelity PBR Texture Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24941" rel="noopener noreferrer" target="_blank">2611.24941</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, pbr-texture, material-generation, multi-view-diffusion, intrinsic-material, relighting, SSE | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Jingzhi Bao; Xiaohe Ma; Hong Li; Yuanming Hu; Xiaoguang Han</p>
+<p><strong>Affiliation</strong>: SSE, CUHKSZ; Meshy AI; SLAI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating physically based rendering (PBR) texture maps for a 3D mesh from a single reference image is highly ambiguous, as the observed appearance entangles material identity, surface reflectance, and illumination. While current generative methods produce realistic albedo maps, they still struggle to infer accurate metallic and roughness attributes for relighting. We present UltraTex, a cascaded multi-view framework that moves beyond appearance matching by integrating physical knowledge into multi-view diffusion-based PBR generation. UltraTex first jointly predicts albedo and world-space shading normals to generate more detailed albedo maps, and then predicts metallic-roughness (MR) maps conditioned on the generated albedo, reference image, and material semantic priors. To inject material semantics, a lightweight adapter transforms hidden-layer features of a vision-language model (VLM) into intrinsic material representation tokens, providing part-level knowledge anchors for MR estimation. To model material-light interaction, photometric representation alignment guides intermediate diffusion features toward ground-truth material renderings under controlled lighting. This makes metallic and roughness variations observable through highlight intensity, specular sharpness, and local reflectance contrast, providing stronger guidance for fine-grained material prediction without explicit lighting supervision. Extensive experiments show that UltraTex generates high-quality textures and outperforms existing open-source and commercial methods in visual fidelity, material accuracy, and physical plausibility.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 两阶段级联多视图扩散先联合预测 albedo 与世界空间着色法线，再以生成 albedo 加 VLM 材质语义 token 预测金属-粗糙度贴图；在 152 个 Objaverse-XL 物体上 FID 111.2，显著低于 TRELLIS.2 的 158.4 与 LumiTex 的 144.4。</p>
+<hr>
+<h3 id="paper-6">6. Autoregressive View Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23417" rel="noopener noreferrer" target="_blank">2611.23417</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, novel-view-synthesis, autoregressive-video, in-context-generation, world-model, scene-persistence, Meta | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Jensen; Zhou; Samuel Rota Bulo; Denis Rozumny; Duncan Zauss; Peter Hedman; Nikhil Keetha; Philip Torr; Christian Rupprecht; Andrea Vedaldi; Peter Kontschieder</p>
+<p><strong>Affiliation</strong>: Meta; University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present the Autoregressive View Model (AVM), which generates a scene as a stream of views without constructing an explicit 3D representation. Through a unified in-context interface, AVM conditions on images or videos to generate short clips along a requested camera path. Visual context grounds reconstruction and interpolation, while a learned prior enables extrapolation into unseen regions. AVM retrieves relevant views from inputs and generated history to form a bounded active context. We fine-tune a pretrained bidirectional video diffusion transformer with flow matching in an N-in-1-out formulation. We then tune a causal model on its own rollouts to improve photorealism, reduce denoising steps, and limit long-horizon drift. We scale training to approximately 8M scenes and video clips. We evaluate generation capacity and scene persistence across benchmarks for camera control, text control, visual quality, dynamics, sparse and 4D reconstruction, and long-horizon consistency. The results demonstrate that AVM adapts to diverse input and output settings through one in-context interface.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: AVM 不构建显式 3D 表示，直接把场景当视角流生成：用 N-in-1-out 流匹配微调 140 亿参数的预训练视频 DiT，训练规模约 800 万场景与视频片段，在 141 个 DL3DV 场景上 FID 18.69，优于次优基线的 25.04。</p>
+<hr>
+<h3 id="paper-7">7. Layer-Matched Sparse Attention for Low-Redundancy 3D Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23554" rel="noopener noreferrer" target="_blank">2611.23554</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sparse-attention, 3d-reconstruction, attention-approximation, training-free, pose-accuracy, BRAC University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Sammam Mahdi; Fariha Binta Salim; K. M. Jubair Sami; Rakin Bin Rabbani</p>
+<p><strong>Affiliation</strong>: BRAC University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>VGGT reconstructs cameras and geometry from unposed images in one pass, but its global attention grows quadratically with the number of views. Training-free accelerators thin this attention and work well on redundant video, but lose pose accuracy when views share little geometry. This paper traces these losses to two kinds of cross-view information that a uniform sparse approximation can fail to preserve together: diffuse layers aggregate distributed context, whereas matching layers depend on query-specific interactions that carry little attention mass. A per-layer statistic measures the log-mass missed by a mean token. Its row-free proxy is the logit variance, and it selects the estimator for each layer. Diffuse layers use shared, importance-sampled hub keys, with log-weights that make the softmax numerator and denominator unbiased. Matching layers stay exact: every aggressive thinning tested cost accuracy. At equal cost, the selected layers outperform the four shifted windows tested. On 13 unseen low-redundancy scenes with 32 views, LMSA stays within 1.4 AUC@5 of dense attention, compared with 10.3 for AVGGT and 4.5 for SAF3R; its difference from contemporaneous GPA-VGGT is not significant, and only its gains over AVGGT pass both scene-level tests. With 100 views, it stays within 1.9 AUC@5 while its aggregator runs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.0</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.0\times</annotation></semantics></math></span> faster. Used post hoc to choose the layers GPA-VGGT protects, the statistic improves it by 1.2 AUC@5 for 5% more FLOPs. Applied untuned to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">π^3</annotation></semantics></math></span>, it beats AVGGT but remains further from dense accuracy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 用每层 log-mass 缺失量选估计器：logit 方差超过 1.5 nats 的 11-16 层保留精确注意力，其余层改用共享 hub 键；在 13 个低冗余场景、32 视图下与稠密注意力只差 1.4 AUC@5，而 AVGGT 差 10.3、SAF3R 差 4.5。</p>
+<hr>
+<h3 id="paper-8">8. EyeDiT: Anatomy-Grounded Multi-Modal Eye Generation and Simulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23670" rel="noopener noreferrer" target="_blank">2611.23670</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, eye-generation, 3d-gaussian, anatomy-grounded, latent-diffusion, eye-tracking, Meta Reality Labs | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yonghan Lee; Zachary Willms; Kun Liu; Pushkar Anand; Ali Behrooz; Dmitri Model; Dinesh Manocha; Yatong An</p>
+<p><strong>Affiliation</strong>: Meta Reality Labs; University of Maryland, College Park</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Synthetic eye data are critical for rapid development of eye tracking (ET) in AR/VR applications. However, existing synthetic eye generators are largely image-centric and lack a high-quality underlying 3D anatomy of the eye, which limits their control mainly to the gaze and provides no anatomical labels. To address this problem, we propose EyeDiT, an anatomy-grounded, multi-modal 3D eye generation and simulation model trained with optical coherence tomography (OCT), labeled anatomy point clouds and near-eye images. Our pipeline first trains a Multi-Modal Anatomy Variational Autoencoder (VAE), which encodes an anatomy-aware latent representation from all input modalities. Then, our Eye Latent DiT is trained to generate latent samples conditioned on the optical axis, the pupil position and radius, and the subject identity. Together with Gaussian decoders for novel-view simulation, our model enables control over the pupil, subject identity and viewpoint for data synthesis. We show that our model outperforms previous eye image synthesis models in novel-view synthesis (24.9 against 21.8 dB PSNR from a single view), and that a public ET neural network trained on our synthetic data shows a smaller sim-to-real gap than when trained on data from other generators (3.5<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">^\circ</annotation></semantics></math></span> vs. 8.4<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">^\circ</annotation></semantics></math></span> gaze error), approaches a network trained on real data, and further improves ET performance when combined with real data (2.3<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">^\circ</annotation></semantics></math></span> vs. 2.6<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">^\circ</annotation></semantics></math></span>). More information is available on the project page: <a href="https://lyhan12.github.io/eyedit" rel="noopener noreferrer" target="_blank">https://lyhan12.github.io/eyedit</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: EyeDiT 先用多模态解剖 VAE 融合 OCT 体数据、解剖点云与近眼图像，再由 Eye Latent DiT 条件于光轴、瞳孔位置半径与身份生成潜变量，单视图新视角合成 24.9 dB 对此前最优的 21.8 dB，眼动误差 3.5° 对 8.4°。</p>
+<hr>
+<h3 id="paper-9">9. DAWN: Robust Neural Blind Deconvolution via Alternating Wiener Guidance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25621" rel="noopener noreferrer" target="_blank">2611.25621</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, blind-deconvolution, deep-image-prior, wiener-filter, training-free, image-restoration, University of Michigan | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Yida Pan; Yixuan Jia; Chaoyan Huang; Qing Qu; Ismail Alkhouri</p>
+<p><strong>Affiliation</strong>: University of Michigan; Michigan State University; Los Alamos National Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Blind image deconvolution (BID) is an ill-posed inverse problem that aims to jointly recover a sharp image and blur kernel from a single degraded observation. Under nontrivial and high noise, which is common in photography and scientific imaging such as microscopy, BID remains particularly challenging, as existing methods suffer from noise overfitting and inaccurate kernel estimation. Existing training-data-free learning methods for BID, such as those based on the deep image prior (DIP), often utilize external guidance by including model-based estimates as additional loss terms, which underexploits the information these estimates carry especially under nontrivial noise. To address these challenges, we propose DAWN, a training-data-free DIP framework that alternates between injecting model-based estimates directly into the model input and refining this imperfect estimate with the network&#39;s own prior. To provide more reliable kernel estimates for these injections, we apply autoencoding regularization to both the image and kernel networks. On natural and scientific images under varying levels of Gaussian and Poisson noise, DAWN outperforms state-of-the-art methods in both image and kernel quality (achieving up to +4.5 dB over the next best baseline on the Levin dataset at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">σ= 0.1</annotation></semantics></math></span>). Without any training images, DAWN remains highly competitive with a state-of-the-art diffusion model on FFHQ, despite the latter being trained on a massive number of in-distribution images.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: DAWN 是免训练数据的 DIP 框架，每 M=200 轮把 Wiener 反卷积估计直接注入网络输入并用网络自身先验修正，同时对图像与核两侧施加自编码正则；在 Levin 数据集 σ=0.1 上比次优基线高最多 4.5 dB。</p>
+<hr>
+<h3 id="paper-10">10. AesDistill: Distilling Generative Aesthetics for Image Color Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25635" rel="noopener noreferrer" target="_blank">2611.25635</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, color-enhancement, knowledge-distillation, aesthetic-scoring, generative-teacher, compact-model, University of Sydney | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Chuanzhi Xu; Chengkun Yue; Huiqi Liang; Haoyang Li; Zihan Deng; Qingwen Zeng; Pengfei Ye; Weidong Cai</p>
+<p><strong>Affiliation</strong>: The University of Sydney; Indiana University; The University of Hong Kong; Massachusetts Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image color enhancement aims to improve visual appeal, but previous methods often learn to reproduce ground-truth expert targets. These targets reflect the preferences of a few experts and cover a limited range of aesthetic choices. Matching them does not ensure stronger aesthetic quality across different tastes and scenes. By contrast, large generative models learn rich visual knowledge from large image collections and often produce vivid, appealing image edits. However, direct generation can change the source image&#39;s semantic structure along with its colors. In this paper, we introduce AesDistill, a framework for distilling generative aesthetics into image color enhancement. We use 4 leading open-source large generative models to produce 64,644 edited images as teacher targets at a cost of about 3,360 H100 GPU-hours, forming the AesDistill Dataset. AesDistill also includes AesDistill Student, a 1.13M-parameter model that learns teacher color changes through confidence-weighted supervision while preserving the source image&#39;s semantic structure. We evaluate AesDistill with 12 aesthetic and 4 image-quality assessment models. Every teacher&#39;s targets rank above the FiveK and PPR10K expert target means in the joint assessment. Across both datasets, AesDistill Student outperforms all 20 baseline methods and ranks directly behind the 4 teachers. These results demonstrate that distilling aesthetics from generative models enables a compact student to outperform methods trained on expert targets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用 FLUX.2-dev、Step1X-Edit、HunyuanImage（83.0B）、FireRed-Image-Edit 四个生成模型产出 64,644 张教师编辑图（约 3,360 H100 GPU-小时），蒸馏到 1.13M 参数的学生模型，在 12 个审美加 4 个画质模型上全面超过 20 个基线。</p>
+<hr>
+<h3 id="paper-11">11. From Restoration to Redrawing: Revitalizing Ancient Chinese Characters by SVG Code Generation and Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24084" rel="noopener noreferrer" target="_blank">2611.24084</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, svg-generation, character-restoration, vlm, chain-of-thought, grpo, University of Liverpool | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Weiguang Zhang; Linhua Dong; Bin Dong; Shanshan Jiang; Maizhen Ning; Xiaoqiang Kang; Kun Zhang; Hao Xu; Xiaowei Huang; Wei Wang; Kaizhu Huang; Qiufeng Wang</p>
+<p><strong>Affiliation</strong>: University of Liverpool; Xi&#39;an Jiaotong-Liverpool University; Ricoh Software Research Center Beijing Co., Ltd.; Tencent; Duke Kunshan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hanjian manuscripts written on Han Dynasty bamboo and wooden slips are invaluable heritage of ancient Chinese writing but suffer from damaged ink and incomplete strokes. Existing image-to-image restoration methods may alter observed strokes and offer limited control over stroke geometry. Inspired by experts&#39; manual redrawing practices, we address these issues by introducing \textbf{ReDraw}, a two-stage vision-language model(VLM) that reformulates character restoration as Scalable Vector Graphics(SVG) code generation and editing. Stage one targets faithful vectorization of observed strokes geometry or conservative tracing of mildly degraded strokes. Guided by skeleton chain-of-thought reasoning and reinforcement learning with structure-aware rewards, stage two predicts skeletons before contours to redraw severely incomplete strokes by appending paths while keeping existing SVG paths unchanged. To support training, we develop a multi-layer data synthesis pipeline that disentangles ink, material, and degradation to generate 1.2M samples, and derive up to 6,400 adaptation pairs from 320 annotated real glyphs. Experiments demonstrate synthetic restoration performance and adaptability to real Hanjian glyphs. Code and demo will be available upon acceptance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: ReDraw 把汉简字修复重写为 SVG 代码生成与编辑：先保真矢量化，再用骨架链式思维先出骨架后出轮廓补全残缺笔画，配合 GRPO 结构感知奖励，600 个合成测试样本上 SSIM 0.9225、LPIPS 0.0850，比 DocRes 高 0.0493 SSIM、比 PromptIR 降 35.7% LPIPS。</p>
+<hr>
+<h3 id="paper-12">12. DetailScale-SR: Decoupling Restoration and Continuous Detail Control for Real-World Super-Resolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.24212" rel="noopener noreferrer" target="_blank">2611.24212</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, super-resolution, controllable-generation, flow-matching, detail-control, text-restoration, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Shengchuan Gao; Zhongjie Duan; Yingda Chen; Jingjing Chen</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; ModelScope Team, Alibaba Group; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world image super-resolution often seeks the most detailed plausible reconstruction, although more detail is not always desirable. The same degraded image may require restrained restoration, faithful reconstruction, or enhanced visual detail according to user intent. We present DetailScale-SR, a preference-conditioned framework that continuously controls reconstructed detail for a fixed low-resolution input without altering the scene being restored. Rather than relying on post-processing or repeatedly rewriting prompts, it learns a continuous family of reconstructions while separating content recovery from detail preference. This enables a smooth transition from conservative restoration to richly textured results under consistent input and semantic constraints. Its controllable range also extends beyond conventional restoration: DetailScale-SR can enhance high-frequency structures and generate perceptually richer textures than the paired high-resolution reference. Text restoration is another distinct strength. For text-rich scenes, especially Chinese posters and signs, it recovers more legible and character-faithful text than prior generative SR methods under matched textual guidance. DetailScale-SR therefore unifies continuous detail control, beyond-reference enhancement, and reliable recovery of semantically important content. Our model is available at <a href="https://modelscope.cn/models/DiffSynth-Studio/Qwen-Image-2.1-SR" rel="noopener noreferrer" target="_blank">https://modelscope.cn/models/DiffSynth-Studio/Qwen-Image-2.1-SR</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: DetailScale-SR 把连续细节标量注入冻结修复模型的注意力层，RealSR 上 s 从 0 到 1 时 PSNR 单调从 26.69 降到 25.48、MUSIQ 从 60.94 升到 65.53，LPIPS 在 s=0.8 取最优 0.2215，Detail-CFG 还能把 MANIQA 推到 0.6653。</p>
+<hr>
+<h3 id="paper-13">13. RL Post-Training in Diffusion Transformers Is Activation Steering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26627" rel="noopener noreferrer" target="_blank">2611.26627</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, activation-steering, rl-post-training, diffusion-transformer, steering-vectors, reward-gain, Virginia Tech | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Tuna Han Salih Meral; Kaan Oktay; Alec Helbling; Atakan Kara; Duen Horng Chau; Pinar Yanardag</p>
+<p><strong>Affiliation</strong>: Virginia Tech; fal; Georgia Tech; IBM Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional accuracy of diffusion transformers. Because capabilities such as rendering requested text or composing multiple objects are inherently prompt-dependent, a natural hypothesis is that improving them requires learning complex, input-dependent transformations. To isolate how much of these gains an input-independent shift explains, we probe each RL-tuned model with a deliberately simple parameterization: a fixed set of steering vectors added to the block outputs of the frozen base model. On SD3.5-M, these vectors hold 65x fewer parameters than the RL-tuned LoRA (0.29M against 18.8M). We fit them to match the velocity predictions of public RL-tuned checkpoints, with no reward in the objective. Although the vectors are identical for every prompt, token, and sampling seed, they recover 90.0-96.3% of the reward gains of six RL-tuned image models, and 89.8% and 111.9% on two RL-tuned video models. Initialized at zero and trained with online RL, the vectors alone exceed the reward gains of weight-based RL on text rendering (OCR) and human preference (PickScore) on SD3.5-M. A constant shift thus suffices for most of the gain of policy-gradient RL post-training: without new input-dependent transformations, it steers the pretrained generator toward what it can already compute.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 在 SD3.5-M 上拟合 RL 微调模型速度预测的 188 个定长 steering 向量只要 0.29M 参数，是 rank-32 LoRA 的 1.5%、少 65 倍，却能恢复六个图像模型 90.0–96.3% 的奖励增益，两个视频模型上达到 89.8% 与 111.9%。</p>
+<hr>
+<h3 id="paper-14">14. CANDOR: Contrastive Self-Denoising Rewards for Label-Free Text-to-Image Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25457" rel="noopener noreferrer" target="_blank">2611.25457</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, intrinsic-reward, flow-grpo, text-to-image, denoising-error, label-free, Seoul National University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Junhyeok Lee; Byung-Hoon Kim; Kyu Sung Choi</p>
+<p><strong>Affiliation</strong>: Seoul National University; EverEx</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Post-training text-to-image generators with reinforcement learning usually relies on external reward models that need annotated preferences or auxiliary evaluators and are prone to reward hacking. We show that the generator&#39;s own denoising accuracy, used by a recent intrinsic reward, is a poor proxy for prompt fidelity. Within a same-prompt group, this absolute self-confidence is dominated by image complexity and ranks correct samples above incorrect ones near chance. We introduce CANDOR (Contrastive Alignment from Null-referenced Denoising lOg-Ratio), the log-ratio of unconditional to conditional denoising errors under shared noise probes, which measures how much the prompt helps the model denoise its own sample. It cancels prompt-independent difficulty that scales both errors and ranks the better of two same-prompt samples higher in 60% and 63% of pairs on compositional generation and text rendering. As the only Flow-GRPO reward for a flow-matching model, CANDOR improves text rendering, aesthetic and human-preference scores over the base model and a prior absolute self-confidence reward, with text-rendering and preference gains that stronger classifier-free guidance does not reproduce. On public Flow-GRPO adapters trained on external rewards, CANDOR further raises PickScore and ImageReward, so it can complement those rewards. Code is available at <a href="https://github.com/jhlee0619/candor" rel="noopener noreferrer" target="_blank">https://github.com/jhlee0619/candor</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: CANDOR 用空提示与条件提示在共享噪声探针下的去噪误差对数比做内在奖励，同提示词成对排序正确率在组合生成与文字渲染上分别达 60% 与 63%，把 GenEval 从 0.474 提到 0.706、OCR 提到 0.70，且完全不需要偏好标注。</p>
+<hr>
+<h3 id="paper-15">15. Keystone: Judging Previews at Key Steps for Test-Time Search in Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25530" rel="noopener noreferrer" target="_blank">2611.25530</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, test-time-search, verifier, preview-judging, geneval, best-of-n, UIUC | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 65</p>
+<p><strong>Authors</strong>: Jiajun Fan; Chaoran Cheng; Ziwen Wang; Changyi Yang; Bangji Yang; Qinglong Zheng; Ge Liu</p>
+<p><strong>Affiliation</strong>: UIUC; NYU; CMU</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image diffusion and flow models yield a preview, their clean-image estimate, at every denoising step. When they miscount, drop or misplace objects, test-time search is in a bind: its verifiers are reward models built for finished images, so judging early misreads blurry previews, and judging late, as best-of-N does, pays to fully denoise doomed candidates. We find that the image is not the problem: the outcome is settled as denoising starts, by the seed or by a stochastic sampler&#39;s first steps, and already shows in early previews; what fails on them is the judge, as reward models read them near chance on several kinds of prompts. We introduce Keystone, a training-free judge of previews that compiles a prompt into typed questions about its objects, counts, colours and positions and has an off-the-shelf multimodal decision model answer them. Asked this way, the judge reads counts and positions from early previews better than reward models read them from finished images. Searching at these key steps on GenEval with SD3.5-Medium, Keystone&#39;s adaptive search and pruning significantly outperform best-of-8 with every other verifier at under half its generator compute, and as a drop-in verifier there, the Keystone score significantly improves best-of-N, progressive seed pruning and FK steering; without retuning, both searches stay significantly above the strongest other verifier&#39;s best-of-N on average over four base models and three benchmarks. Keystone thus moves test-time judgment to the key steps where the outcome already shows.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: Keystone 把提示词编译成关于物体、数量、颜色与位置的定型问题，让现成的多模态决策模型在早期预览上作答；在 GenEval 加 SD3.5-Medium 上，自适应搜索与剪枝用不到 best-of-8 一半的生成算力就显著优于所有其它验证器。</p>
+<hr>
+<h3 id="paper-16">16. Reinforcing Few-Step Diffusion Models via Shadow Posterior Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25998" rel="noopener noreferrer" target="_blank">2611.25998</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, few-step-distillation, rl-post-training, shadow-posterior, black-box-reward, reward-hacking, [unverified] | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Jingqiao Xiu; Yicong Li</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step diffusion models are widely deployed for their efficiency. However, reinforcing them with black-box rewards, as is routine for multi-step models, faces two structural challenges. First, a few-step generator is a sampler rather than a score model, so its velocity is not the forward velocity of the generated distribution. Second, it must be anchored to the undistilled teacher, which shares no transitions with it. Existing few-step RL methods handle the latter with a marginal KL to the teacher, but each pays for the former in its reward credit. We propose Shadow Posterior Matching (SPM), which renoises generated samples into shadow inputs and obtains the credit from their shadow posterior. From the KL-regularized reward objective, we derive a regression loss that turns reward values into a reward direction while anchoring the generator&#39;s outputs to the teacher and aligning the shadow inputs with the deployed inputs. Applied to 4-step generators, SPM achieves higher rewards with less reward hacking than prior few-step RL methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: SPM 把生成样本重新加噪成 shadow 输入、从其 shadow 后验取奖励信用，绕开少步采样器不是 score 模型拿不到信用的结构性问题；在 4 步生成器上把 GenEval 提到 0.94、OCR 提到 0.96、PickScore 提到 23.84，均高于最强少步基线。</p>
+<hr>
+<h3 id="paper-17">17. EVA-RSI: Recursive Self-Improvement of Video Evaluators for Judging Temporal Quality</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.23890" rel="noopener noreferrer" target="_blank">2611.23890</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, video-evaluator, recursive-self-improvement, multi-agent, reward-model, motion-quality, Roblox | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yu Yuan; Ruizhou Ding; Shaoheng Fang; Stanley H. Chan; Zhuo Chen</p>
+<p><strong>Affiliation</strong>: Roblox; Purdue University; University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video evaluators play an important role in video generation, yet they miss motion defects, limiting the quality of generated videos. Recursive self-improvement (RSI) has made strong progress in mathematics and coding, where explicit verifiers provide reliable feedback on a single goal. Video evaluation poses two difficulties for RSI: it has no verifier, and it must judge many dimensions at once, such as physics, smoothness and dynamics, where a gain on one can cost another. We introduce EVA-RSI, a multi-agent framework for exploring RSI under these two constraints. We build a fixed proxy exam with construction-defined targets by applying controlled changes to videos, such as temporal reversal and frame dropping. These edits supply supervision without human annotation. A small set of human-labeled real videos anchors the exam to human judgment. Each dimension has an LLM agent that proposes improvements. A leader agent coordinates the proposals, and a Nash bargaining rule selects updates that balance progress across dimensions. Humans design the exam, review candidate changes and revise the curriculum between stages. Starting from Qwen3-VL-8B, EVA-RSI improves motion evaluation, with the largest gain on smoothness, and the gains carry over to defect types never seen during the run. On the dynamics subsets of public benchmarks, our evaluator achieves the highest observed scores among 21 tested models. As an RL reward, it increases generated motion and earns human preference. A data-selection pipeline incorporating it also increases motion.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: EVA-RSI 用时间反转、抽帧等受控改动构造固定目标考卷来替代人工标注，配合多智能体提案与纳什谈判做视频评测器的递归自我改进，从 Qwen3-VL-8B 起步把主维度分数从 0.706 提到 0.906、平滑度从 0.461 提到 0.888。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

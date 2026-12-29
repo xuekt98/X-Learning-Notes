@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-14 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-14">← Daily arXiv Digest</a><span>/</span><span>2026-12-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-14 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>21</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 21 篇</summary><a href="#paper-1">1. Budget-Distribution Reinforcement Learning (BDRL)</a>
+<a href="#paper-2">2. Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</a>
+<a href="#paper-3">3. Harmony without Uniformity: Towards Weight-Free Multi-Reward Reinforcement Learning</a>
+<a href="#paper-4">4. HU2NUT: Human-Aware Humanoid Navigation Over Uneven Terrain via Hierarchical Deep Reinforcement Learning</a>
+<a href="#paper-5">5. Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention</a>
+<a href="#paper-6">6. OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a>
+<a href="#paper-7">7. One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning</a>
+<a href="#paper-8">8. SG-GRPO: Spatially Guided Group-Relative Policy Optimization for GUI Agents</a>
+<a href="#paper-9">9. Evaluating and Improving Emotion Alignment in Human-Centric Video Generation via Human Preferences</a>
+<a href="#paper-10">10. Flow Model Post-Training as Representation Distribution Matching</a>
+<a href="#paper-11">11. Context-Aware Intrinsic Reward for LLM Exploration</a>
+<a href="#paper-12">12. What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness</a>
+<a href="#paper-13">13. CARTER: Capability-Aware Reinforcement for Tool-Efficient visual Reasoning</a>
+<a href="#paper-14">14. Rethinking Exploration in Online RL with Diffusion-Based Robot Policies</a>
+<a href="#paper-15">15. Learning Controllable Trade-offs in Language Models</a>
+<a href="#paper-16">16. Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards</a>
+<a href="#paper-17">17. Coordinating RL Agents through Scalable Inference-Time Search</a>
+<a href="#paper-18">18. CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</a>
+<a href="#paper-19">19. Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL</a>
+<a href="#paper-20">20. ColorGUI Technical Report: A Robust Real-Device Mobile GUI Agent Built on Model-Harness Co-Evolution</a>
+<a href="#paper-21">21. Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations</a></details></aside><article><h3 id="paper-1">1. Budget-Distribution Reinforcement Learning (BDRL)</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18022" rel="noopener noreferrer" target="_blank">2612.18022</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, rlvr, budget-distribution, pass-at-k, policy-gradient, code-generation, Microsoft | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Xiaomin Li; Aakash Goel; Shengjie Ma; Gaurav Mittal; Yu Hu</p>
+<p><strong>Affiliation</strong>: Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning from verifiable rewards (RLVR) typically optimizes single-attempt success (pass@1) or likelihood-inspired objectives, yet deployed systems often draw several samples per prompt, and the number varies across requests. We introduce Budget-Distribution Reinforcement Learning (BDRL), which trains for expected success under a specified distribution over test-time sampling budgets. The resulting policy gradient reweights each prompt by its success probability: larger budgets shift learning signal toward hard prompts. BDRL recovers expected-reward RL, fixed-budget pass@k optimization, and the truncated maximum-likelihood objective of MaxRL as special cases, and admits an approximate plug-in implementation for existing RLVR pipelines. We compare BDRL with GRPO and MaxRL on mathematical reasoning (SmolLM2-360M, Qwen3-1.7B, Qwen3-4B; nine model-benchmark pairs) and code generation (Qwen3.5-9B on LiveCodeBench). GRPO improves pass@1 in all nine mathematics pairs but solves fewer problems than the starting model at the largest evaluated budget. In seven pairs, at least one fixed-budget BDRL policy improves pass@1 without this loss of coverage. On Qwen3-4B BeyondAIME, for example, GRPO raises pass@1 from 4.0% to 9.4% but lowers pass@4096 from 65.0% to 55.0%, whereas BDRL-K8 reaches a similar pass@1 (9.6%) while raising pass@4096 to 83.0%. In code generation, the budget distribution acts as a dial: a small-budget mixture (1/2/5) attains the highest pass@1 (46.0%), while a larger-budget mixture (8/16/32) trades 4.8 points of pass@1 for 5.3 points of pass@128. Training on the evaluation budget distribution does not consistently maximize expected success under it, so the training budget distribution is best treated as a tunable design choice in RL post-training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 RLVR 的目标从单一 pass@1 换成给定测试期采样预算分布下的期望成功率，策略梯度按成功概率给每个 prompt 重加权；Qwen3-4B BeyondAIME 上 BDRL-K8 的 pass@1 为 9.6%、pass@4096 达 83.0%，而 GRPO 只把 pass@1 从 4.0% 提到 9.4%，却把 pass@4096 从 65.0% 压到 55.0%。</p>
+<hr>
+<h3 id="paper-2">2. Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18943" rel="noopener noreferrer" target="_blank">2612.18943</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, image-generation, hybrid-attention, kv-cache, rgba-transparency, rl-post-training, [unverified] | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Shengming Yin; Zhening Liu; Ningyuan Tang; Zekai Zhang; Yanran Zhang; Chenyang Zhu; Kun Yan; Xiao Xu; Jiahao Li; Kaiyuan Gao; Yuxiang Chen; Jie Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 用文本 token 级与图像 chunk 级混合的因果注意力，把输入图与编辑指令预计算成静态 KV cache 供所有去噪步复用，1024×1024 配 8 张同分辨率参考图时端到端加速 6.70 倍；后训练里 raster-centric 强化学习与透明度感知持续训练分开跑，再用 on-policy 蒸馏合一。</p>
+<hr>
+<h3 id="paper-3">3. Harmony without Uniformity: Towards Weight-Free Multi-Reward Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11922" rel="noopener noreferrer" target="_blank">2612.11922</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, multi-reward-rl, weight-free, reward-aggregation, text-to-image, lagrangian, Adobe | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Xu Ma; Yitian Zhang; Xiaohang Zhan; Yilin Wang; Ding Liu; Yuqian Zhou; Difan Liu; Yiqun Mei; Zihan Wang; Songtao Xu; Yun Fu</p>
+<p><strong>Affiliation</strong>: Adobe; Northeastern University; Abaka AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rewards can harmonize without uniformity. Multi-reward Reinforcement Learning (RL) has become an essential post-training stage for frontier models. A common assumption behind current methods is that rewards can be exchanged through weights, converting a multi-reward learning problem into a single-reward one by a weighted summation of (normalized) rewards. While simple, we challenge such an assumption behind. First, rewards resist uniformity, as their entanglement complicates optimal weighting. Second, harmony is not a trade, demanding simultaneous improvement across all rewards. Third, uniformity breaks harmony, as it allows easily optimized rewards to dominate. In this work, we propose a weight-free multi-reward RL method, Harmony. Rather than combining rewards into scalar, Harmony judges each sample by the region of reward space it dominates, and trains the policy to enlarge this dominance volume. The rewards are never made uniform, yet they move in harmony. Requiring no weights, Harmony is bounded by the weakest reward, dynamically emphasizing the rewards on which each sample ranks lowest among its peers in each iteration. Furthermore, we empower Harmony with a Lagrangian constraint without hand-set weights to meet real-world scenarios that have detailed reward requirements, such as OCR in image generation. Experiments across various text-to-image tasks and RL algorithms demonstrate that Harmony outperforms strong baselines and can steer a reward toward a specified target when required. Experiments on language models further show its generalization ability. Code is available at <a href="https://github.com/ma-xu/Harmony" rel="noopener noreferrer" target="_blank">https://github.com/ma-xu/Harmony</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 指出奖励加权求和隐含了奖励之间的兑换率，会让落后的奖励直接停滞；Harmony 不做任何归一化加权，而是按样本在奖励空间中支配的区域大小排序并扩大该区域，其依据是 4,000 个 prompt × 8 个样本上各奖励对之间差异很大的 Spearman 相关。</p>
+<hr>
+<h3 id="paper-4">4. HU2NUT: Human-Aware Humanoid Navigation Over Uneven Terrain via Hierarchical Deep Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12609" rel="noopener noreferrer" target="_blank">2612.12609</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, humanoid-navigation, hierarchical-drl, motion-primitives, sim-to-real, lidar, Tohoku University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Wei Zhu; Zhongkai Gu; Irfan Tito Kurniawan; Mitsuhiro Hayashibe</p>
+<p><strong>Affiliation</strong>: Tohoku University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>This article introduces HU2NUT, a hierarchical deep reinforcement learning (H-DRL) framework for HUman-aware HUmanoid Navigation over Uneven Terrain. Conventional humanoid navigation frameworks plan motions on simplified robot models, neglecting the low-level whole-body dynamics and the roughness of the terrain, while locomotion controllers trained with pure DRL tend to produce unnatural gaits. We propose a two-stage training framework comprising four learning pipelines. In the first stage, a low-level locomotion teacher policy is trained with imitation-based DRL, in which privileged terrain information and human motion primitives (MPs) guide the locomotion, and a student policy that uses only proprioceptive observation is distilled from it for real-world deployment; in parallel, a high-level navigation policy is trained directly on sequential LiDAR scans, which improves both its navigation performance and its sim-to-real transferability thanks to the simplified perception in the real world. In the second stage, we extend the navigation policy with the states of the student policy and train it on the full-body humanoid model in uneven, human-populated environments. Extensive benchmarks demonstrate the effectiveness of each policy, and hardware experiments on a Unitree G1 humanoid confirm the sim-to-real transferability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 两阶段共四条学习管线：第一阶段用特权地形信息与人体动作基元训练 locomotion 教师，再蒸馏出只用本体感知的 student，高层导航策略直接训练在连续 LiDAR 扫描序列上；第二阶段把 student 状态接入导航策略，在起伏且有人流的场景中训练，最终在 Unitree G1 真机上验证 sim-to-real。</p>
+<hr>
+<h3 id="paper-5">5. Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13306" rel="noopener noreferrer" target="_blank">2612.13306</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, reasoning-rl, abstention, format-effects, trivia-qa, behavioral-analysis, Tsinghua University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yilin Huang</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We trained Qwen3-1.7B to answer factual questions or say I don&#39;t know, and then trained it with reinforcement learning (RL) on arithmetic puzzles. The model lost hundreds of net points per 1,000 factual questions, almost entirely on questions it had learned to decline, and puzzle accuracy did not reveal the loss: two checkpoints that each solved 850 of 1,000 puzzles gave 85 and 202 wrong answers on the same declined questions. We show that most of this loss is a behavioral bypass rather than forgetting. The model decides whether to abstain where it first states an answer, which before RL was the opening of the answer box. RL teaches it to explain first, and the explanation states an answer before the box is reached. Prefilling the answer box restores most of the loss, and making the start explain, without RL, reproduces most of it. Explanations that state no answer left the start 78-84% of its abstentions, whereas a stated answer left 2-8%. Forced to answer directly, the trained models still declined mainly the questions their explanations answered incorrectly, so deciding in the direct format and explaining only when answering recovered 71-109% of the lost score without retraining. A start trained to abstain after explaining lost 7 TriviaQA points under the same RL where the original start lost 247. Learned behaviors should therefore be evaluated in the response formats that later training produces.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 受控两阶段设置：先用 RL 把 Qwen3-1.7B 训成答 TriviaQA 或说 I don&#39;t know，再用 RL 训 Countdown 算术；两个各解出 1000 题中 850 题的检查点，在同一批被拒答的问题上分别答错 85 次与 202 次，说明丢掉的拒答主要是行为绕过而非遗忘。</p>
+<hr>
+<h3 id="paper-6">6. OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13675" rel="noopener noreferrer" target="_blank">2612.13675</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, auxiliary-prediction, agent-rl, alfworld, webshop, sample-efficiency, StepFun | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Yaoyin Zhang; Chongjun Tu; Zhibo Wang; Wei Cheng; Shuang Li; Difan Zou; Gang Yu</p>
+<p><strong>Affiliation</strong>: StepFun; Fudan University; University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. We propose OSCP (Ordered State-Change Prediction), an auxiliary prediction method for RL of foundation model agents. In each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets. At multiple interaction steps, the interaction history and a prediction instruction form an auxiliary query, and the ordered state changes from that step until successful task termination serve as its target. The shared policy model learns to predict these targets with an autoregressive cross-entropy loss that is optimized jointly with the RL objective, so action learning also receives supervision from multi-step state evolution. With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively. On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate. OSCP requires no additional environment interaction or separate world model, and it adds no inference-time cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把预测下一条观察的辅助目标换成按时间排序的任务相关状态变化，用同一批 rollout 中的成功轨迹构造多步目标并与 RL 目标联合优化；Qwen2.5-7B-Instruct 在 ALFWorld 成功率 84.6%、WebShop 73.9%，分别超过 GRPO 9.5 和 5.8 个百分点，且不需要额外环境交互。</p>
+<hr>
+<h3 id="paper-7">7. One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14890" rel="noopener noreferrer" target="_blank">2612.14890</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, grpo, trajectory-shaping, exploration, frozenlake, function-calling, Institute of Automation | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Dongmin Li; Hao Ma; Weihao Zhang; Jinyuan Feng; Jingjing Huang; Zhiqiang Pu; Tenghai Qiu; Feimo Li; Xiwen Ma</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; Tencent Hunyuan; School of Advanced Interdisciplinary Sciences, University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose a simple and effective method. When all rollouts for a prompt fail and receive the same reward, Group Relative Policy Optimization (GRPO) assigns each trajectory zero relative advantage. On selected training trajectories, the policy uses its own drafts to refine its actions, so TRACE needs no teacher or reference solution. GRPO uses the reward from the completed trajectory to train the policy only on the actions it took. In one FrozenLake run, about 25% of prompts yielded only failed trajectories near step 150 under TRACE, compared with 40% under GRPO. Even accounting for the time spent drafting, TRACE scored 9.2 percentage points higher on FrozenLake validation after one hour of training, averaged over five seeds. At evaluation, the agent acts directly in a single pass. Under this protocol, TRACE improved final success rates over GRPO by 12.8 percentage points on FrozenLake, 7.5-12.5 across the four BFCL v4 splits, and 12.5-15.0 across the three <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">τ^2</annotation></semantics></math></span>-Bench domains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 针对 GRPO 在同一 prompt 的全部 rollout 同分时相对优势全为零的死角，TRACE 让策略在训练期先草拟候选动作再自我修正，无需教师与参考解；FrozenLake 上第 150 步附近全失败 prompt 占比从 GRPO 的 40% 降到 25%，训练 1 小时后验证分高 9.2 个百分点（5 个种子平均）。</p>
+<hr>
+<h3 id="paper-8">8. SG-GRPO: Spatially Guided Group-Relative Policy Optimization for GUI Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14921" rel="noopener noreferrer" target="_blank">2612.14921</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, gui-agent, grpo, spatial-prefix, android-control, group-relative, College of Intelligent Robotics and | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Chenxu Zhao; Zijun Wang; Yu Liu; Jianbo Yu; Tianyu Wang; Xiaobo Li</p>
+<p><strong>Affiliation</strong>: College of Intelligent Robotics and Advanced Manufacturing, Fudan University; ByteDance; Shanghai Center for Mathematical Sciences, Fudan University; School of Microelectronics, Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Group-based reinforcement learning is attractive for graphical user interface (GUI) agents because it optimizes verifiable action rewards without a separately learned critic. However, on difficult GUI states, conventional full-response sampling often produces groups with insufficient reward variation, yielding vanishing relative advantages despite substantial generation cost. We introduce SG-GRPO, or \textbf{S}patially \textbf{G}uided \textbf{G}roup-\textbf{R}elative \textbf{P}olicy \textbf{O}ptimization, which exploits target bounding boxes as short, verifiable spatial prefixes. Its core Spatial Prefix Selection mechanism oversamples candidate prefixes, stratifies them by spatial utility, and allocates the full-completion budget to a quality-diverse subset. A complementary Redundancy-Aware Advantage Shaping mechanism penalizes unsuccessful samples that repeatedly occupy the same spatial modes. A spatial prefix interface and data pipeline enable reliable prefix construction and target-region validation. We evaluate SG-GRPO on AndroidControl and GUI-Odyssey, where it achieves the highest exact-match scores among compared methods on AndroidControl-High (79.2%) and GUI-Odyssey (76.2%). Ablation studies confirm the complementary contributions of SPS and RAA. Code will be released after publication.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把目标检测框当作短且可验证的空间前缀：超采样候选前缀、按空间效用分层，再把完整生成预算分配给质量多样的子集，并用冗余感知优势惩罚反复占据同一空间模式的失败样本；AndroidControl-High 上 exact-match 79.2%、GUI-Odyssey 76.2%，均为对比方法中最高。</p>
+<hr>
+<h3 id="paper-9">9. Evaluating and Improving Emotion Alignment in Human-Centric Video Generation via Human Preferences</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16259" rel="noopener noreferrer" target="_blank">2612.16259</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, reward-model, video-generation, human-preference, emotion-alignment, diffusion-nft, University of Science and Technology of | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Haoyuan Xia; Hui Li; Chunyu Li; Chaoyang Zhang; Hongyan Xiang; Baoyou Chen; Dong Liu; Siyu Zhu</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Shanghai Innovation Institute; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite advances in human-centric video generation, fine-grained alignment between facial expressions and textual emotions remains challenging. While RLHF offers a promising approach, existing video reward models primarily target general visual, motion, and text--video quality, leaving emotion-specific reward modeling and fine-grained human preference data limited. To bridge this gap, we introduce EmoPref-12K, a dataset comprising 6.3 k unique prompts and 12 k human-annotated video preference pairs spanning diverse emotion categories, intensities, and temporal dynamics. We further establish EmoPref-Bench for reward model evaluation and train EmoPref-RM on 12,632 comparisons from human annotations, emotion labels, and captions. On held-out, in-domain EmoPref-Bench pairs, EmoPref-RM achieves 80.9% overall accuracy, compared with 67.8% for the strongest baseline. We further post-train a video generator with DiffusionNFT using EmoPref-RM, VideoReward, and HPSv3. Both automated metrics and human evaluations favor the post-trained generator in emotion alignment and video quality, highlighting the value of emotion-specific preference supervision for evaluating and improving text--video emotion alignment. Unlike description-level emotion preferences, EmoPref-12K provides human pairwise preferences between candidate generated videos conditioned on a shared fine-grained emotion description; to our knowledge, it is the first dataset with this specific supervision. The dataset and code are availabel at <a href="https://github.com/fudan-generative-vision/EmoPref" rel="noopener noreferrer" target="_blank">https://github.com/fudan-generative-vision/EmoPref</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 补上视频奖励模型只看通用画质与运动质量的缺口：EmoPref-12K 用 6.3k 唯一 prompt 标注了 12k 对人工偏好，EmoPref-RM 在 12,632 条比较上训练，留出的 EmoPref-Bench 上总准确率 80.9%，超过最强基线的 67.8%，再用它配合 VideoReward 与 HPSv3 做 DiffusionNFT 后训练。</p>
+<hr>
+<h3 id="paper-10">10. Flow Model Post-Training as Representation Distribution Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16508" rel="noopener noreferrer" target="_blank">2612.16508</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, flow-matching, post-training, distribution-matching, embodied-control, driving, EPFL | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Lan Feng; Peter Karkus; Maximilian Igl; Yuxiao Chen; Daniel Dauner; Alexander Naumann; Jef Packer; Wenhao Ding; Xiangyu Chen; Alexandre Alahi; Boris Ivanovic; Marco Pavone</p>
+<p><strong>Affiliation</strong>: EPFL; NVIDIA; KE:SAI; Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy&#39;s distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把流模型后训练统一表述为表征分布匹配：让样本在特征空间对齐到奖励加权的分布，高奖励样本主导更新而无需奖励梯度；SD3.5-Medium 与 FLUX.1-dev 的总奖励相对各自基线提升 59.7% 与 14.1%，闭环驾驶中每次责任事件的行驶距离提升 45.5%。</p>
+<hr>
+<h3 id="paper-11">11. Context-Aware Intrinsic Reward for LLM Exploration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16560" rel="noopener noreferrer" target="_blank">2612.16560</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, exploration, intrinsic-reward, clustering, code-generation, diversity, Chinese University of Hong Kong | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Ruiqi Shi; Sinno Jialin Pan</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning (RL) has significantly advanced the capabilities of Large Language Models (LLMs) across a variety of complex tasks. However, RL training for LLMs often suffers from premature convergence to a narrow set of patterns or solutions, which limits the effective exploration of the vast generation space, and restricts further performance gains. In this paper, we propose Context-aware Intrinsic Reward (CaIR), a method designed to motivate LLMs to discover diverse patterns and solutions. CaIR uses an auxiliary LLM to adaptively cluster training rollouts into distinct pattern groups, with respect to the context or task. Intrinsic rewards are then assigned based on group sizes, thereby encouraging the discovery of novel and diverse behaviors. We conduct experiments across different domains including mathematics, coding, and professional QA. Results show that CaIR effectively alleviates the convergence problem. Notably, CaIR improves Pass@16 on Codeforces by 15.0%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 针对 RLVR 训练过早收敛到少数模式的问题，用一个辅助 LLM 按当前 prompt 或任务把 rollout 自适应聚成模式组，再按组大小发放内在奖励；实验覆盖数学、代码与专业问答，Codeforces 上的 Pass@16 提升 15.0%。</p>
+<hr>
+<h3 id="paper-12">12. What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16829" rel="noopener noreferrer" target="_blank">2612.16829</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, rubric-reward, coding-agent, judge-reward, reward-hacking, swe-bench, Cohere | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Daniel Scalena; Leon Engländer; Sarra Habchi; Patrick Lewis; Ahmet Üstün; Sophia Althammer</p>
+<p><strong>Affiliation</strong>: Cohere; University of Groningen; University of Milan-Bicocca</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>During reinforcement learning, a judge is often used to evaluate the policy solutions against explicit criteria to improve reward design beyond functional correctness from unit tests. Existing works adopt different rubric-construction strategies and evaluate them primarily on targeted in-domain behaviors, but it is unclear how rubric specification effort affects learned agent behavior and its generalization to unseen tasks. We study this question systematically, from simple universal rubrics written once per quality dimension, through pairwise comparisons from a stronger reference agent, up to an agent generating task-specific rubrics, across both patch and trajectory rewards. Our proposed approaches preserve pass@1 while significantly improving patch and trajectory quality (e.g., reducing leftover scratch artifacts on SWE-bench Verified from 29.5% to 5.4% and matching the gold patch size). We further show how well each rubric design generalizes across in- and out-of-distribution agentic benchmarks: when grading final submissions, higher effort in rubric construction carries more of the learned behavior to out-of-distribution benchmarks; when grading the agent&#39;s trajectory, however, universal rubrics prove effective enough to steer agent behavior</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 系统比较通用 rubric、强参考智能体成对比较、任务特定 rubric 三档奖励规格在补丁奖励与轨迹奖励下的表现：SWE-bench Verified 上残留 scratch 产物从 29.5% 降到 5.4% 并对齐 gold patch 尺寸，同时用训练期之外更大更强的 judge 复核是否存在奖励攻击。</p>
+<hr>
+<h3 id="paper-13">13. CARTER: Capability-Aware Reinforcement for Tool-Efficient visual Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16930" rel="noopener noreferrer" target="_blank">2612.16930</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, tool-use, multimodal-rl, efficiency, tool-overuse, internal-probe, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Jingyi Wang; Lele Xie; Song-Li Wu; Huining Yuan; Jiyong Li; Zhilin Huang; Ziqiang Dong; Yang Yang; Guanjun Jiang; Xiao-Ping Zhang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Qwen Business Unit of Alibaba</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>External tools extend the problem-solving capabilities of multimodal large language models (MLLMs) on complex visual tasks. However, we identify two forms of tool overuse that undermine the efficiency of agentic visual reasoning: Unnecessary Tool Invocation, where models invoke tools despite sufficient internal reasoning capabilities, and Redundant Tool Interaction, where excessive, low-yield calls inflate the cost of a reasoning trajectory. Our empirical analysis shows that both inefficiencies lead to avoidable interaction costs in existing visual agents. To address them, we propose Capability-Aware Reinforcement for Tool-Efficient visual Reasoning (CARTER), a reinforcement learning framework for selective tool invocation and efficient tool interaction. To reduce unnecessary tool invocation, we use a lightweight internal probe to estimate tool necessity from pre-generation hidden states and allocate direct-reasoning guidance during training while keeping tools accessible. A correctness-conditioned adherence advantage reinforces successful direct completions under guidance. To reduce redundant tool interaction, a relative efficiency advantage favors lower-cost correct trajectories during unguided exploration, using the lowest observed cost of verified correct solutions to the same query as a reference. Together, these mechanisms translate capability-guided exploration into learned preferences for direct completion and improve the efficiency of tool-assisted reasoning without additional guidance at inference time. Extensive evaluations on 12 benchmarks spanning high-resolution visual search, perceptual reasoning, and visual mathematics demonstrate that CARTER improves average task accuracy by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.21</mn></mrow><annotation encoding="application/x-tex">2.21</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.31</mn></mrow><annotation encoding="application/x-tex">2.31</annotation></semantics></math></span> percentage points and reduces average tool calls per query by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>76.38</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">76.38\%</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90.89</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">90.89\%</annotation></semantics></math></span> compared with baseline methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把视觉智能体的工具滥用拆成不必要的工具调用与冗余工具交互两类，用轻量内部探针从生成前隐状态估计工具必要性并分配直接作答指导，再用相对效率优势偏好低成本正确轨迹；12 个基准上平均准确率提升 2.21–2.31 个百分点，平均工具调用数减少 76.38%–90.89%。</p>
+<hr>
+<h3 id="paper-14">14. Rethinking Exploration in Online RL with Diffusion-Based Robot Policies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17766" rel="noopener noreferrer" target="_blank">2612.17766</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, robot-policy, grpo, exploration, diffusion-policy, manipulation, Inria | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zeeshan Khan; Javier Alejandro Lopetegui Gonzalez; Paul Pacaud; Shizhe Chen; Cordelia Schmid</p>
+<p><strong>Affiliation</strong>: Inria; École normale supérieure; CNRS; PSL Research University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 先用推理期实验研究预训练扩散策略的探索行为，再据此设计输出空间扰动、时序一致扰动与窗口化探索三个维度；RoboCasa 上 π0.5 从 66.1% 提到 78.6%，DexSuite 上 Cosmos Policy 从 66.5% 提到 82.9%，真机 UR5 上从 16.7% 提到 36.7%。</p>
+<hr>
+<h3 id="paper-15">15. Learning Controllable Trade-offs in Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17821" rel="noopener noreferrer" target="_blank">2612.17821</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, multi-objective, preference-weights, pareto-frontier, power-utility, trade-off, Carnegie Mellon University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Xuecheng Liu; Xinyi Yang; Stefano Viel; Daman Arora; Fahim Tajwar; Andrea Zanette</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; Tufa Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Successful deployment of language models requires balancing competing objectives, such as accuracy and cost, according to user preferences. A natural approach is to use reinforcement learning with a linear combination of rewards, each encoding a desired behavior. In practice, however, this approach can cause models to neglect entire objectives or fail to respond to changes in preference weights. We trace this failure to the incentives induced by the optimization dynamics: linear reward objectives provide no additional incentive to improve an objective as it falls behind. We show that concave power utilities uniquely induce stable, scale-invariant balances within a class of separable objectives. This characterization leads to PowerRL, a family of reinforcement learning methods that adaptively emphasize underperforming objectives through a simple modification of advantage computation. PowerRL supports both binary and continuous rewards and enables a single model to learn multiple preferences in one training run. Across reasoning effort control, code debugging, and agentic search, PowerRL achieves better trade-offs, as measured by Pareto hypervolume, than both general-purpose and task-specific methods on all seven application benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 指出线性加权奖励在优化动态上不会给落后的目标额外激励，改用凹的幂效用可唯一诱导出稳定且尺度不变的权衡；由此得到 PowerRL，只需修改优势计算即可自适应强调落后目标，在推理强度控制、代码调试与智能体搜索共 7 个基准上以 Pareto 超体积超过通用与任务专用方法。</p>
+<hr>
+<h3 id="paper-16">16. Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18356" rel="noopener noreferrer" target="_blank">2612.18356</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, prompt-optimization, process-reward, rubric-reward, grpo, trajectory-reflection, Meituan | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Zhixiang Liang; Yixiang Huang; Chenjing Cai; Hao Wu; Peihang Liu; Qi Liu; Qiqi Zhong; Jiuchong Gao; Jinghua Hao; Renqing He</p>
+<p><strong>Affiliation</strong>: Meituan; School of Artificial Intelligence, University of Chinese Academy of Sciences; Beijing Key Lab of Molecular Imaging Technology Research and Translation, CAS Key Lab of Molecular Imaging, CASIA; Peking University; UIBE</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic Prompt Optimization (APO) aims to improve the capabilities of Large Language Models (LLMs), yet existing methods remain limited by their result-oriented nature. Training-free approaches often converge to suboptimal prompts, while training-based methods suffer from reward sparsity and lack supervision of the optimization process. More importantly, both paradigms focus on obtaining the final prompt rather than learning the prompt optimization process itself. To address this limitation, we propose ProPO, a trajectory-driven Process learning framework for Prompt Optimization guided by multi-dimensional composite rewards. Specifically, ProPO introduces a historical trajectory reflection mechanism that leverages successful and failed optimization experiences for effective exploration. Concurrently, we adopt adaptive rubric rewards to provide fine-grained supervision and alleviate reward sparsity. More importantly, we design a novel Process Logic Reward that explicitly supervises the consistency of the optimization process. Extensive experiments demonstrate that ProPO, integrated with GRPO, establishes new state-of-the-art performance. Notably, ProPO achieves a remarkable 71.11% accuracy on the highly complex AIME-2026 task and an absolute gain of +25.70% over the zero-shot baseline on Subjectivity Classification (Subj). Furthermore, empirical analyses reveal that our multi-dimensional reward mechanism provides finer-grained and denser supervision signals, enabling the model to learn the prompt optimization process itself and generate higher-quality prompts.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 把自动提示词优化从只看结果改成学习优化过程本身：历史轨迹反思机制复用成功与失败经验，自适应 rubric 奖励缓解奖励稀疏，并新增过程逻辑奖励监督优化过程的一致性；配合 GRPO 在 AIME-2026 上达到 71.11% 准确率，主观性分类上较零样本基线绝对提升 25.70%。</p>
+<hr>
+<h3 id="paper-17">17. Coordinating RL Agents through Scalable Inference-Time Search</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18577" rel="noopener noreferrer" target="_blank">2612.18577</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, multi-agent, inference-time-search, latent-policy, scaling, coordination, InstaDeep | <strong>Categories</strong>: cs.AI, cs.LG, cs.MA | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Daniel Rajaonarivonivelomanantsoa; Oussama Hidaoui; Refiloe Shabe; Noah De Nicola; Claude Formanek; Ruan de Kock; Sasha Abramowitz; Omayma Mahjoub; Arnol Fokam; Simon Du Toit; Asim Osman; Siddarth Singh</p>
+<p><strong>Affiliation</strong>: InstaDeep; Stellenbosch University; AIMS, South Africa</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-Agent Reinforcement Learning (MARL) is a powerful approach to large-scale systems control, such as power grids and traffic networks, where dozens to hundreds of agents must coordinate effectively. Furthermore, such systems often operate in digital or simulated settings, which allows for inference-time search to significantly improve upon zero-shot performance. A current leading approach in this setting is COMPASS, which builds a continuous family of policies conditioned on latent vectors that can be efficiently searched at test time, but requires all agents to share a single latent vector, limiting the space of reachable joint policies. We introduce ATLAS, a simple extension in which each agent conditions on its own latent vector while still optimising a joint objective. This expands the searchable policy space at negligible computational cost and requires no additional training. ATLAS consistently sets a new state-of-the-art on a benchmark of 14 scenarios across three environments, scaling to teams of up to 200 agents, widely out of distribution. Crucially, its lead sharpens with team size and compute, reaching up to a 45% performance gain at scale.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 指出 COMPASS 这类连续潜变量策略要求全体 agent 共享同一个潜向量，限制了可达联合策略空间；ATLAS 让每个 agent 各自条件化在自己的潜向量上而仍优化联合目标，无需额外训练，在 3 个环境 14 个场景的基准上刷出新 SOTA，并可扩到 200 个 agent 的强分布外规模，规模化时最多取得 45.4% 的性能增益。</p>
+<hr>
+<h3 id="paper-18">18. CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18192" rel="noopener noreferrer" target="_blank">2612.18192</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, long-horizon, planner-controller, co-evolution, agent-rl, harness, School of Intelligence Science and | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Kaichen He; Siyuan Cao; Zihao Wang; Yitao Liang; Zilong Zheng; Yiwu Zhong</p>
+<p><strong>Affiliation</strong>: School of Intelligence Science and Technology, State Key Laboratory of General AI, PKU; Beijing Institute for General Artificial Intelligence, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>To solve long-horizon tasks, agentic approaches often leverage a high-level planner powered by a large pretrained model. The planner decomposes a task into skills and invokes low-level controllers to execute them. These controllers can be specialized deep models, code programs, or tools. However, the planner&#39;s skill decomposition may not match the capabilities of its controllers. Coarse skills can be difficult to learn, while overly fine skills increase planning difficulty. To this end, we introduce CoGrow, a self-evolving framework that collaboratively evolves the planner and controller through closed-loop task execution. Specifically, the planner is formulated as an executable harness that uses a large pretrained model to organize skills, while the controller is an action policy that follows skill instructions generated by the planner. CoGrow leverages execution feedback to identify bottleneck stages and improves the controllers through targeted online reinforcement learning. When local learning plateaus and failures persist, the planner&#39;s harness is refined, and the affected controllers learn the new skills. This process allows the planner and the controller to adapt to each other and collaboratively evolve. Across long-horizon tasks on a wide spectrum of environments including Minecraft, Craftax, and RoboCasa, CoGrow achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines. We hope that our work can provide a solid step towards agentic solutions where coding agents evolve together with parametric network learning. The project page is available at <a href="https://github.com/PKU-VaLuE-Lab/CoGrow" rel="noopener noreferrer" target="_blank">https://github.com/PKU-VaLuE-Lab/CoGrow</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 让规划器与控制器闭环协同进化：规划器是组织技能的可执行 harness，控制器是执行技能指令的动作策略；用执行反馈定位瓶颈阶段后做定向在线 RL，本地学习停滞时改写 harness 让受影响的控制器学新技能，在 Minecraft、Craftax、RoboCasa 上分别相对最强基线取得 9.3%、76.9%、21.4% 的相对增益。</p>
+<hr>
+<h3 id="paper-19">19. Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18291" rel="noopener noreferrer" target="_blank">2612.18291</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, low-precision, quantization, stochastic-rounding, asynchronous-rl, training-infrastructure, collision.ai | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Lejs Behric</p>
+<p><strong>Affiliation</strong>: collision.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer&#39;s forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer&#39;s full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 指出 RL 后训练在 4 bit 下存在 master 权重在学而服务的 4-bit 权重几乎不变的隐性失配，把每次权重同步时的舍入换成随机舍入即可修复；实测 round-to-nearest 副本与 master 的 KL 距离仍有未训练模型的 60–75%，随机舍入只余 20–25%，同一批训练权重随机舍入比就近舍入多带来 2–3 倍留出增益。</p>
+<hr>
+<h3 id="paper-20">20. ColorGUI Technical Report: A Robust Real-Device Mobile GUI Agent Built on Model-Harness Co-Evolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18323" rel="noopener noreferrer" target="_blank">2612.18323</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, gui-agent, mobile, offline-rl, online-rl, model-harness, [unverified] | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Teng Wang; Qiqiang Lin; Hongjiang Chen; Jinxiang Xia; Jiamu Zhou; Xiaoyun Mo; Junjie Wu; Jiaye Wang; Yingyun Cui; Heyuan Huang; Jihong Wang; Xiangmou Qu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Building reliable mobile GUI agents for real-world deployment requires not only strong model capabilities but also continuous adaptation to evolving application environments and execution requirements. We present ColorGUI, a production-oriented mobile GUI agent system built on the co-evolution of the model and Harness. The Harness coordinates knowledge-conditioned planning, stepwise action generation, and asynchronous memory compression, while automated failure-driven knowledge evolution improves task execution through validated standard operating procedures (SOPs) without updating model parameters. To align training and deployment, we establish a Harness-aware data flywheel that collects real-device trajectories across more than 100 applications and continuously adapts training data to model and Harness updates. Our post-training pipeline combines decision-level offline RL, which optimizes the Operator using more than 150K training samples without additional application execution, with online RL, which jointly optimizes the Operator and Compressor through real-device rollouts on about 1.5K verifiable tasks across real applications and trace-grounded mock apps. To assess real-world capabilities and guide system evolution, we construct a user-oriented internal benchmark of 1,000 manually authored tasks across more than 80 applications, with multi-dimensional evaluation and structured failure analysis. Built on a 27B backbone, ColorGUI achieves success rates of 76.7% on our internal benchmark and 86.32% on the GUI-only split of MobileWorld without SOP assistance, outperforming all compared models and agents on both benchmarks. In a separate evaluation on 206 tasks selected through automated failure detection, SOP guidance improves success rate by 4.85 percentage points. Asynchronous dual-screenshot memory compression reduces mean step latency by 28.4%-50.2% over synchronous execution.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 以 27B 为底座构建真实设备手机 GUI 智能体：Harness 负责知识条件规划、逐步动作生成与异步记忆压缩，失败驱动的知识进化在不更新模型参数的前提下产出可验证 SOP；后训练用超过 15 万条样本做决策级离线 RL、约 1.5K 个可验证任务做在线 RL，内部基准 76.7%、MobileWorld GUI-only 86.32%。</p>
+<hr>
+<h3 id="paper-21">21. Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.18506" rel="noopener noreferrer" target="_blank">2612.18506</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, motion-planning, analytic-policy-gradient, multi-goal, no-demonstration, manipulation, Chinese University of Hong Kong | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Chen Yang; Yueci Deng; Zhiyuan Hong; Xudong Han; Jian Chen; Jietao Chen; Kui Jia; Guiliang Liu</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong, Shenzhen; Dexforce; Shanghai Jiao Tong University; Southern University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Developing robotic controllers for multi-stage manipulation requires both efficient learning and precise, reactive motion execution. Existing neural motion planners rely on imitating costly trajectory datasets from offline solvers, while model-free reinforcement learning methods are sample-intensive and struggle to meet tight position and orientation tolerances across sequential stages. To address these limitations, we propose Neural Motion Generator (NMG), which trains one closed-loop policy per robot from scratch using only the robot&#39;s kinematic model to reach ordered sequences of joint-space and gripper goals without demonstrations. To construct feasible training tasks without an external planner, NMG reverses task generation by mapping bounded joint-space random walks through forward kinematics and discarding the paths, ensuring that every goal sequence is solvable with zero action labels. NMG then optimizes an active-goal Transformer via full-horizon pathwise analytic policy gradients (APG) across closed-loop rollouts, keeping per-step compute constant regardless of sequence length and satisfying strict multi-goal tolerances where PPO achieves less than 1% success under the same training budget. Evaluated zero-shot on unseen requests in our multi-arm benchmark (NMG-Bench) across 6- and 7-DoF arms, NMG exceeds 98% free-space arrival at 0.30 ms per control step, runs several times faster per query than GPU trajectory optimization, generalizes to longer unseen sequences, and recovers online from large joint disturbances. On multi-stage manipulation tasks, NMG matches trajectory optimization and differential inverse kinematics on 7-DoF pick-and-place and outperforms both on the non-redundant 6-DoF arm.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 只用机器人运动学模型、不用任何演示就能从零训出一个闭环策略：反向任务生成把有界关节空间随机游走经正运动学映射再丢弃路径，保证每个目标序列可解且零动作标签，再用全时域路径式解析策略梯度训练 active-goal Transformer；PPO 在同等训练预算下成功率不到 1%，而 NMG 在 6 与 7 自由度机械臂上自由空间到达率超过 98%、每个控制步 0.30 毫秒。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

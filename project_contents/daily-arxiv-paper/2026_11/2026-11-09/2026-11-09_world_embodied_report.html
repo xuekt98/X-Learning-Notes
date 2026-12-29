@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-09 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-09">← Daily arXiv Digest</a><span>/</span><span>2026-11-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-09 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. MDF++: Visuo-Tactile World Action Model with End-to-end Representation Learning</a>
+<a href="#paper-2">2. Encoding Memory in World Models with Test-Time Model-Based Reinforcement Learning</a>
+<a href="#paper-3">3. JEPAhead: From Inpainting to Causal Forecasting for Urban Driving</a>
+<a href="#paper-4">4. FATHOM: World-Model-Guided Diffusion Action-Trajectory Selection for Sparse-Marker AUV Tracking</a>
+<a href="#paper-5">5. LEF-JEPA: Denoising-Trained Latent Energy Fields for Spatial Representation Learning</a>
+<a href="#paper-6">6. EGT: Execution-Grounded Traversability through Learned Closed-Loop Trajectory Distributions</a>
+<a href="#paper-7">7. A Stochastic Latent Variable Generalization of Joint-Embedding Predictive Architectures</a>
+<a href="#paper-8">8. On Agentic Manipulation Policies</a>
+<a href="#paper-9">9. STRIDE: Learning Humanoid Locomotion in Minutes with Acceleration-Based Rewards</a>
+<a href="#paper-10">10. PRISM: Primitive Routing via In-context Skill Mixing for Retentive VLA Adaptation</a>
+<a href="#paper-11">11. RevoSim: Scalable Multimodal Tactile Simulation for Dexterous Manipulation</a>
+<a href="#paper-12">12. Goodhart in the Planner: Sampling-Based Control Exploits Rewards Learned from Human Preferences</a>
+<a href="#paper-13">13. Computer-Use Agents Are Embodied Generalists</a>
+<a href="#paper-14">14. Lodos: A Lightweight Simulator Designed for Contact-Rich Interactions with Detailed Meshes</a>
+<a href="#paper-15">15. VLA Handover: Failure-Prediction-Based Switching from On-Robot to Server VLA Models</a></details></aside><article><h3 id="paper-1">1. MDF++: Visuo-Tactile World Action Model with End-to-end Representation Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09293" rel="noopener noreferrer" target="_blank">2611.09293</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-action-model, visuo-tactile, diffusion-backbone, feature-collapse, contact-rich-manipulation, Robotics | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zixuan Huang; Jinhao Yu; Zachary Charlick; Dmitry Berenson</p>
+<p><strong>Affiliation</strong>: Department of Robotics, University of Michigan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recently, world-action models (WAMs) have emerged as a powerful framework for robot manipulation. By jointly modeling action generation and future observation prediction, WAMs can act and anticipate the outcomes of the actions. However, existing WAMs typically rely on frozen pretrained encoders trained with reconstruction, which may not produce representations well suited for robot control. In this paper, we tackle the problem of learning physicallygrounded, control-relevant representations for WAMs. We propose MDF++, a visuo-tactile world-action model that learns latent representations of multisensory observations end-to-end with a diffusion backbone. While naive joint training can lead to feature collapse, MDF++ introduces a multi-task learning strategy that leverages cross-modal correlations to learn task-relevant representations. We evaluate MDF++ on a suite of contact-rich manipulation tasks, including realworld bolt screwing and nut mating, and show that it outperforms WAMs built on frozen pretrained representations by up to 50%. Additional videos are available on our website: jointmdf.github.io.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 让世界-动作模型的观测编码器端到端学出对控制有用的潜表征，并用多任务扩散强制与跨模态选择性梯度流规避特征坍塌；五个仿真视触觉任务平均成功率 86.9%，比冻结编码器的适配版 MDF（68.4%）高 18.5 个百分点，真机螺栓拧紧 80%（16/20）、螺母啮合 40%（8/20）也全面超过 UWM。</p>
+<hr>
+<h3 id="paper-2">2. Encoding Memory in World Models with Test-Time Model-Based Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09625" rel="noopener noreferrer" target="_blank">2611.09625</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, test-time-training, world-model, long-term-memory, memory-maze, dreamerv3, Computer Vision Lab | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Maxime Burchi; Fayaz Ali Dharejo; Radu Timofte</p>
+<p><strong>Affiliation</strong>: Computer Vision Lab, CAIDAS &amp; IFI, University of Wurzburg</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Model-based reinforcement learning (MBRL) approaches have demonstrated strong performance across diverse domains in recent years, learning accurate world models from agent trajectories. However, despite this progress, current approaches still struggle to surpass human performance on tasks that require long-term memory and planning. In this work, we address the problem of long-term memory in MBRL by moving beyond the commonly studied paradigm of architecture design. We introduce Test-Time Model-Based Reinforcement Learning (TT-MBRL), using gradient descent at test time to encode the memory of episode observations into world model parameters. This enables the agent to learn a distinct world model for each episode, improving memory capabilities compared to traditional approaches that solely rely on contextual memory. We first establish a proof of concept on a simplified two-dimensional variant of the Memory Maze environment, which we refer to as Memory Maze 2D, showing consistent improvements across different world model architectures. We then demonstrate the effectiveness of TT-MBRL in the 3D domain, achieving new state-of-the-art results on the Memory Maze benchmark. Finally, we show that TT-MBRL maintains strong performance on non-memory benchmarks such as DeepMind Control and Atari 100k.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 跳出「改架构」的思路，在测试时用梯度下降把每个回合的观测记忆直接写进世界模型参数，Memory Maze 15×15 上把 R2I 从 42.0 抬到 54.1（人类基线 67.7），13×13 上从 60.1 到 63.0，创下该基准新纪录且不损伤 DeepMind Control 与 Atari 100k 的表现。</p>
+<hr>
+<h3 id="paper-3">3. JEPAhead: From Inpainting to Causal Forecasting for Urban Driving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08657" rel="noopener noreferrer" target="_blank">2611.08657</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, v-jepa, causal-forecasting, latent-prediction, driving, carla, Eldorado Research Institute | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Daniel G. P. Petrini; Davi Pincinato; Fabio Grassiotto; Pedro L. F. Prado; Alexandre F. S. Osorio; Raphael V. Ramos; Felipe Pamboukian</p>
+<p><strong>Affiliation</strong>: Eldorado Research Institute; University of Campinas (Unicamp)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We fine-tune a pre-trained V-JEPA1 predictor from bidirectional latent inpainting to action-free causal forecasting while keeping the encoder frozen. Using contiguous past observations, horizon-aligned targets, and group-level causal attention, the model forecasts eight future token groups, corresponding to sixteen frames, in one forward pass. On CARLA Town12, it retrieves the correct future among 591 candidates in 69.0% of cases, compared with 55.3% for persistence, with greater gains at longer horizons and on tokens exhibiting greater change. It also outperforms a compact predictor trained from scratch with six times fewer parameters. Semantic analysis indicates driving-relevant information in predicted features: a fixed linear probe trained on real encoder tokens achieves 0.16 mIoU on patches undergoing semantic-class changes, versus 0.13 for persistence. Vehicle-conditioned retrieval improves over persistence by 15 percentage points at the longest horizon. Pixel-space evaluation shows modest L1 gains but little improvement under LPIPS, motivating direct evaluation through latent and semantic measures alongside an oracle reconstruction reference. These findings support further investigation of latent forecasting for driving perception, while downstream utility remains unverified.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把预训练 V-JEPA1 预测器从双向 latent 修补改造成无动作的因果预测、编码器全程冻结，在 CARLA Town12 上从 591 个候选里检索到正确未来的 top-1 命中率 69.0%（持久性基线 55.3%），且线性探针在语义变化块上 mIoU 0.16 对 0.13。</p>
+<hr>
+<h3 id="paper-4">4. FATHOM: World-Model-Guided Diffusion Action-Trajectory Selection for Sparse-Marker AUV Tracking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08898" rel="noopener noreferrer" target="_blank">2611.08898</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, auv-tracking, world-model, diffusion-prior, sparse-marker-perception, receding-horizon, Robotics and Control Laboratory | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Xiaorui Wang; Zeyu Sha; Mingyang Yang; David Chen Wang; Feitian Zhang</p>
+<p><strong>Affiliation</strong>: Robotics and Control Laboratory, School of Advanced Manufacturing and Robotics, Peking University; State Key Laboratory of Turbulence and Complex Systems, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reliable relative tracking is fundamental to cooperative autonomous underwater vehicles (AUVs), yet remains challenging under nonlinear vehicle dynamics and degraded underwater visual conditions. Active light markers improve robustness to appearance variation, but provide deliberately sparse observations that can become incomplete or corrupted by occlusion, reflections, and detection noise during dynamic motion. To address the resulting partial-observation control problem, this paper proposes FATHOM, a world-model-guided diffusion action-trajectory selection framework for sparse-marker AUV tracking. FATHOM first integrates structured marker observations, inertial measurements, action history, and temporal dynamics into a predictive tracking belief using a multimodal task-supervised recurrent state-space model. A diffusion action prior then generates multiple expert-like multi-thruster trajectories, whose future tracking consequences are predicted through the learned latent dynamics. Rather than directly executing a generated trajectory, FATHOM selects the most favorable candidate under an explicit receding-horizon objective and continually updates the decision from onboard observations. Extensive offline analyses verify the learned predictive belief, multi-step world-model prediction, diffusion trajectory generation, and predictive selection. More importantly, comprehensive real-AUV experiments, including strong pose-based comparisons and component ablations, demonstrate robust autonomous tracking across nominal and challenging motions with naturally occurring partial marker visibility, while maintaining real-time onboard operation without motion-capture feedback.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 用 SSME 与多模态任务监督循环状态空间模型把稀疏 LED 标记、惯性与动作历史融成预测信念，再让扩散先验生成多推力器轨迹、由世界模型预测后果后按递推时域目标择优；真机在 4.2×2.2×1.2 m 水池里采了 5 档 PID 增益 × 9 个期望位姿共 540 条双 AUV 轨迹。</p>
+<hr>
+<h3 id="paper-5">5. LEF-JEPA: Denoising-Trained Latent Energy Fields for Spatial Representation Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08989" rel="noopener noreferrer" target="_blank">2611.08989</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa, latent-energy-field, ising-solver, spatial-representation, pretraining, Qinous Technology Co. | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Zhiyuan Liu; Zhihao Xu; Sicheng Liu; Huanhuan Huang</p>
+<p><strong>Affiliation</strong>: Qinous Technology Co., Ltd; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A joint-embedding predictive architecture (JEPA) that applies prediction supervision only at masked positions struggles to clearly capture object shapes and boundaries in its latent representations. We further observe that some existing methods improve spatial structure while also retaining rich variations in texture and color. However, preserving more low-level visual information does not necessarily make representations better suited to prediction and action. This raises a key question: how can we strengthen the spatial structure in latent representations that supports prediction and action without over-encoding these details? We introduce LEF-JEPA, which learns spatial structure through target-guided latent recovery and transfers this supervision to the visual encoder through a relative-energy constraint; the energy module is used only during pretraining and adds no inference overhead. To reduce the cost of energy optimization during pretraining, we further construct a conditional Ising Hamiltonian that allows low-energy-state search to be performed by specialized Ising solvers. On physical hardware, we validate the feasibility of achieving lower forward latency with fewer local updates. Under a unified CIFAR-10 pretraining and frozen-encoder evaluation protocol, both realizations outperform V-JEPA2.1 in image classification, foreground segmentation, and visual planning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 通过目标引导的潜变量恢复训练相对能量场，再用相对能量约束把稠密空间结构监督传给视觉编码器，能量模块只在预训练期使用、不带来推理开销；ViT-B 上分类准确率、前景 IoU 与规划成功率分别比 V-JEPA2.1 高 3.40、3.97 与 7 个点。</p>
+<hr>
+<h3 id="paper-6">6. EGT: Execution-Grounded Traversability through Learned Closed-Loop Trajectory Distributions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09270" rel="noopener noreferrer" target="_blank">2611.09270</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, traversability, flow-matching, closed-loop, rough-terrain, receding-horizon-planning, Institute of Technology | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Chinmay Mundane; Amith Manoharan; Arun Kumar Singh</p>
+<p><strong>Affiliation</strong>: Institute of Technology, University of Tartu</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rough terrain traversability is often estimated through point-wise roll, pitch, or force-angle margins along a planned path. However, these metrics are often inaccurate and overly conservative because they ignore how terrain disturbances and low-level controller corrections can affect the vehicle&#39;s motions. To overcome these limitations, we introduce Execution-Grounded Traversability (EGT), defined as the probability that a vehicle-controller pair can execute a candidate path while meeting trajectory-level tracking and progress requirements. We estimate EGT by predicting the distribution of closed-loop trajectories using a latent-space flow matching (FM) model conditioned on multi-resolution terrain features and 3D vehicle attitude and wheel-ground contact points prior. Across 650 simulated trials on unseen terrains, EGT reduces safe-path rejection to 2.2% (versus 11.4%-39.5% for pose-margin and force-angle baselines) and unsafe acceptance to 7.7%. Integrated into a receding-horizon sampling-based planner, EGT reduces navigation failure rates by 24-42 and 30-44 percentage points over [1] and [2], respectively, while cutting goal-reaching time by up to 20.5% and 45%. Finally, we demonstrate zero-shot transfer of our simulation-trained model to real-world outdoor experiments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把可通行性重新定义为「车辆-控制器对能否执行候选路径」的概率，用条件潜空间流匹配预测闭环轨迹分布；650 次未见地形试验中保守拒判降到 2.2%（位姿裕度与力角基线为 11.4%-39.5%），不安全接受 7.7%，总体分类准确率 97.4%。</p>
+<hr>
+<h3 id="paper-7">7. A Stochastic Latent Variable Generalization of Joint-Embedding Predictive Architectures</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09302" rel="noopener noreferrer" target="_blank">2611.09302</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa, stochastic-latent, cvae, masked-prediction, uncertainty-estimation, Imperial College London | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Nikos Giakoumoglou; Paschalis Giakoumoglou; Tania Stathaki</p>
+<p><strong>Affiliation</strong>: Imperial College London; Information Technologies Institute, CERTH</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint-Embedding Predictive Architectures (JEPAs) predict the latent embedding of a target signal from a context signal, with an auxiliary variable z conditioning the predictor. Despite its prominent role in the original JEPA blueprint, the content of z has been carried by a fixed deterministic token in every prior instantiation, collapsing the genuinely multi-modal distribution over plausible completions to a point estimate. We present S-JEPA, which realises z as a proper stochastic latent variable for masked image prediction: a learned posterior infers z from context and target during training, while a learned context-conditioned prior approximates the distribution of plausible completions at inference, with no decoders and no reconstruction. In its deterministic limit the objective reduces to the I-JEPA loss in functional form, generalising that objective rather than strictly containing the I-JEPA model. Our central finding is that stochasticity adds capabilities, error-correlated predictive uncertainty and diverse completions, at no cost to representation quality: under matched architectures and schedules S-JEPA improves over the deterministic I-JEPA baseline and exceeds LeJEPA at matched architecture, while additionally producing spatially structured uncertainty maps and semantically diverse completions, neither of which the deterministic predictor produces.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 JEPA 里的辅助变量 z 从固定确定性 token 换成真正的随机潜变量（后验推断 + 上下文条件先验），在匹配架构与训练计划下超过 I-JEPA、匹配架构时超过 LeJEPA，参数只增加约 1.01 倍，FLOPs 与单次前向延迟都落在测量噪声内。</p>
+<hr>
+<h3 id="paper-8">8. On Agentic Manipulation Policies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09892" rel="noopener noreferrer" target="_blank">2611.09892</a> | <strong>Score</strong>: 9.3 (relevance 9 x 0.7 + quality 10 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, agentic-manipulation, generalist-model, zero-shot, code-execution, persistent-memory, Apple | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Chen Chen; Omid Bagherieh; Naveen Nikamanth Appiah Balaji; Jesse T. Gonzalez; Negin Heravi; Fahad Islam; Xueting Li; Jean-Baptiste Regli; Kejia Ren; Petr Švec; David J. Yoon; Matthias Müller</p>
+<p><strong>Affiliation</strong>: Apple</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent work on robot manipulation has focused on specialist policies trained on demonstrations. We show that generalist AI models can control manipulators more reliably than specialist policies such as vision-language-action models (VLAs) and world-action models (WAMs). We systematically analyze agentic manipulation policies (AMPs), in which a generalist AI model commands the manipulator directly, adapting its actions as the task unfolds. We present AMP1, a reference harness that runs unchanged across single-arm, bimanual, and mobile manipulation. AMP1 achieves state-of-the-art results on the RoboLab-120 and CaP-Gym benchmarks, with no demonstrations or task-specific training. On RoboLab-120, AMP1 reaches an 85.6% success rate zero-shot, compared to 49.2% and 42.9% for leading VLA and WAM policies. The agent succeeds zero-shot in 104 of 108 real-world trials spanning twelve tasks and three robot instances, reducing failure rates by 20x and 15x relative to strong VLA and WAM baselines. The basic harness supplies no grasping, pushing, or placing skills; the agent develops its own strategies, such as searching for hidden objects, using objects as tools, and calibrating its cameras. With the addition of a persistent memory store, the agent can also learn from experience: an augmented harness with a memory representation that is carried across episodes lowers the failure rate on RoboDojo bimanual manipulation tasks by 4.6x relative to zero-shot deployment. Our analysis suggests that AMPs are substantially more general and robust than specialist manipulation policies, providing a promising foundation for robot manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出 AMP1 参考 harness，让通用大模型直接操控机械臂而无需任何示范或任务特定训练：RoboLab-120 零样本成功率 85.6%，远高于当时最强 VLA 的 49.2% 与最强 WAM 的 42.9%，真机 12 个任务 3 台机器人 108 次试验成功 104 次。</p>
+<hr>
+<h3 id="paper-9">9. STRIDE: Learning Humanoid Locomotion in Minutes with Acceleration-Based Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08857" rel="noopener noreferrer" target="_blank">2611.08857</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, humanoid-locomotion, acceleration-reward, off-policy-rl, imu-only, sample-efficiency, Technical University of Darmstadt | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Nico Bohlinger; Jan Peters</p>
+<p><strong>Affiliation</strong>: Technical University of Darmstadt; Robotics Institute Germany (RIG); German Research Center for AI (DFKI)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning locomotion directly on a humanoid robot is a promising direction to avoid the sim-to-real gap. However, locomotion rewards in Reinforcement Learning (RL) typically track the base velocity, which cannot be measured onboard without an external motion capture system or well-calibrated state estimator. This is why we introduce \method{}, which learns humanoid locomotion from minutes of samples with a reward that only requires the onboard Inertial Measurement Unit (IMU). Instead of tracking the base velocity, STRIDE rewards the robot for following a commanded acceleration profile. To learn efficiently from this reward, we use the off-policy RL algorithm XQC and combine a high gain setting for the joint position controllers with left-right symmetry augmentation. In simulation, STRIDE learns to walk on the Unitree G1 and Booster T1 humanoids within 14 minutes of samples. Compared to learning without these two components, it reduces the falls during training by 81%, while without them the robot learns only in over an hour.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用只依赖机载 IMU 的加速度奖励替代无法在线测量的基座速度跟踪，配合高增益关节位置控制与左右对称增强，Unitree G1 与 Booster T1 都只用 14 分钟样本就学会走路，去掉两个组件后训练平均跌倒从 2000 多次降到 440 次。</p>
+<hr>
+<h3 id="paper-10">10. PRISM: Primitive Routing via In-context Skill Mixing for Retentive VLA Adaptation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08917" rel="noopener noreferrer" target="_blank">2611.08917</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, skill-retention, lora-primitives, router, long-horizon-composition, University of Illinois Chicago | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Jiachen Tao; Gengyu Zhang; Haoxuan Wang; Bing Liu; Yan Yan</p>
+<p><strong>Affiliation</strong>: University of Illinois Chicago</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language-Action (VLA) models promise a single language-conditioned policy adaptable to many manipulation behaviors, yet deployment additionally requires skill retention and long-horizon composition: a policy must retain previously acquired skills and reuse them inside composite tasks whose behavior changes across phases. The standard recipe absorbs every new task into one shared update, which provides neither a parameter-level locus for reusable skills nor a mechanism for invoking each skill along the trajectory. We observe that this missing structure is latent rather than absent: per-skill low-rank updates of a pretrained VLA occupy a robustly distinguishable, low-dimensional subspace, and a single composite-task LoRA concentrates roughly half of its Frobenius energy in this subspace, against a near-zero matched random-rotation control. Building on this geometry, we introduce PRISM, which represents reusable skills as parameter-level primitives: each skill family is stored as a dedicated low-rank action-expert adapter in a primitive bank, primitives are augmented with skill-specific low-rank residuals and composed at inference by a per-chunk VLM-conditioned router that reads the prefix representation to track task progress, and the router is supervised by per-chunk labels from a deterministic, task-conditioned, action-derived oracle. During composite training, the vision encoder, the language LoRA, the skill residuals, the router, and the shared action projections and time MLP are updated; every primitive is held frozen, so the base per-skill action-expert adapters are preserved by construction. On RoboCasa365, PRISM achieves 56.43% atomic-skill success and reaches 20.00% on long-horizon composite tasks, while a standard <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>-LoRA two-stage fine-tune reaches 17.86% atomic and 17.50% composite success. We additionally validate PRISM on an AgileX PIPER real-robot setup.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把可复用技能做成参数级原语（每个技能族一个低秩动作专家适配器）并用 VLM 条件路由逐块调用，复合训练时冻结所有原语；RoboCasa365 上原子技能成功率 56.43%、长时程复合任务 20.00%，而标准 π0.5-LoRA 两阶段微调只有 17.86% 与 17.50%。</p>
+<hr>
+<h3 id="paper-11">11. RevoSim: Scalable Multimodal Tactile Simulation for Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08939" rel="noopener noreferrer" target="_blank">2611.08939</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, tactile-simulation, visuotactile, dexterous-hand, gpu-parallel, sim-to-real, HKUST(GZ) | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 4</p>
+<p><strong>Authors</strong>: Ke Zhang; Lixin Xu; Ziyi Wang; Xiyue Dong; Jie Tan; Lianghu Shao; Xianpeng Wang; Chuanyu Li; Renjing Xu</p>
+<p><strong>Affiliation</strong>: HKUST(GZ); BrainCo; Georgia Tech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present RevoSim, a scalable and high-fidelity multimodal tactile simulator for the BrainCo Revo3 hand that jointly models 285 piezoresistive taxels and five visuotactile fingertips. RevoSim efficiently generates synchronized pressure, depth, RGB, and marker-displacement observations; on a single RTX 5090, its depth-conditioned marker-displacement configuration supports up to 4,096 parallel environments. We train in-hand manipulation and grasping policies entirely in simulation, establishing a foundation for future sim-to-real transfer. Project page: <a href="https://braincotech.github.io/RevoSim-web/" rel="noopener noreferrer" target="_blank">https://braincotech.github.io/RevoSim-web/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 为 BrainCo Revo3 手构建多模态触觉仿真器，联合建模 285 个压阻式触觉单元与 5 个视触觉指尖，在单张 RTX 5090 上把深度条件化的标记位移配置跑到 4096 个并行环境，直接支撑纯仿真训练手内操作与抓取策略。</p>
+<hr>
+<h3 id="paper-12">12. Goodhart in the Planner: Sampling-Based Control Exploits Rewards Learned from Human Preferences</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09670" rel="noopener noreferrer" target="_blank">2611.09670</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, goodhart, mppi, reward-model, preference-labels, best-of-n, Walker Department of Mechanical | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Soovadeep Bakshi; Apurba Bose</p>
+<p><strong>Affiliation</strong>: Walker Department of Mechanical Engineering, The University of Texas at Austin; Independent researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robots increasingly choose actions by searching against a reward model learned from human preferences, in model-predictive control or best-of-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> selection; we measure what this does to the true objective. On HalfCheetah and Hopper with crowd-sourced labels, and on Meta-World drawer-open and plate-slide with synthetic labels and blind labels from the two authors, harder MPPI search cuts true return by up to 76%: with human labels the drawer opens in 0 of 20 runs against 10 of 10 for the cloned policy the planner starts from, while held-out label accuracy stays at 0.75-0.97. On plate-slide human labels are exploited less than synthetic ones, and on window-open search helps. True return roughly follows how far the planner&#39;s weights move from its proposals (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\mathrm{KL}}</annotation></semantics></math></span>) for both weighting rules we test, and best-of-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> with a verifier from synthetic labels falls below a single noisy action. We prove that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">χ^2</annotation></semantics></math></span>-regularized MPPI at a temperature set by the scorer&#39;s error spread on the proposals is worst-case optimal, that no positive gain can be certified once that spread exceeds the scorer&#39;s own, and that an episode&#39;s return splits exactly into per-step terms, of which the guarantee covers the selection terms. Calibrated from 100 proposal pairs ranked by true return (an oracle) on start states the evaluation never uses, this rule is the safest fix we test: with each of five independent sets it succeeds in every arm run and keeps on average 86-94% of the cloned policy&#39;s return on plate-slide and drawer-open, though it is cautious where search helps. Calibration from a person&#39;s comparisons cannot detect a bias the scorer learned from that person; correcting for the pairs people cannot tell apart, or a second person, limits the damage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 量化「用人类偏好学出的奖励模型做采样式控制」会把真实目标带偏多少：在 drawer-open 上加大 MPPI 搜索强度会让真实回报最多掉 76%，20 次运行里抽屉一次都没打开（起始克隆策略 10/10 全开），而留出集标签准确率仍有 0.75-0.97 毫无异常。</p>
+<hr>
+<h3 id="paper-13">13. Computer-Use Agents Are Embodied Generalists</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.09847" rel="noopener noreferrer" target="_blank">2611.09847</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, computer-use-agent, embodied-ai, gui-agent, eccv-workshop, generalization, Carnegie Mellon University | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Pranjal Aggarwal; Sean Welleck</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In many areas of AI, general-purpose models have increasingly replaced handcrafted methods and specialized architectures. We argue that embodied AI is poised for a similar shift. Our key claim is that embodied tasks can be formulated as interaction with digital software. Specifically, we build software that renders an agent&#39;s view of a physical environment on a screen and provides controls for acting in it. A computer-use agent (CUA) can then perform embodied tasks through the same screenshots and keyboard and mouse actions that it uses to operate ordinary software. Using a single CUA design and changing only the software, our entries win first-, second-, third-, and sixth-place prizes across four ECCV workshop competitions, without any competition-specific agent tuning. These results suggest that the skills CUAs learn on software, such as visual grounding, precise clicking, and exploration, already carry over to embodied tasks, giving CUAs a far broader scope in embodied AI than previously realized. We therefore advocate that computer-use agents can be embodied generalists. Further, we advocate that, by following the training strategy that made computer-use agents general, embodied AI can converge on a single general model as well, ushering in a new era of general embodied AI. Website: <a href="https://pranjal2041.github.io/cua-embodied" rel="noopener noreferrer" target="_blank">https://pranjal2041.github.io/cua-embodied</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把物理环境渲染成屏幕上的软件接口、用同一套截图加键鼠动作的计算机使用智能体去操作，只换软件不改智能体，就在四场 ECCV 工作坊赛事中拿到第一、第二、第三与第六名，证明 CUA 技能可直接迁移到具身任务。</p>
+<hr>
+<h3 id="paper-14">14. Lodos: A Lightweight Simulator Designed for Contact-Rich Interactions with Detailed Meshes</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08872" rel="noopener noreferrer" target="_blank">2611.08872</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, rigid-body-simulation, mesh-collision, signed-distance-field, gpu-parallel, contact-rich, University of Tubingen | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Onur Beker; Andreas René Geist; Georg Martius</p>
+<p><strong>Affiliation</strong>: University of Tubingen; Max Planck Institute for Intelligent Systems</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In recent years, massively parallelized rigid-body simulation has played a central role in robotics research, enabling rapid progress in areas such as reinforcement learning, stochastic optimal control, and randomized smoothing-based trajectory optimization. Particularly in contact-rich settings, the scalability of such simulations in large part depends on well-optimized representations of collision geometry, often requiring a coarse approximation of the underlying surfaces using primitives such as spheres, capsules, cylinders, and boxes. Whenever the complexity of the surfaces or the precision demands of the application render such approximations insufficient, it is instead necessary to employ mesh-mesh collisions, which impose a significant reduction in throughput. This paper proposes a simulation framework designed from scratch to address this bottleneck, with novel routines for broadphase and narrowphase collision detection as well as the subsequent contact dynamics computation. As experimentally validated, the framework matches existing well-established simulators in terms of physical faithfulness, and can achieve approximately an order of magnitude higher throughput in the detailed mesh-mesh collision setting that it specializes in. The source code is available at <a href="https://github.com/martius-lab/lodos" rel="noopener noreferrer" target="_blank">https://github.com/martius-lab/lodos</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 从零设计轻量级刚体仿真框架，用 3D 样条 SDF、球-SDF 窄相与盒约束二次规划的接触求解把碰撞检测彻底 GPU 化，在 20 个复杂网格下落场景中相对 MJWarp 取得 21.7×/24.8× 的整体步进加速，且物理保真度与既有成熟仿真器相当。</p>
+<hr>
+<h3 id="paper-15">15. VLA Handover: Failure-Prediction-Based Switching from On-Robot to Server VLA Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.08987" rel="noopener noreferrer" target="_blank">2611.08987</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, remote-inference, failure-prediction, libero, edge-cloud, School of Engineering | <strong>Categories</strong>: cs.LG, cs.NI, cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Takayuki Nishio</p>
+<p><strong>Affiliation</strong>: School of Engineering, Institute of Science Tokyo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large vision-language-action (VLA) models generalize well but are difficult to run in real time on a robot, and small VLAs that run there fail more often. Remote inference over beyond-5G and 6G networks lets a robot use a large VLA on a server, but querying the server for every action chunk limits the number of robots per server. We propose VLA handover: the robot runs a small VLA (S-VLA) and switches to a large VLA (L-VLA) on a server only when the S-VLA is likely to fail. We formulate the switching as minimizing the request cost under a required success probability and, since this problem cannot be solved directly, propose a heuristic framework that retrains neither VLA. In simulation with SmolVLA and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> on three of the four LIBERO suites, VLA handover raised the success rate by 11-22 percentage points over the S-VLA alone and sent 49-77% fewer requests than server-only control at a 2-4 percentage-point lower success rate, and its completion time grew less with the network latency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 让机器人常驻小 VLA、只在预测小模型将失败时切换到服务器大 VLA：LIBERO 三个套件上成功率比纯本地控制高 11-22 个百分点，比纯服务器方案少发 49%-77% 的请求，代价只是成功率低 2-4 个百分点，且完成时间随网络延迟增长更慢。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

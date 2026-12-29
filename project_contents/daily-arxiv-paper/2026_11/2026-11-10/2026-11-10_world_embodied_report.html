@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-10 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-10">← Daily arXiv Digest</a><span>/</span><span>2026-11-10</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-10 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>14</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 14 篇</summary><a href="#paper-1">1. The World Model Planning Accelerator (WMPA): Hardware-Algorithm Co-Design for Embedded AI in Robotics</a>
+<a href="#paper-2">2. Multi-Objective Adaptation After Deployment: A Position on World Models for Remote Robot Teams</a>
+<a href="#paper-3">3. GUARD: Anomaly-Informed Q-Steering for Generative Robot Policies in Dexterous Manipulation</a>
+<a href="#paper-4">4. SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity</a>
+<a href="#paper-5">5. Spatial Representation Distillation and Knowledge Routing for Vision-Language-Action Models</a>
+<a href="#paper-6">6. CPNav: Calibrated Vision-Language Navigation for Object-Goal Search in Unseen Environments</a>
+<a href="#paper-7">7. Grip, Trace, Write: Force-Aware Imitation and Reinforcement Learning for High-DoF Robotic Handwriting</a>
+<a href="#paper-8">8. Tactile Sensors Are an Effective Substitute for Wrist Cameras in Contact-Rich or Occluded Manipulation</a>
+<a href="#paper-9">9. Detecting and Explaining Robot Policy Failures from Sparse Internal Features</a>
+<a href="#paper-10">10. Look Only Where You Plan for Real-Time End-to-End Urban Driving</a>
+<a href="#paper-11">11. Who Taught the Robot That? Removing One User's Corrections from a Robot Policy That Learns Online</a>
+<a href="#paper-12">12. SituRecBench: Evaluating Frontier Models as Situated Recommendation Assistants in 3D Environments</a>
+<a href="#paper-13">13. Deploying Physically and Epistemically Compliant Agents by Distilling Belief-Space Task and Motion Planners</a>
+<a href="#paper-14">14. EmbodiedIntentBench: Benchmarking Intent-Driven Runtime Adaptation for Mobile Robotic Missions</a></details></aside><article><h3 id="paper-1">1. The World Model Planning Accelerator (WMPA): Hardware-Algorithm Co-Design for Embedded AI in Robotics</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10316" rel="noopener noreferrer" target="_blank">2611.10316</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, hardware-accelerator, dreamer-rssm, energy-bound, thermal-design, American University of Sharjah | <strong>Categories</strong>: cs.AR, cs.LG, cs.RO | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Prerana Ramkumar; Suhas Suresh Bharadwaj; Fazal Hameed</p>
+<p><strong>Affiliation</strong>: American University of Sharjah; BITS Pilani - Dubai Campus</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embedded AI is moving from perception to prediction. Robots now use world models$\unicode{x2014}$learned simulators that predict the outcome of candidate actions in a compressed latent space before any is executed. Every predicted step must be computed on board within a tight power and thermal budget, yet the energy these steps fundamentally require, and how far real hardware sits from it, have not been characterized. We derive lower bounds on the arithmetic operations and the CMOS dynamic energy of a latent state transition from information theory and Boolean circuit complexity. Profiling a DreamerV3-style Recurrent State Space Model (RSSM) shows that every rollout operation is memory-bandwidth bound and that a GPU consumes at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.9</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">5.9\times10^{10}</annotation></semantics></math></span> times the CMOS energy floor. Transient 3D thermal simulations show that this inefficiency is also a thermal one, since sustained back-to-back planning heats a millimeter-scale silicon tile to 556 K even behind an ideal copper heat spreader. Guided by this chain from bound to bottleneck, we propose the World Model Planning Accelerator (WMPA), a chip architecture for embedded world model planning that combines near-memory computation, real-time entropy estimation, variable-precision rollout units, and copy-on-write latent scratchpads. With a design target of 40x lower power, the same tile stays near ambient at 306 K in simulation, pointing toward practical planning on thermally constrained robots.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 剖析 DreamerV3 式 RSSM 后测得单次规划调用中 GPU 能耗比 12nm CMOS 动态能耗下限高 5.91×10^10 倍，1 mm×1 mm 硅片在理想铜散热下仍升到 556.07 K，问题正落在世界模型部署链路上，故列本方向首位。</p>
+<hr>
+<h3 id="paper-2">2. Multi-Objective Adaptation After Deployment: A Position on World Models for Remote Robot Teams</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10435" rel="noopener noreferrer" target="_blank">2611.10435</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, position-paper, world-model, multi-robot-teams, post-deployment-adaptation, multi-objective, Collaborative Robotics and Intelligent | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Jamie Santos; Kagan Tumer</p>
+<p><strong>Affiliation</strong>: Collaborative Robotics and Intelligent Systems (CoRIS) Institute, Oregon State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous robot teams deployed in remote, unstructured environments may face changes in the environment, hardware, and team composition that degrade previously effective policies. Shifting mission objectives can be handled by selecting a different solution from an existing Pareto set, but shifting deployment conditions can reorder the set itself, making previously dominated policies competitive or new policies necessary. However, evaluating these policies in new contexts while minimizing risk to the hardware remains an open problem. We argue that, although largely untested in this domain, world models merit investigation for post-deployment multi-objective adaptation. By predicting policy outcomes under updated estimates of current conditions, world models could enable teams to re-evaluate existing policies without physically executing each candidate, provided predicted performance changes reflect those realized on deployed systems. We identify research priorities for model-based policy re-evaluation, validation of predicted against realized performance, and incorporating shared information into world models to support coordinated team adaptation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 作为 CoRL 2026 的 6 页立场论文，它用 Spirit 火星车轮子失效导致倒驶的实例说明部署条件会重排 Pareto 解集，并给出三项研究优先级；因只立议程而无验证实验，排在 world_model 方向第二位。</p>
+<hr>
+<h3 id="paper-3">3. GUARD: Anomaly-Informed Q-Steering for Generative Robot Policies in Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10343" rel="noopener noreferrer" target="_blank">2611.10343</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, diffusion-policy, dexterous-manipulation, q-steering, anomaly-detection, sim-to-real, Stanford University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Aryaman Gupta; Xiaoyue Wu; Rana Soltani Zarrin; Mark Van der Merwe</p>
+<p><strong>Affiliation</strong>: Stanford University; Honda Research Institute USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative robot policies based on diffusion and flow matching can model complex, multimodal behaviors, but remain susceptible to covariate shift during closed-loop execution. Existing approaches mitigate such failures through additional demonstrations, policy fine-tuning, or test-time guidance, but often require human intervention, engineered rewards, or other task-specific signals. We introduce GUARD, an anomaly-informed Q-steering framework that leverages the policy&#39;s training distribution to construct a dense, failure-anticipatory steering signal. GUARD pairs sparse task rewards with dense anomaly scores learned from policy training data and propagates both through a learned Q-function. Its gradients then steer the denoising process toward actions that improve task return while preventing trajectories from entering poorly supported regions, without directly modifying the pretrained policy. Across four Adroit dexterous manipulation tasks, GUARD achieves average success rates of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">96.0\%</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">80.0\%</annotation></semantics></math></span> under nominal and perturbed dynamics, outperforming the strongest baseline by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21.0</mn></mrow><annotation encoding="application/x-tex">21.0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20.0</mn></mrow><annotation encoding="application/x-tex">20.0</annotation></semantics></math></span> percentage points while maintaining the lowest anomaly score. GUARD further demonstrates direct sim-to-real transfer on in-hand screwdriver rotation and reorientation tasks, achieving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn></mrow><annotation encoding="application/x-tex">40</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn></mrow><annotation encoding="application/x-tex">25</annotation></semantics></math></span> percentage-point gains in success rate. These results demonstrate that anomaly signals can serve not only for failure monitoring but also to complement sparse task rewards as effective supervision for robust policy steering.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在 D4RL Adroit 的四个灵巧任务上，GUARD 名义与扰动动力学下平均成功率分别为 96.0% 与 80.0%，比最强基线高 21.0 与 20.0 个百分点，且不需人工标注或改造奖励，属于生成式策略在分布偏移下的直接改进，排本方向首位。</p>
+<hr>
+<h3 id="paper-4">4. SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10410" rel="noopener noreferrer" target="_blank">2611.10410</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, bimanual-manipulation, object-centric-reward, rl, dagger-distillation, sim-to-real, Amazon FAR | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Qiyang Yan; Yulin Liu; Akash Sharma; Haozhi Qi; Guanya Shi; C. Karen Liu</p>
+<p><strong>Affiliation</strong>: Amazon FAR; UCSD; University of Chicago; CMU</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bimanual dexterous manipulation requires coordinated arm and hand control, yet specifying such coordination manually is challenging and often task-specific. In this work, we explore whether complex bimanual dexterity can emerge from a simple object-centric learning objective. We train reinforcement learning policies under a shared object-centric reward, varying their training environments rather than tuning separate rewards for each behavior. We find that the policies discover pre-grasp manipulation, grasping and regrasping, in-hand adjustment and handover to reach object-pose goals without hand-designed motion sequences. We then refine the experts on transition states and use DAgger and reinforcement learning to distill them into a single policy that composes these behaviors for diverse bimanual tasks. On real hardware, the same policy succeeds in 61 of 80 trials (76.3%) across four tasks with unseen objects and no task-specific fine-tuning. In simulated barcode scanning, our policy achieves 85.0% success, compared with 60.4% for two single-arm policies without handover. These results suggest that this objective provides a simple and scalable interface for learning general bimanual dexterity, shifting the burden from manually designing robot coordination to specifying what should happen to the object.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 只用共享的物体中心奖励、不为每种行为单独设计奖励，策略就自发涌现预抓取、抓取与重抓、双手交接，真机在四个任务 80 次试验中成功 61 次（76.3%），条码扫描仿真 85.0% 对单臂基线 60.4%，凭这种涌现式灵巧入选。</p>
+<hr>
+<h3 id="paper-5">5. Spatial Representation Distillation and Knowledge Routing for Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10443" rel="noopener noreferrer" target="_blank">2611.10443</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, spatial-representation, knowledge-routing, lora, parameter-efficiency, DGIST | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Jungin Park; Chaoran Zhu; Changjae Oh; Kwanghoon Sohn</p>
+<p><strong>Affiliation</strong>: DGIST; Yonsei University; Queen Mary University of London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Understanding three-dimensional physical structure has become essential for vision-language-action models (VLAs). However, existing approaches either rely on explicit geometric inputs at inference time or adopt a single visual pathway, potentially compromising the visual-semantic knowledge inherited from pre-trained models. We present SPARK-VLA, Spatial Representation distillation and Knowledge routing for VLAs, a preserve-specialize-route framework for spatially adapting VLAs without requiring external 3D inputs or experts at inference. SPARK-VLA consists of two key components: (1) spatial representation distillation, which transfers 3D understanding from a frozen 3D expert to a LoRA-adapted visual branch by aligning attention responses while preserving the original visual pathway, and (2) a lightweight knowledge router, which selectively forwards action-relevant visual tokens to the language model using routing supervision derived from action-loss gradients. Across LIBERO, LIBERO-Plus, CALVIN, and real-world manipulation, SPARK-VLA achieves strong performance with only a 0.5B language backbone and approximately 53M trainable parameters, providing an effective and parameter-efficient approach to 3D-aware VLA learning. Code is available at <a href="https://github.com/park-jungin/spark-vla" rel="noopener noreferrer" target="_blank">https://github.com/park-jungin/spark-vla</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 以 0.5B 语言骨干加约 53M 可训练参数在 LIBERO 上取得 98.5% 平均成功率，与 VLA-Adapter 相当却少约 11 倍可训练参数，LIBERO-Plus 扰动下还有 78.6%，是本方向参数效率最高的一篇 VLA 改造工作。</p>
+<hr>
+<h3 id="paper-6">6. CPNav: Calibrated Vision-Language Navigation for Object-Goal Search in Unseen Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10366" rel="noopener noreferrer" target="_blank">2611.10366</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, visual-navigation, conformal-prediction, calibration, object-goal-search, map-free, University of California | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Qizhao Chen; Yuanhong Zeng; Shoh Nishino; Anushri Dixit</p>
+<p><strong>Affiliation</strong>: University of California, Los Angeles</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Directing a robot to locate a target object in unseen environments remains a central challenge in embodied AI. Vision-Language Model (VLM)-based methods provide rich semantic reasoning but often produce uncalibrated and overconfident action decisions. We introduce CPNav, a navigation framework that combines collision-aware planning with statistically calibrated VLM action scoring for map-free object-goal navigation. From RGB-D input, CPNav constructs a navigability map, generates collision-free motion primitives, and queries two VLMs for goal detection and action scoring. The resulting scores are calibrated offline via conformal prediction (CP) using oracle actions obtained through a tree-structured exploration procedure with backtracking, providing finite-sample guarantees at a user-specified risk level. The CP layer is model-agnostic and can wrap any VLM policy. Online, calibrated VLM scores guide action selection, while a tree-structured exploration history records alternative actions and allows backtracking. We evaluate CPNav in both simulation and real-world hardware settings. In AI Habitat simulation, compared with the uncalibrated baseline method, CPNav achieves relative SR and SPL improvements of 6.2% and 11.4% on HM3D v0.2, and 12.4% and 8.8% on MP3D, respectively. In real-world deployment on a modified Hiwonder MentorPi robot, the corresponding improvements in SR and SPL are 24.9% and 15.2%, respectively. Code is available at <a href="https://github.com/practice-lab-ucla/CPnav" rel="noopener noreferrer" target="_blank">https://github.com/practice-lab-ucla/CPnav</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把 VLM 的动作打分经保形预测离线校准后再选动作，在 HM3D v0.2 上成功率 86.0%、相对提升 6.2% 且路径平均缩短 17.5%，真机 Hiwonder MentorPi 上成功率从 66.7% 提到 83.3%，是导航方向少见的带有限样本保证的校准方案。</p>
+<hr>
+<h3 id="paper-7">7. Grip, Trace, Write: Force-Aware Imitation and Reinforcement Learning for High-DoF Robotic Handwriting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10451" rel="noopener noreferrer" target="_blank">2611.10451</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, dexterity, force-aware, imitation-learning, reinforcement-learning, tool-use, Daxo Robotics | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Rongqian Chen; Yiding Chen; Jijie Zhou; Tom Z. Jiahao</p>
+<p><strong>Affiliation</strong>: Daxo Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most robotic handwriting rigidly mounts the pen and reduces writing to trajectory tracking. A freely held pen instead couples grasp stability, tip motion, and contact force. We present Grip, Trace, Write, a force-aware simulation environment and learning framework for high-DoF handwriting. A two-branch actor separates pen retention from arm-wrist writing while preserving their closed-loop coupling. Training learns a grasp controller, initializes writing from inverse-kinematics demonstrations by behavior cloning, and improves writing through reinforcement learning with rewards on ink, force, time, and retention. Across diverse tasks, the policy improves completion, precision, force regulation, and efficiency over behavior cloning and inverse kinematics, and generalizes without fine-tuning to unseen English and Chinese content. These results establish force-aware handwriting as a testbed for dexterous tool use.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 自由持笔的手写把抓握稳定性、笔尖轨迹与接触力耦合起来，这套双分支策略在 25 指关节的高自由度手上把平均完成率从 BC 的 91.3% 提到 94.8%，接触力误差从 0.773 N 降到 0.362 N，是灵巧工具使用的干净测试床。</p>
+<hr>
+<h3 id="paper-8">8. Tactile Sensors Are an Effective Substitute for Wrist Cameras in Contact-Rich or Occluded Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10490" rel="noopener noreferrer" target="_blank">2611.10490</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, tactile-sensing, act-policy, contact-rich, sensor-substitution, real-robot, Toyota Research Institute | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Aijia Yang; Arsh Tangri; Sergey Zakharov; Krishna Murthy Jatavallabhula</p>
+<p><strong>Affiliation</strong>: Toyota Research Institute; UC San Diego</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learned manipulation policies often rely on wrist-mounted cameras for close-range visual feedback that complements external views of the workspace. However, contact-rich manipulation requires establishing and maintaining contacts that can remain hidden even from wrist cameras. Tactile sensors mounted on fingers can reliably and directly measure contact, without needing visual access. In this work, we show that this feedback enables policies to recover the performance advantage of wrist cameras using scene and egocentric vision together with touch. Our approach incorporates two low-cost tactile arrays into a visuotactile ACT policy, without wrist images during training or deployment. We evaluate six real-world task families spanning placement, insertion, occluded retrieval, and sustained-contact tool use. On three contact-rich tasks, we independently vary wrist-camera and tactile availability while keeping the demonstrations, policy architecture, and optimization settings fixed. Adding wrist cameras improves success by 18.3-28.3 percentage points over vision without wrist images. Adding tactile sensing instead improves success by 31.7-60.0 percentage points and yields higher observed success than vision-only policies with wrist cameras on all three tasks, with significant advantages on two under Holm-corrected tests. These results support finger-mounted tactile sensing as an effective alternative to wrist cameras in the evaluated contact-rich settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 在固定演示、固定策略与固定优化设置的对照实验中，手指触觉带来的成功率增益为 31.7–60.0 个百分点，高于腕部相机的 18.3–28.3 个百分点，且三个接触密集任务上无腕部图像也优于有腕部相机的纯视觉策略，是触觉替代腕相机的受控实证。</p>
+<hr>
+<h3 id="paper-9">9. Detecting and Explaining Robot Policy Failures from Sparse Internal Features</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10400" rel="noopener noreferrer" target="_blank">2611.10400</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, mechanistic-interpretability, sparse-autoencoder, failure-detection, vla, runtime-monitoring, CARL Lab | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Riad Ahmed; Sujosh Nag; Moniruzzaman Akash; Momotaz Begum</p>
+<p><strong>Affiliation</strong>: CARL Lab, Department of Computer Science, University of New Hampshire</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visuomotor policies can handle many robot manipulation tasks, but understanding their failures remains difficult. Unfamiliar conditions and small action errors can lead to failure, yet watching the robot alone tells us little about what went wrong inside the policy. We introduce MIND (Mechanistic Interpretability for Neural Diagnosis), a method that looks inside a trained policy to detect failures during execution and identify the internal concepts involved. MIND uses a sparse autoencoder to break down the policy&#39;s internal activations into features that can be studied individually. We give meaning to these features by linking their activity to the robot&#39;s position, movement, and surroundings, and by steering their activations to examine how they affect the robot&#39;s actions. From successful and failed executions, we learn how the features behave on the way to a failure. During execution, MIND flags deviations from these patterns and uses the meaningful features contributing most to the change to describe the problem. Experiments in simulation and on a physical robot show that changes in these internal features help detect and explain failures. By using the same features for detection and diagnosis, MIND connects failure signals to understandable changes inside the policy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: MIND 用逐 token 拟合的稀疏自编码器把策略内部激活拆成人可读概念，在三个策略上取得 0.991 的 AUROC，并在 π0.5 上以一半误报抓住 99% 的失败，比先前「SAE 特征多为记忆」的结论更正面，是策略失效可解释性的代表工作。</p>
+<hr>
+<h3 id="paper-10">10. Look Only Where You Plan for Real-Time End-to-End Urban Driving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10264" rel="noopener noreferrer" target="_blank">2611.10264</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, autonomous-driving, bev-free, query-based, real-time, closed-loop, University of Georgia | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Haohua Que; Tianle Zhu; Qianyi Wu; Zhipeng Bao; Handong Yao</p>
+<p><strong>Affiliation</strong>: University of Georgia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dense bird&#39;s-eye-view (BEV) construction accounts for 60% of the parameters in a strong recent driving planner. This paper presents LOWP, a planner that looks only where it plans: two sets of sixteen learnable queries read the cameras through the known calibration, one by sampling image features at projected 3D anchors and one by attending to features labeled with their viewing rays, so no dense BEV is built and no object or map is supervised. Evaluations on open-loop nuScenes, pseudo-simulated NAVSIM and closed-loop Bench2Drive show competitive planning with a compact representation. On nuScenes, average L2 changes from 0.302 to 0.296 m with 53% of the dense counterpart&#39;s parameters and 1.7 times its speed on the same GPU; the anchor-based reader performs better on turns than the global reader. On NAVSIM, scoring the planner&#39;s own trajectories alongside a vocabulary gives 85.9 PDMS without retraining. The closed-loop control configuration scores 65.5 on 218 routes, with a brake-induced standstill failure whose release rule has an inconclusive aggregate benefit. We distinguish measured latency from hardware-transferred estimates, which do not establish a common-hardware ranking.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把密集 BEV 换成两组各 16 个可学习查询后，nuScenes 平均 L2 只从 0.302 变到 0.296 m，却用密集对手 53% 的参数和 1.7 倍速度，Bench2Drive 闭环拿到 65.51 分，是「少建图、只看向要规划处」这一路线的代表作。</p>
+<hr>
+<h3 id="paper-11">11. Who Taught the Robot That? Removing One User&#39;s Corrections from a Robot Policy That Learns Online</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10280" rel="noopener noreferrer" target="_blank">2611.10280</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, machine-unlearning, human-corrections, continual-learning, shared-control, privacy, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.HC, cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Eshika Pathak; Leela Krishna</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign; Centific</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A robot that keeps learning after deployment is corrected by several people in turn, and one of them may later ask to be removed. We show that whether the robot can forget that person depends on how people correct it. The goal of removal is the robot that would exist if the person had never been there, which we compute exactly in two simulated tasks with scripted users. When users correct the robot by taking over control, an ordered log of training updates is enough: retraining on the remaining sessions in their original order gives a robot as close to the goal as training noise allows. Deleting the person&#39;s data and retraining in one pass does not, even when the other users&#39; corrections do not depend on the removed person, because it loses the order of training. When users only nudge the robot&#39;s action, the other users&#39; corrections carry the removed person&#39;s influence, and no method we tested recovers the goal robot. Continuing to train without the person removes most of their habits, but not what their data in the training buffer keep alive. The log can identify one clearly harmful user, but not rank users by influence better than counting their corrections.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 论文在两个仿真任务上精确算出「该用户从未出现」的机器人，发现接管式纠错只要保留有序更新日志就能近似复现目标机器人，而单纯轻推式纠错用测试过的方法都恢复不了，这种把机器遗忘与人机纠错方式绑定的实证排本方向中段。</p>
+<hr>
+<h3 id="paper-12">12. SituRecBench: Evaluating Frontier Models as Situated Recommendation Assistants in 3D Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10349" rel="noopener noreferrer" target="_blank">2611.10349</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, benchmark, situated-assistant, 3d-environment, vlm-evaluation, recommendation, Hong Kong Polytechnic University | <strong>Categories</strong>: cs.AI, cs.CL, cs.CV, cs.IR, cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Jingtong Yang; Dongding Lin; Jian Wang; Wenjie Li</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University; Sichuan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recommender systems are transitioning from static retrieval engines into interactive assistants grounded in physical environments. However, current studies largely neglect the combined complexities of spatial navigation, visual grounding, and multi-turn social interaction. To bridge this gap, we introduce SituRecBench, an interactive benchmark for evaluating frontier vision-language models (VLMs) as situated recommendation assistants within high-fidelity 3D environments. We reformulate recommendation as a situated assistance process in which an assistant interacts with a user while sharing the user&#39;s egocentric view. Our benchmark simulates real-world shopping environments (e.g., supermarkets and home furnishings stores), requiring assistants to elicit preferences, ground recommendations in the environment, and guide the user to relevant locations through dialogue. The benchmark evaluates dialogue quality, recommendation utility, and navigation effectiveness through a unified interactive protocol. Extensive experiments reveal persistent challenges in spatial grounding and preference elicitation, highlighting limitations in their ability to integrate global contextual information with local observations. SituRecBench provides a rigorous foundation for advancing the development of situated assistants in the real world.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 基准在 UE5 搭的超市与家居店场景里让 7 个前沿 VLM 与用户共享第一人称视角做多轮购物推荐，超市场景成功率从 Gemma 4 E4B 的 28.0% 到 Gemini 3.1 Pro 的 80.0%，并用 50 条真人轨迹对照 500 条模拟轨迹，是具身推荐方向目前最完整的一版评测。</p>
+<hr>
+<h3 id="paper-13">13. Deploying Physically and Epistemically Compliant Agents by Distilling Belief-Space Task and Motion Planners</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10430" rel="noopener noreferrer" target="_blank">2611.10430</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, belief-space-planning, policy-distillation, reinforcement-learning, compliance, llm-command, MIT CSAIL | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Phillip J. K. Christoffersen; Rachel Ma; Patrick Barragán; Dylan Hadfield-Menell</p>
+<p><strong>Affiliation</strong>: MIT CSAIL</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this work, we train agents to act under uncertainty according to specified, belief-dependent rules. Deep reinforcement learning (RL) can in theory train agents to follow rules if encoded into well-designed rewards, but in practice, RL fails to perfectly optimize these rewards, leading to ineffective or noncompliant agent behavior. Belief-space planners by construction produce behavior in line with developer specification, but require hand-programming online planners and belief-state estimators, adding significant engineering complexity at scale. We combine the two: we plan offline to generate a dataset of sample trajectories and then distill the plans into a policy that acts on raw observations. We propose two changes to planner distillation that address problems specific to history-based policies: Dual Averaging, a loss that combines per-timestep predictive loss and average loss on task changes, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">ρ</annotation></semantics></math></span>-Optimal Reinforcement, a feedback mechanism that reinforces the policy&#39;s own successful rollouts when these are near-optimal. We provide a sufficient condition under which static search problems with noiseless observation models is complete, and show that maximum-likelihood-observation planning implies this condition in static search with continuous beliefs. We create a challenging new domain, Scavenger, where an agent needs to gain information in order to succeed. We evaluate our distilled policy in two versions of Scavenger, one where information is provided visually and one where it is provided as a command in natural language. In either case, the learned policy attains a success rate above 90% in Scavenger, compared with at most 5% for RL. We also find that distilled planners transfer with greater than 60% success to following unseen and intentionally vague commands and greater than 75% success to following floorplans larger than those seen in training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把信念空间任务与运动规划器离线蒸馏成只看原始观测的策略后，Scavenger 上成功率达 94%，而给足 24 小时挂钟算力与稠密奖励的 RL 基线最高只有 5%；论文还给出完备性充分条件，是「规则合规智能体」路线难得的定量结论。</p>
+<hr>
+<h3 id="paper-14">14. EmbodiedIntentBench: Benchmarking Intent-Driven Runtime Adaptation for Mobile Robotic Missions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10498" rel="noopener noreferrer" target="_blank">2611.10498</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, mobile-robot, uav, runtime-adaptation, benchmark, resource-aware, University of California | <strong>Categories</strong>: cs.AR, cs.CV, cs.DC, cs.LG, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Rajat Bhattacharjya; Changwoon Lee; Hyeonjong Ju; Sing-Yao Wu; Hamidreza Alikhani; Zhuoyi Yang; Ian Harris; Nalini Venkatasubramanian; Nikil Dutt</p>
+<p><strong>Affiliation</strong>: University of California, Irvine; Yonsei University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mobile robotic sensing systems must adapt to operator requirements, limited resources, changing connectivity, and observation opportunities shaped by physical motion. Evaluating runtime strategies therefore requires assessing whether their decisions fulfill mission objectives, beyond isolated perception accuracy or execution efficiency. We present EmbodiedIntentBench, a benchmark for intent-driven runtime adaptation in mobile robotic missions. It represents mission intent through structured contracts for coverage, temporal evidence, reporting, urgency, and resources, and couples simulated unmanned aerial vehicle (UAV) workloads with causal, resource-accounted execution. Computation decisions affect mission time, resource use, and which observations can contribute evidence. We evaluate fixed and adaptive perception strategies in multi-phase missions and under changing urgency, connectivity, and battery conditions. In the multi-phase Depot study, a configuration with 87.5% full-bank target recall across visible target observations completes only 1 of 16 missions, whereas a lower-recall configuration completes 14. In an ablation, ignoring execution-induced observation loss increases aggregate mission success and reverses the ordering of two runtime strategies. Replays using Jetson AGX Orin CPU and GPU profiles change the relative success of local and remote strategies. In selected Jetson GPU-profile replays, intent-driven adaptation reduces modeled task energy by up to 28% with unchanged mission success. EmbodiedIntentBench provides an extensible framework for evaluating runtime decisions against mission fulfillment under physical and resource constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 同一批 Depot 任务上，全库召回率最高的 Mask R-CNN 组合（0.875）只完成 16 个任务中的 1 个，召回率更低的切块 YOLO11s（0.807）却完成 14 个；论文用这个反例说明感知指标无法代表任务达成，是无人机运行时决策评测的重要修正。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-10">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

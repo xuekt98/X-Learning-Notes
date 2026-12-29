@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-06 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-06">← Daily arXiv Digest</a><span>/</span><span>2026-10-06</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-06 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. S2PD: Serial-to-Parallel Diffusion for Physically and Logically Consistent Video Generation</a>
+<a href="#paper-2">2. Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</a>
+<a href="#paper-3">3. Level-of-Token Diffusion</a>
+<a href="#paper-4">4. PixReenact: Pixel-Conditioned Causal Video Diffusion for Streaming Head-Avatar Reenactment</a>
+<a href="#paper-5">5. SPIN: Image Immunization Against Diffusion Editing via Single-Step Projection in Stochastic Neighborhoods</a>
+<a href="#paper-6">6. How Does Geometry Enter Generated Motion?</a>
+<a href="#paper-7">7. UniSlider: Perceptually Uniform Sliders for Continuous Image Editing</a>
+<a href="#paper-8">8. Geometry-Aware Preference Optimization for Text-to-Image Diffusion Models</a>
+<a href="#paper-9">9. Keepsake: Selective Spatial Memory for Long-Horizon Video Generation</a>
+<a href="#paper-10">10. DynaMesh: Dynamic 3D Texture Generation `[wild-card]`</a></details></aside><article><h3 id="paper-1">1. S2PD: Serial-to-Parallel Diffusion for Physically and Logically Consistent Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.06847" rel="noopener noreferrer" target="_blank">2610.06847</a> | <strong>Score</strong>: 8.6 (relevance 7 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video, efficiency | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Jeffrey Hu, Daniel Olmeda Reino, Ayush Tewari</p>
+<p><strong>Affiliation</strong>: University of Cambridge</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bidirectional video diffusion models denoise entire videos in parallel, yet when trained on effectively unlimited in-distribution data from procedural generators, continue to violate physical laws and simple symbolic rules. We introduce Serial-to-Parallel Diffusion (S2PD), which performs autoregressive diffusion at high noise before switching to parallel diffusion at low noise. The autoregressive phase provides the serial computation needed to coordinate interdependent events and produce valid state transitions while the parallel phase jointly refines the entire video and reduces sampling time relative to fully serial generation. We implement S2PD with two architectures: a pixel-space diffusion transformer trained from scratch and a pretrained video model adapted through LoRA fine-tuning with causal attention. Across games, physical simulations, and real video, S2PD follows rules more reliably than matched bidirectional baselines and generates videos with greater temporal stability and sampling efficiency than other serial methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: The tau ablation isolates one continuous knob spanning fully parallel to fully serial and shows a genuine speed/quality optimum, and the negative result - that unlimited in-distribution data does not buy rule-following - reframes what serial depth is worth.</p>
+<hr>
+<h3 id="paper-2">2. Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.05608" rel="noopener noreferrer" target="_blank">2610.05608</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video, AIGC-audio | <strong>Categories</strong>: cs.CV, cs.AI, cs.LG, cs.MM | <strong>Pages</strong>: 72</p>
+<p><strong>Authors</strong>: Team Kandinsky, Julia Agafonova, Bulat Akhmatov, Mikhail Aksyutin, Grigorii Alekseenko, Anastasia Aliaskina, Olga Androsova, Vladimir Arkhipkin, Anna Averchenkova, Alexander Belykh, Serafima Bocharova, Sofiya Bogakovskaya, Anton Bukashkin, Mark Bulygin, Kirill Buzygin, Irina Cheremnykh, Kirill Chernyshev, Mikhail Chernyshov, Vladimir Chernyy, David Chikovani, Georgy Daniltsev, Denis Dimitrov, Anna Dmitrienko, Vladimir Dokholyan, Sergey Emelyanov, Dmitry Ermilov, Georgii Fedorov, Polina Gavrilova, Nikolai Gerasimenko, Aleksandr Gordeev, Andrey Inozemtsev, Andrei Ivaniuta, Alexander Ivanov, Mikhail Karaev, Anastasiia Kargapoltseva, Ivan Kirillov, Nikita Kiselev, Valeria Kobenko, Yury Kolabushin, Denis Koposov, Anatoly Korobov, Vladimir Korviakov, Kirill Kozlov, Denis Krzhivokolskiy, Konstantin Kuklev, Alexander Kunitsyn, Sergey Kuzin, Vladislav Lakhtionov, Alexey Letunovskiy, Maxim Litvinov, Alexander Lyulkov, Georgy Makarov, Kirill Malakhov, Egor Malykh, Mikhail Mamaev, Dmitrii Mikhailov, Polina Mikhailova, Ivan Mikheev, Elizaveta Muromtseva, Nikolai Nazarkin, Tatiana Nikulina, Lev Novitskiy, Stanislav Onuchin, Nikita Osterov, Denis Parkhomenko, Anatoliy Parpara, Vladimir Polovnikov, Konstantin Reznikov, Azat Saginbaev, Nikita Samsonov, Alexander Sentsov, Nikita Shaimov, Artem Sherstyuk, Andrey Shutkin, Egor Silvestrov, Bulat Suleimanov, Matvey Suprunov, Sergey Taranov, Irina Tolstykh, Tatiana Trofimuk, Ilya Trushkin, Aleksandra Tsybina, Olga Varlashina, Viacheslav Vasilev, Ilya Vasiliev, Eugeny Vilisov, Sergey Yakubson, Konstantin Zakharov</p>
+<p><strong>Affiliation</strong>: Kandinsky Lab∗</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Kandinsky 6.0 Video, a family of foundation diffusion models for synchronized text-to-audio-video generation, comprising Kandinsky 6.0 Video Lite (3B parameters) and Kandinsky 6.0 Video Pro (29B parameters). Both models generate 5-second video clips with synchronized 44 kHz audio, including lip-sync, in text-to-audio-video (T2AV) and image-to-audio-video (I2AV) modes; a built-in super-resolution model raises the output resolution to Full-HD (1920<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>1080). Building on the video generation capabilities of Kandinsky 5.0, Kandinsky 6.0 Video employs a dual-stream CrossDiT architecture that connects a pretrained video stream and a newly trained audio stream through bidirectional cross-attention for temporal and semantic alignment. Our continuous pretraining strategy first trains the audio stream from scratch on large-scale audio corpora and then trains both streams jointly on paired audio-video data while preserving unimodal fidelity; pretraining is followed by supervised fine-tuning, reinforcement-learning-based post-training, and distillation. In side-by-side human evaluation, Kandinsky 6.0 Video Pro clearly outperforms its predecessor, Kandinsky 5.0 Video Pro, and remains competitive with leading audio-video generation models, particularly in speech quality. To accelerate open research and deployment in multimedia generation, we release the code, model checkpoints, and diffusers integration under the MIT license.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: The only full-scale released foundation model in this batch, and the VABench table is a genuine head-to-head against the leading open system rather than a self-reported score.</p>
+<hr>
+<h3 id="paper-3">3. Level-of-Token Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.05816" rel="noopener noreferrer" target="_blank">2610.05816</a> | <strong>Score</strong>: 8.5 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video, efficiency | <strong>Categories</strong>: cs.CV, cs.AI | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Kiyohiro Nakayama, Brian Chao, Jan Ackermann, Hansheng Chen, Federico Tombari, Leonidas Guibas, Lior Yariv, Gordon Wetzstein</p>
+<p><strong>Affiliation</strong>: Stanford University | Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image and video diffusion models allocate equal computation to every region, even when the intended scene calls for varying levels of detail. The spatial distribution of detail can often be anticipated before generation, indicating where computation can be reduced. We introduce Level-of-Token (LoT) Diffusion, a framework that turns this knowledge into an explicit multiresolution token layout (Level-of-Token layout) for adaptive and efficient generation. Tokens represent rectangular patches of varying sizes and shapes, allocating finer tokens where detail is needed and coarser tokens elsewhere. We adapt pretrained diffusion transformers to LoT layouts through a patch-wise asymmetric flow parametrization and embeddings for multiresolution tokens, preserving full-resolution flow prediction at every denoising step while processing only a reduced token sequence. LoT Diffusion enables layout-adaptive generation while preserving pretrained generative priors. We demonstrate LoT with layouts derived from semantic masks, bounding boxes, texture variance, and depth-of-field cues, as well as agentic plans. Across image and video generation, LoT offers favorable quality-efficiency tradeoffs, with significant speedups determined by the layout&#39;s token budget. Our project website is at <a href="https://georgenakayama.github.io/lotdiffusion/" rel="noopener noreferrer" target="_blank">https://georgenakayama.github.io/lotdiffusion/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: Attacks inference cost for both image and video DiTs while keeping full-resolution output rather than cropping or masking, with a full baseline table across compression rates.</p>
+<hr>
+<h3 id="paper-4">4. PixReenact: Pixel-Conditioned Causal Video Diffusion for Streaming Head-Avatar Reenactment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.05233" rel="noopener noreferrer" target="_blank">2610.05233</a> | <strong>Score</strong>: 8.5 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Gavriel Habib, Dvir Samuel, Or Shimshi, Rami Ben-Ari</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming head-avatar reenactment aims to animate a reference image according to a live driving video, requiring robust motion transfer, long-term identity stability, and low latency. Existing methods often rely on specialized identity or motion representations, which can discard useful visual information and inherit failure modes from external extractors. In addition, many recent diffusion-based reenactment methods use offline, clip-based generation, jointly processing and denoising an entire video clip before producing its output, making continuous low-latency streaming difficult. We introduce PixReenact, a pixel-conditioned streaming reenactment framework built on causal video diffusion. PixReenact conditions directly on VAE-encoded reference and driving frames, without specialized identity or motion representations. To separate reference identity from driver motion, we train with cross-identity pseudo supervision together with corrective objectives anchored to the original reference and driving inputs. Long self-rollouts reduce autoregressive drift, while state-aware dual-teacher distillation separately addresses cold-start and steady-state generation. Across three cross-identity benchmarks and a long-horizon streaming benchmark, PixReenact demonstrates robust cross-identity reenactment, particularly under challenging conditions such as extreme viewpoints, occlusions, and pronounced facial expressions, while maintaining the reference identity over long streams. A 4-NFE rolling student continuously emits four frames per update with a mean emission latency of 239 ms.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: A full industrial-strength system where the identity/leakage trade-off is measured rather than asserted, and latency is reported alongside quality across four benchmarks.</p>
+<hr>
+<h3 id="paper-5">5. SPIN: Image Immunization Against Diffusion Editing via Single-Step Projection in Stochastic Neighborhoods</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.06334" rel="noopener noreferrer" target="_blank">2610.06334</a> | <strong>Score</strong>: 7.5 (relevance 6 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-edit, safety | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Fengming Gu, Jie Zhang, Zhongqi Wang, Qiankun Li, Shiguang Shan, Xilin Chen</p>
+<p><strong>Affiliation</strong>: School of Advanced Interdisciplinary Sciences, University of Chinese Academy of Sciences | State Key Laboratory of AI Safety, Institute of Computing Technology, Chinese Academy of Sciences | University of Chinese Academy of Sciences, 4Imperial College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have greatly advanced instruction-guided image editing, while also raising concerns about unauthorized image manipulation. Image immunization addresses this risk by adding imperceptible perturbations to an input image to disrupt subsequent edits. Since editing requests are unknown at image release, protection should remain effective beyond the instruction used to construct the perturbation. Existing immunization methods either require costly full-trajectory backpropagation or use intermediate objectives whose effects may be weakened by subsequent denoising. Meanwhile, a single inference path provides limited feedback about alternative denoising continuations. To address these challenges, we propose \textsc{SPIN}, a framework for image immunization via one-step projection over local stochastic trajectory neighborhoods. Starting from an early denoising state, \textsc{SPIN} generates stochastic neighboring states under the same instruction and predicts their clean latents through one-step projection without full unrolling. We then optimize a bounded input perturbation to maximize the average deviation of these predictions from a clean-edit reference, encouraging the perturbation to disrupt multiple possible editing outcomes. Experiments on two image editors demonstrate substantial gains in protection performance, with \textsc{SPIN} outperforming compared methods across all six metrics under seen instructions and in the more challenging unseen instruction setting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: Unseen-instruction protection is the metric that matters in practice, and SPIN&#39;s 85%/91% there is well clear of a dense baseline field (PhotoGuard-E/D, SDS, ED, AdvDM, MIST, SA, DCT, SIFM).</p>
+<hr>
+<h3 id="paper-6">6. How Does Geometry Enter Generated Motion?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.05135" rel="noopener noreferrer" target="_blank">2610.05135</a> | <strong>Score</strong>: 8.0 (relevance 7 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video, evaluation | <strong>Categories</strong>: cs.CV, cs.AI | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Weihan Li, Junhao Wu, Yuhan Song, Xiaofeng Lin, Xinlei Chen</p>
+<p><strong>Affiliation</strong>: The University of Tokyo | RWTH Aachen University | Harbin Institute of Technology, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Under a fixed physical law, the visible geometry of a scene determines how motion must change. We ask how video generators realize this relationship. We fix the law and the initial state and change only the geometry drawn in the first frame, within matched families of tracks and deflectors, and compare each generated trajectory with the simulator prediction for that geometry. Paired interventions change one thing at a time: a local bump, the height of a barrier, the words of the prompt, the length of the clip. Across nine image-to-video models, geometry is preserved and shapes the motion: the speed of the ball follows the drawn undulation of a track. A physical state would carry this response forward, and here the generated motion parts from the law. The mean slope barely accelerates the ball, successive contacts fail to compose through a consistent state, an edit ahead of the ball alters its motion before it arrives, and the ball climbs over barriers higher than its release point. Two global conditions organize the global trajectory: text strongly controls the destination, while clip length strongly controls timing in the open-weight models tested. The pattern persists with photographed first frames. Current video generation thus behaves as geometry-conditioned motion synthesis whose evolution of state differs systematically from that of a fixed physical law.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: The most rigorous evaluation design in the batch (held-law, varied-geometry, paired interventions across 9 models), producing a crisp mechanistic conclusion that constrains what video generators can be claimed to model.</p>
+<hr>
+<h3 id="paper-7">7. UniSlider: Perceptually Uniform Sliders for Continuous Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.06831" rel="noopener noreferrer" target="_blank">2610.06831</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-edit, AIGC-image | <strong>Categories</strong>: cs.CV, cs.AI, cs.GR | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: David Serrano-Lozano, Duygu Ceylan, Yannick Hold-Geoffroy, Iliyan Georgiev, Javier Vazquez-Corral, Anna Frühstück</p>
+<p><strong>Affiliation</strong>: Computer Vision Center | Universitat Autònoma de Barcelona | Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sliders provide an intuitive interface for continuous image editing. In current generative approaches, however, the slider is simply a rescaling of the method&#39;s strength parameter, such as an adapter coefficient, a prompt weight, or an interpolation factor. This strength relates poorly to perceptual change. The image can partially revert as the slider moves, long stretches of the range produce no visible difference, and short intervals transform the image abruptly. Remapping the strength could fix this uneven pace, but only if the trajectory is monotone, which current methods do not enforce. We therefore distinguish the slider from the strength, and require perceptual distance from the input to grow linearly with the slider value. We introduce UniSlider, a lightweight LoRA trained on a few-step editing backbone so that its strength approximates this ideal slider. Few-step sampling lets us impose this objective in pixel space without intermediate ground truth, and the backbone&#39;s output is preserved at full strength. However, a low-rank adapter cannot make the strength fully uniform. Our slider is thus an inference-time remapping of the strength, obtained by adaptive sampling. Since training optmizes to make the trajectory monotone, this remapping closes the remaining gap without extra training or parameters. On a new benchmark of 300 continuous edits evaluating uniformity, monotonicity, edit fidelity, and identity preservation, UniSlider outperforms all prior methods and is preferred in a user study.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: It names a real interface defect (strength does not equal perceptual change), fixes it with a new benchmark, and validates it with a user study rather than only automatic metrics.</p>
+<hr>
+<h3 id="paper-8">8. Geometry-Aware Preference Optimization for Text-to-Image Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.04980" rel="noopener noreferrer" target="_blank">2610.04980</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, rlhf | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Lei Wang, Zhen Wang, Yuexiang Xie, Yaliang Li</p>
+<p><strong>Affiliation</strong>: aSun Yat-Sen University, Guangzhou, China | bAlibaba Group, Hangzhou, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Preference alignment has become a standard practice for text-to-image diffusion models. Direct Preference Optimization (DPO) simplifies this process by eliminating explicit reward modeling. Its diffusion variant, Diffusion-DPO, has become a widely adopted baseline. Diffusion-DPO essentially encourages the likelihood of preferred samples while suppressing dispreferred ones. In this paper, we revisit DPO-style alignment methods for diffusion models from the perspective of the manifold hypothesis. Under this view, natural images concentrate near a low-dimensional manifold embedded in the high-dimensional ambient space, whereas DPO directly optimizes preference distributions in the full space without accounting for this geometric structure. This creates a mismatch in the optimization dynamics: it suppresses geometry-preserving tangential updates, while insufficiently restricting hazardous normal-direction updates. This mismatch gradually degrades image quality and diversity. To address this issue, we propose Anisotropic Geometry-Aware Preference Optimization (APO), which replaces the uniform Euclidean treatment of prediction errors with a geometry-aware anisotropic metric derived from the reference model. Concretely, APO adaptively strengthens regularization in directions where the reference denoising function is highly sensitive, while relaxing constraints in directions that permit safe semantic adjustment. This recalibrates preference optimization according to the local manifold geometry, and maintains the original manifold structure. Experiments show that APO achieves strong performance and an average win rate exceeding 60% against various existing alignment methods across diverse benchmarks. It requires significantly fewer training steps than prior methods, and preserves generation diversity throughout training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: It re-derives DPO&#39;s failure from manifold geometry rather than reward or objective design, which makes it applicable to every diffusion-DPO variant rather than one reward setup.</p>
+<hr>
+<h3 id="paper-9">9. Keepsake: Selective Spatial Memory for Long-Horizon Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.06588" rel="noopener noreferrer" target="_blank">2610.06588</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-video, efficiency | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Abdul Mohaimen Al Radi, Kunyang Li, Yuzhang Shang, Mubarak Shah, Yu Tian</p>
+<p><strong>Affiliation</strong>: Institute of Artificial Intelligence, University of Central Florida</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon camera-controlled video generation relies on persistent memory to maintain scene consistency. Existing systems follow two strategies to achieve this consistency. Full-history approaches retain all generated observations, causing unbounded storage and retrieval costs. Selective-construction approaches reduce redundancy, but make one-time retention decisions that are never revisited, even as an observation&#39;s value changes with the evolving memory bank. Both strategies leave a shared question unresolved: as the generated history evolves, which stored observations should still remain in memory? Our key insight is that the value of a stored observation is not fixed, but relational: it depends on the alternatives currently available in the memory bank. A view supported by many geometrically and visually similar substitutes can be relinquished with little loss of coverage, whereas an observation with few viable alternatives should remain regardless of age. We introduce Keepsake, an online, training-free controller for fixed-capacity spatial memory. At each update, Keepsake constructs a pose-appearance graph over retained and newly generated observations, combining camera-pose proximity with visual similarity. A retention priority jointly captures the number of strong substitutes and the similarity of the closest alternative, allowing Keepsake to continually reassess memory value, preserve observations with little alternative support, and evict highly replaceable ones under a fixed budget. The controller modifies only the persistent-memory update; the host generator, denoising schedule, and retrieval rule remain unchanged. Across MemCam and WorldMem, Keepsake improves FVD and LPIPS under a fixed memory budget. On 180-second MemCam trajectories, it retains only 32 of 5,397 frames while reducing FVD by 35.1%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: A rare outcome - better FVD <em>and</em> 70x less memory and 70x faster lookup - that also separates retention loss from selection gap, a reusable diagnostic for memory-augmented generators.</p>
+<hr>
+<h3 id="paper-10">10. DynaMesh: Dynamic 3D Texture Generation <code>[wild-card]</code></h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.05529" rel="noopener noreferrer" target="_blank">2610.05529</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-3D, AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Raj Hansini, Guan Chen, Rana Hanocka, Itai Lang</p>
+<p><strong>Affiliation</strong>: University of Chicago</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present DynaMesh, a dynamic texture generation method for 3D meshes. Given a textureless shape and a text prompt describing an effect, our method produces an appearance that evolves while the object&#39;s geometry remains unchanged. Previous works on dynamic 3D content generation have focused on motion, where an object&#39;s geometry and position change while keeping its appearance the same. Methods on texture generation sit on the other side of the problem, painting appearance onto a shape as a fixed surface property and not as an evolving process. Neither addresses a visual effect that propagates on a 3D object. A natural route consists of two generators: a video model that shows the effect from a single view, and an image-to-3D generator that lifts each frame to 3D. However, the latter has no notion of time, so running it per video frame produces a sequence that flickers, loses effect details, and yields a different mesh at every video frame. Our method addresses these failures by conditioning a video model on a render of the mesh and the prompt to obtain a reference video, then running a frozen image-to-3D generator on the video with two changes. The conditioning of each frame is blended over a temporal window, and low-rank adapters are fit per shape to restore the lost details. The mesh is encoded once for the whole sequence, so geometry is constant by construction, and the output is a single mesh with a texture per frame. Applied to various objects and effects, DynaMesh substantially improves over recent video-to-4D and texturing methods, and can generalize its temporal effect to different shapes never seen during training. Our project page is at <a href="https://threedle.github.io/dynamesh/" rel="noopener noreferrer" target="_blank">https://threedle.github.io/dynamesh/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: It fills a gap neither video-to-4D (motion) nor texturing (static) covers, holding geometry constant by design while the effect propagates, with per-component temporal metrics that expose the flicker its competitors have.</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-06">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

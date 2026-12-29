@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-19 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-19">← Daily arXiv Digest</a><span>/</span><span>2026-10-19</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-19 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. No Eyes, No Problem: What Does Touch Contribute to Blind Baoding Ball Manipulation?</a>
+<a href="#paper-2">2. CoEvolve: Self-Evolving Code Policies from Skills to Strategies for Humanoid Robots</a>
+<a href="#paper-3">3. BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL</a>
+<a href="#paper-4">4. Unifying Embodied Foundation Models via a Model-to-Policy Formulation</a>
+<a href="#paper-5">5. AWAM: Active Trajectory-Conditioned View Imagination for Robust Robot Manipulation</a>
+<a href="#paper-6">6. ORD-WM: Learning Object-Centric Rigid Dynamics for 3D World Modeling in Robotic Manipulation</a>
+<a href="#paper-7">7. Ego2Contact: Predicting Touch from Egocentric Human Video for Contact-Rich Robot Manipulation</a>
+<a href="#paper-8">8. MambaAct: Efficient Mamba Action Experts for Flow-Matching Vision-Language-Action Models</a>
+<a href="#paper-9">9. VLA-Fabric: Learning Interaction for Composable Multi-Arm VLA Agents</a>
+<a href="#paper-10">10. Learning Robot Metareasoning: Adaptive Computation Budgets for Real-Time Control</a></details></aside><article><h3 id="paper-1">1. No Eyes, No Problem: What Does Touch Contribute to Blind Baoding Ball Manipulation?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23438" rel="noopener noreferrer" target="_blank">2610.23438</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Ayush Deshmukh, Nalin Agarwal, Elle Miller, Sethu Vijayakumar</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humans manipulate objects within their hands through touch alone with remarkable ease, but for robots, achieving sustained real-world manipulation without vision remains an open challenge. Although reinforcement learning (RL) can generate sophisticated blind manipulation policies in simulation, transferring them to a real dexterous hand remains hindered by continuously changing contacts, motion-induced tactile information drift, and the gap between simulated and physical dynamics. We study this problem through Baoding ball rotation on the Shadow Dexterous Hand Lite, using only proprioception and binary tactile feedback as observations. We achieve successful zero-shot transfer through a combination of a sensor-aligned, coupling-aware embodiment in simulation, tactile calibration, and two novel episodic domain randomisations: slew-rate action limits and STuck-AT Taxels. On the physical hand, the policy achieves sustained blind Baoding rotation, completing 225 consecutive <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn mathvariant="bold">180</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\mathbf{180^\circ}</annotation></semantics></math></span> rotations (112.5 full rotations) at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>0.36</mn><mtext>  </mtext><mtext>rot/s</mtext></mrow><annotation encoding="application/x-tex">\sim0.36 \;\text{rot/s}</annotation></semantics></math></span> in a single continuous trial without any vision or object-state information. Furthermore, we evaluate the contribution of tactile sensing relative to proprioception alone and identify the hand regions where tactile information is most important. This is the strongest reported hardware result for Baoding ball manipulation in both rotation count and speed, irrespective of the sensing modality used. By effectively bridging the sim-to-real gap, our framework sets a new benchmark for sustained tactile-driven dexterous manipulation on physical hardware.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 触觉连续第五天出现在本日报，而今天这篇把触觉推到「视觉完全缺席」这一极端设定。</p>
+<hr>
+<h3 id="paper-2">2. CoEvolve: Self-Evolving Code Policies from Skills to Strategies for Humanoid Robots</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23288" rel="noopener noreferrer" target="_blank">2610.23288</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Zicheng Liu, Haochen Wu, Jiawei He, Suyun Zhao, Huan Yang, Cheng Chi, Hao Tang</p>
+<p><strong>Affiliation</strong>: 1Peking University | 2Renmin University of China | 3Beijing XYZ Embodied AI Co., Ltd. | 4Beijing Academy of Artificial Intelligence (BAAI)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in Vision-Language-Action (VLA) models and World Action Models (WAMs) have expanded the manipulation and whole body capabilities of individual robots. Yet a single robot remains limited by its embodiment, and many real world tasks require capabilities that can only emerge through cooperation. Existing multi robot frameworks largely emphasize task decomposition, allocation, and replanning, while providing limited support for adapting executable coordination when physical execution deviates from the intended behavior. We present CoEvolve, a framework that represents team coordination as executable code over fixed robot motor skills. CoEvolve introduces Verifier Guided Coordination Evolution, where a multimodal foundation model instantiates coordination strategies through motion primitives, semantic objectives, temporary robot roles, and bounded execution parameters. Physical verification evaluates each executed transition, rejected behaviors trigger structured coordination revision from an accepted checkpoint, and verified experience is retained to guide subsequent decisions. We evaluate CoEvolve with two simulated Unitree G1 humanoids transporting a freely supported rigid payload through constrained corridors. Across 15 base task runs with three multimodal backbone families, CoEvolve completes 8 tasks, with every backbone achieving end to end success. Additional evaluations yield verified placement on two additional corridor layouts and after both same-backbone and cross-backbone experience initialization, while exposing persistent limitations in motion precision and contact stability. These results support executable coordination as a practical interface for adapting long horizon multi robot collaboration under shared physical constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「把技能升级为策略再跨机器人组合」是一个自进化的具体机制，而非泛泛的自改进。</p>
+<hr>
+<h3 id="paper-3">3. BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23127" rel="noopener noreferrer" target="_blank">2610.23127</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Liyun Yan, Haoyang Li, Yang Zhang, Jialing Zhu, Zhanxiang Cao, Zihao Zhou, Keqi Zhu, Yizhi Chen, Huang Chuxuan, Shengcheng Fu, Zhong Jiangwei, Qiao Sun</p>
+<p><strong>Affiliation</strong>: Yue Gao1,2,† | 1RL2 Lab, Shanghai Jiao Tong University | 2Shanghai Innovation Institute | 3Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid control requires coordinating whole-body posture with position and heading in the world frame. Mainstream controllers imitate trajectories in the root frame, but struggle to regain the target world pose after displacement. We introduce BeJEPA, a goal-conditioned Behavior World Model learned through unsupervised reinforcement learning from human motion priors and robot interaction. BeJEPA learns a shared representation of body configuration and world placement through a joint-embedding predictive architecture (JEPA). A Dynamic Predictor predicts the next state embedding under an action, while a Successor Predictor summarizes a goal-conditioned policy&#39;s expected discounted future state embeddings in a single vector. During joint training, Dynamic grounds the initial representation in observed physical transitions, while Successor increasingly organizes it around long-term behavior. Their composition guides policy improvement through one physical prediction and one behavioral summary, without long imagined rollouts. In 20-second motion-tracking experiments, BeJEPA with online action refinement using Dynamic outperforms all evaluated baselines in global body-position error, reducing it on AMASS by 61.7% relative to BFM-Zero with world-pose inputs and 58.7% relative to SONIC. Physical deployment on a Unitree G1 demonstrates joint attainment of posture, world position, and heading goals, recovery from the ground, and closed-loop return after disturbances and goal changes. Project page: <a href="https://ylyem9x.github.io/BeJEPA-project" rel="noopener noreferrer" target="_blank">https://ylyem9x.github.io/BeJEPA-project</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「被位移后恢复不了目标位姿」是一个具体的、可测的控制失效，且根坐标系模仿是其直接原因。</p>
+<hr>
+<h3 id="paper-4">4. Unifying Embodied Foundation Models via a Model-to-Policy Formulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23053" rel="noopener noreferrer" target="_blank">2610.23053</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Xinyi Hong, Mingyang Ren</p>
+<p><strong>Affiliation</strong>: Department of Statistics, School of Mathematical Sciences | Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models and world-action models (WAMs) have emerged as promising approaches to robot learning and control. These models integrate multimodal perception and action generation, but differ in their architectures, output representations, and learning objectives. In this paper, we present a unified, architecture-agnostic probabilistic formulation for embodied foundation models based on stochastic kernels. Our formulation has two key components: (i) we characterize embodied foundation models through conditional output distributions and action-realization kernels, which together induce task-conditioned robot policies; and (ii) we connect pretraining and post-training to policy deployment, accommodating model-specific pretraining objectives and offline or online post-training strategies. We instantiate the formulation for OpenVLA and DreamZero, covering autoregressive action-token prediction and joint video-action generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: VLA 与 WAM 的碎片化问题第二次被点出（10-15 的 Thinker-WM 是第一次）。</p>
+<hr>
+<h3 id="paper-5">5. AWAM: Active Trajectory-Conditioned View Imagination for Robust Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23396" rel="noopener noreferrer" target="_blank">2610.23396</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Jiawei Geng, Zhenyang Liu, Yuzheng Wu, Yanwei Fu</p>
+<p><strong>Affiliation</strong>: 1Fudan University | 2Shanghai Innovation Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rapid progress in embodied intelligence has enabled increasingly capable robots to follow language instructions and manipulate diverse objects. However, strong results in structured environments do not automatically transfer to open-world conditions, where clutter, occlusion, and changing viewpoints can obscure the spatial relationships required for action. To address this perceptual gap, a virtual active-perception paradigm is introduced. AWAM, an Active World-Action Model actively plans where to observe and imagines what will be seen along the planned trajectory before acting. Task-related virtual camera motion is predicted and used as a structured query into a geometry-conditioned world model, producing a reusable spatial prior for manipulation, which is later compressed into a fixed memory and fused with live observations through cross-attention for diffusion-based action prediction. AWAM achieves competitive success rates with 75.9% on LIBERO-Occ, 62.4% on LIBERO-Plus, 76.5% on RLBench-OG Occlusion1, and 94.4% in real-robot trials. These results support improved robustness to the evaluated occlusions and distribution shifts, addressing part of the gap between structured manipulation and less controlled environments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「主动想象视角」把开放世界失败归结为观察不充分，而非策略能力不足。</p>
+<hr>
+<h3 id="paper-6">6. ORD-WM: Learning Object-Centric Rigid Dynamics for 3D World Modeling in Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23156" rel="noopener noreferrer" target="_blank">2610.23156</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Yueyang Weng, Xiaopeng Zhang, Yuxi Ou, Yongjin Mu, Chengzhi Zhao, Yanjie Li</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology, Shenzhen | (VN) [9] variational autoencoder (VAE) [10], denoted SDF-VNVAE. Its encoder maps each ob-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models provide robots with a predictive mechanism for reasoning about how actions change object states in manipulation tasks. However, existing image-based and dense 3D world models do not explicitly impose object-level rigid motion, leaving rigid-object geometry preservation to be learned implicitly and making multi-step rollouts susceptible to shape drift or object-level motion inconsistency. To address this, we propose ORD-WM, a 3D world model that learns object-centric rigid dynamics for robotic manipulation. ORD-WM learns a vector-neuron variational autoencoder supervised by signed distance fields, which encodes each object point cloud as a geometry-aware latent representation composed of 3D vector features, and uses an action-conditioned dynamics model to predict object-wise SE(3) motion increments. Rather than generating unconstrained next latent states, ORD-WM analytically applies predicted object-wise rigid transformations to the current latent states, separating persistent object geometry from pose changes. Experiments show that ORD-WM enables stable, geometry-preserving multi-step prediction and supports efficient real-time replanning for closed-loop model predictive control in simulated and real-world manipulation scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「刚体保持靠隐式学习」被明确指认为一个建模缺口。</p>
+<hr>
+<h3 id="paper-7">7. Ego2Contact: Predicting Touch from Egocentric Human Video for Contact-Rich Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22932" rel="noopener noreferrer" target="_blank">2610.22932</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Qianqian Yang, Dayou Li, Bangya Liu, Zihao Zhu, Nuo Chen, Siyuan Xu, Hezhen Hu, Chen Yu, Rebecca Friesen, Minghui Zheng, Cynthia Hipwell, Xiaoning Qian</p>
+<p><strong>Affiliation</strong>: 1Carnegie Mellon University, Pittsburgh, PA, USA. | 2Texas A&amp;M University, College Station, TX, USA.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Contact locations and interaction forces are critical for contact-rich robot manipulation but are often ambiguous from vision alone. Measuring them on robots requires specialized tactile hardware and platform-specific data collection, which keeps robot tactile data scarce. Human egocentric video is far easier to scale but lacks touch. Recent predictors trained on egocentric recordings paired with tactile-glove measurements can predict this missing signal from video alone. These predictors, however, remain confined to human hands, which differ from robot hands in appearance and tactile layout. We present Ego2Contact, which learns a visual-tactile prior from human interactions and transfers it to robot hands. Its predictor fuses temporal scene context with hand-local visual features to infer bimanual tactile fields from the RGB video. Anatomical region correspondences align varying robot tactile layouts with the predictor&#39;s canonical grid, turning robot measurements into fine-tuning targets and predictions into policy inputs. Ego2Contact outperforms prior tactile predictors on human data, including unseen objects, and on robot data after adaptation. The adapted predictor provides tactile inputs for both simulated reinforcement learning and real-robot policy post-training. In simulation, policies using predicted touch outperform non-tactile baselines and recover part of the benefit of ground-truth tactile sensing. These results show that human-learned tactile priors can supply touch when direct tactile sensing is limited.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「用人类第一人称视频预测触觉」是从易获取数据补稀缺数据的直接路径。</p>
+<hr>
+<h3 id="paper-8">8. MambaAct: Efficient Mamba Action Experts for Flow-Matching Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22951" rel="noopener noreferrer" target="_blank">2610.22951</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Khuyen Pham, Tran Nguyen Le, Edoardo Fazzari, Cesare Stefanini</p>
+<p><strong>Affiliation</strong>: Technical University of Denmark.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models have shown strong promise for generalist robotic manipulation, but their inference cost remains a major bottleneck for real-time control. This limitation is especially pronounced in flow-matching VLAs such as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>, where the action expert is evaluated repeatedly during iterative denoising. We introduce MambaAct, an efficient Mamba action expert for flow-matching VLA policies. MambaAct retains the pretrained visual-language prefix encoder of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>, while replacing its transformer-based action expert with a compact Mamba-based action expert. Within this expert, Mamba serves as the action mixer that models dependencies across the noisy continuous-action sequence. To preserve visual-language conditioning without repeated token-level cross-attention, MambaAct uses a lightweight Context Compressor to map Vision-language model (VLM) prefix tokens into a compact conditioning signal that gates and modulates each Mamba action block. MambaAct uses a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">10\times</annotation></semantics></math></span> smaller action expert and reduces flow-matching denoising latency by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64.8</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">64.8\%</annotation></semantics></math></span> on LIBERO and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58.8</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">58.8\%</annotation></semantics></math></span> in real-world deployment, while improving mean LIBERO success by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.08</mn></mrow><annotation encoding="application/x-tex">1.08</annotation></semantics></math></span> percentage points across three independent fine-tuning seeds and maintaining gains on LIBERO-Plus and real-world benchmarks. Our code and model weights are publicly available at <a href="https://github.com/giakhuyendihoc/MambaAct" rel="noopener noreferrer" target="_blank">https://github.com/giakhuyendihoc/MambaAct</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「动作专家被反复评估」直接指向流匹配 VLA 的推理成本来源。</p>
+<hr>
+<h3 id="paper-9">9. VLA-Fabric: Learning Interaction for Composable Multi-Arm VLA Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23018" rel="noopener noreferrer" target="_blank">2610.23018</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Chenglong Zhang, Shuaijun Liu, Feiyang You, Shuyang Hao, Chengyu Wu, Ningxin Su</p>
+<p><strong>Affiliation</strong>: 1The Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models are rapidly expanding what individual robots can accomplish, yet many real-world manipulation settings require multiple arms to operate as a coordinated system. Existing approaches organize multi-arm coordination in different ways, including centralized joint policies, high-level task or role assignment, and locally executed policies that react to teammates. However, how complete action-producing VLAs should explicitly interact with one another during action generation remains largely unexplored. We introduce VLA-Fabric, which organizes one complete VLA per arm while preserving local perception and action ownership, and enables coordination through learned interaction across policy boundaries. We first systematically study where such interaction should occur, how peer information should be aggregated, and how the interaction should be learned, revealing complementary coordination functions spanning shared context, peer-specific latent information, and action-stage interaction. We then re-instantiate these functions in a structurally different VLA architecture, showing that the coordination principle is not tied to a particular tensor layout or backbone implementation. Finally, we compose teams of three and four arms and evaluate them in simulation and physical experiments. On all four physical tasks, Full interaction improves success over independently trained local policies by 16--40 percentage points. Together, these results suggest that explicit interaction among complete VLA policies offers a scalable path toward networked embodied intelligence.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 多臂协调的组织方式此前有多种互不兼容的方案。</p>
+<hr>
+<h3 id="paper-10">10. Learning Robot Metareasoning: Adaptive Computation Budgets for Real-Time Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23662" rel="noopener noreferrer" target="_blank">2610.23662</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: embodied-ai <code>[wild-card]</code> | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Lorenzo Magnino, Antonio Marino, Michael Amir, Daigo Shishika, Amanda Prorok</p>
+<p><strong>Affiliation</strong>: sity of Cambridge — Cambridge, United Kingdom. Emails: {lm2183, | lege of Engineering and Computing at George Mason University, Email:</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Planning while moving faces an historical trade-off between deliberation and reactivity. A planner running concurrently with execution needs time to compute, so the robot must commit to an open-loop action chunk for that duration: a longer commitment buys a better plan at the cost of feedback frequency. Existing controllers fix this action commitment, and consequently the computation budget, before deployment. However, the optimal computation time is highly state-dependent (due to factors such as unmodeled dynamics, safety constraints, and marginal optimisation gains), i.e. dynamic, therefore offline static tuning risks leaving systems blind during critical maneuvers or unable to find global effective solutions. We cast the identification of the optimal computation budget as a semi-Markov decision process (SMDP) in which a single decision defines both the robot action commitments and the time allocated to the solver. To solve this, we train a reinforcement-learning policy conditioned on the current state, the executing plan, and inexpensive planner statistics. Across ground-robot navigation, agile quadrotor flight, and contact-rich manipulation, the learned policy changes its budget with the demands of the scenario, discovering efficient reasoning patterns that outperform fixed-budget baselines. <a href="https://lorenzomagnino.github.io/learning-robot-metareasoning-review/" rel="noopener noreferrer" target="_blank">https://lorenzomagnino.github.io/learning-robot-metareasoning-review/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card：把「承诺长度」明确表述为计算预算与反馈频率的权衡，与本项目日报多次记录的动作提交问题同源。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-19">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

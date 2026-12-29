@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-10 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-10">← Daily arXiv Digest</a><span>/</span><span>2026-12-10</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-10 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. CamPrompt: Camera-Controlled Video-to-Video Generation from Text Prompt</a>
+<a href="#paper-2">2. MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation</a>
+<a href="#paper-3">3. Global Time, Local Blocks: Generating Minute-Long Videos from Action Schedules</a>
+<a href="#paper-4">4. StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration</a>
+<a href="#paper-5">5. CADeau: Multimodal Generation of CAD Models from Text and Images</a>
+<a href="#paper-6">6. Noise Forcing: Noise-Aware Teacher Supervision for Few-Step Visual Generation</a>
+<a href="#paper-7">7. Atlas: Autoregressive View Synthesis from Reconstruction to Generation</a>
+<a href="#paper-8">8. WaDi: Weight Direction-aware Distillation for Few-step Visual Generation</a>
+<a href="#paper-9">9. OctGrow: Efficient 3D Generation via Sparse Octree Growth</a>
+<a href="#paper-10">10. Evaluating and Optimizing Scene Constraints in Video Generation</a>
+<a href="#paper-11">11. Erasing the Haunt: Explicit Effect Attribution for Object Removal</a>
+<a href="#paper-12">12. ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling</a>
+<a href="#paper-13">13. Efficient Inference-Time Scaling for Text-to-Image Flow Models</a>
+<a href="#paper-14">14. Learning to Intervene: Execution-Grounded Policies for Counterfactual Traffic Video Editing</a>
+<a href="#paper-15">15. Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3</a></details></aside><article><h3 id="paper-1">1. CamPrompt: Camera-Controlled Video-to-Video Generation from Text Prompt</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09374" rel="noopener noreferrer" target="_blank">2612.09374</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, cam-prompt, camera-control, video-to-video, wan-2-1, Google | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Xinhao Liu; Kan Chen; Yuan Zhong; Pengchong Jin; Yan Xu; Zhuoyuan Chen; Ting Yu</p>
+<p><strong>Affiliation</strong>: Google; SpaceX; Apple; Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controlling camera motion is essential for video generation, as it offers creators a powerful cinematic tool for shaping visual narratives. However, existing camera-controlled video generation models rely on complex and opaque control formats that are inaccessible to everyday users. In this work, we introduce CamPrompt, a video-to-video generation model that enables natural camera control through a single text prompt. Given a source video, its caption, and a simple text instruction describing the desired camera motion (e.g., &quot;Turn the camera to the right.&quot;), CamPrompt re-shoots the video from a novel camera trajectory specified by the instruction. We annotate a high quality multi-camera video dataset with natural language descriptions of camera movement for training, and design a novel dense prompt conditioning strategy and a text-camera alignment module for effective control. Extensive experiments show that CamPrompt attains strong visual quality and accurate camera control, with a 6.7% decrease in FVD compared to the state-of-the-art approach while generalizing robustly across complex instructions. CamPrompt represents a step toward more user-accessible and intuitive controlled video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 用单条自然语言指令驱动相机运动做视频到视频重拍，在 ReCamMaster 的 136K 条多视角视频上标注相机运动文本训练，FVD 相比以复杂相机轨迹参数为条件的 SOTA 下降 6.7%，把不透明的参数控制换成口语化提示。</p>
+<hr>
+<h3 id="paper-2">2. MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10066" rel="noopener noreferrer" target="_blank">2612.10066</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, motif, multi-subject, motion-transfer, identity-control, Arizona State University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Agneet Chatterjee; Chitta Baral; Yezhou Yang; Radomír Měch; Kevin Blackburn-Matzen; Matheus Gadelha; Oindrila Saha</p>
+<p><strong>Affiliation</strong>: Arizona State University; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable video generation methods typically specify motion through references aligned to the output video, coupling articulation to the placement, scale and viewpoint of the reference. This complicates reusing a performance for different characters or composing independently sourced motions in one scene. To address this, we present MoTIF, a multi-subject video generation framework that decouples identity, trajectory and motion, allowing each to be specified independently for every subject. Since paired data for such controls does not exist, we develop an automatic data pipeline that extracts factorized controls from in-the-wild videos, together with modeling representations that keep each control disentangled and bound to its subject. Trained on these controls, MoTIF composes motion videos and pose keyframes along a timeline, and generates coherent motion through intervals without motion control. Compared with state-of-the-art omni video models, MoTIF performs consistently across identity, trajectory and motion control in reconstruction, composition and multi-subject generation. In multi-subject temporal composition, it reduces pose error by 17% and achieves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.5\times</annotation></semantics></math></span> the identity accuracy of the best baseline. Additionally, MoTIF transfers motion in spatially unaligned settings and maintains its performance as the number of subjects increases. Overall, MoTIF enables a compositional workflow for reusing motion references across characters and over time, without requiring spatial alignment with the generated video.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把身份、轨迹、动作三要素解耦并绑定到各自主体，多主体时序合成中姿态误差降低 17%，身份准确率达最佳基线的 2.5 倍，且动作参考绕 90 度旋转时朝向误差再低 52.7%。</p>
+<hr>
+<h3 id="paper-3">3. Global Time, Local Blocks: Generating Minute-Long Videos from Action Schedules</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10133" rel="noopener noreferrer" target="_blank">2612.10133</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, timeweave, long-video, action-schedule, temporal-alignment, School of Software Engineering | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yang Chen; Chengsong Qu; Runting Li; Xuemei Zhou; Teng Long; Vincent Tao Hu</p>
+<p><strong>Affiliation</strong>: School of Software Engineering, Huazhong University of Science and Technology; Centrum voor Wiskunde en Informatica (CWI); University of Trento</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating long videos from action schedules requires each action to occur within its prescribed interval, preserve intended overlaps with other actions, and remain attached to the correct participant throughout a minute-long rollout. Rolling video generators receive only a single prompt or a sequence of prompt switches, while interval-conditioned models are limited to short bidirectional clips. We introduce TimeWeave, which generates long videos from explicit event timelines with a few-step causal generator distilled on 10-second sequences. Two parameter-free conditioning mechanisms connect this short-sequence training to minute-long inference. Rolling Timeline Conditioning (RTC) supplies each generation block with the actions whose intervals intersect a window around it, keeping their original intervals on a global timeline so that ongoing and concurrent actions are neither clipped nor rescaled. Global Context Anchoring (GCA) keeps scene and identity descriptions untimed and lets them share one softmax with the interval-conditioned actions, so persistent context remains available throughout the rollout. On 128 one-minute event timelines, TimeWeave achieves the best scores on all automatic metrics, improving the Temporal-Following Score from 0.564 to 0.610 and temporal localization mIoU from 0.200 to 0.251 over the strongest baseline, and human raters rank it above Self-Forcing and LongLive in event fulfillment, timing, continuity, and visual quality. Code and video examples are available at <a href="https://vibe-hust.github.io/timeweave_page/" rel="noopener noreferrer" target="_blank">https://vibe-hust.github.io/timeweave_page/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用滚动时间线条件与全局上下文锚定把 10 秒短序列蒸馏出的因果生成器外推到分钟级推理，在 128 条一分钟事件时间线上把时序跟随分数从 0.564 提到 0.610，时序定位 mIoU 从 0.200 提到 0.251。</p>
+<hr>
+<h3 id="paper-4">4. StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10628" rel="noopener noreferrer" target="_blank">2612.10628</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, studentprobe, video-acceleration, distillation, sparsity, University of Illinois at Urbana-Champaign | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Runguo Li; Zhixuan Liang; Xuhan Sheng; Hongye Yang; Dezhen Lu; Chuangqi Li; Fei Shen; Chuang Yang; Xiaoshuai Hao; Li Zhang</p>
+<p><strong>Affiliation</strong>: University of Illinois at Urbana-Champaign; Hong Kong Polytechnic University; Institute of Science Tokyo; Georgia Institute of Technology; Eberhard-Karls-Universität Tübingen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation is increasingly served by distilled students---few-step and autoregressive models that produce a clip in a handful of network calls---yet the training-free accelerators deployed on them, from feature caches to sparse attention, were designed and calibrated on 30--50-step teachers. Whether these accelerators survive distillation has so far been assumed rather than measured. We introduce StudentProbe, to our knowledge the first protocol that measures each student against its own teacher under controlled conditions: at matched noise level, on the states the student actually visits and on one GPU type, with predictions registered before held-out tests on a new family, scale, prompt set and GPU. Recent work concludes that distillation leaves little redundancy or sparsity to exploit; StudentProbe shows the opposite at the level of the network: students keep their teachers&#39; attention concentration and features. What changes is the sampling grid, whose few wide steps remove step-to-step redundancy and amplify early errors, and the system, where the decoder and the attention kernel now cap the gain. This single picture explains why cache signals calibrated on teachers mis-rank the steps a student can skip, and why block-sparse attention over position blocks, even with oracle selection or compensation, drifts further than running one step fewer at equal latency. StudentProbe replaces teacher-side calibration with a few minutes of measurement on the student that predicts the speedup and the lowest-drift skip positions; guided by it, released components set a reference point of 2.5--3.5<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> end to end on four students, at a measured cost in motion (all four) and aesthetics (three) on untouched prompts. We will release StudentProbe and its full registration record.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 首次把蒸馏学生与其自身教师放在匹配噪声水平、同一 GPU 类型的受控条件下比较，测得学生在网络层面保留了教师的注意力集中度与特征冗余，据此组装的免训练加速组件在四个学生上取得 2.5 到 3.5 倍端到端加速。</p>
+<hr>
+<h3 id="paper-5">5. CADeau: Multimodal Generation of CAD Models from Text and Images</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10754" rel="noopener noreferrer" target="_blank">2612.10754</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, cadeau, cad-generation, cadquery, multimodal-3d, Laboratory for Applied Mechanical Design | <strong>Categories</strong>: cs.AI, cs.CV, cs.GR | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Husam Jubran; Jürg Alexander Schiffmann</p>
+<p><strong>Affiliation</strong>: Laboratory for Applied Mechanical Design, EPFL</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Computer-aided design (CAD) models provide editable geometry for inspection, modification, manufacturing and simulation, yet generating them from design intent remains time-consuming. We present CADeau, a multimodal method that generates executable CadQuery programs from natural-language descriptions and multiview RGB images. We extend existing text-and-code resources into a rendered dataset of 136,132 mechanical components with RGB views, depth maps, object masks and rendering metadata. The model requires only text and RGB images at inference, while depth prediction provides auxiliary geometric supervision during training. Across realistic renderings, CAD-style screenshots and photographs of 45 physical objects, CADeau achieves the strongest overall geometric fidelity. On realistic renderings, it reduces median Chamfer distance by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8.8\times</annotation></semantics></math></span>, increases median F-score@0.05 from 0.2026 to 0.8164, and raises median DINO similarity from 0.7763 to 0.9227 relative to the best external result for each metric. In human evaluation against five competing methods, CADeau was selected as the best reconstruction in 53.6% of cases.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 从文本与多视角 RGB 图像生成可执行 CadQuery 程序，把 136,132 个 CAD 实例渲染成带深度与掩码的监督数据，在 45 个实物照片上把中位 Chamfer 距离降低 8.8 倍，F-score@0.05 从 0.2026 提到 0.8164。</p>
+<hr>
+<h3 id="paper-6">6. Noise Forcing: Noise-Aware Teacher Supervision for Few-Step Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10879" rel="noopener noreferrer" target="_blank">2612.10879</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, noise-forcing, distribution-matching, few-step, teacher-supervision, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yijing Cui; Conglang Zhang; Zihao Yang; Zhanpeng Ouyang; Zhiyu Shen; Kaicheng Zhang; Yanqi Bao; Weiqiang Ren; Qian Zhang; Zhen Dong; Zhengqing Chen; Bin Wang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Wuhan University; Horizon Robotics; University of Science and Technology of China; Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution Matching Distillation (DMD) enables efficient few-step visual generation by aligning student and target distributions. However, DMD suffers from a distribution mismatch between student-generated noisy states and the teacher&#39;s target noisy-state distribution. To address these issues, we first analyze the impact of distribution mismatch on DMD supervision and establish an upper bound on teacher prediction error that increases with the KL divergence between target and student noisy-state distributions. Motivated by this analysis, we propose Noise Forcing, a unified distillation framework that exploits the noise process for both teacher correction and supervision regulation. Specifically, Noise-Cycle Correction (NCC) performs local re-noising followed by teacher-guided recovery to reduce distribution mismatch while returning the teacher input to its original noise level. High-Noise Gating (HNG) selectively activates corrected DMD supervision in high-noise regions using an offline-calibrated threshold, while retaining adversarial supervision throughout the noise range. Extensive experiments on text-to-image and text-to-video generation demonstrate the effectiveness of Noise Forcing, achieving an FID of 15.83 (17.7% lower than DMD2) and a VBench total score of 85.25, with further improvements across different distillation frameworks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 指出 DMD 的学生噪声态分布与教师目标分布存在失配，并建立随两者 KL 散度上升的教师预测误差上界，再以噪声循环校正与高噪门控修正监督信号，文本到图像 FID 达 15.83，比 DMD2 低 17.7%。</p>
+<hr>
+<h3 id="paper-7">7. Atlas: Autoregressive View Synthesis from Reconstruction to Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12474" rel="noopener noreferrer" target="_blank">2612.12474</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, atlas, novel-view-synthesis, autoregressive, 4d-reconstruction, World Labs | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 73</p>
+<p><strong>Authors</strong>: Atlas Team; Keunhong Park; Justin Johnson; Ben Mildenhall; Panini Bhamidipati; Jason Bunk; Minhao Chen; Zeyi Chen; Jen-Hao Cheng; Karan Desai; Mohamed El Banani; Raghav Garg</p>
+<p><strong>Affiliation</strong>: World Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 用逐帧自回归扩散模型把重建与生成统一到同一条谱系上，14B 模型蒸馏到 8 步后在 Orbia 基准上相机控制拿到 93.3 分，而纯文本条件模型最高只有 43.2，4D 重建同样超过专用重建模型。</p>
+<hr>
+<h3 id="paper-8">8. WaDi: Weight Direction-aware Distillation for Few-step Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12549" rel="noopener noreferrer" target="_blank">2612.12549</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, wadi, low-rank-adapter, weight-direction, few-step, PCA Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Lei Wang; Dong Xiang; Senmao Li; Yunlong Xi; Yudong Zhu; Ming-Ming Cheng; Yaxing Wang; Jian Yang</p>
+<p><strong>Affiliation</strong>: PCA Lab, VCIP, College of Computer Science, Nankai University; Mohamed bin Zayed University of Artificial Intelligence (MBZUAI); School of Artificial Intelligence, Jilin University; Baidu Inc.; PCA Lab, School of Intelligence Science and Technology, Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite the impressive performance of diffusion models in image and video generation, their slow inference limits practical deployment. Recent works accelerate inference by distilling multi-step diffusion into one- or few-step generators. To better understand the distillation mechanism, we analyze U-Net/DiT weight changes between one-step image generators and their multi-step teacher counterparts. Our analysis reveals that changes in weight direction far exceed those in weight norm and exhibit a low-rank structure, suggesting that direction is a key factor in distillation. We further observe similar direction-dominated weight changes in few-step video distillation. Motivated by this insight, we propose the Low-rank Rotation of weight Direction (LoRaD), a parameter-efficient adapter tailored to diffusion distillation. LoRaD models these structured directional changes with learnable rotations whose angle matrix is factorized into two low-rank matrices. We further integrate LoRaD into Variational Score Distillation (VSD), resulting in Weight Direction-aware Distillation (WaDi), a parameter-efficient diffusion distillation framework. For one-step image generation, WaDi achieves state-of-the-art (SOTA) FID scores on COCO 2014 and COCO 2017 while training only about 10% of the U-Net/DiT parameters. Furthermore, the distilled model also plugs into downstream pipelines such as ControlNet. For four-step video generation, WaDi achieves SOTA VBench Total Scores in both bidirectional and causal settings on Wan2.1 while training only about 20% of the DiT parameters. WaDi further scales to the 33B MiniMax-H3 audio-video model, achieving the highest Total Score on VideoGen-Eval. Code is available at <a href="https://github.com/gudaochangsheng/WaDi" rel="noopener noreferrer" target="_blank">https://github.com/gudaochangsheng/WaDi</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 分析发现一步生成器相对多步教师的权重变化集中在方向而非范数且呈低秩结构，据此提出低秩旋转适配器 LoRaD，一步图像生成只训约 10% 的 U-Net/DiT 参数、四步视频约 20%，还能扩展到 33B 的 MiniMax-H3。</p>
+<hr>
+<h3 id="paper-9">9. OctGrow: Efficient 3D Generation via Sparse Octree Growth</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12698" rel="noopener noreferrer" target="_blank">2612.12698</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, octgrow, sparse-octree, 3d-generation, flow-matching, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Liewen Liao; Han Li; Yaoming Wang; Zijun Zhao; Chunyu Feng; Songan Zhang; Ming Yang</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; East China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-resolution 3D generation remains costly because volumetric computation scales cubically with resolution. Existing multiscale 3D methods apply coarse-to-fine computation mainly to geometry, leaving node-latent synthesis until after the final computational domain is constructed. Consequently, the entire node-latent trajectory is computed on the finest domain, while geometry and node-latent generation remain sequential. We introduce OctGrow, a conditional 3D generation paradigm that aligns multiscale geometry refinement and node-latent transport throughout sparse-octree growth, moving early latent computation to coarse domains and allowing the two processes to overlap through pipeline-parallel inference. OctGrow realizes this coupling through two components. To recursively construct the computational domains as parent-conditioned refinements, we propose Conservative Surface Density, a geometry representation that explicitly parameterizes scale-local surface geometry and cross-scale allocation. To transport node latents across the changing computational domains while maintaining cross-scale probability-path continuity, we formulate Sparse Octree Flow with sparsity-aware re-noising for variable-cardinality child groups. Evaluated under text conditioning on Toys4K, OctGrow maintains competitive rendering quality while reducing generator FLOPs by 80.2% and achieving a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.27</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.27\times</annotation></semantics></math></span> amortized end-to-end speedup at batch size 4.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把多尺度几何细化与节点潜变量输运对齐到稀疏八叉树生长全过程，让早期潜变量计算移到粗尺度域并以流水并行重叠执行，在 Toys4K 上把生成器 FLOPs 减少 80.2%，批量为 4 时端到端加速 2.27 倍。</p>
+<hr>
+<h3 id="paper-10">10. Evaluating and Optimizing Scene Constraints in Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13012" rel="noopener noreferrer" target="_blank">2612.13012</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, scenebench, constraint-fidelity, prompt-optimization, video-generation, Beijing University of Posts and | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Wenhao Che; Bolun Chu; Haolang Lu; Guoshun Nan; Junning Liu; Yuanlong Yu; Jialin Zhuang</p>
+<p><strong>Affiliation</strong>: Beijing University of Posts and Telecommunications; Institute of Computing Technology, Chinese Academy of Sciences; University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-video models often generate visually convincing videos that nonetheless fail to satisfy the scene conditions implied by the prompt: objects change identity, events occur in the wrong order, or actions produce no coherent outcome. We study this gap as constraint fidelity and introduce SceneBench, a benchmark that converts a generation goal into atomic, evidence-based checks over scene composition, dynamics, and presentation. SceneBench separates the collection of visual evidence from the decision on each constraint, enabling diagnostic rather than purely holistic evaluation. We also present SceneAlign, a training-free and model-agnostic method that represents a goal as a structured scene specification, searches over alternative specifications with proxy guidance, and refines them using feedback from generated videos. The specification optimized on a single source generator is transferred unchanged to four additional generators. Across five generators, SceneAlign raises the five-dimension macro-average from 0.616 to 0.737, with the largest gains on constraints involving state transitions, event order, and causal outcomes. The improvements are uneven: motion quality and some previously satisfied constraints can regress. These results position structured scene specifications as a practical interface between language-level goals and verifiable video behavior.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把生成目标拆成可逐条核验的场景原子约束并用 SceneBench 做诊断式评测，再以 SceneAlign 免训练地搜索结构化场景规格，在 5 个生成器上把五维宏平均从 0.616 提到 0.737，其中 Wan2.2 上提升 0.200。</p>
+<hr>
+<h3 id="paper-11">11. Erasing the Haunt: Explicit Effect Attribution for Object Removal</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10996" rel="noopener noreferrer" target="_blank">2612.10996</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, eea, object-removal, effect-attribution, dino-features, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Waikit Xiu; Qiang Lu; Junbiao Chen; Ziyu Lin; Zhiwei Chen; Xiying Li; Xinhu Zheng</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology(Guangzhou); The University of Hong Kong; Sun Yat-sen University; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Removing an object requires identifying its full visual footprint. Shadows and reflections can extend beyond its silhouette, while unrelated objects and their effects must remain intact. We introduce Explicit Effect Attribution (EEA), which models the selected instance&#39;s external effects separately from generative reconstruction. Given an image and an object mask, EEA uses object-conditioned relations over frozen multi-level DINOv3 features to associate scene evidence with the target. Scene-wide affinity complements these relations with distant appearance cues, while spatial refinement adjusts the predicted extent. Effect annotations and paired radiometric changes supervise the resulting external-effect field independently of image synthesis. The field, object mask, and a spatial margin define the editing region for a frozen generator; source compositing preserves content outside this region. On RemovalBench and RORD-Val, EEA with frozen FLUX.2 [klein] achieves PSNR scores of 27.66 dB and 26.24 dB, respectively. Controlled experiments on OBER-Test further show that accurate effect localization improves reconstruction quality while reducing background modification. To test reuse across generators, we transfer the same attribution checkpoint to frozen FLUX.1-Fill and improve reconstruction without retraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 把被删物体在轮廓之外的阴影与反射等外部效应单独建模成外效应场，再交给冻结生成器只重绘这一块，在 RemovalBench 与 RORD-Val 上分别取得 27.66 dB 与 26.24 dB 的 PSNR。</p>
+<hr>
+<h3 id="paper-12">12. ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14085" rel="noopener noreferrer" target="_blank">2612.14085</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, recast, multi-turn, sequential-resampling, long-horizon, Adobe | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Dahye Kim; Ding Liu; Yilin Wang; Xiaohang Zhan; Eli Shechtman; Zhe Lin; Sohrab Amirghodsi; Deepti Ghadiyaram; Connelly Barnes</p>
+<p><strong>Affiliation</strong>: Adobe; Boston University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing the model to accumulated generation imperfections while keeping training states anchored to verified references. On EdiVal-Bench, ReCAST achieves an Overall score of 76.8%, outperforming leading closed-source models, including Nano Banana 2 (75.6%). Over 20 editing turns, ReCAST improves instruction following from 46.8% to 79.4% while reducing background LPIPS by 47.3% compared with pretrained FLUX.3 Klein Base.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 用最多 10 轮的经校验编辑轨迹做训练并引入序列重采样，让模型见到自身累积的生成缺陷，EdiVal-Bench 上 Overall 达 76.8% 超过闭源模型 Nano Banana 2 的 75.6%，20 轮时指令跟随从 46.8% 升到 79.4%。</p>
+<hr>
+<h3 id="paper-13">13. Efficient Inference-Time Scaling for Text-to-Image Flow Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09505" rel="noopener noreferrer" target="_blank">2612.09505</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, fortuna, best-of-n, latent-verifier, inference-time-scaling, CVIT | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Shivank Saxena; Dhruv Srivastava; Aishwarya Agarwal; Vineet Gandhi; Makarand Tapaswi</p>
+<p><strong>Affiliation</strong>: CVIT, IIIT Hyderabad; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inference-time scaling (ITS) improves text-to-image (T2I) diffusion models by generating several candidates from different noise seeds and selecting the one that best matches the prompt. However, ITS is expensive because each candidate must be fully denoised and decoded by the VAE before it can be scored. ITS is also limited by its verifier, common verifiers do not reliably score complex compositional prompts, which are the prompts where ITS is needed most. We propose Fortuna, an efficient ITS framework that addresses both problems. Fortuna estimates the clean latent at an early denoising step and scores candidates directly in the latent space, using a lightweight mapper that adapts an image verifier to latents. Only the selected candidate is fully denoised and decoded. To improve scoring, we fine-tune a CLIP-based verifier with preference-based training on synthetic data with hard negatives. Fortuna has two variants: Fortuna-P scores all candidates in parallel, and Fortuna-S scores them one by one and stops at the first candidate above a score threshold. Experiments on GenEval and DrawBench show that Fortuna improves compositional generation at a fraction of the computational cost. With FLUX.1-dev, our lightweight verifier outperforms an 8.8B vision-language verifier by 6.8%, and Fortuna-P and Fortuna-S reduce inference time by 71% and 90% compared with standard ITS.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 推理时扩展的瓶颈在于每个候选都要完整去噪加 VAE 解码，而通用验证器又难评复杂组合提示；Fortuna 在潜空间早判分并只精修一个候选，把推理时间压掉 71% 到 90%，同时平均准确率达 86.4%。</p>
+<hr>
+<h3 id="paper-14">14. Learning to Intervene: Execution-Grounded Policies for Counterfactual Traffic Video Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10094" rel="noopener noreferrer" target="_blank">2612.10094</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, lite, traffic-editing, multi-turn-rl, trajectory-solver, University of Texas at Austin | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yu Jiang; Xiangyu Li; Yunpeng Bai; Zhaomiao Guo; Qixing Huang</p>
+<p><strong>Affiliation</strong>: The University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Counterfactual traffic video editing requires more than changing appearances: adding a crossing pedestrian in front of the ego should make it yield and following vehicles brake, while unaffected traffic keeps its recorded motion. Existing editors replay unedited traffic or rely on prompted language agents and motion models trained on logs with limited coverage of such interactions. We introduce \textbf{\method}, which separates deciding how traffic should respond from rendering that response. A vision-language policy queries scene evidence, proposes structured interventions, and repairs them using execution feedback. An explicit trajectory solver propagates induced constraints to affected participants while preserving other recorded trajectories. We train the policy by imitating verified teacher decisions and then applying multi-turn reinforcement learning with rewards measured on executed trajectories, without video synthesis in the training loop. Accepted plans condition a geometry-grounded video diffusion model with instance-indexed multiview appearance references. In our trajectory editing evaluation, the learned policy achieves $\textbf{1.16$\times$}$ the instruction-alignment score and $\textbf{1.27$\times$}$ the human-evaluated success rate of its pretrained base, while using $\textbf{0.83$\times$}$ as many interaction rounds on average. Our system achieves $\textbf{2.77$\times$}$ the end-to-end editing success rate of the strongest evaluated open-source video editing model. These results demonstrate the value of execution-grounded intervention learning for coherent traffic-video editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 把交通视频反事实编辑拆成「谁来响应」与「怎么渲染」两步，用 27B 控制器在 120 个留出干预任务上做多轮强化学习，指令对齐分达基线的 1.16 倍、人工成功率 1.27 倍，而平均交互轮数只有基线的 0.83 倍。</p>
+<hr>
+<h3 id="paper-15">15. Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13358" rel="noopener noreferrer" target="_blank">2612.13358</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, f2edit, streaming, sparse-attention, diffusion-dpo, School of Artificial Intelligence | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Zhonghao Dai; Yunfeng Wu; Songhua Liu</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence, Shanghai Jiao Tong University; Soochow University; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional attention poses two challenges: target video frames depend on future video frames, preventing streaming, and attention cost grows quadratically with video length, slowing down editing. To address these challenges, we propose F<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>Edit, a framework toward real-time streaming video editing. Unlike prior methods that typically add source features to target features at corresponding spatial positions, F<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>Edit at its core leverages a sparse attention mechanism, where each target frame attends only to its corresponding source frame and a bounded window of target key-value tokens. This design achieves the best of three worlds: (1) it removes dependencies on future tokens, enabling streaming without a separate teacher-forcing or self-forcing stage; (2) it makes attention complexity linear in video length, bringing editing toward real time; and (3) attending to the entire corresponding source frame supports a wider range of edits, including changes to spatial layout. Moreover, to further speed up editing, we introduce an edit-region head that identifies the regions to edit after the first denoising step, so that subsequent steps process only the tokens in those regions, and refine the editor by preference optimization on its own samples. Experiments demonstrate that F<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>Edit achieves editing quality comparable to that of offline editing and, in streaming mode, runs end to end at 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 用稀疏注意力让每个目标帧只读指令、对应源帧与有限窗口的目标键值，把注意力开销降为与视频长度线性，配合首步之后的编辑区域头与 Diffusion-DPO 自偏好微调，两块 A100 上流式编辑跑到 2.4 FPS。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-10">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

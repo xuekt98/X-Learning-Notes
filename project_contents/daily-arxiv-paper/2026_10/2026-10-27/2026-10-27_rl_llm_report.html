@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-27 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-27">← Daily arXiv Digest</a><span>/</span><span>2026-10-27</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-27 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. S3AC: Stabilized, Selective, and Scalable Actor-Critic for LLM Reasoning</a>
+<a href="#paper-2">2. Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</a>
+<a href="#paper-3">3. FOCUS: Active Critic Learning for Long-Horizon Language Model Agents</a>
+<a href="#paper-4">4. Audio-R1: Audio Reasoning through Reinforcement Learning on Self-Supervised Tasks</a>
+<a href="#paper-5">5. Improving Reasoning with Rollout Agreement for Group-Based Policy Optimization</a>
+<a href="#paper-6">6. Correlation-Aware Exploration for Long-Trace Reasoning</a>
+<a href="#paper-7">7. Integrate the Reward, Don't Sample It: Window Likelihood for Interruptions and Backchannels in Full-Duplex Speech Models</a>
+<a href="#paper-8">8. Multiscale Policy Optimization for Long-Horizon LLM Agents</a>
+<a href="#paper-9">9. End-to-End MXFP8 Reinforcement Learning on Blackwell: What Matching Buys, When It Pays Off, and How It Fails</a>
+<a href="#paper-10">10. Selective Tie Learning: Mitigating Spurious Correlations in Preference Optimization</a></details></aside><article><h3 id="paper-1">1. S3AC: Stabilized, Selective, and Scalable Actor-Critic for LLM Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35518" rel="noopener noreferrer" target="_blank">2610.35518</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, actor-critic, critic-training, token-level-credit, difficulty-aware-sampling, MoE | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Shuo Shen, Guangran Cheng, Chengqi Lyu, Xiangsen Wang, Yanan Sun, Wenwei Zhang</p>
+<p><strong>Affiliation</strong>: Shanghai AI Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Critic-free methods are widely used in reinforcement learning with verifiable rewards (RLVR) for long chain-of-thought (CoT) reasoning, avoiding difficult and costly critic training. Common alternatives lack token-level credit assignment and typically rely on grouped rollouts to estimate prompt-specific baselines. A critic can address both limitations, but long-CoT critic training is hindered by insufficient coverage of trajectories with diverse lengths and early gradients dominated by the newly initialized value head. We introduce S3AC (Stabilized, Selective, and Scalable Actor-Critic) for LLM reasoning, built around a practical critic-training recipe. The trained critic provides token-specific advantages and prompt-specific baselines. Using the prompt-level baseline to estimate difficulty, we propose Difficulty-Aware Prompt Sampling (DAPS). DAPS combines this estimate with outcome history to select prompts before generation, reducing rollout waste without offline difficulty initialization. S3AC improves group-rollout performance across dense and mixture-of-experts models from 1.5B to 397B parameters, outperforming a modern GRPO variant (GRPO-X). At 35B, it sustains single-rollout training while tested critic-free baselines deteriorate after initial gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 给 RLVR 补回被弃用的 critic，并在 397B 规模上同时解决长链 CoT 的信用分配与 rollout 浪费。</p>
+<hr>
+<h3 id="paper-2">2. Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35716" rel="noopener noreferrer" target="_blank">2610.35716</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, reward-hacking, GRPO, strong-verifier, budgeted-audit, IPW | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Shurun Li, Michael Hua Wang, Haibo Zeng, Long Wang</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards trains on cheap checks, such as unit tests, that a policy can learn to game, while a stronger check is too expensive to run on every rollout. We study how to spend a limited strong-verifier budget in GRPO, separating which weakly passing rollouts to audit from what reward a caught hack receives. At a fixed policy state with centered advantages, the expected update depends on a design only through each rollout&#39;s marginal audit probability and correction; reflecting a caught hack&#39;s reward about the failure reward negates the advantages of an all-hack group; and auditing whole groups with the fewest weak passes first (low-pass budgeted audits, LB) minimizes the advantage mass left on hacks among pass-count designs with a fixed correction when a label&#39;s value falls with the pass count. We tested this analysis in actual LLM training: from each run&#39;s starting state, the sign of this mass on a frozen panel predicted whether hacking would be suppressed in 33 of 39 runs, including 13 of 16 preregistered ones. In LeetCode (Wong et al., 2026) and Countdown-Code (Khalifa et al., 2026), LB drives hacking to near zero, while random audits with the same penalty and budget do not and use more labels. We also find that the randomness of the update affects training: in Countdown-Code, two unbiased corrections, per-item reward-level IPW and a group-level advantage correction, bring hacking down too but end 6.1-11.8 and 8.0-11.5 points lower in held-out accuracy than LB at the same budget. A full audit, which the group-level correction reproduces in expectation, stays within about two points of LB in three seeds, while LB uses 28% of its labels, and allocating the same correction by pass count recovers most of the loss (one seed). Training outcomes thus depend not only on the expected update but also on the randomness of its estimate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把「强验证器预算怎么花」变成可推导的最优问题：优先审计弱通过数最少的组，能把 GRPO 的奖励黑客压到接近零。</p>
+<hr>
+<h3 id="paper-3">3. FOCUS: Active Critic Learning for Long-Horizon Language Model Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35801" rel="noopener noreferrer" target="_blank">2610.35801</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, agentic-RL, active-learning, critic, TD-lambda, long-horizon | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Zhengping Jiang, William Jurayj, Liaoyaqi Wang, Chunsheng Zuo, Anqi Liu, Benjamin Van Durme</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse outcome rewards make it difficult for long-horizon language-model agents to assign credit to earlier actions. Learned critics provide value estimates for intermediate states, but these estimates can be inaccurate, while estimating intermediate values with repetitive continuation samples from points within a trajectory incurs substantial costs. To mitigate these issues, we introduce FOCUS, an RL method that uses selective branching to help the critic network learn its value estimator. The rollout controller facilitates active learning for the critic by sampling continuations from states that are expected to most reduce the critic&#39;s estimation error. These refined value estimates then score the segment between consecutive states with a TD(<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">λ</annotation></semantics></math></span>) advantage, while the sampled evidence supplies training targets for the critic. FOCUS supports long-horizon agentic reinforcement learning through a modular context-management interface that decouples context management from rollout allocation. Our experiments show that using compaction-induced segment boundaries for value estimation and credit assignment, FOCUS outperforms GRPO and VinePPO with matched per-step generation budgets on legal reasoning, deep search, and code localization benchmarks, improving held-out accuracy at Qwen3.5-9B scale by 7.2 points over the strongest baseline on BrowseComp-Plus (55.4 vs. 48.2) and by 4.1 points on DeonticBench (56.5 vs. 52.4).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 让 critic 自己决定去哪采样续写，把长程智能体的价值估计误差降下来，BrowseComp-Plus 上领先最强基线 7.2 分。</p>
+<hr>
+<h3 id="paper-4">4. Audio-R1: Audio Reasoning through Reinforcement Learning on Self-Supervised Tasks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34609" rel="noopener noreferrer" target="_blank">2610.34609</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, audio-LM, RLVR, verifiable-reward, self-supervised-tasks, audio-reasoning | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Jihoon Jeong, Mirco Ravanelli, Zhepei Wang, Cem Subakan</p>
+<p><strong>Affiliation</strong>: Mila-Quebec AI Institute; Universite Laval; Concordia University; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reasoning is increasingly important for large audio-language models (LALMs), yet remains relatively underexplored compared with text-only and vision-language models. We introduce Audio-R1, a reinforcement learning (RL) post-training framework that revisits audio self-supervised learning as a source of verifiable rewards for improving audio understanding and reasoning task performance. Audio-R1 uses answers automatically determined during the construction of self-supervised tasks to verify model responses and compute rewards. Experiments across multiple LALMs and diverse audio benchmarks show consistent performance gains, while ablations demonstrate the benefits of each self-supervised task and additional gains from joint training. While both supervised fine-tuning and Audio-R1 improve self-supervised task accuracy, Audio-R1 further improves performance on downstream tasks distinct from the training tasks. These results highlight the potential of RL post-training with self-supervised audio tasks to improve downstream performance and reasoning-trace quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把音频自监督任务里天然已知的答案当成可验证奖励，Audio-R1 无需额外标注就能提升 LALM 的推理与迁移。</p>
+<hr>
+<h3 id="paper-5">5. Improving Reasoning with Rollout Agreement for Group-Based Policy Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34951" rel="noopener noreferrer" target="_blank">2610.34951</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, GRPO, RLVR, rollout-diversity, reasoning-validity, process-reward | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Sohyun Son, Yerim Hong, Jaeyun Park, Mujeen Sung</p>
+<p><strong>Affiliation</strong>: Kyung Hee University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent methods for Reinforcement Learning with Verifiable Rewards (RLVR) use rollout diversity to improve reasoning performance or training efficiency. Despite these gains, the extent to which differences among correct-answer rollouts reflect useful alternative reasoning or unresolved errors remains poorly understood. We investigate this question through a blind paired analysis of a model trained with Group Relative Policy Optimization (GRPO), comparing the highest- and lowest-agreement correct-answer traces for the same problem. Across 126 pairs, low-agreement traces have more spurious reasoning than high-agreement traces (35% vs. 22%), including internal inconsistencies and misuse of problem conditions. Based on these findings, we propose RoAR (Rollout-Agreement Reward), which adds reasoning-level agreement to GRPO&#39;s rewards for verified-correct rollouts. RoAR computes this signal from existing on-policy rollout groups, requiring no human-written rationales, additional sampling, or separately trained process evaluator. On five mathematical reasoning benchmarks, the 1.5B GRPO-RoAR model reaches 55.5% mean pass@1 under zero-shot evaluation using 7K training examples, exceeding GRPO and GRPO-CARE by 6.0 and 5.5 percentage points. A separate blind audit of 100 problems answered correctly by all four 1.5B models finds spurious rates of 18% for GRPO-RoAR, 32% for GRPO, 27% for GRPO-CARE, and 37% for DRA-GRPO. Our findings identify reasoning validity as an important consideration when using rollout differences to guide learning. Our code is available at <a href="https://github.com/ldi-kyunghee/RoAR" rel="noopener noreferrer" target="_blank">https://github.com/ldi-kyunghee/RoAR</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用现成的 rollout 分组算出「同题不同解的一致度」当奖励，1.5B 模型零样本 pass@1 就到 55.5%，盲审虚假推理率反而最低。</p>
+<hr>
+<h3 id="paper-6">6. Correlation-Aware Exploration for Long-Trace Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34949" rel="noopener noreferrer" target="_blank">2610.34949</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, GRPO, entropy-regularization, exploration, long-trace, policy-collapse | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Junxing Hu, Zicheng Zhang, Zhiqian Zhang, Ai Han, Yifeng Zhang, Pengzhang Liu, Ling Li</p>
+<p><strong>Affiliation</strong>: JD.com; Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reasoning models trained with Group Relative Policy Optimization (GRPO) now produce chains of thought thousands of tokens long, and recent studies reveal that such training is prone to policy collapse. Entropy regularization is the standard remedy, but it works by pushing probability mass away from the few tokens that carry it and toward the vast low-probability tail of the vocabulary, and it applies this force once for every token of the reasoning trace. This puts the bonus in direct conflict with the entropy decay that convergence requires, and makes its coefficient difficult to set in the long-trace regime. To resolve this tension, we propose Info-GRPO, an information-theoretic framework that cultivates correlation between the policy and a latent prior. Rather than raising entropy everywhere, Info-GRPO builds on the mutual information between a latent variable and the trajectory it induces: augmenting prompts with latent seeds during training lets the model explore diverse policies correlated with the prior, while the seed-conditioned entropy is guided toward convergence. Diversity is therefore carried across whole reasoning traces rather than by per-token randomness, and exploration no longer fights entropy reduction. Experiments show that Info-GRPO outperforms vanilla GRPO and entropy-regularized GRPO across diverse reasoning benchmarks. On AIME24, it improves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mi>g</mi><mi mathvariant="normal">@</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">Avg@8</annotation></semantics></math></span> over GRPO by 3.75%, 1.66%, 4.16%, and 4.17% on four backbones, and it reaches the same majority-vote accuracy with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math></span> fewer samples. Code and models will be publicly released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 不再给每个 token 加熵，而是让整条推理轨迹朝一个隐变量先验去探索，AIME24 上 Avg@8 提升 3.75–4.17%。</p>
+<hr>
+<h3 id="paper-7">7. Integrate the Reward, Don&#39;t Sample It: Window Likelihood for Interruptions and Backchannels in Full-Duplex Speech Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35581" rel="noopener noreferrer" target="_blank">2610.35581</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, GRPO, audio-LM, duplex-voice, credit-assignment, turn-taking | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Guoqiang Hu, Lichao Zhang, Yizhou Peng, Yuhao Luo, Haifeng Hu, Sallen Sun, Will Yang, Eng Siong Chng</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A full-duplex spoken dialogue model must yield when the user cuts in and hold when the user merely backchannels. Sequence-level RL with a timing reward (GRPO) is the usual recipe; we test its whole-rollout form on four open models and find two failures. A binary window reward gives zero advantage on exactly the windows that most need learning (a zero-gradient trap), and the one score per rollout is spread over listening-state decisions the reward is not written in terms of (credit leakage), so the model talks into silence or stops answering. Both come from sampling a reward that is a known function of a few binary control decisions. We propose \emph{window likelihood} (\WL): sample a continuation per window, but integrate in closed form over the stop decisions it visits and maximise the log-probability of acting correctly---a noisy-OR for yielding, a survival product for holding. On HumDial-FDBench, \WL\ gives the best yield/hold F1 on all six structurally different open models we post-train, exceeds Kyutai&#39;s released GRPO checkpoints (trained on different data), and adds no re-opening of the floor on any model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 指出全双工语音模型上 GRPO 的两种结构性失败，把「采样奖励」换成「对奖励做闭式积分」，在六个模型上改进 yield/hold F1。</p>
+<hr>
+<h3 id="paper-8">8. Multiscale Policy Optimization for Long-Horizon LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35013" rel="noopener noreferrer" target="_blank">2610.35013</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, GRPO, agentic-RL, long-horizon, advantage-estimation, turn-level | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Tao Ren, Hui Yang, Jia Deng, Tingyang Chen, Qiyao Wang, Shuo Tang, Ziyang Zeng, Yuhua Jiang, Guanghao Li, Huatong Song, Yining Li, Yifan Luo</p>
+<p><strong>Affiliation</strong>: Peking University; IQuest Research; Tsinghua University; Renmin University of China; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon LLM agents interact with their environments through complete assistant turns while generating each action token by token. We observe that critic values vary primarily across turns, motivating optimization anchored at turns with finer credit allocation among tokens. We propose Multiscale Policy Optimization (MPO), combining Multiscale Advantage Estimation (MAE) and turn-level importance sampling to align credit assignment and policy updates at the turn scale. Extensive experiments across search, tool-use, and automation tasks with 4B and 30B-A3B models demonstrate consistent gains over strong RL baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 发现 critic 的价值主要在「轮」之间变化，于是把优化锚定在轮尺度、token 间再做细粒度分配。</p>
+<hr>
+<h3 id="paper-9">9. End-to-End MXFP8 Reinforcement Learning on Blackwell: What Matching Buys, When It Pays Off, and How It Fails</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34915" rel="noopener noreferrer" target="_blank">2610.34915</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, systems, FP8, low-precision, Blackwell, sampler-learner-mismatch | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Wengee Zhang</p>
+<p><strong>Affiliation</strong>: （邮箱已隐去）</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-precision arithmetic can make reinforcement learning (RL) for large language models cheaper, but RL requires the sampler and the learner to agree. Several frameworks now run FP8 on both sides. We implement end-to-end MXFP8 RL in verl (Megatron/Transformer Engine training; vLLM and SGLang rollout; dense and MoE models) and measure on B200 GPUs, with Qwen3-8B and Qwen3-30B-A3B, what this design buys, when it is faster, and how it fails. (1) Matching. For an MXFP8 learner, a sampler on the learner&#39;s grid is more consistent than a higher-precision BF16 sampler: in one engine at fixed weights, train-rollout KL is 11% lower with half of the sampler&#39;s linear layers on the grid and 16% lower with all of them, and the synchronized weights we checked equal the learner&#39;s FP8 forward weights byte for byte. On the MoE model, an FP8 pipeline whose sampler uses another grid has twice the shared-grid pipeline&#39;s KL from the first step. Without a quantized KV cache, BF16 end to end remains 2.5-10x more consistent. (2) Speed. MXFP8 training adds a fixed cost per micro-batch and saves a per-token cost, so in our dense setting it pays off only above about 4.5k tokens per micro-batch; a micro-batch sweep on identical data confirms the per-micro-batch cost, and a trace shows the GPU waiting for the host for most of the added time. End to end, MXFP8 cuts MoE step time by 10.7% and generation time by 24%, and slows a short-sequence dense workload by 5%. (3) Correctness. We state seven conditions every weight synchronization must preserve and checks that test them against the live engine. Each of the seven failures we met on hardware broke one condition, five silently; the checks caught two at their first opportunity, each missed by the other checks, and CPU fault-injection tests reproduce five. All runs are single-seed and at most 60 steps long; we make no claim about final model quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 端到端 MXFP8 RL 的工程实证：采样器与学习器必须用同一数值网格，并给出七条权重同步必须满足的条件。</p>
+<hr>
+<h3 id="paper-10">10. Selective Tie Learning: Mitigating Spurious Correlations in Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35787" rel="noopener noreferrer" target="_blank">2610.35787</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, DPO, preference-optimization, spurious-correlation, tie-augmentation, influence-function | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Christian Moya, Purav Matlia, Elliott Thornley, Guang Lin</p>
+<p><strong>Affiliation</strong>: Purdue University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Preference optimization can learn spurious correlations, and augmenting the preference data with ties (equally preferred responses) can reduce spurious reliance. However, ties differ in their corrective effect, making their selection for augmentation important. For log-linear policies, we derive each tie&#39;s influence on spurious reliance and show that taking the largest predicted reductions is first-order optimal among subsets of equal size. Computing these influences requires knowledge of the spurious features and the curvature of the training objective, which is often unavailable or expensive to estimate. To this end, we explore using the magnitude of a tie&#39;s implicit reward margin and characterize the conditions under which it is a useful proxy for predicted influence. To test the theory and its qualitative transfer to neural models, we estimate influence with a counterfactual proxy for spurious reliance and use a generalized Gauss--Newton approximation to curvature for language models. Across log-linear policies, neural models, and large language models, our selection rules consistently achieve comparable reductions in spurious reliance with fewer ties than uniform selection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 给「哪些平局样本该补进偏好数据」一个理论上可解的选择准则，用更少的 tie 达到同等去伪相关效果。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-27">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

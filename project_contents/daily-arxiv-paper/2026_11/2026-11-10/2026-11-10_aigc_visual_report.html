@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-10 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-10">← Daily arXiv Digest</a><span>/</span><span>2026-11-10</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-10 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>5</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 5 篇</summary><a href="#paper-1">1. IdealCache: Rethinking Cache Scheduling in Diffusion Transformers via Ideal Trajectories</a>
+<a href="#paper-2">2. Split and Bridge: Multimodal Generation via Diffusion Bridging</a>
+<a href="#paper-3">3. On the universal structure in deterministic generative diffusion</a>
+<a href="#paper-4">4. Can General-Purpose Generative AI Supply Training Data for Medical Vision Models? A Multimodal Retrospective Study</a>
+<a href="#paper-5">5. HexIt: Learning Hexahedral Block Decomposition with Expert Iteration on Combinatorial Maps</a></details></aside><article><h3 id="paper-1">1. IdealCache: Rethinking Cache Scheduling in Diffusion Transformers via Ideal Trajectories</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10340" rel="noopener noreferrer" target="_blank">2611.10340</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-transformer, feature-caching, inference-acceleration, shortest-path-scheduling, training-free, Independent Researcher | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Shang Xue; Li Zhu; Ping Chen</p>
+<p><strong>Affiliation</strong>: Independent Researcher, Santa Clara, California; Independent Researcher, Mountain View, California; University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feature caching accelerates Diffusion Transformers by reusing intermediate computations across denoising timesteps, yet existing methods share a fundamental blind spot: they treat the standard reference denoising trajectory as the optimisation target, approximating its per-step states and thus inheriting its output as an implicit quality ceiling. We argue that this target is arbitrary -- what truly matters is the ideal result, not the intermediate path taken to reach it. We propose IdealCache, a training-free framework that abandons step-wise imitation of the reference trajectory. Instead, it anchors caching on a per-input ensemble of ideal trajectories constructed from candidate target results, aggregates their geometry into a single graph, and discovers optimal non-uniform schedules via a constrained shortest path on this graph. By decoupling from the reference process, IdealCache breaks the performance bottleneck of trajectory-approximation; our schedules can attain near-lossless fidelity in generation and even surpass on task-specific metrics (e.g., maintaining higher semantic consistency in image editing). Without retraining, IdealCache achieves 6.35x speedup on Qwen-Image, 5.84x on Qwen-Image-Edit, and 4.32x on HunyuanVideo, with competitive or superior quality across tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: IdealCache 无需重训，在 Qwen-Image 上取得 6.35× 墙钟加速（FLOPs 7.07×）、Qwen-Image-Edit 5.84×、HunyuanVideo 4.32×，把缓存刷新从固定间隔改为理想轨迹图上的约束最短路搜索，是本 direction 里推理侧加速收益最直接的一篇。</p>
+<hr>
+<h3 id="paper-2">2. Split and Bridge: Multimodal Generation via Diffusion Bridging</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10441" rel="noopener noreferrer" target="_blank">2611.10441</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-bridging, multimodal-generation, bottom-up-coupling, zero-shot-editing, image-mask-pair, Computer Science | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Ahmad Arrabi; Xiaohan Zhang; Xingyu Li; Safwan Wshah</p>
+<p><strong>Affiliation</strong>: Department of Computer Science, University of Vermont; Center for Excellence in Brain Science and Intelligence Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual data are often expressed through multiple complementary modalities (e.g., images and segmentation masks), each capturing different aspects of the same underlying structure. Most existing multimodal methods adopt a top-down paradigm, learning a shared latent variable through joint training from scratch, which limits scalability. We propose Split and Bridge (SnB), a bottom-up framework for multimodal generation that couples pretrained unimodal diffusion models at sampling time. Rather than learning a unified latent space, SnB generates coherent multimodal samples by following a shared diffusion trajectory up to a split point and then branching into modality-specific trajectories guided by a bridge module. This design enables plug-and-play reuse of powerful pretrained models without joint training, making it scalable and easily adaptable. Across standard benchmarks (PolyMNIST, CelebAMask-HQ) and more complex settings (PIE-Bench++, ROCO), SnB achieves a strong balance between sample quality and coherence. We show that SnB naturally extends to downstream zero-shot tasks such as interleaved co-generation, image editing, and style coupling/decoupling. Our results demonstrate that bottom-up generation provides a practical framework that complements existing top-down multimodal approaches. Code is available at <a href="https://github.com/AhmadArrabi/SnB" rel="noopener noreferrer" target="_blank">https://github.com/AhmadArrabi/SnB</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 在 CelebAMask-HQ 上 SnB 的无条件 FID 随分裂点只在 59.22~60.84 之间波动，明显优于 MoPoE 的 151.23、MLD 的 121.69 与 MMVAE 的 358.21；分裂点取 70% 时联合一致性达 0.78，且全程无需联合训练、直接复用 SDXL/FLUX 等预训练单模态扩散模型，是本 direction 里可扩展性最强的一篇。</p>
+<hr>
+<h3 id="paper-3">3. On the universal structure in deterministic generative diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10338" rel="noopener noreferrer" target="_blank">2611.10338</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, trajectory-geometry, gaussian-flow, principal-component-analysis, hyperbolic-structure, sampling-theory, UC Berkeley | <strong>Categories</strong>: cond-mat.stat-mech, cs.CV, cs.LG, stat.ML | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Defang Chen; Zhenyu Zhou; Can Wang; Zeyu Zheng; Siwei Lyu</p>
+<p><strong>Affiliation</strong>: UC Berkeley; Zhejiang University; University at Buffalo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based generative modeling has emerged as a general computational framework for simulating high-dimensional, structured data across various domains. Understanding its generative mechanisms is paramount for advancing model training and inference in a principled way. Here, we demonstrate that deterministic sampling trajectories share a universal geometric structure invariant to data modalities and diffusion model implementations. This structure can be largely explained by an exactly solvable model based on the optimal linear denoiser.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 该文证明确定性采样轨迹在不同数据模态与不同扩散实现下共享同一种几何形状：第一主成分即解释轨迹 99% 以上方差，正交对齐后真实轨迹与高斯流的形状偏差在图像模态只有 0.1148（对齐前 0.5600），给 aigc 生成侧提供了罕见的通用理论基线。</p>
+<hr>
+<h3 id="paper-4">4. Can General-Purpose Generative AI Supply Training Data for Medical Vision Models? A Multimodal Retrospective Study</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10484" rel="noopener noreferrer" target="_blank">2611.10484</a> | <strong>Score</strong>: 6.6 (relevance 6 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, synthetic-medical-images, data-augmentation, model-auditing, calibration-analysis, wild-card, University of Oxford | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Jiachuan Peng; Kyle Lam; Jierui Qu; Lin Li; Haining Zheng; Bang Zheng; Aniruddha Agarwal; Zaki Almallah; Min Chen; Vicente Grau; Hagai Rossman; Eran Segal</p>
+<p><strong>Affiliation</strong>: University of Oxford; Imperial College London; Peking University; Cleveland Clinic</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Background: Well-annotated, diverse medical imaging datasets remain a major constraint for vision-based medical AI. We evaluated Nano Banana, a general-purpose image generation and editing model, as a source of synthetic medical images for model training, subgroup augmentation, and model auditing. Methods: In this retrospective study across four imaging modalities, chest radiography, fundus photography, and CT models were trained only on synthetic images and externally validated on real-world data against real-data-trained models. Carotid ultrasound models were trained on a private Human Phenotype Project cohort (aged 40-75 years) with and without synthetic augmentation. Clinicians rated image plausibility. Evaluation used AUROC, AUPR, calibration, and decision curve analysis. Findings: Synthetic-only models achieved AUROCs of 0.877 (95% CI 0.843-0.910) for pneumonia (n=14863), 0.963 (0.948-0.975) for retinal detachment (n=1149), and 0.711 (0.600-0.823) for renal calculus (n=4122), comparable to real-data-trained models, but their calibration and net benefit were not consistently more favorable. With mixed synthetic-real training, a carotid ultrasound model produced an ordinal vascular age index that stratified 633 external subjects into subgroups differing in BMI and glucose (both p&lt;0.01), linking vascular aging to cardiometabolic health. To stress-test shortcut learning, editing a moderate tessellated pattern into fundus photographs reduced the true-class probability for central serous chorioretinopathy from 0.996 to 0.822. Clinician-guided editing raised low-quality CT plausibility from 3.10/5 to 4.30/5. Interpretation: Synthetic data can complement real data in model training, subgroup representation, and model testing via controlled editing, but its clinical value should be assessed with calibration, decision curve analysis, and clinician review, not discrimination alone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 以补位身份入选：本 direction 该批供给偏薄，此篇提供的是使用侧实证而非生成方法。它用通用生成与编辑模型造合成医学影像，纯合成训练模型在肺炎、视网膜脱离、肾结石上 AUROC 分别为 0.877、0.963、0.711（n=14863/1149/4122），与真实数据训练模型相当，且编辑能把真实类别概率从 0.996 压到 0.822 用于模型审计。  [wild-card=yes] 本批次 aigc_visual 的真实生成方法论文只有 3 篇（Split and Bridge、IdealCache、确定性扩散的普适结构），该方向供给明显不足。按 skill「够格就发、发不满是正常结果」的规则这里不凑数，它让出的名额流向候选更充裕的方向；补位的这篇改从使用侧切入——把一个通用图像生成与编辑模型当作医学影像模型的合成训练数据来源来做多模态回顾性评估，横跨四种影像模态、纯合成训练再外部验证、临床医生评图像可信度，补上了「生成模型在真实下游管线里到底能不能用」这一维，属邻接选题补位。</p>
+<hr>
+<h3 id="paper-5">5. HexIt: Learning Hexahedral Block Decomposition with Expert Iteration on Combinatorial Maps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.10433" rel="noopener noreferrer" target="_blank">2611.10433</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, expert-iteration, combinatorial-map, hexahedral-meshing, rejection-sampling, policy-gradient-baseline, University of California | <strong>Categories</strong>: cs.AI, cs.CG, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Arjun Narayanan; Per-Olof Persson</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Decomposing a polyhedral solid into a few well-shaped hexahedral blocks is a long-standing open problem in mesh generation. We cast it as a sequential decision problem on a 3-dimensional generalised map: an agent splits edges, faces and volumes with three insert operations until every cell is a hexahedron and the mesh passes a quality threshold, and a policy that convolves over the map&#39;s involutions chooses each insert. A successful decomposition takes over a hundred decisions, and a uniformly random policy never finds one. We clone a policy from constructed decompositions and improve it by expert iteration. On held-out chamfered solids that share no boundary topology with the cloning data, the final policy solves an expected <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>94.4</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">94.4\%</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">20</annotation></semantics></math></span> samples, and expert iteration raises the best-of-20 solve rate on large chamfered solids from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.203</mn></mrow><annotation encoding="application/x-tex">0.203</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.355</mn></mrow><annotation encoding="application/x-tex">0.355</annotation></semantics></math></span>. At matched compute, PPO, GRPO and VinePPO updates all make the cloned policy worse.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 作为 aigc_rl 仅有的供给，本文提供的是一个关键反例：专家迭代把大倒角实体的 best-of-20 求解率从 0.203 提升到 0.355，留出小倒角实体 20 次采样平均解出 94.4%，而同算力下 PPO、GRPO、VinePPO 全部让克隆策略变差。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-10">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

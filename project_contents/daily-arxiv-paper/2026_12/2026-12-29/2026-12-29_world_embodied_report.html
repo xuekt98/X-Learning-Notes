@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-29">← Daily arXiv Digest</a><span>/</span><span>2026-12-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-29 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>19</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 19 篇</summary><a href="#paper-1">1. AerialWAM: Reconstructive Aerial World Action Model for Open-world Semantic-level Object-goal Search</a>
+<a href="#paper-2">2. Back to State: Explicit Physical State World Models for Continuous Control</a>
+<a href="#paper-3">3. PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling</a>
+<a href="#paper-4">4. DSSF: Robust Latent State Construction for JEPA-Based Visual Planning</a>
+<a href="#paper-5">5. Kinvas: Grounding World Action Models with Kinematic Canvases</a>
+<a href="#paper-6">6. 3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics</a>
+<a href="#paper-7">7. VILM: Voxel-Indexed Latent Memory for Video World Models</a>
+<a href="#paper-8">8. DexHarness: Harness Learning for Dexterous Manipulation</a>
+<a href="#paper-9">9. BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence</a>
+<a href="#paper-10">10. AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search</a>
+<a href="#paper-11">11. DM1-Flash: Towards Dexterous Intelligence</a>
+<a href="#paper-12">12. Versal: Generalizable, Language-Steerable Control Across Every Robot</a>
+<a href="#paper-13">13. Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation</a>
+<a href="#paper-14">14. ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation</a>
+<a href="#paper-15">15. CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation</a>
+<a href="#paper-16">16. TrajScale-VLA: Trajectory Aligned Scale Autoregressive Action Generation for Vision-Language-Action Models</a>
+<a href="#paper-17">17. PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps</a>
+<a href="#paper-18">18. Gamma-Zero ($γ_0$): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</a>
+<a href="#paper-19">19. VLMotion: Geometry-Grounded Foundation-Model Planning for Training-Free Robotic Manipulation</a></details></aside><article><h3 id="paper-1">1. AerialWAM: Reconstructive Aerial World Action Model for Open-world Semantic-level Object-goal Search</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42894" rel="noopener noreferrer" target="_blank">2612.42894</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, embodied-ai, world-model, 3d-reconstruction, search-agent, world-action-model, Department of Computer Science and Technology, BNRist, Tsinghua University, China | <strong>Categories</strong>: cs.CV, cs.ET, cs.LG, cs.MM, cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Tongtong Feng; Binwei Zhang; Jingyan Shi; Xin Wang; Wenwu Zhu</p>
+<p><strong>Affiliation</strong>: Department of Computer Science and Technology, BNRist, Tsinghua University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open-world semantic-level object-goal search is an important yet challenging task for aerial agents. Existing approaches rely on spatio-semantic representations and multimodal large models to reason over historical observations but fail to maintain semantic-object alignment during long-horizon search. These approaches face two key challenges: inefficient exploration when the object remains out of view, and unreliable stopping with ambiguous object identification among nearby lookalikes. To address these challenges, we present AerialWAM, the first reconstructive aerial world action model, which can autonomously search for semantic-level object goals with a closed-loop semantic-object reconstructor. Specifically, AerialWAM first constructs an aerial world action model that couples semantic understanding and action generation through an object-conditioned Mixture-of-Transformers for long-horizon prediction and action execution. We further design a semantic-object reconstructor that generates a goal-centric object image from current observations and the semantic description, providing an explicit visual representation of the search goal. Each new observation triggers reconstruction, and the resulting image conditions the world action model&#39;s next flight or stopping decision, forming a closed loop that maintains semantic-object alignment throughout search. We conducted extensive experiments on UAV-ON, AerialDojo-200K, and real-world environments. The results show that AerialWAM outperforms existing approaches in success rate by 9.37 points in seen scenes and 8.40 points in unseen scenes on the UAV-ON benchmark.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 提出首个重建式空中世界动作模型 AerialWAM，联合预测场景重建与动作，用于开放世界语义级目标搜索中的探索与停止决策。</p>
+<hr>
+<h3 id="paper-2">2. Back to State: Explicit Physical State World Models for Continuous Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41525" rel="noopener noreferrer" target="_blank">2612.41525</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, 3d-reconstruction, reward-model, evaluation, planning, Italian Institute of Technology | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Youyuan Long; Gökhan Solak; Heng Zhang; Arash Ajoudani</p>
+<p><strong>Affiliation</strong>: Italian Institute of Technology; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space. For state-based control, however, this removes the physical semantics from imagined trajectories and makes physical state predictions unavailable for deployment-time objectives. Prior work has attempted to recover explicit state predictions from latent world models, but reconstruction-based approaches can suffer substantial performance degradation on challenging high-dimensional continuous control tasks. In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. We further align value learning with MPC through MPC-based Bellman targets and introduce reanalysis via Bellman target bounds to refresh stale planner targets selectively. Beyond the training objective, we study three capabilities enabled by explicit state predictions: zero-shot transfer across tasks with shared dynamics, deployment-time state constraints, and analytic reward evaluation during training. Experiments on challenging continuous control tasks show that S-TD-MPC matches the performance of state-of-the-art methods in the TD-MPC family, achieving an average return 2.2% higher than the strongest baseline, while enabling these constraint-aware and transferable control capabilities.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 提出显式物理状态世界模型，在保留潜空间规划优势的同时恢复可解释的物理状态预测，改善高维连续控制性能。</p>
+<hr>
+<h3 id="paper-3">3. PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42818" rel="noopener noreferrer" target="_blank">2612.42818</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, real-time, search-agent, multimodal-retrieval, egocentric | <strong>Categories</strong>: cs.CV, cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 54</p>
+<p><strong>Authors</strong>: Yijie Xu; Sicheng Hu; Hongyang Cheng; Meihao Fan; Hao Jiang; Gyeryung Oh; Yutong Chen; Zhijun Yin; Larry Di; Yaoxu Lyu; Qianran Li; Weimin Ouyang; Peterson Co; Dongliang Li; Henghua Liu; Chunxuan Jiao; Sixiang Chen; Yulin Luo; Guoliang Liu; Chief Hsieh; Gaole Dai; Jiaming Liu; Zhongxia Zhao; Huajie Tan; Shanghang Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hands change the world; cameras only look at it. An egocentric world model must therefore remember not only where things are but what happened to them, such as which drawer was opened or what went into a cup, long after those objects leave the view. Most long-horizon video world models build a retrieval rule such as camera overlap or a sliding window into training, which discards the intervening actions that explain these changes. We present PhyStory, an open-source 5B egocentric world model that instead keeps the full chronological history in context. Each 30 fps chunk attends to up to 2,048 past frames, about 17 minutes, tagged with camera pose, hand skeletons and timestamps, so the model learns end to end how actions alter the scene. A hybrid backbone without dense attention makes this affordable: FlowDelta linear-attention layers carry the evolving state, block-sparse layers retrieve fine detail, and history is encoded once per chunk. We train on WMData, over 110M egocentric clips under a unified camera and hand interface, and distill a 3-step real-time model with CausalStream. On LotusTea-Bench, PhyStory recalls post-interaction state 19 points better than Seedance 2.0, and it ranks first on WorldOracle Human Hand at both 30 s and 2 min and on WorldMemBench object geometry. The 3-step model keeps this quality and runs faster than real time at 480p on NVIDIA B300 and Moore Threads S5000 GPUs. We release weights, data tools and kernels.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 提出开源 5B 第一人称世界模型 PhyStory，保留完整时序历史上下文，实现长期手物交互与场景变化的实时世界建模。</p>
+<hr>
+<h3 id="paper-4">4. DSSF: Robust Latent State Construction for JEPA-Based Visual Planning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42044" rel="noopener noreferrer" target="_blank">2612.42044</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, embodied-ai, world-model, jepa, evaluation, planning | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Hongda Zhang; Yi Liu; Siao Liu; Ziqing Zhou; Chen Yuning; Linqiang Hu; Chun Ouyang; Zhongxue Gan</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent world models based on the Joint-Embedding Predictive Architecture provide an efficient approach to dynamics modeling for visual planning by predicting future representations rather than reconstructing pixels. However, latent prediction primarily optimizes the predictability of visual information and does not guarantee that the retained factors are relevant to control. Consequently, task-irrelevant backgrounds and visual distractors may be encoded into the latent state, perturbing state prediction and goal matching when previously unseen visual distractors occur at test time. We propose DSSF, a two-stage latent-state construction method for improving planning robustness under unseen visual distractors. In the first stage, learnable prototypes model the feature-space support of non-distractor visual factors and filter out local factors that are not supported by the training distribution. In the second stage, DSSF sparsely selects information relevant to action-conditioned dynamics from the retained factors to construct a compact latent state. In this way, DSSF separately models whether a visual factor is supported by the training distribution and whether it is relevant to control, thereby suppressing both unseen distractors and in-distribution yet control-irrelevant information. We evaluate unseen distractor instances and cross-family distractors to systematically assess planning robustness under increasingly severe shifts in distractor appearance and count. Across multiple continuous-control tasks, DSSF better preserves clean-setting planning performance and consistently outperforms strong baselines under unseen distractors and cross-family distractor-appearance shifts, indicating that its robustness does not rely on memorizing the appearances of training distractors.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 提出两阶段潜状态构建方法 DSSF，抑制任务无关背景与视觉干扰进入 JEPA 潜状态，提升视觉规划在未见干扰下的鲁棒性。</p>
+<hr>
+<h3 id="paper-5">5. Kinvas: Grounding World Action Models with Kinematic Canvases</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44926" rel="noopener noreferrer" target="_blank">2612.44926</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-agent, world-model, agent, visual-grounding, Meta Reality Labs Research | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Weirong Chen; Duncan Frost; Henry Howard-Jenkins; Stefan Popov; Oscar Mañas; Hauke Strasdat; Hanzhi Chen; Lingni Ma; Daniel Cremers; Jakob Julian Engel; Yawar Siddiqui</p>
+<p><strong>Affiliation</strong>: Meta Reality Labs Research; Technical University of Munich; Munich Center for Machine Learning</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appearance without explicit 3D spatial grounding. A robot, however, already knows its own kinematics, and its camera parameters can be readily calibrated. We introduce Kinvas-WAM, which exploits this self-knowledge by rendering the robot&#39;s geometry and camera viewing rays into image space as a kinematic canvas, predicted jointly with future observations and actions. This canvas bridges action and observation spaces: predicting the wrist-camera canvas visually draws the action in pixels, while decoupling active robot motion from passive scene dynamics. We further introduce agent-centric foveation, dynamically cropping static views around the end-effector to concentrate visual attention on interaction regions. Across different benchmarks, Kinvas-WAM consistently improves over an RGB-only baseline, and is competitive with the state-of-the-art policies.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出 Kinvas-WAM，将机器人几何与相机视线渲染为运动学画布，并与未来观测、动作联合预测，增强世界动作模型的三维空间基础。</p>
+<hr>
+<h3 id="paper-6">6. 3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41623" rel="noopener noreferrer" target="_blank">2612.41623</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-architecture, world-model, world-action-model, planning | <strong>Categories</strong>: cs.RO, cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Ali Bahri; Hongliang Li; Mehrdad Noori; Mahdi Beitollahi; Sobhan Hemati; Mehdi Setayesh; Jie Chuai; Zhitang Chen</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Predicting 3D point motion under robot actions is essential for anticipating and planning physical interactions. Neural world models learn these dynamics implicitly from large-scale interaction data, including physical and geometric relationships that are already known. We instead study programmatic world models: executable programs that map 3D observations and robot actions to future point positions. We propose 3DProgramWorld, to our knowledge, the first such framework for dense, action-conditioned 3D dynamics. A large language model (LLM) leverages its physical knowledge to write the program, including its own learning algorithm, which fits the program to thousands of recorded clips beyond the LLM&#39;s context. The program encodes physical and geometric rules and learns from data which objects move and how they move. The LLM refines the program by analyzing its errors and designing targeted physical experiments. On BEHAVIOR-1K, the program achieves a lower mean error than PointWorld, a neural world model trained on approximately two million trajectories, while learning from substantially less data and running on a CPU without an LLM or simulator. On RoboTwin, it achieves a lower moving-point error than UNITAS, a 3D world-action model trained on about 27,000 episodes, while learning from about 1,900 episodes. These results demonstrate that the physical knowledge of LLMs can be leveraged to construct 3D world models with substantially less interaction data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 提出首个程序化世界模型框架 3DProgramWorld，让 LLM 编写可执行程序，将 3D 观测与机器人动作映射为密集的 3D 未来点位置。</p>
+<hr>
+<h3 id="paper-7">7. VILM: Voxel-Indexed Latent Memory for Video World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43557" rel="noopener noreferrer" target="_blank">2612.43557</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, attention, vilm, voxel, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Changsong Lei; Sheng Ye; Mengfei Xia; Yuze He; Kairui Wen; Shaocong Wang; Yong-Jin Liu</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video world models use explicit 3D memory to preserve spatial consistency across generated views. However, RGB-space memories store dense scene observations and require rendering and re-encoding to condition generation on a new view. We propose VILM, a voxel-indexed latent memory framework that stores observations in sparse voxels together with their source viewing geometry. Given a target camera, VILM identifies visible memory entries and uses target-conditioned attention to aggregate relevant observations into target-aligned latent features for generation. Reading directly from latent memory avoids RGB rendering and VAE re-encoding. Newly generated latent representations are incorporated into memory to support subsequent generation. VILM compresses stored observations to limit memory growth and reuses visibility information from the same readout to retrieve historical keyframes without a separate rendering pass. The retrieved keyframe latents retain their original spatial layout and complement the target-aligned conditions. Experiments on RealEstate10K and DL3DV show that VILM achieves competitive forward generation quality and improves viewpoint revisiting over the evaluated baselines, while reducing computational and memory overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 提出体素索引潜在记忆框架 VILM，在稀疏体素中存储带源视角几何的潜在观测，避免 RGB 渲染与重编码以提升视频世界模型空间一致性。</p>
+<hr>
+<h3 id="paper-8">8. DexHarness: Harness Learning for Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42300" rel="noopener noreferrer" target="_blank">2612.42300</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, coding-agent, agent, dexterous-manipulation, manipulation, KRAFTON AI | <strong>Categories</strong>: cs.RO, cs.AI | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Dongjae Jeon; Hyunseung Kim; Kangwook Lee</p>
+<p><strong>Affiliation</strong>: KRAFTON AI; Yonsei University; KAIST; Ludo Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent frontier models have demonstrated the ability to control robots directly without a dedicated action model. However, recent studies have reported limited success on dexterous manipulation tasks that require fine coordination of multiple fingers. In this work, we investigate whether harness learning can improve the dexterous manipulation capabilities of frontier models without updating their weights. Inspired by the training paradigm of foundation models, we introduce DexHarness, an agent harness trained in two stages to support a wide range of dexterous manipulation tasks. During pre-training, a coding agent analyzes execution traces across tasks to develop shared manipulation principles and reusable tools. During post-training, the agent independently develops task-specific strategies in parallel, which are then integrated into a shared skill library. Across all 15 DexBench tasks, DexHarness improves the mean success rate of GPT-6.3 Astra from 44.7% to 76.3%, substantially outperforming previously reported robot action models. These gains also carry over to an earlier version of Astra without further harness optimization. Furthermore, DexHarness transfers to different robot embodiments in both simulation and the real world, despite differences in kinematics, camera configurations, and the number of hands. Our results suggest that the two-stage training paradigm of foundation models extends to harness learning. We further show that, with a suitable harness, agentic direct control is effective even on challenging dexterous manipulation tasks. We publicly release our code on the DexHarness project page.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出两阶段训练的智能体 harness DexHarness，在不更新前沿模型权重的情况下提升多指灵巧操作的任务覆盖与执行能力。</p>
+<hr>
+<h3 id="paper-9">9. BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44088" rel="noopener noreferrer" target="_blank">2612.44088</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, search-agent, agent, loco-manipulation, humanoid, Stanford University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 60</p>
+<p><strong>Authors</strong>: Pengyu Mo; Po-Yun Cheng; Chao-Chin Cheng; Yu-Wei Lin; Junying Wang; Evans Han; Peter Xu; Shaofeng Yin; Yue Wang; Ruohan Zhang; C. Karen Liu; Yanjie Ze; Jiajun Wu</p>
+<p><strong>Affiliation</strong>: Stanford University; University of Southern California; Northwestern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Many everyday tasks in human environments require coordinated whole-body motion of legs and hands. Humanoid robots are well suited to these tasks because their embodiment fits spaces and objects designed for humans. Humanoid policies are evolving rapidly, but progress on whole-body tasks is challenging to measure without a common benchmark. Simulation has become a standard tool for benchmarking robot policies at scale, yet existing large-scale benchmarks mainly target tabletop arms and wheeled mobile manipulators. The few humanoid benchmarks cover only a handful of simple tasks with limited locomotion diversity, decouple upper- and lower-body control, or lack human whole-body demonstrations. We introduce BEHAVIOR Humanoid, a large-scale simulation benchmark for humanoid loco-manipulation and whole-body intelligence. It contains 50 multi-stage daily tasks across five scenes, each defined in the BEHAVIOR Humanoid Domain Definition Language (BHDDL) with configurable domain randomization. To support training and fine-tuning whole-body policies, we also provide 200 demonstrations per task, about 160.5 hours, collected by teleoperation using the SONIC whole-body controller. Evaluating state-of-the-art visuomotor policies, we find that training on demonstrations from many tasks raises mean success for every model over single-task training, yet the best policy completes only about a third of its trials. Tasks that combine whole-body coordination with long-horizon execution thus remain largely unsolved for current visuomotor policies, and these policies are especially fragile under unseen objects, textures, and lighting and in sim-to-real transfer. Agentic policies built on GPT-6.3 Astra with SONIC also rarely succeed. The datasets and source code are available on the project website: <a href="http://behavior-humanoid.stanford.edu/" rel="noopener noreferrer" target="_blank">http://behavior-humanoid.stanford.edu/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 提出大规模全身移动操作仿真基准 BEHAVIOR Humanoid，覆盖多样人形机器人全身任务，为统一评测全身智能提供平台。</p>
+<hr>
+<h3 id="paper-10">10. AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44292" rel="noopener noreferrer" target="_blank">2612.44292</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-agent, llm-efficiency, vlm-architecture, world-model, Washington University in St. Louis | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Tianyi Gao; Danielle Beaulieu; Chih-Chuan Hsu; Brian Wei; Xiaohan Zhang; Srikumar Sastry; Nathan Jacobs</p>
+<p><strong>Affiliation</strong>: Washington University in St. Louis; Purdue University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Efficient aerial search for human-specified goals requires anticipating what each move will reveal. Content next to the current view is often predictable even when distant regions are not, yet existing agents remain limited in turning such local foresight into better actions. We introduce AeroEVA (Envision, Verify, and Act), a vision-language model (VLM) agent that uses transition prediction in two roles: as a training signal, and as evidence checked before each move. To envision, its vision tower learns to predict features of the nearest patches in the neighboring region under each action, and textual transition targets supervise the decoder alongside actions. To verify, AeroEVA reuses this predictor to score each candidate move against an aerial-image goal. To act, the policy judges when these one-step scores are relevant and combines them with observations and history. Imitation learning alone surpasses prior search agents, and multi-turn reinforcement learning widens the margin to nearly 20 points in success rate. Without retraining, AeroEVA also leads prior methods in unseen regions, with ground-photo and text goals, under disaster-induced appearance change, and on finer grids. We further introduce AeroTask, 696 search tasks across 13 application scenarios whose language goals state task requirements rather than target appearance. Code, model weights, and the dataset are released at <a href="https://humblegamer.github.io/aeroeva/" rel="noopener noreferrer" target="_blank">https://humblegamer.github.io/aeroeva/</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出视觉语言空中搜索智能体 AeroEVA，将局部转移预测同时用作训练信号与动作前验证证据，提升开放环境探索与可靠停止能力。</p>
+<hr>
+<h3 id="paper-11">11. DM1-Flash: Towards Dexterous Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44337" rel="noopener noreferrer" target="_blank">2612.44337</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, VLA, embodied-ai, reasoning, dexterous-manipulation, humanoid | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Dexmal Team</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision--language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at <a href="https://github.com/dexmal/opendm" rel="noopener noreferrer" target="_blank">https://github.com/dexmal/opendm</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 提出 5B 参数机器人基础模型 DM1-Flash，在单一策略内统一文本识别、逻辑推理、任务规划与精确操作控制，并利用百万小时级具身数据预训练。</p>
+<hr>
+<h3 id="paper-12">12. Versal: Generalizable, Language-Steerable Control Across Every Robot</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44211" rel="noopener noreferrer" target="_blank">2612.44211</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, search-agent, agent, manipulation, language-conditioned | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: LatentVerse Team; Jianke Zhang; Gu Zhang; Ye Wang; Jinlong Wu; Zhen Wei; Xiangbin Wei; Boyan Xing; Pengzhen Ma; Yongkun Yang; Yuqi Chen; Haozhe Zhang; Zirui Zou; Dongxiao Li; Yanzhen Fu; Yang Yang; Fan Liu; Rui Li; Yibo Ma; Jun Wang; Qiwen Zhang; Xianliang Wu; Yuzheng Chen; Zixuan Hu; Yucheng Hu=</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Natural language has become a common interface between people and foundation models, allowing users to set goals, specify constraints, and correct a model&#39;s behavior as a task unfolds. As multimodal foundation models become increasingly capable of understanding physical environments and planning complex tasks, we investigate whether we can build a universal action interface between agents and the physical world. In this report, we present Versal, a generalist manipulation model that follows fine-grained language instructions and generalizes across robot embodiments. We use a hierarchical annotation pipeline to describe both task goals and the execution details of atomic actions. To align skills across embodiments, we represent fingertip motion in calibrated head and wrist camera frames, creating a shared action space. We pre-train Versal on 21,000 hours of demonstrations from public robot datasets. Without post-training, a single model controls previously unseen robots and lets users specify arm selection, motion constraints, and approach direction in one instruction. Because task success can mask differences in how robots execute instructions, we build a diagnostic benchmark that evaluates trajectory-level instruction following separately from task completion. On novel instructions, Versal substantially outperforms existing open-source and API-based manipulation models on both measures across all three robots evaluated. Versal can also refine precision manipulation skills with a few targeted human corrections. For long-horizon tasks, we pair Versal with Astra, a high-level agent that monitors the scene and plans ahead while Versal handles high-frequency control. Astra can revise instructions during execution or briefly take over to correct errors. On RoboDojo, this asynchronous collaboration increases the episode completion rate and reduces execution time relative to Astra alone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 提出可泛化、语言可操控的通用操作模型 Versal，通过分层标注流程学习跨机器人本体的细粒度语言指令跟随控制。</p>
+<hr>
+<h3 id="paper-13">13. Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44425" rel="noopener noreferrer" target="_blank">2612.44425</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, real-time, visual-tokens, world-action-model, loco-manipulation, Beijing Humanoid Robot Innovation Center | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Zhaowei Lu; Ziluo Ding; Xin Deng; Ming Yang; Weicong Liang; Siyu Chen; Fengchen Du; Jingming Wu; Hao Ji; Dongping Li; Yibo Peng; Rongkun Sun; Lulu Tang; Zhiyuan Xu; Jian Tang</p>
+<p><strong>Affiliation</strong>: Beijing Humanoid Robot Innovation Center</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, and existing efficient WAMs may trade robustness for speed. We present \textbf{Hi-AM}, a compact WAM for humanoid loco-manipulation that rethinks how world dynamics are represented, modeled, and leveraged for action generation. Hi-AM predicts the future in the semantic feature space of a frozen visual encoder rather than in video-VAE latents, so that its backbone can focus on temporal dynamics. A deep, narrow DiT backbone models these dynamics, while a shallow, wide DDT head handles high-dimensional velocity prediction and is discarded at inference. Dual improved mean flows (iMF) enable single-pass future conditioning and few-step action generation, and action-centric visual token reweighting, supervised by the action loss alone, lets the action branch emphasize visual tokens relevant to the instruction and robot state. With \textbf{0.9B parameters} and no video-generation or embodied pretraining, Hi-AM achieves 68.1% on the perturbed LIBERO-Plus benchmark with 2-step action denoising, outperforming the 6B Fast-WAM (53.8%), compact WAMs (58.3%, 25.3%), and the 6B pretrained OpenWAM-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">α</annotation></semantics></math></span> (67.7%). It also outperforms compact WAMs on the SIMPLE humanoid benchmark and achieves 85% and 70% success across two real-world bipedal humanoid task suites with onboard inference. Furthermore, when paired with multi-source embodied pretraining and training-only spatial supervision, Hi-AM lifts LIBERO-Plus performance to 82.2% at the same 0.9B footprint, showing that a compact WAM can retain strong scalability alongside efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 提出面向人形机器人移动操作的紧凑世界动作模型 Hi-AM，在冻结视觉编码器的语义特征空间预测未来，降低视频生成骨干的部署开销。</p>
+<hr>
+<h3 id="paper-14">14. ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41945" rel="noopener noreferrer" target="_blank">2612.41945</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-agent, agent, manipulation, harness-learning, Singapore Management University | <strong>Categories</strong>: cs.RO, cs.AI | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Hung Mai; Hanh Nguyen; Tuan Do; Bin Zhu</p>
+<p><strong>Affiliation</strong>: Singapore Management University; Phenikaa University; VinUniversity</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reference demonstrations convey rich interaction constraints, yet existing robot agents often struggle to translate them into precise actions or resort to shortcuts that satisfy task success without faithful imitation. We introduce ImiAgent, a geometry-grounded agentic imitation framework that transfers demonstrated relations to the current scene through geometric tools and learns how to imitate through practice and self-harness refinement. Our initial experiments on four RoboDojo tasks show that ImiAgent backed by GPT-6 Sol outperforms agent systems powered by GPT-6 Astra while preserving demonstrated interaction constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 提出几何 grounding 的智能体模仿框架 ImiAgent，通过几何工具迁移示范关系，并结合自 harness 精炼学习忠实模仿而非任务捷径。</p>
+<hr>
+<h3 id="paper-15">15. CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42007" rel="noopener noreferrer" target="_blank">2612.42007</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-agent, llm-reasoning, vlm-understanding, reasoning | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Wenhui Hu; Duoyao Xu; Xinhao Jiang; Chenyue Zhou; Zhijie Yan; Xiyu Wang; Zhiyuan Liu; Qiu Shen; Xiaoxiao Long; Zihao Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world environments are often densely cluttered and subject to frequent changes due to human activity. A central challenge in mobile manipulation is instance-level spatial reasoning, which requires identifying the intended target among visually similar objects based on complex spatial relations expressed in natural language instructions. Existing methods often struggle to accurately localize targets due to incomplete visual observations, limited spatial reasoning capabilities, and inadequate verification and error correction mechanisms. We present CLARiM, a mobile manipulation system that integrates spatial reasoning, active perception, and closed-loop feedback. A spatial reasoning agent parses instructions to infer spatial relations among objects. We propose a task-driven next-best-view planner that constructs a joint region of interest (ROI) from the point clouds of candidate targets and reference objects. A geometric heuristic based on point cloud projection selects the optimal view by jointly considering coverage, projected scale, and motion cost. The corresponding end-effector observation pose is derived from the selected viewing frustum without constructing a probabilistic field or estimating information gain along rays. To resolve ambiguity in ROI selection, we introduce a closed-loop feedback mechanism guided by a local scene graph. When spatial relation verification fails, the agent uses the updated graph and failure history to backtrack through its spatial reasoning, reconstruct the ROI, and replan the next view. Real-world experiments show that CLARiM achieves 88.30% grounding accuracy and 69.15% task success, outperforming DovSG by 36.17 and 27.66 percentage points, respectively. The largest improvement in task success occurs under incomplete initial views and ambiguous ROI selection, rising from 28.95% to 63.16%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 提出闭环主动感知移动操作系统 CLARiM，结合空间推理与主动视角调整，在杂乱动态环境中定位目标实例并验证纠错。</p>
+<hr>
+<h3 id="paper-16">16. TrajScale-VLA: Trajectory Aligned Scale Autoregressive Action Generation for Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42222" rel="noopener noreferrer" target="_blank">2612.42222</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, VLA, embodied-ai, llm-architecture, vlm-architecture, 3d-reconstruction, Tsinghua University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Feihong Zhang; Yinuo Wang; Shiqi Liu; Zeyu He; Maanping Shao; Guojian Zhan; Zuxing Lu; Jiang Wu; Letian Tao; Tianyi Zhang; Tianze Zhu; Jingliang Duan; Yao Lyu; Shengbo Eben Li</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Yinwang Intelligent Technology Co., Ltd.; Southeast University; University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive vision-language-action models (VLAs) rely on action tokenization to represent continuous trajectories as discrete sequences for prediction. A key challenge is that fine-grained action tokens preserve control precision but lead to long autoregressive sequences, while hierarchical tokenization can shorten decoding but does not inherently determine how trajectory information should be organized across scales. Existing tokenizers impose an ordering or multi-scale grouping on action tokens, but do not explicitly align each token group with the trajectory structure it is expected to represent. To address this challenge, we propose TrajScale-VLA, which uses trajectory supervision to guide the learning of an action token hierarchy, with early predictions capturing coarse motion and subsequent predictions recovering local detail. We first train a multi-scale residual tokenizer with a multi-scale trajectory refinement (MTR) objective that aligns cumulative reconstructions with targets at progressively finer temporal resolutions. This supervision assigns each scale a distinct reconstruction task within the action hierarchy. We then train a policy to predict the resulting token groups autoregressively across scales and in parallel within each scale, reducing the number of sequential decoding steps. TrajScale-VLA outperforms all compared StarVLA baselines, achieving success rates of 98.4% on LIBERO and 59.8% on RoboCasa-GR1. On real-world USB Pick-and-Insert, which requires coordinated transport and fine alignment, it surpasses the best baseline in each setting by 13.3 and 26.7 percentage points under in-distribution and out-of-distribution conditions. These results highlight the importance of organizing action representations through trajectory supervision for autoregressive robot control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出轨迹对齐的多尺度自回归动作生成方法 TrajScale-VLA，使动作 token 分组显式对应轨迹结构，兼顾控制精度与解码效率。</p>
+<hr>
+<h3 id="paper-17">17. PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43639" rel="noopener noreferrer" target="_blank">2612.43639</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, VLA, embodied-ai, llm-architecture, llm-reasoning, vlm-architecture, vlm-understanding, KAIST AI | <strong>Categories</strong>: cs.RO, cs.CV, cs.LG | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Dongyoon Hwang; Dongjin Kim; Byungkun Lee; Kyungmin Lee; Dohyun Lee; Hojoon Lee; Minho Park; Jaegul Choo</p>
+<p><strong>Affiliation</strong>: KAIST AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action models (VLAs) often struggle with precise manipulation because image observations do not directly provide the metric 3D geometry of the physical environment. We introduce PointmapVLA, the first VLA pretrained at scale with robot-centric pointmaps for joint 3D spatial understanding and robot control. Because pretrained VLM backbones lack a prior for interpreting pointmaps, we jointly pretrain on pointmap-augmented robot demonstrations and 3D spatial VQA, supervising 3D grounding, metric localization, and spatial relation reasoning alongside action prediction. To support this pretraining, we construct a pointmap-paired corpus of 210.3K robot demonstrations and 10.7M 3D spatial VQA examples. PointmapVLA achieves 99.0% on LIBERO, 92.4% on LIBERO-Plus, and 78.2% on RoboCasa, outperforming recent state-of-the-art VLAs and WAMs on LIBERO-Plus and RoboCasa. In real-world manipulation, it outperforms all compared baselines on every task, including under unseen target heights, lighting, and camera viewpoints. Project page: <a href="https://godnpeter.github.io/PointmapVLA-projectpage/" rel="noopener noreferrer" target="_blank">https://godnpeter.github.io/PointmapVLA-projectpage/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 提出首个以机器人中心点图大规模预训练的点图 VLA 模型 PointmapVLA，联合 3D 空间理解与动作预测，提升精确操作能力。</p>
+<hr>
+<h3 id="paper-18">18. Gamma-Zero (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span>): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44265" rel="noopener noreferrer" target="_blank">2612.44265</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, world-action-model, egocentric, loco-manipulation, humanoid, Institute of Artificial Intelligence (TeleAI), China Telecom | <strong>Categories</strong>: cs.RO, cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Jiakun Zheng; Zehao Yu; Feng Jian; Jiyuan Shi; Chenjia Bai; Xuelong Li</p>
+<p><strong>Affiliation</strong>: Institute of Artificial Intelligence (TeleAI), China Telecom; Northwestern Polytechnical University; Fudan University; Shanghai Jiao Tong University; Gamma Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span>, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span> operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span> on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span> across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">γ_0</annotation></semantics></math></span> outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出由粗到细的人形机器人全身移动操作世界动作模型 γ₀，利用手物交互先验缓解大规模全身示范数据稀缺问题。</p>
+<hr>
+<h3 id="paper-19">19. VLMotion: Geometry-Grounded Foundation-Model Planning for Training-Free Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44968" rel="noopener noreferrer" target="_blank">2612.44968</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, embodied-ai, llm-context, vlm-architecture, visual-grounding, vlm | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yichen Liu; Guoqing Ma; Yuming Dai; Canyang Zhao; Ziheng Li; Pengcheng Pan; Shan Yu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained vision-language models (VLMs) are increasingly used as training-free, closed-loop agents for language-conditioned robotic manipulation, yet acting reactively step by step from global 2D views leaves them with weak 3D spatial grounding, limited detail near contact regions, and repeated trial-and-error retries. We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates. First, a single VLM call conditioned on embodiment rules, zero-shot task memory, and calibrated RGB-D scene grounding produces a verified initial 3D trajectory plan that guides execution as an editable geometric reference rather than an open-loop commitment. Second, to refine actions near contact regions, Active Visual Focus turns focus intent emitted alongside each action into a visibility-scored local crop via calibrated 3D-to-2D projection with zero extra VLM calls, supported by cold-start fallback and lightweight grasp-triggered keypoint updates. Evaluated across 142 tasks on three benchmarks, VLMotion consistently improves success over native closed-loop VLM agents on fixed-base bimanual manipulation in RoboTwin 2.0 (+5.2 percentage points) and RoboDojo (+2.4 percentage points), and achieves 97.2% overall success and 97.5% success on unseen tasks in RoboCasa365, alongside real-robot trials. Ablations show that language-steered active focusing outperforms passive plan-only cropping with fewer turns and tokens, while closed-loop visual feedback enables recovery from imperfect initial plans.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 提出免训练可插拔框架 VLMotion，利用几何 grounded 的基础模型规划引导冻结 VLM 智能体完成机器人操作，减少全局 2D 视角下的试错重试。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

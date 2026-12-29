@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-08 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-08">← Daily arXiv Digest</a><span>/</span><span>2026-10-08</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-08 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Dialect-Robust Speech Language Models with Synthetic Pseudo-Dialect Augmentation</a>
+<a href="#paper-2">2. TiTok: Audio-Visual LLM for Multi-Segment Temporal Grounding</a>
+<a href="#paper-3">3. Boundary-Free Contextual Biasing: Depth-Adaptive Gating and Reading-Space Matching for Unsegmented Languages</a>
+<a href="#paper-4">4. Itgan at NADI 2026 shared task: Parameter-Efficient Whisper Adaptation for Robust, Mixed-Dialect and Code-Switched Arabic ASR</a>
+<a href="#paper-5">5. Mitigating Accent-Language Confusion in Self-Supervised Speech Representations for Language Identification</a>
+<a href="#paper-6">6. Source-Directed Trajectory Perturbation at First-Order Cost for Domain Generalization in Speech Deepfake Detection</a>
+<a href="#paper-7">7. Backdooring Acoustic Foundation Models for Physically Realizable Triggers</a>
+<a href="#paper-8">8. DuRe-ST: Dual-Relation Spectro-Temporal Modeling for Speech Deepfake Detection</a>
+<a href="#paper-9">9. Benchmarking Adult Addressee Classification Across Child- and Adult-Directed Speech Datasets</a>
+<a href="#paper-10">10. CARES: A Controlled Synthetic Benchmark of Speaker Reactions to Sound</a></details></aside><article><h3 id="paper-1">1. Dialect-Robust Speech Language Models with Synthetic Pseudo-Dialect Augmentation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09321" rel="noopener noreferrer" target="_blank">2610.09321</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Shunsuke Mitsumori, Tomoya Mizumoto, Yusuke Fujita</p>
+<p><strong>Affiliation</strong>: ∗SB Intuitions, †Waseda University, Tokyo, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech Language Model (SLM) performance often degrades on dialects due to data scarcity. Conventional text-to-speech (TTS) augmentation struggles to cover diverse dialects as it requires a certain amount of real dialect speech. We propose synthesizing pseudo-dialect speech by converting LLM-generated dialect text via a standard-language TTS model, requiring zero real dialect speech. Additionally, we introduce intermediate standard-text prediction during training, acting as semantic normalization for downstream tasks. We evaluate dialect understanding via dialect-to-English speech translation across Japanese, German, and Chinese dialects. Compared to synthetic standard speech baselines, pseudo-dialect augmentation improves scores for Japanese (from 25.38 to 26.24) and German (from 31.57 to 32.47). Furthermore, the intermediate standard-text prediction effectively bridges the semantic gap, boosting performance to 28.26 for Japanese and from 11.67 to 16.37 for Chinese. These results suggest that our approach scales to various languages without requiring speech resources specific to each dialect.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批唯一一篇真正的语音语言模型训练方法工作，其余多为识别/评测——对这条线来说算惊喜。</p>
+<hr>
+<h3 id="paper-2">2. TiTok: Audio-Visual LLM for Multi-Segment Temporal Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09408" rel="noopener noreferrer" target="_blank">2610.09408</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Eunji Shin, Dahyun Choi, Seungyeon Jo, Yejin Hong, Jiyoung Lee</p>
+<p><strong>Affiliation</strong>: 1Department of Artificial Intelligence, Ewha Womans University | 2Division of Artificial Intelligence &amp; Software, Ewha Womans University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-visual multi-segment grounding (AV-MSG) in untrimmed videos, reasoning over audio-visual evidence and predicting multiple segments for a query, is a fundamental problem but remains challenging. Visual-only models overlook complementary acoustic cues, while audio-visual models often fail to calibrate the number of events - a phenomenon we refer to as count miscalibration. We present TiTok, an audio-visual large language model (AV-LLM) that localizes an arbitrary number of temporal event segments for each query. For precise boundary prediction, we introduce the Time Token Interleaving (TTI) method, which explicitly injects special time tokens into the audio-visual stream to align input-side temporal perception with output-side temporal prediction. We further propose decoupled, multi-segment-oriented rewards for reinforcement learning, consisting of global, local, count, precision, and format rewards, optimized with Group reward-Decoupled Normalization Policy Optimization (GDPO). To assess the performance on AV-MSG, we establish a new UnAV-100-based evaluation protocol, and propose the CountF1 metric for quantifying count miscalibration that overlap metrics fail to capture. TiTok reaches 65.7 mIoU and 0.58 CountF1, achieving state-of-the-art performance. Our code is available at this link.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「事件数量无法校准」是一个被单独命名并处理的问题，指向音视频模型训练目标的一处系统性缺陷。</p>
+<hr>
+<h3 id="paper-3">3. Boundary-Free Contextual Biasing: Depth-Adaptive Gating and Reading-Space Matching for Unsegmented Languages</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09467" rel="noopener noreferrer" target="_blank">2610.09467</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Muhammad Huzaifah, Yu Pan, Zachary Yeo, Ningjie Bai, Guangzhao Yang</p>
+<p><strong>Affiliation</strong>: R&amp;D Team, Recho Inc., Tokyo, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Contextual biasing supplies an ASR system with a list of expected words at inference time, but existing methods rely on word boundaries that Japanese and Chinese do not provide. We present a boundary-free biasing decoder for frozen public CTC models, built on a character-level Aho-Corasick automaton, with no training and no second pass. Two evidence-based mechanisms replace the boundary: a depth-adaptive gate that sets how hard to push from match depth, and reading-space matching for when the audio is right but the characters are wrong. On Aishell-1 NE&#39;s hard R1 subset we reach 66.5% recall, above the trained CLAS baseline (64%), transferring to WenetSpeech and to a second architecture without retuning. We release the first open Japanese contextual-biasing benchmark, where biasing lifts rare-word recall by 25 points at precision above 97%, and still by 19 and 22 points against 1,000-word lists.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 无训练、无二次解码，直接可挂在冻结模型上——工程可用性突出。</p>
+<hr>
+<h3 id="paper-4">4. Itgan at NADI 2026 shared task: Parameter-Efficient Whisper Adaptation for Robust, Mixed-Dialect and Code-Switched Arabic ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09934" rel="noopener noreferrer" target="_blank">2610.09934</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.CL, cs.SD | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Ibrahim Almajai</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We describe the Itgan systems for the three ASR subtasks of NADI 2026, namely robust country-level ASR (1.1), mixed-dialect ASR (1.2), and Tunisian code-switched ASR (1.3). All three share one recipe, Whisper adapted with LoRA on consumer GPUs, and each was carried by a different addition to it. On 1.1, where the dialect label is given at test time, per-dialect specialists continued from a pooled adapter gave the largest gain, and the submitted system reached 57.1% country-average WER. A post-evaluation linear probe on frozen encoder features routes utterances without the label and recovers 44% of what oracle routing gives. On 1.2 the choice of base model mattered more than adapter capacity, and system combination helped only once we added a decorrelated member, reaching 46.7% WER. On 1.3 our system placed second at 14.49% WER with the lowest CER among the leading submissions, 5.38%. Its last 0.60 WER points came without further training, mostly from an exact weight-space average of independently trained runs, with ROVER voting adding the remainder. Every comparison carries a paired-bootstrap test, and we report eight directions that did not work.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「一个配方 + 三个附加项」的报告方式，使各附加项的边际贡献一目了然。</p>
+<hr>
+<h3 id="paper-5">5. Mitigating Accent-Language Confusion in Self-Supervised Speech Representations for Language Identification</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09486" rel="noopener noreferrer" target="_blank">2610.09486</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Minu Kim, Jihwan Lee, David R. Mortensen, Shrikanth Narayanan</p>
+<p><strong>Affiliation</strong>: 1Signal Analysis and Interpretation Lab (SAIL), University of Southern California, USA | 2Language Technologies Institute, Carnegie Mellon University, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spoken language identification (LID) aims to recognize the target language regardless of accent. In practice, however, LID models fine-tuned from self-supervised speech representations frequently confuse accents with languages, misclassifying non-native (L2) speech as the speaker&#39;s first language (L1). We show that non-native speech representations lie between native target-language and native L1 poles, causing systematic misclassification. To address this, we introduce a geometric projection that estimates an L1-bias direction solely from native speech and removes it before the frozen LID head. Across five MMS-LID models and non-native corpora, this projection substantially improves target language identification for L2-accented speech while preserving predictions for native speech. These results show that accent-induced L1 bias can be corrected directly within the representation space without L2 training data or model adaptation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「L2 表征位于 L1 与……」这个空间关系若成立，就是一个可操作的几何干预点。</p>
+<hr>
+<h3 id="paper-6">6. Source-Directed Trajectory Perturbation at First-Order Cost for Domain Generalization in Speech Deepfake Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10094" rel="noopener noreferrer" target="_blank">2610.10094</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Siqing Qin, Kong Aik Lee, Youzhi Tu</p>
+<p><strong>Affiliation</strong>: Dept. of Electrical and Electronic Engineering, The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech deepfake detectors often lose accuracy when the distribution of the test data differs from that of the training data. Meta-learning for domain generalization (MLDG) shows promise by simulating domain shifts with episodic meta-train and meta-test splits. However, the MLDG meta-objective considers only a single clean adaptation trajectory and does not account for the local loss landscape around its endpoints. To address this limitation, we first propose an explicit worst-case MLDG variant, dubbed WC-MLDG-4P, which perturbs both the meta-train and meta-test states but requires four gradient evaluations per episode. We then introduce WC-MLDG-2P, a source-directed alternative to the explicit robust objective. It shifts the clean MLDG endpoint toward a locally higher source-loss state and evaluates the meta-test gradient there, retaining the two-evaluation cost of the first-order MLDG. A first-order expansion relates the resulting gradient change to meta-test directional curvature along the source gradient without explicitly computing a Hessian. Relative to MLDG, WC-MLDG-2P achieves relative mean-EER reductions of 23.4% with XLSR-AASIST and 7.6% with XLSR-Conformer-TCM, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 对 MLDG 这一标准域泛化配方本身提出结构性修正。</p>
+<hr>
+<h3 id="paper-7">7. Backdooring Acoustic Foundation Models for Physically Realizable Triggers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09819" rel="noopener noreferrer" target="_blank">2610.09819</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.LG, cs.SD | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zebin Yun, Eyal Ronen, Mahmood Sharif</p>
+<p><strong>Affiliation</strong>: Tel Aviv University, Tel Aviv, Israel</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Acoustic foundation models (AFMs) have democratized acoustic applications, enabling powerful models for tasks ranging from speech recognition to speaker verification with minimal resources. However, the security of applications based on AFMs remains largely underexplored. Our work addresses this gap by proposing the Foundation Acoustic model Backdoor (FAB) attack, demonstrating that state-of-the-art AFMs are susceptible to backdooring under practical settings. Despite making minimal assumptions about adversary capabilities (e.g., no access to pre-training data), we show that FAB preserves benign performance while inducing backdoors that survive fine-tuning and cause significant degradation across diverse downstream tasks when activated. Notably, FAB utilizes task-agnostic, physically realizable, inconspicuous, and sync-free triggers (e.g., a background siren). We evaluate FAB using two leading AFMs, nine downstream tasks, and four different triggers. We further demonstrate its effectiveness against established defenses and across both digital and physical domains. While extensive end-to-end fine-tuning can mitigate FAB, such a defense is resource-intensive and task-specific. Our work highlights critical risks to AFMs and calls for advanced defenses.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「物理可实现的触发」把威胁模型从数字域拉到现实声学环境，评估口径更严格。</p>
+<hr>
+<h3 id="paper-8">8. DuRe-ST: Dual-Relation Spectro-Temporal Modeling for Speech Deepfake Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10121" rel="noopener noreferrer" target="_blank">2610.10121</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Shaole Li, Siqing Qin, Youzhi Tu, Kong Aik Lee</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University, Hong Kong SAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Previous speech deepfake detectors can adaptively capture spectro-temporal dependencies through graph attention, yet they largely overlook the co-variation between spectral and temporal representations. To address this gap, we construct a normalized affinity graph from their joint covariance and apply polynomial graph filtering to capture higher-order covariance-induced dependencies. We first develop Cov-ST to isolate the contribution of covariance-based relational modeling. Although it improves detection performance, its sensitivity to the polynomial order suggests limited robustness when covariance relations are modeled alone. We therefore propose DuRe-ST, which jointly exploits covariance-induced and graph-attention-induced relations to capture complementary second-order co-variation and adaptive spectro-temporal dependencies. Experiments show that DuRe-ST achieves an average relative EER reduction of 25.9% over XLSR-AASIST on the ASVspoof benchmarks and 28.4% across four cross-dataset benchmarks with only 4-8k additional trainable back-end parameters. It further outperforms the strongest publicly available comparison models by 2.2-13.2% in relative EER on four benchmarks, while remaining smaller than the publicly available models considered.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「谱-时协变被忽略」是一个具体且可检验的建模缺口。</p>
+<hr>
+<h3 id="paper-9">9. Benchmarking Adult Addressee Classification Across Child- and Adult-Directed Speech Datasets</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10240" rel="noopener noreferrer" target="_blank">2610.10240</a> | <strong>Score</strong>: 5.6 (relevance 5 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Sofoklis Kakouros, Daniil Kocharov, Okko Räsänen</p>
+<p><strong>Affiliation</strong>: Tampere University | embedding) [15], WavLM-base-plus (microsoft/wavlm-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this work, we present a comprehensive analysis of classification performance for distinguishing child-directed speech (CDS) from adult-directed speech (ADS) using speech data from corpora containing natural in-lab and in-the-wild CDS and ADS. We establish classification benchmarks for these datasets using self-supervised learning (SSL) representations, along with a range of time-pooled representations that go beyond first- and second-order statistics by incorporating cross-channel covariances in high-dimensional embeddings. In addition, we probe these representations to examine how different pooling methods capture prosodic information using linear probes. Overall, SSL-based representations prove particularly effective, achieving the best performance, while different pooling methods offer complementary advantages for the task.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 儿童/成人导向语识别是对话分析的基础任务，也与语音助手面向人群的设计直接相关。</p>
+<hr>
+<h3 id="paper-10">10. CARES: A Controlled Synthetic Benchmark of Speaker Reactions to Sound</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10208" rel="noopener noreferrer" target="_blank">2610.10208</a> | <strong>Score</strong>: 5.3 (relevance 5 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.LG, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Marcel Gibier, Thomas Thebaud, Olivier Boëffard, Jean-François Bonastre</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic audio scene description turns a recording into a text account of a situation. One difficulty is deciding which elements of the audio should be kept, since a description cannot include them all. Annotators disagree about this, making a ground truth hard to obtain. In this work, we first define the ground truth, then generate the data. We focus on audio events and define sound salience with a simple rule: a sound is salient when a speaker audibly reacts to it. For scale and variety, a controlled set of scenarios fixes the ground truth, and a language model writes the dialogues. The resulting corpus, CARES, contains 10,000 two-speaker scenes. We then benchmark six audio-language models on three tasks: identifying the scene, tagging the sounds present, and classifying reactions. We show that these models hear the sounds but miss how the speakers react to them.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「先定义真值再生成数据」把标注分歧从噪声变成可控变量。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-08">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

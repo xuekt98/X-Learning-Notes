@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-25 · LLM 与多模态模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-25">← Daily arXiv Digest</a><span>/</span><span>2026-12-25</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-25 &nbsp; / &nbsp; llm mllm</div><h1>LLM 与多模态模型</h1></div>
+<div class="stats"><span><b>14</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 14 篇</summary><a href="#paper-1">1. M$^3$MoE: Multi-Level Routing Capacity Allocation for Extremely Sparse Multimodal MoE Inference</a>
+<a href="#paper-2">2. FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models</a>
+<a href="#paper-3">3. DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone</a>
+<a href="#paper-4">4. Polyphase Looped Language Models</a>
+<a href="#paper-5">5. HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models</a>
+<a href="#paper-6">6. AwSAM: One-Shot Vocabulary-Free Segmentation of Anything with SAM-3</a>
+<a href="#paper-7">7. BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs</a>
+<a href="#paper-8">8. HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent</a>
+<a href="#paper-9">9. Two-pass Trajectory Calibration for Post-training Quantization</a>
+<a href="#paper-10">10. BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models</a>
+<a href="#paper-11">11. Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</a>
+<a href="#paper-12">12. CCV: Compositional Consensus Verification for Multimodal Geometry Reasoning</a>
+<a href="#paper-13">13. Task Identity Lives in a Subspace: Parameter-Free Routing and Geometry-Managed Expert Allocation for Continual Learning of Language Models</a>
+<a href="#paper-14">14. Equilibrium of Thoughts: Reasoning as Iterative Stabilization Under Adversarial Probing</a></details></aside><article><h3 id="paper-1">1. M<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>MoE: Multi-Level Routing Capacity Allocation for Extremely Sparse Multimodal MoE Inference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33424" rel="noopener noreferrer" target="_blank">2612.33424</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, mixture-of-experts, mllm-inference, routing-allocation, visual-tokens, National Key Laboratory of Parallel and | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Baihui Liu; Yanqi Shi; Kaiyuan Tian; Linbo Qiao; Zhaoning Zhang</p>
+<p><strong>Affiliation</strong>: National Key Laboratory of Parallel and Distributed Computing, College of Computer Science and Technology, National University of Defense Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mixture-of-Experts (MoE) has become a prevalent architecture for scaling multimodal large language models (MLLMs), yet activating multiple experts for hundreds of visual tokens can still incur substantial inference overhead. In this work, we investigate routing redundancy in MoE-based MLLMs and identify two complementary forms of heterogeneity: (i) different MoE layers exhibit markedly different sensitivities to routing-capacity reduction, and (ii) visual tokens within the same layer exhibit substantially different routing-weight distributions. Motivated by these observations, we propose M<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>MoE, a multimodal-specific multi-level routing-capacity allocation framework for efficient MoE inference under a fixed visual-token expert budget. M<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>MoE first profiles layer sensitivity through output-distribution perturbation and allocates routing capacity across MoE layers accordingly. It then redistributes each layer&#39;s budget among visual tokens by prioritizing token-expert pairs with larger routing weights, thereby preserving more routing mass under the same budget. Experiments on two representative MoE-based MLLMs across eight vision-language benchmarks show that M<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>MoE achieves the highest normalized average performance compared with existing routing strategies across multiple capacity budgets. Under aggressive sparsity, it improves normalized average performance by up to 5.57% over the strongest baseline while skipping more than 91% of visual-token expert activations, and achieves up to 1.41<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> prefill speedup under a shared optimized backend on Kimi-VL-A3B-Instruct.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 针对 MoE 多模态大模型中视觉 token 的路由冗余，按层敏感度与 token 路由权重两级分配专家预算；在 8 个视觉语言基准上，激进稀疏下跳过超过 91% 视觉 token 专家激活仍比最强基线高 5.57%，Kimi-VL-A3B 上预填充提速最高 1.41 倍。</p>
+<hr>
+<h3 id="paper-2">2. FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33476" rel="noopener noreferrer" target="_blank">2612.33476</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, low-bit-quantization, reasoning-models, trajectory-sensitivity, ptq, Huawei Technologies Co. | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Qihong Lin; Zongzuo Wang; Huabing Yan</p>
+<p><strong>Affiliation</strong>: Huawei Technologies Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>When reasoning models are quantized to low bit-widths, long chains of thought can collapse even when overall weight error is small: tiny rounding errors on a handful of critical weights can redirect decisions at reasoning forks. Existing methods focus on local numerical error and cannot separate harmless perturbations from errors that steer reasoning trajectories off course. We propose FisherQuant (FQ), an offline, rotation-free quantization framework that requires neither answer labels nor long target-domain calibration traces. Sampling multiple short responses per easy prompt and observing which weight perturbations cause competing solutions to trade probability mass yields the prompt-centered trajectory Fisher sensitivity, identifying the weights that govern reasoning forks. Whereas fixed, uncompensated online rotations (such as RHT) smear large and ordinary weights together and degrade long-chain closure rates, we adjust block scales before packing according to trajectory sensitivity, prioritizing critical weights rather than rounding small sensitive weights to zero to accommodate isolated outliers. Across identical affine 3-bit grids with zero BF16 retention, FisherQuant improves AIME accuracy over unweighted MSE search by 28.1 percentage points on Qwen3-8B and 15.0 percentage points on Qwen3.5-35B-A3B, while shortening mean response length by about 18%. Under W4A4, adding our mixed-precision extension (FQ-H) to retain 2% of linear weights in BF16 based on trajectory sensitivity lifts coarse single-level MXFP4 by another 6.5 percentage points. In contrast, three-level HiFloat4 with fine nested scaling requires no mixed precision: pure 4-bit alignment alone restores cross-domain accuracy close to BF16.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 针对推理模型低比特量化导致长思维链崩溃的问题，提出离线、免旋转的轨迹敏感量化：按 prompt 中心化的轨迹 Fisher 敏感度调整块尺度。在相同 3-bit 仿射网格、零 BF16 保留下，Qwen3-8B 上 AIME 较无权 MSE 搜索提升 28.1 个百分点，Qwen3.5-35B-A3B 提升 15.0 个百分点，平均回复长度缩短约 18%。</p>
+<hr>
+<h3 id="paper-3">3. DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36106" rel="noopener noreferrer" target="_blank">2612.36106</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, diffusion-language-model, state-space-model, hybrid-architecture, kv-cache, Mila | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Vaibhav Singh; Pierre-André Noël; Torsten Scholak; Eugene Belilovsky; Oleksiy Ostapenko</p>
+<p><strong>Affiliation</strong>: Mila; Concordia University; ServiceNow Research; Cohere; LawZero</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Masked diffusion language models (MDLMs) can generate many tokens in parallel yet their decoding throughput is still limited. Vanilla MDLMs denoise the whole sequence at every step precluding the use of exact KV-cache. Block diffusion language models (BDLMs) enable exact caching but with full attention cache memory grows linearly with sequence length, thus limiting throughput. We present DiffuMamba-H-8B, a hybrid BDLM trained from scratch that combines state-space and attention layers to address both limitations without sacrificing quality. Most layers maintain a fixed-size recurrent state, and the training objective supervises all blocks in a single forward pass. Under a common evaluation protocol, DiffuMamba-H-8B outperforms LLaDA-8B-Base on most benchmarks using fewer than half as many training tokens. After supervised fine-tuning, it surpasses LLaDA-8B-Instruct on all instruction-following, math, and code benchmarks. As generation length increases, DiffuMamba-H-8B sustains high throughput, while full-attention diffusion models experience substantial slowdowns or run out of memory. With confidence-based parallel decoding at the same confidence threshold it answers GSM8K <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4.8\times</annotation></semantics></math></span> faster than LLaDA-8B and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.5\times</annotation></semantics></math></span> faster than LLaDA with the Fast-dLLM cache, while being more accurate than both. These results show that hybrid block diffusion is a practical path to fast, exact-cache diffusion language models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用 26 层双向 Mamba-2 与 6 层分组查询注意力构成混合块扩散语言模型，训练目标单次前向监督所有块，兼顾精确 KV 缓存与固定大小循环状态；8B 模型以不到一半训练 token 在多数基准上超过 LLaDA-8B-Base，GSM8K 并行解码比 LLaDA-8B 快 4.8 倍、比带 Fast-dLLM 缓存的 LLaDA 快 2.5 倍。</p>
+<hr>
+<h3 id="paper-4">4. Polyphase Looped Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39608" rel="noopener noreferrer" target="_blank">2612.39608</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, looped-language-model, latent-distribution, architecture, pretraining, Georgia Institute of Technology | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Zekun Wang; Shijie Geng; Huiyuan Chen; Chuanneng Sun; Zekai Wang; Yingqiang Ge</p>
+<p><strong>Affiliation</strong>: Georgia Institute of Technology; Rutgers University; Case Western Reserve University; Massachusetts Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把循环语言模型从点估计扩展为隐状态分布估计：一次前向并行计算 K 个带相位的邻域状态并平均其下一 token 分布。140M 到 1.3B 参数上验证损失、LAMBADA 与 CORE 均优于同规模同 token 的 Parcae，训练稳定无需额外稳定技巧，且在 ARC、HellaSwag、PIQA、BBH 上全面更高。</p>
+<hr>
+<h3 id="paper-5">5. HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41283" rel="noopener noreferrer" target="_blank">2612.41283</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, vision-language-model, hybrid-attention, long-context, inference-efficiency, Institute of Automation | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Xuerui Qiu; FangZhi Zhong; Shaowei Gu; Jianing Liu; JiaKui Hu; Jiabo Tong; Anjie Hu; Yitong Duan; Bo XU; Guoqi Li</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; School of Future Technology, University of Chinese Academy of Sciences; Zhongguancun Academy; Peking University; Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While large vision-language models scale to ultra-long sequences, the quadratic complexity of softmax attention becomes a severe bottleneck for both multimodal understanding and video generation. Existing inter-layer hybrids retain expensive full-attention layers, uniform intra-layer hybrids ignore modality-specific structure, and sparse video methods often preserve the full KV cache. We argue that efficient attention must combine global context compression with exact token-level retrieval. Our analysis reveals substantial heterogeneity across modalities, heads, and depth: visual rows are often diffuse and compressible, whereas text rows motivate exact token-level retrieval, and heterogeneous cross-modal mass makes universal replacement unsafe. We therefore propose HyLin, a Hybrid Linear architecture centered on a modality-routed hybrid attention module, HLWA. In replaceable VLM layers, HLWA routes visual queries through a constant-state global Linear Attention stream and applies causal softmax attention over the full text prefix, and then restores multimodal row order. Theory-guided calibration and downstream sensitivity identify high-risk layers, with 25% retained as full attention. A four-stage curriculum performs operator alignment, layer selection, vision-language distillation, and supervised fine-tuning. For video DiTs, we instantiate the principle of combining global compression with exact retrieval with a distinct bidirectional operator. HyLin-7B closely tracks its full-attention teacher on numerous benchmarks while delivering <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.1</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.1\times</annotation></semantics></math></span> prefill and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.6\times</annotation></semantics></math></span> decode speedup together with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.4\times</annotation></semantics></math></span> memory reduction at 64K tokens; the video-DiT variant accelerates HunyuanVideo-13B by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.94</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.94\times</annotation></semantics></math></span> with competitive VBench quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 按模态路由的混合线性注意力 HLWA：视觉查询走固定状态线性注意力流，文本查询保留精确因果 softmax 注意力；按理论与下游敏感度仅保留 25% 的全注意力层。HyLin-7B 在 64K token 上实现 2.1 倍预填充、3.6 倍解码加速和 3.4 倍显存降低，视频 DiT 变体让 HunyuanVideo-13B 加速 1.94 倍。</p>
+<hr>
+<h3 id="paper-6">6. AwSAM: One-Shot Vocabulary-Free Segmentation of Anything with SAM-3</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33114" rel="noopener noreferrer" target="_blank">2612.33114</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, few-shot-segmentation, sam-3, vocabulary-free, test-time-optimization, Civil and Environmental Engineering | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 51</p>
+<p><strong>Authors</strong>: Deepank Kumar Singh; Anurag Nihal; Vedhus Hoskere</p>
+<p><strong>Affiliation</strong>: Department of Civil and Environmental Engineering, University of Houston</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Promptable vision foundation models (VFMs) such as SAM-3 can segment targets from text or geometric prompts, but each input creates distinct limitations for domain-specific applications. Text prompts fail for concepts outside the model&#39;s learned semantic space, while geometric prompts incorporating points and boxes require specifying the target in every query image. Few-shot semantic segmentation (FSS) addresses this challenge by specifying a novel category at inference from a small set of annotated support examples. Existing FSS methods follow one of two routes: (i) converting support examples into geometric prompts by matching support and query patch features in a frozen VFM, which improves generalization but underperforms on fine-grained targets due to coarse patch features; or (ii) learning an explicit concept representation through meta-learning on base classes, tens of labeled images, or learned text-token conditioning, which improves performance but limits cross-domain generalization. We therefore ask whether a single annotated example can define a transferable concept directly, without meta-learning, additional annotated data, or a class name. We show that a frozen SAM-3 can hold such a concept in its prompt space, a shared token sequence into which its text, geometric, and visual-exemplar encoders write. Fitting concept tokens in this space bypasses the text encoder entirely, and thus the language prior that limits generalization. We introduce AwSAM, a vocabulary-free FSS framework that fits a set of concept tokens from a single annotated example by test-time optimization. We further study external localization cues by pairing the fitted tokens with point prompts from a simple closed-form discriminant on VFM features. AwSAM sets a new state-of-the-art in one-shot vocabulary-free FSS across 12 diverse benchmarks, outperforming the strongest prior method by 11.3 mIoU.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 在冻结 SAM-3 的原生提示空间中用测试时优化拟合概念 token，完全绕过文本编码器及其语言先验，实现单样本、无词表的少样本语义分割；在 12 个自然、部件与跨域基准上刷新 SOTA，比最强先前方法高 11.3 mIoU。</p>
+<hr>
+<h3 id="paper-7">7. BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33950" rel="noopener noreferrer" target="_blank">2612.33950</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, visual-token-compression, document-parsing, mllm-efficiency, ocr, Baidu | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Mengyu Wu; Cheng Cui; Ting Sun; Suyin Liang; Yi Liu</p>
+<p><strong>Affiliation</strong>: Baidu Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-resolution document parsing VLMs typically encode thousands of visual tokens per page, yet the content of a document page is highly non-uniform: text, formulas, and tables carry most of the semantic information, while blank margins and background regions occupy large portions of the page. Existing compression strategies -- fixed downsampling, token pruning, and fixed-ratio merging -- either overlook this density heterogeneity or discard tokens outright, making it hard to reach high compression rates without degrading fine-grained OCR performance. We propose BlackHoleMerge, a training-based, content-adaptive method for visual-token compression in document parsing VLMs. Our approach stems from a simple observation: a pretrained document parsing VLM already embeds an annotation-free density signal within its own internal representations -- the L2 norm of its ViT Key (K) vectors -- which reflects the text and structural density of each page region. BlackHoleMerge translates this intrinsic signal directly into compression decisions inside the visual encoder. It preserves text- and structure-dense regions at fine granularity, while folding blank and redundant regions into these informative tokens so that information is compressed rather than discarded. We then train the model to adapt to the resulting shortened visual sequences. As a result, the model dynamically reallocates its visual budget according to document density, requiring neither external detectors nor predefined compression ratios. We validate BlackHoleMerge on multiple end-to-end OCR backbones: on OmniDocBench v1.6, it achieves almost 70% average visual-token compression while maintaining nearly lossless parsing accuracy relative to the uncompressed models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 利用文档解析 VLM 自身 ViT Key 向量 L2 范数作为无标注的内容密度信号，在视觉编码器内自适应决定合并粒度：文本框密集区细粒度保留，空白区折叠进信息 token 而非直接丢弃；在 OmniDocBench v1.6 上实现近 70% 视觉 token 压缩且解析精度接近无损。</p>
+<hr>
+<h3 id="paper-8">8. HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37194" rel="noopener noreferrer" target="_blank">2612.37194</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, on-policy-distillation, llm-agent, long-horizon, teacher-student, Shandong University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yufei Chen; Yukun Zhao; Lingyong Yan; Shuaiqiang Wang; Dawei Yin; Pengjie Ren; Zhumin Chen; Maarten de Rijke; Zhaochun Ren</p>
+<p><strong>Affiliation</strong>: Shandong University; Shandong Academy of Artificial Intelligence; Baidu; Shandong Provincial Key Laboratory of Computing-Network Integration, Shandong University; Qingdao Key Laboratory of Trustworthy Artificial Intelligence, Shandong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student&#39;s context to a teacher for dense token-level supervision. OPD faces two limitations: (i) unconditional alignment with the teacher restricts exploration and copies redundant habits; and (ii) forward teacher distributions from the student&#39;s partial context can be inaccurate and propagate errors during on-policy training. To address both issues, we propose hindsight-informed on-policy distillation (HI-OPD), which pairs standard OPD supervision as an imitation term with calibrated turn-level hindsight credit from the teacher based on the complete trajectory and outcome as a progress term and balances them through a dynamic imitation weight. In the early stage of training, the imitation term dominates so the student improves by imitating the teacher; as the student grows stronger and samples effective actions more frequently, the imitation weight reduces imitation and the progress term takes the lead. Building on the more reliable supervision provided by the teacher from complete trajectory information, the dynamic imitation weight of HI-OPD improves the student&#39;s basic capability while preserving its own exploration space. Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and surpasses the 30B teacher across all three benchmarks at 4B. Ablations and analyses further verify its effectiveness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 针对长程 LLM agent 的在策略蒸馏，把标准 OPD 作为模仿项，加上教师基于完整轨迹与结果校准的回合级事后信用作为进展项，并用动态模仿权重平衡。在 ALFWorld、WebShop、ScienceWorld 上把 Qwen3-30B-A3B 蒸馏到 0.6B/1.7B/4B，整体超过 RL 与 OPD 基线，4B 学生三个基准均超过 30B 教师。</p>
+<hr>
+<h3 id="paper-9">9. Two-pass Trajectory Calibration for Post-training Quantization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37417" rel="noopener noreferrer" target="_blank">2612.37417</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, post-training-quantization, codebook, gptq, perplexity, University of Oslo | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Josep Peiró Ramos; Ola Karlstad; Adrian Duric; Christina Runkel; Ali Ramezani-Kebrya</p>
+<p><strong>Affiliation</strong>: University of Oslo, Integreat – Norwegian Centre for Knowledge-driven Machine Learning, TRUST – The Norwegian Centre for Trustworthy AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In post-training quantization (PTQ), learned per-row codebooks are typically fitted once on the weights where an error compensation engine such as GPTQ or LDLQ starts from. The engine, however, does not round those weights: after each column is rounded, the remaining columns are updated to compensate for its rounding error. By the time a later column is rounded, its values have therefore already been shifted by the compensation from every column rounded before it. We call this sequence of shifted values the layer&#39;s trajectory. We propose 2-Pass Trajectory Calibration (2PTC), a drop-in correction for the mismatch between the static weights a codebook is fit on and the shifted trajectory the engine actually rounds: run the engine once to record the trajectory, refit the codebook on it, and rerun the same engine on the same starting weights with the refitted grid. 2PTC stores a single codebook of the same memory size and leaves inference unchanged; it only costs one additional offline pass. A per-layer decision rule keeps the refitted codebook only if it lowers the layer&#39;s output error. Across six open LLMs and two compensation engines, on top of QEP inter-layer correction, per-channel 2PTC lowers perplexity at every bit-width with GPTQ and at 2 and 3 bits with LDLQ. The gains are largest at 2 bits: WikiText-2 perplexity decreases in 36 of 36 paired runs, by 15.5% on average with GPTQ and 5.7% with LDLQ, and average zero-shot accuracy improves by up to 9.4 points. The code is available at <a href="https://github.com/JosepPeiro/2PTC" rel="noopener noreferrer" target="_blank">https://github.com/JosepPeiro/2PTC</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 针对 GPTQ/LDLQ 等误差补偿引擎实际舍入的轨迹与静态拟合码本不匹配的问题，先跑一遍引擎记录轨迹、在轨迹上重拟合码本再重跑；存储与推理不变，仅多一次离线计算。2-bit 下 WikiText-2 困惑度在 36/36 组配对运行中下降，平均降幅 GPTQ 15.5%、LDLQ 5.7%，零样本准确率最高提升 9.4 点。</p>
+<hr>
+<h3 id="paper-10">10. BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39449" rel="noopener noreferrer" target="_blank">2612.39449</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, kv-cache-compression, vision-language-model, gqa, multi-turn, Embodied Intelligence Robotics Institute | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Xiyao Wang; Peijiang Yuan; Haoran Wang; Feng Su</p>
+<p><strong>Affiliation</strong>: Embodied Intelligence Robotics Institute, Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Compressing a vision-language model&#39;s visual key-value (KV) cache before subsequent questions arrive can discard fine-grained details needed in later turns. BatonKV allocates visual KV along the grouped-query attention (GQA) head dimension: a static binary mask retains every visual position on selected KV groups and four uniform spatial anchors on remaining groups, keeping all text KV intact with zero online selection overhead. To select groups offline from 24 GUI and 24 document answer-only probes, we analyze pre-softmax (1-m) sensitivity attenuation in GQA group sums, avoid it via post-softmax interpolation, and decompose deployment binarization cost into continuous loss plus hard Top-K projection error. On Qwen3-VL-32B-Instruct under a unified four-task unseen-query follow-up average, BatonKV attains 83.23 (two-round reference) and 83.75 (one-round primary) versus 83.78 for Full KV at 25% groups (~25.5% visual KV), beating Task-KV (+49.30 pp), KVzip (+35.83 pp), Ada-KV (+24.01 pp), official SynthDoG-1000 SparseMM (+14.71 pp), and DuoAttention-Text (+8.40 pp). At 15% groups (77/512), BatonKV reaches 81.42 (82.06 joint one-round), surpassing our fast zero-gradient variant (BatonKV-AttnMass) by +4.75 pp on 32B and +18.01 pp on 8B (p=0.0001). Across 12 masks on 80 GUI and 100 strictly disjoint OCR pairs, counterfactual transplantation predicts held-out 15% Macro-4 (r=0.901, p=0.0005) and out-of-distribution OSWorld-G (r=0.934). Under strict per-image physical INT8 &lt;=-byte budgets (0/350 violations), reallocating saved cache to higher resolution boosts 32B grounding by +28.5 pp on OSWorld-G and +50.0 pp on ScreenSpot-Pro (p=0.0001), while gains narrow on coarse semantic benchmarks and hybrid architectures.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 在 GQA 头上做离线静态二叉掩码分配视觉 KV：选定组保留全部视觉位置，其余组保留 4 个均匀空间锚点，文本 KV 完整保留且在线零选择开销；在 Qwen3-VL-32B-Instruct 未见查询多轮评测中，25% 组（约 25.5% 视觉 KV）达 83.75 对全 KV 的 83.78，并大幅领先 Task-KV、KVzip 等基线。</p>
+<hr>
+<h3 id="paper-11">11. Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39625" rel="noopener noreferrer" target="_blank">2612.39625</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, mixture-of-experts, agentic-intelligence, safety-alignment, long-context, Venus Team | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Venus Team; Weizhi Chen; Sunhao Dai; Yong Deng; Jigang Ding; Changlong Gao; Xuanang Gao; Zhangxuan Gu; Yuan Guo; Weitong Huang; Jianrong Jiang; Runze Li</p>
+<p><strong>Affiliation</strong>: Venus Team, Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 推出内在安全 MoE 智能体家族 125B 总参/6B 激活与 35B 总参/3B 激活，配三引擎递归自我改进与意图/证据/权限反事实安全训练，支持 256K 上下文多模态栈；在 20 个能力基准中 18 个最佳，12/16 匹配基座基准生成 token 最多减少 61.7%，并在 10 基准行为安全聚合上领先。</p>
+<hr>
+<h3 id="paper-12">12. CCV: Compositional Consensus Verification for Multimodal Geometry Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40941" rel="noopener noreferrer" target="_blank">2612.40941</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, test-time-verification, multimodal-reasoning, consensus, geometry, State Key Laboratory of Human-Machine | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: ShaoWei Huang; Yuting Yu; Zefei Gao; Ziyu Yang; Hao Yang; Yu Guo</p>
+<p><strong>Affiliation</strong>: State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, and Institute of Artificial Intelligence and Robotics, Xi&#39;an Jiaotong University; School of Software and Microelectronics, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal geometry reasoning requires models to jointly perceive diagrams and perform symbolic derivations. Test-time verification methods such as majority voting assume voter errors are roughly independent, but in geometry this assumption breaks down: all candidates perceive the same diagram, so perceptual biases cascade into correlated errors that produce confident but wrong consensus. We introduce SKETCH, a format that decomposes each candidate into a neural pathway (the model&#39;s stated answer, or claim) and a symbolic pathway (visual grounding -&gt; typed DSL -&gt; deterministic execution). The two pathways are decoded in the same rollout and are positively correlated, yet their agreement is strongly diagnostic: on our main model, a candidate&#39;s claim matches its execution about four times as often when the execution is correct as when it is wrong. Our method, Compositional Consensus Verification (CCV), gates consensus on this cross-channel agreement, so each concordant vote is far more precise than a raw majority vote. Given a pool of SKETCH candidates from a LoRA-tuned generator, CCV needs no external scorer and no additional model calls. Across four geometry evaluation sets, CCV reaches 81.0% accuracy, +10.4 pp over majority voting. Seven non-compositional baselines, including trained PRMs, cluster at 70-71%, while compositional cross-layer signals reach 79-81%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 指出几何多模态推理中多数投票的选民错误相关，导致自信但错误的共识；提出 SKETCH 格式把候选拆成模型陈述答案与“视觉定位→类型化 DSL→确定性执行”的符号通路，仅当跨通道一致时才计入共识。四个几何评测集上达 81.0%，比多数投票高 10.4 个百分点，无需外部打分器或额外模型调用。</p>
+<hr>
+<h3 id="paper-13">13. Task Identity Lives in a Subspace: Parameter-Free Routing and Geometry-Managed Expert Allocation for Continual Learning of Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34486" rel="noopener noreferrer" target="_blank">2612.34486</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, continual-learning, training-free-routing, subspace, lora-experts, King Abdullah University of Science and | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yazan Alshoibi; Naeemullah Khan</p>
+<p><strong>Affiliation</strong>: King Abdullah University of Science and Technology (KAUST)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continual learning with a frozen language model keeps one small adapter, or expert, per task, but at test time the model must pick the right expert without being told the task. Existing methods pick it with a trained router, which drifts as new tasks arrive and must itself be protected from forgetting. We show that this choice needs no training. On the hidden states of a frozen model, each task occupies its own low-rank subspace, and that subspace identifies the task far better than the task&#39;s mean, within two points of a classifier trained to predict the task. We route each test input to the task whose subspace fits it best, so the router has no trained parameters and a new task never changes how an earlier input scores against the earlier tasks. The same subspaces propose when a new task may share an existing expert, and two cheap checks decide whether it does: the tasks must use the same answers, and the expert must already help. We evaluate on the widely used 15-task benchmark of text classification, covering sentiment, topic, natural language inference, paraphrase, reading comprehension, word sense, and causal reasoning, where the model must generate the answer word. Without being told the task, the router picks the right expert for 98.3% of inputs, and the system reaches 82.3% average accuracy with 0.2 points of forgetting, or the same accuracy with 12 experts instead of 15 when tasks share, above every published result on this benchmark, including one that replays generated data of earlier tasks. These results show that task identity is already present in a frozen model&#39;s hidden states, so choosing an expert needs no training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 发现冻结语言模型隐状态中每个任务占据低秩子空间且比任务均值更能识别任务：无需训练的路由器按子空间拟合选专家，新任务不改变旧任务打分。在 15 任务文本分类基准上路由选对专家 98.3%，平均准确率 82.3%、遗忘仅 0.2 点，任务共享时用 12 个专家即可持平 15 专家。</p>
+<hr>
+<h3 id="paper-14">14. Equilibrium of Thoughts: Reasoning as Iterative Stabilization Under Adversarial Probing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.35826" rel="noopener noreferrer" target="_blank">2612.35826</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, reasoning, adversarial-critique, test-time-compute, self-refinement, Independent Researcher | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Ning Liu</p>
+<p><strong>Affiliation</strong>: Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reasoning frameworks from Chain-of-Thought to Tree-of-Thoughts are constructive: they build an answer step by step, so a single early error cascades and is rarely caught. We propose Equilibrium of Thoughts (EoT), which reframes reasoning as stabilization under adversarial probing: generate an answer, attack it for the single strongest objection, revise if the attack lands, and repeat until the critic concedes. The accepted answer is the reasoning equilibrium, motivated by fixed-point, argumentation, and game-theoretic perspectives. Our central finding concerns who should attack. Self-critique helps, but the bottleneck is the critic. Holding the reasoner fixed and varying only the adversary, we show a strong cross-model critic gives the largest gains: it rescues a weak reasoner (+20 on AIME for a 32B model) and lets critic capability substitute for reasoner capability, while a same-family critic helps less, and of two equally accurate critics the one whose errors overlap less with the reasoner&#39;s helps more. This prompt-only recipe helps across math, science, code, and multi-hop QA, including benchmarks where multi-agent debate degrades accuracy, and with a self-critic it is statistically indistinguishable from debate at about 60% of its tokens. Finally, EoT wraps an initializer instead of replacing it: composed on Tree-of-Thoughts with the same critic, it reaches 93.3 on AIME-2024 (86.7 for ToT alone), at the cost of tree search. Adversarial critique thus complements constructive reasoning: the stronger the initializer, the higher EoT reaches.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 将推理重构为对抗性探测下的不动点稳定过程：生成答案、由批评者给出最强反驳、若成立则修订直至批评者让步。控制推理者不变仅换对手发现强跨模型批评者最有效：为 32B 模型在 AIME 上挽回 +20 分；与 Tree-of-Thoughts 组合后 AIME-2024 达 93.3（ToT 单用 86.7）。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-25">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

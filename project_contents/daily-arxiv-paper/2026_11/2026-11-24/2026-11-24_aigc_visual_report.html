@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-24 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-24">← Daily arXiv Digest</a><span>/</span><span>2026-11-24</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-24 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers</a>
+<a href="#paper-2">2. Asuka-FM: A System-Architectural Co-Design Framework for Efficient Text-to-Image Pretraining on Consumer Hardware</a>
+<a href="#paper-3">3. AURA: AUdio-dRiven streaming Avatar</a>
+<a href="#paper-4">4. Posterior Matching Distillation</a>
+<a href="#paper-5">5. PP-CFG: Polarity-Preserving Guidance for Controllable Few-Step Image and Video Generation</a>
+<a href="#paper-6">6. Zing-1.0: A Playable World System Built on Controllable Rendering</a>
+<a href="#paper-7">7. CalibCache: Cache-to-Full Feature Dynamics Calibration for Diffusion Transformers</a>
+<a href="#paper-8">8. VideoRNG: Relightable Neural Gaussians from Generative Video Models</a>
+<a href="#paper-9">9. CaT-Movie: Balancing Global Planning and Local Rendering for Long Multi-Shot Video Generation</a>
+<a href="#paper-10">10. D3-Cache: Accelerating Diffusion Models with Dynamic Mode Decomposition</a>
+<a href="#paper-11">11. Why Flat Drafts Stay Flat: Region-Mean Latents Govern Texture in Flow-Based Image Generation</a>
+<a href="#paper-12">12. StreamEgo: Streaming Exocentric-to-Egocentric Video Generation</a>
+<a href="#paper-13">13. What Stays in the Picture? From Redundant Instructions to Dependency-Aware Image Editing</a>
+<a href="#paper-14">14. GameScrub: Learning HUD Removal from Real Gameplay with Recovered Targets</a>
+<a href="#paper-15">15. Zero to Four Views: Unified Panorama Generation and Preference RL for Unobserved Regions</a></details></aside><article><h3 id="paper-1">1. Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26334" rel="noopener noreferrer" target="_blank">2611.26334</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, kv-cache-quantization, video-diffusion, rotation-quantization, inference-efficiency, 2-bit-weights, Massachusetts Institute of Technology | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Ryan Lucas; Petros Prastakos; Rahul Mazumder</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion transformers reuse key--value (KV) caches across denoising steps, which quickly becomes a bottleneck for long video generation. We find that quantizing temporally distant cache vectors leads to a large range and high quantization error, but that nearby video tokens in the KV-cache share a persistent pattern per channel. These patterns also vary across videos, motivating rotations that are adapted to each video&#39;s unique cache. We propose Temporal Rotation Quantization (TRQ), a method that rotates frames in the cache that are adjacent in time before quantization. For each block of temporally adjacent cache vectors, TRQ fits an orthogonal transform that maps the block&#39;s per-channel means to a vector that is close to a constant across channels. To keep the quantization format lightweight, we parameterize this rotation as a tree of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 \times 2</annotation></semantics></math></span> planar rotations, each stored with only two bits, followed by a fixed Hadamard transform shared across all blocks. The rotations are fit without gradients or changes to model weights, and we prove that a simple greedy fit is globally optimal for our &#39;mean-flattening&#39; objective. The transforms are fit online for each new video, and we release fused Triton kernels to make this process efficient at inference. At 2-bit precision and matched compression, TRQ improves VBench subject consistency over the state-of-the-art method QVG from 90.38 to 92.02 on LongCat-Video-13B and from 86.33 to 87.61 on HY-WorldPlay-8B, as well as improving other metrics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 2 bit 精度下 TRQ 把 LongCat-Video-13B 的 VBench 主体一致性从 QVG 的 90.38 提到 92.02，在 HY-WorldPlay-8B 上从 86.33 提到 87.61；旋转树每块只需 2(d-1)=254 bit（d=128、nB=8），约合每标量 0.25 bit，量化格式本身几乎不占额外存储。</p>
+<hr>
+<h3 id="paper-2">2. Asuka-FM: A System-Architectural Co-Design Framework for Efficient Text-to-Image Pretraining on Consumer Hardware</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26437" rel="noopener noreferrer" target="_blank">2611.26437</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, text-to-image, efficient-pretraining, sequence-sparsification, consumer-gpu, patch-detailer, Universidad Carlos III de Madrid | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Víctor Rodrigo González; Pablo M. Olmos; Ignacio Peis; Alejandro Lancho</p>
+<p><strong>Affiliation</strong>: Universidad Carlos III de Madrid, Spain; Technical University of Denmark (DTU), Denmark; Universidad de Granada, Spain</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Frontier text-to-image (T2I) foundation models predominantly rely on multi-billion parameter Diffusion Transformers (DiTs) pretrained across massive compute clusters, creating an accessibility barrier for academic laboratories. When training DiTs from scratch on single consumer GPUs (e.g., an NVIDIA RTX 4090 with 24,GB VRAM), practitioners encounter three primary bottlenecks: quadratic attention sequence costs, Just-In-Time (JIT) compilation graph breaks induced by variable aspect-ratio bucketing, and an autoencoder throughput wall where frozen Variational Autoencoder (VAE) operations dominate step latency. In this work, we introduce \textbf{Asuka-FM}, an end-to-end system and architectural framework demonstrating that competitive dual-stream DiTs (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo></mrow><annotation encoding="application/x-tex">\sim</annotation></semantics></math></span>206M parameters) can be pretrained from scratch on a single consumer GPU in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo></mrow><annotation encoding="application/x-tex">\sim</annotation></semantics></math></span>160 GPU hours for under $55. Asuka-FM integrates four core designs: (i) an AdaLN-free dual-stream DiT backbone reducing parameter count; (ii) structured sequence sparsification via Sparse-Dense Residual Fusion (SPRINT) to cut attention FLOPs by over 50%; (iii) continuous aspect-normalized Rotary Position Embeddings (RoPE) coupled with shifted square crop training, guaranteeing static tensor shapes while unlocking zero-shot virtual camera control; and (iv) a pixel adaptation phase utilizing a lightweight (10M parameter) Patch Detailer Head operating under velocity regression (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>-prediction). Evaluated on open-domain benchmarks without benchmark-specific fine-tuning, Asuka-FM achieves GenEval 0.588 / DPG 78.96 scores at 256px and GenEval 0.609 / DPG 78.51 scores at 512px, setting a new Pareto-optimal efficiency standard for democratic foundation modeling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 206M 双流 DiT 在单张 24GB RTX 4090 上从头预训练约 160 GPU 小时、成本不到 55 美元，256px 拿到 GenEval 0.588 / DPG 78.96，512px 为 0.609 / 78.51；SPRINT 的 75% 稀疏化把注意力 FLOPs 砍掉 50% 以上，全流程保持 75.6% 的物理 MFUact。</p>
+<hr>
+<h3 id="paper-3">3. AURA: AUdio-dRiven streaming Avatar</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26540" rel="noopener noreferrer" target="_blank">2611.26540</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, streaming-talking-head, audio-driven-video, few-step-distillation, rolling-kv-cache, real-time, Kyutai | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Nathaniel Cohen; Nicolas Dufour; Amélie Royer; Alasdair Newson; Patrick Pérez</p>
+<p><strong>Affiliation</strong>: Kyutai, Paris, France; ISIR, Sorbonne Université, Paris, France; Google DeepMind</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current audio-driven video diffusion models can synthesize realistic talking-head videos but generally require dozens of diffusion denoising steps over multi-second video chunks, making them unsuitable for streaming applications such as voice assistants and virtual avatars, where low-latency and online causal generation are required properties. AURA generates video chunk by chunk with a rolling KV cache, requiring only the audio of the current chunk to start generating, rather than a multi-second audio look-ahead like bidirectional models. It comes in two sizes: AURA 1.3B streams 576p video in real time on a single GPU (20.7 fps for a 16 Hz playback rate), making it suited to interactive avatar applications, and AURA 5B streams 720p video at 9.7 fps. Our two-stage distillation pipeline first aligns the causal student with the teacher, by training it to match the teacher&#39;s trajectories with fewer diffusion steps and a chunk-wise sliding window causal attention mask, then applies Distribution Matching Distillation (DMD) with backward simulation to close the remaining quality gap. On standard talking-head benchmarks, AURA 1.3B runs 23x faster than its own bidirectional teacher and reaches a quality comparable to TalkVerse at a lower resolution, and AURA 5B matches its TalkVerse teacher at 720p while running 17x faster. To support reproducibility and further research on streaming avatar generation, we release the weights of both models along with a dataset of 30K synthetic videos and their precomputed teacher trajectories.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: AURA 1.3B 在单卡上以 20.7 fps 流式输出 576p（对应 16 Hz 播放），比自己的双工教师快 23 倍；AURA 5B 输出 720p 达 9.7 fps、快 17 倍，且每个 chunk 只跑 4 步去噪，滚动 KV 缓存让模型只需当前块音频即可起算。</p>
+<hr>
+<h3 id="paper-4">4. Posterior Matching Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26629" rel="noopener noreferrer" target="_blank">2611.26629</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-distillation, mode-covering, posterior-matching, any-step-sampling, few-step-generation, Virginia Tech | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Hidir Yesiltepe; Julius Berner; Arash Vahdat; Pinar Yanardag</p>
+<p><strong>Affiliation</strong>: Virginia Tech; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion distillation accelerates image and video generation by compressing a pretrained teacher&#39;s iterative sampling process into a few network evaluations. Distribution-based methods achieve this by matching the student&#39;s output distribution to the teacher&#39;s. This matching is often driven by reverse-KL objectives, whose mode-seeking bias favors dominant teacher modes at the expense of diversity across samples. We introduce Posterior Matching Distillation (PMD), a new member of the distribution-based distillation family that combines mode-covering posterior sampling with any-step generation. At zero population loss, PMD recovers the teacher&#39;s full posterior of clean images at each trained noise level. Its stochastic student supports any-step sampling budgets within the trained timestep grid without further training. To learn these posteriors, PMD matches exponentially reweighted averages of student samples conditioned on a fixed noisy state to corresponding teacher posterior means. Under Gaussian corruption, exponentially tilted posterior mean is a single teacher evaluation at a shifted input. We prove that, matching tilted means over an open neighborhood uniquely identifies the full posterior. PMD thus supervises the entire conditional distribution through a family of mean constraints, without any auxiliary student-score network. Experiments on SDXL and FLUX.2 [klein] 4B demonstrate that PMD achieves the best FID among 4-step methods on both models, while maintaining competitive or leading performance across prompt-alignment and perceptual-quality metrics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: PMD 在 SDXL 与 FLUX.2 [klein] 4B 上都取得四步方法中最好的 FID，其中 FLUX.2 上为 24.12，而引入外部奖励监督的 RTDMD 是 31.57；其学生是随机性的，可在训练好的时间步网格内任意切换 2 步或 4 步采样而无需重训。</p>
+<hr>
+<h3 id="paper-5">5. PP-CFG: Polarity-Preserving Guidance for Controllable Few-Step Image and Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27266" rel="noopener noreferrer" target="_blank">2611.27266</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, classifier-free-guidance, few-step-distillation, negative-prompting, video-generation, distilled-student, Fudan University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Junyi He; Xu Peng; Chengming Xu; Sixiao Zheng; Donghao Luo; Chao Wen; Peng Tang; Xijie Huang; Chengjie Wang; Yanwei Fu</p>
+<p><strong>Affiliation</strong>: Fudan University; Tencent YouTu Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step diffusion distillation reduces sampling cost but often weakens adjustable classifier-free guidance (CFG) and runtime negative prompting. We introduce PP-CFG, an architecture that keeps positive and negative text conditions separate and combines their attention responses with opposite signs within a shared visual backbone. Its Scale-Time Polarity Mixer refines each condition using the guidance scale and denoising timestep, allowing prompt influence to vary throughout generation. The student retains a continuous scale input and selectable negative prompts with one visual backbone pass per step. We evaluate PP-CFG on Wan2.1 for video generation with distribution matching distillation (DMD), and on Qwen-Image with both latent consistency model (LCM) distillation and DMD. PP-CFG achieves 81.46 VBench in four steps and lower video teacher-student distances across guidance scales than step-distilled DMD. On NegElement-1K, our benchmark of 1,000 matched image and video prompt cases, it achieves higher target-removal rates than the corresponding teachers. These experiments support the method&#39;s generality across attention architectures, generation modalities, and distillation objectives while retaining competitive generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: PP-CFG 蒸馏出的 Wan2.1 学生四步拿到 VBench 81.46，高于 DMD 的 80.66、AVD 的 81.35 与教师的 80.13；在自建 NegElement-1K 上图像目标移除率 12.08% 对教师的 7.35%，视频 22.00% 对 10.20%，说明负向提示在少步模型上依然可控。</p>
+<hr>
+<h3 id="paper-6">6. Zing-1.0: A Playable World System Built on Controllable Rendering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27336" rel="noopener noreferrer" target="_blank">2611.27336</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, playable-world, streaming-renderer, interaction-runtime, controllable-rendering, world-kit, Zing Team | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Wenbo Zhang; Guoli Zhang; Xuewen Yu; Xueliang Yang; Jiangqiao Yan; Teng Xia; Xinmiao Wu; Zeyang Tian; Haoze Sun; Jinghui Niu; Hongli Ning; Zhiyuan Liu</p>
+<p><strong>Affiliation</strong>: Zing Team, SeedLeap.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Zing-1.0, a Playable World System built on Controllable Rendering. An executable engine resolves player actions under the world&#39;s rules and produces proxy video from the updated state. A streaming video model synthesizes the player&#39;s view from this proxy, and the runtime delivers it to inform subsequent actions. (1) Principle and system. We formulate Controllable Rendering and define the interfaces among world construction, world execution, observation synthesis, and the interaction runtime. To our knowledge, this is the first implementation-independent specification of a Playable World System. (2) AI-native engine. WorldKit provides structured authoring tools and reusable character, camera, and control components for coding agents to construct executable proxy worlds. It supports extensible interactions and precise geometric motion control while separating executable behavior from final visual appearance. (3) Streaming renderer. We adapt MiniMax-H3 for block-causal autoregressive generation and incremental decoding. Proxy video constrains structure and motion, while text and separate scene and subject references specify appearance. We train the generator on diverse tasks and distill it to generate each block in a few denoising steps. The renderer leads the compared streaming editors on OpenVE (3.90) and LongV2VBench (3.44). On StreamEval, Zing-1.0 scores 57.86 on instruction editing and 54.06 on reference editing, exceeding the published baselines on both tracks. (4) Interaction infrastructure. We build an Interaction Runtime that routes player actions to WorldKit while supporting in-play prompt and reference updates. Cross-block joint execution and sparse attention with compressed K/V reduce inference overhead. With the DiT on a single H200 and encoding and decoding on one H100 each, the serving system achieves a steady-state throughput of 23.82 FPS at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>832</mn><mo>×</mo><mn>480</mn></mrow><annotation encoding="application/x-tex">832\times480</annotation></semantics></math></span>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: Zing-1.0 的流式渲染器在 OpenVE 上得 3.90、LongV2VBench 上得 3.44，StreamEval 的指令编辑 57.86 与参考编辑 54.06 都超过已发表基线；服务系统 DiT 放单张 H200、编解码各占一张 H100，832×480 下稳态吞吐 23.82 FPS。</p>
+<hr>
+<h3 id="paper-7">7. CalibCache: Cache-to-Full Feature Dynamics Calibration for Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25296" rel="noopener noreferrer" target="_blank">2611.25296</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, feature-caching, diffusion-transformer, offline-calibration, sampling-acceleration, taylor-extrapolation, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Mingyu Liang; Dingkun Xu; Jingwei Xu</p>
+<p><strong>Affiliation</strong>: Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Transformers generate high-quality images, but iterative sampling remains computationally expensive. Feature caching reduces the number of full network evaluations, yet its approximation error can become more severe under short sampling schedules, where fewer full-compute steps and a coarser sampling grid can make history-based extrapolation less reliable. In this paper, we propose CalibCache, a lightweight offline calibration method that corrects systematic discrepancies between cached and full-compute feature dynamics. Specifically, CalibCache calibrates feature acceleration, defined as the second-order finite difference across sampling steps. Using only a single pair of full-compute and naive-cache trajectories at each setting, CalibCache fits scalar acceleration maps offline by centered least squares. These maps are then applied during sampling without additional full-network evaluations or online optimization. Across FLUX.1-dev and Qwen-Image on DrawBench and DiT-XL/2 on ImageNet-256, CalibCache consistently improves fidelity or generation quality over TaylorSeer under 20-step sampling at cache intervals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N=3,4,5</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N=5</annotation></semantics></math></span>, it reduces FLUX.1-dev LPIPS from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.563</mn></mrow><annotation encoding="application/x-tex">0.563</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.429</mn></mrow><annotation encoding="application/x-tex">0.429</annotation></semantics></math></span> while achieving a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.86</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.86\times</annotation></semantics></math></span> denoising speedup over full-compute sampling, and lowers DiT-XL/2 FID from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16.39</mn></mrow><annotation encoding="application/x-tex">16.39</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.37</mn></mrow><annotation encoding="application/x-tex">10.37</annotation></semantics></math></span> relative to TaylorSeer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在缓存间隔 N=5 时 CalibCache 把 FLUX.1-dev 的 LPIPS 从 TaylorSeer 的 0.563 降到 0.429、ImageReward 从 0.775 提到 0.899，同时拿到 2.86 倍去噪加速；DiT-XL/2 的 FID 从 16.39 降到 10.37，且每个设置只用一条成对轨迹做标定。</p>
+<hr>
+<h3 id="paper-8">8. VideoRNG: Relightable Neural Gaussians from Generative Video Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25338" rel="noopener noreferrer" target="_blank">2611.25338</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 3d-generation, neural-gaussians, relightable, video-diffusion, turntable-reconstruction, NVIDIA | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Bowen Xue; Saeed Hadadan; Fabrice Rousselle; Ravi Ramamoorthi; Zahra Montazeri; Miloš Hašan</p>
+<p><strong>Affiliation</strong>: NVIDIA; University of Manchester; University of California, San Diego</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating realistic 3D assets remains constrained by classical representations: surface meshes and compact physically based materials struggle to express objects whose appearance arises from fine geometry or complex light transport, while existing Gaussian-splatting generators typically bake fixed illumination into appearance. We introduce VideoRNG, a two-stage method that generates complete, relightable 3D assets from a text prompt or a single image without prescribing a mesh or analytic material model. A video generator fine-tuned from a pretrained video diffusion backbone first produces a structured RGBA turntable sequence under a known pose, camera, and illumination. A feed-forward large reconstruction model initialized from a pretrained video diffusion backbone then maps the video-VAE latent frames of selected turntable frames directly to millions of anisotropic Gaussians with learned neural appearance features. A shared directional decoder and stochastic Gaussian ray tracer turn this representation, which we call ray-traced Relightable Neural Gaussians (rtRNG), into radiance under novel viewpoints and illumination. To preserve high-frequency appearance while learning geometry, we introduce depth-anchored appearance training, and we make million-Gaussian reconstruction practical through foreground token selection and cost-aware distributed sampling. VideoRNG generates complex assets such as fur, feathers, and spider webs that can be interactively rendered, relit, and integrated into scenes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: VideoRNG 先让微调后的视频扩散模型产出 81 帧 RGBA 转台序列，再把其中 29 帧编成 8 个 VAE latent 帧，一次前向重建出百万级各向异性高斯；最终渲染约 50 ms 每帧（1280×720、1 spp），且可重新打光而不需要网格或解析材质。</p>
+<hr>
+<h3 id="paper-9">9. CaT-Movie: Balancing Global Planning and Local Rendering for Long Multi-Shot Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25620" rel="noopener noreferrer" target="_blank">2611.25620</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, multi-shot-video, storyboard-planning, cross-shot-consistency, long-video-generation, reference-routing, University of Science and Technology of | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Jinpeng Lu; Haoyuan Shi; Yuanshen Guan; Jiyuan Xia; Bin Wu; Yinda Chen; Zhiwei Xiong</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current multi-shot video generators render only limited durations per pass, requiring long movies to be stitched from local segments across which narrative progression and visual identity drift. To synthesize long-horizon movies with Coherence across Time, we present CaT-Movie, a multi-shot generation system consisting of a global story planner and a local window renderer. The planner expands user requests via a large language model to preserve, infer, and complete story details, while deterministic code maintains the resulting storyboard across shots to compile self-contained shot prompts and index reference frames from generated history. To execute this guidance, the renderer applies reference-routed sparse self-attention and shot-wise cross-attention to route identities from the indexed frames while isolating per-shot textual conditions. Given the scarcity of high-quality open-source multi-shot data, we construct a dataset of over 350K film shots annotated with semantic state transitions, entity grounding, and multi-granularity requests. We further build CaT-MBench, a benchmark on held-out films with the same annotations. It gives every baseline its native format and counts cross-shot consistency only when a cut opens a new camera setup, preventing repeated framing from passing as consistency. On CaT-MBench, CaT-Movie attains the highest average score and the most consistent characters among all methods. The project page is available at <a href="https://jinplu.github.io/CaT-Movie/" rel="noopener noreferrer" target="_blank">https://jinplu.github.io/CaT-Movie/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: CaT-Movie 在 CaT-MBench 的 92 个测试故事（1012 道问题、740 个计划切点）上取得最高平均分 0.597，高于次优 HoloCine 的 0.571，角色一致性 0.651 领先全部基线；训练侧用了 358302 个电影镜头共 332.8 小时的多粒度标注数据。</p>
+<hr>
+<h3 id="paper-10">10. D3-Cache: Accelerating Diffusion Models with Dynamic Mode Decomposition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25689" rel="noopener noreferrer" target="_blank">2611.25689</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, dynamic-mode-decomposition, velocity-forecasting, sampling-acceleration, training-free, closed-loop-gating, University of Chinese Academy of Sciences | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yanbo Li; An Xiang; Xiaoxin Hu; Feng Wang; Cheng-zhong Xu; Kejiang Ye; Xitong Gao</p>
+<p><strong>Affiliation</strong>: University of Chinese Academy of Sciences; University of Macau</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Transformers generate high-quality images and videos, but every sampling step requires a full network evaluation. Training-free caching reduces this cost by reusing or forecasting network outputs across steps, but common approaches use per-model calibrated skip criteria or maintain per-layer prediction histories. We present D3-Cache, which applies Dynamic Mode Decomposition (DMD) to Diffusion sampling: it fits DMD to a short history of exact velocities and forecasts only the velocity that the scheduler consumes. A horizon-aware gate decides when to skip: whenever the network is evaluated, its output is compared with the forecast for that step, and the larger the error, the sooner the network is evaluated again, up to a cap on consecutive skipped steps. D3-Cache requires no training or per-model offline calibration curve and adds negligible memory. It shares one history length and risk tolerance across the four evaluated models. On four state-of-the-art image and video models, D3-Cache achieves speedups of 2.6-3.8x with high fidelity to the base model output.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: D3-Cache 让四个图像与视频模型共享同一组 H=3、τ=0.56 超参即拿到 2.6 到 3.8 倍加速；HiDream 上相对最强基线 MagCache，SSIM 从 0.772 提到 0.855、PSNR 从 19.75 提到 24.51 dB、LPIPS 从 0.189 降到 0.111，且不需要任何训练或逐模型标定曲线。</p>
+<hr>
+<h3 id="paper-11">11. Why Flat Drafts Stay Flat: Region-Mean Latents Govern Texture in Flow-Based Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25930" rel="noopener noreferrer" target="_blank">2611.25930</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, latent-analysis, flow-matching, texture-control, vae-encoding, training-free, Institute of Information Engineering | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Zihan Gu; Jiangcan Jia; Hua Zhang; Lulu Zhao</p>
+<p><strong>Affiliation</strong>: Institute of Information Engineering, Chinese Academy of Sciences; School of Cyber Security, University of Chinese Academy of Sciences; East China Normal University; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flat color-block drafts specify layout and regional color while leaving interior detail unspecified, yet pretrained flow-based generators can preserve their flat appearance even under photorealistic prompts. We trace this behavior to a cross-scale mechanism linking fine pixel variation to regional means in variational autoencoder (VAE) latent space. Flattening photo regions systematically shifts their latent means, with offsets concentrated along a shared channel direction within each backbone. Controlled field exchanges in FLUX.1-dev and Qwen-Image establish the effect of this displacement on texture generation: adding the photo-derived regional mean field to a flat latent restores texture, whereas adding its complementary field alone largely preserves flatness. A second-order encoding expansion explains how encoder curvature can convert zero-mean perturbations into mean shifts. An analytically solvable conditional Gaussian flow shows how regional noise averaging enables near-unit endpoint sensitivity at high signal-to-noise ratios. This mechanism motivates training-free rendering through pixel dither before encoding, mean-field scaling, and early boundary holding. Paired low-rank adaptation (LoRA) with draft conditioning improves content recovery and produces photo-like regional means under the standard velocity objective. Explicit regional mean guidance remains effective after adaptation, continuously controlling texture and improving color fidelity. These findings connect encoding shifts to persistent generation behavior and support interventions evaluated for texture, spatial fidelity, and semantic recovery.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 论文测得照片区域与平坦草图的潜变量均值偏移有 78%（FLUX.1-dev）到 95%（Qwen-Image）集中在一个共享通道方向上；据此提出编码前像素抖动、均值场缩放与早期边界保持的免训练修正，示例中均值缩放系数取 1.15。</p>
+<hr>
+<h3 id="paper-12">12. StreamEgo: Streaming Exocentric-to-Egocentric Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.26165" rel="noopener noreferrer" target="_blank">2611.26165</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, egocentric-video, streaming-generation, real-time, chunk-autoregressive, region-aware-curriculum, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Tianyi Xu; Boyang Lyu; Yunkai Tang; Kairan Ding; Jiahang Li; Weiyu Guo; Yandong Guo; Shuchen Weng; Boxin Shi</p>
+<p><strong>Affiliation</strong>: Peking University; AI2 Robotics; Beijing Academy of Artificial Intelligence (BAAI)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Exocentric-to-egocentric (Exo2Ego) video generation transforms third-person recordings into first-person viewpoints, unlocking immersive AR/VR experiences and scalable demonstration synthesis for embodied robotics. Extending it to a streaming setting is expected to further enable live applications. However, existing methods suffer from degraded manipulation regions, overfitting and confinement to fixed-length clips with prohibitive latency. To address these limitations, we present StreamEgo, a real-time framework for unbounded, generalizable Exo2Ego video generation. To resolve intricate manipulation dynamics while supporting the streaming pipeline, a streaming dual-branch prior provides pixel-aligned guidance for translating appearance and skeletal kinematics. We also introduce a region-aware loss curriculum to improve generalization and stabilize multi-objective diffusion training. Furthermore, we distill the model into a chunk-wise autoregressive model, augmented with a region-aware corruption mechanism and a first-chunk curriculum, enabling high-quality, generalizable real-time streaming Exo2Ego generation at 24.3 FPS on a single H100 GPU.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: StreamEgo 在单张 H100 上把 Exo2Ego 生成推到 24.3 FPS，而对比的离线方法 EgoX 只有 0.08 FPS；评测基于 Ego-Exo4D，每个片段 5 秒、24 fps，模型经分块自回归蒸馏后还能配合区域感知损坏保持无限流式。</p>
+<hr>
+<h3 id="paper-13">13. What Stays in the Picture? From Redundant Instructions to Dependency-Aware Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27388" rel="noopener noreferrer" target="_blank">2611.27388</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, redundant-instructions, agent-based-editing, final-intent, dependency-aware-planning, benchmark, Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zi-Jun Wang; Yu Lin; Zhilin Zhao</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce complex redundant-instruction image editing, where a single request specifies multiple objects, their attributes, and spatial relations while revising or canceling earlier editing requirements. Direct editing can fail to recover this intent, while splitting the request into successive steps can preserve obsolete edits and visual errors. Our key insight is to resolve the revision history into a final editing target that jointly guides planning and verification, so that obsolete requests do not become visual edits. Based on this insight, CRIE-Agent learns to consolidate revisions into object-level final intent and executes the retained objects in reference-first blocks, establishing referenced objects before their dependents. Verification then guides complete re-execution from the source image, with conditional layout hints, preventing visual errors from failed attempts from being carried into subsequent ones. We also construct CRIE-S, a benchmark containing 10,000 complex and redundant editing instructions with exact final intent annotations. Across five image-editing backends on CRIE-S, CRIE-Agent raises complete editing success from 0% under direct editing to 27.5--50.0%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: CRIE-S 收录 10000 条带精确最终意图标注的复杂冗余编辑指令；在五个图像编辑后端上，CRIE-Agent 把完整编辑成功率从直接编辑的 0% 提到 27.5% 到 50.0%，其中 Qwen-Image-2.1 达 50.0%、FLUX.2-klein-4B 为 27.5%。</p>
+<hr>
+<h3 id="paper-14">14. GameScrub: Learning HUD Removal from Real Gameplay with Recovered Targets</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27547" rel="noopener noreferrer" target="_blank">2611.27547</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, hud-removal, gameplay-video, pseudo-clean-targets, video-inpainting, world-model-data, Institute of Foundation Models | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Mohammad Areeb Qazi; Yiyan Hu; Yanan Wang; Xuezhi Liang; Xin Li; Fan Yang; Xin Gao; Guangyi Liu</p>
+<p><strong>Affiliation</strong>: Institute of Foundation Models</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Gameplay videos are a rich source of experience for learning virtual-world dynamics, yet their frames contain heads-up displays (HUDs) that follow interface rules rather than scene dynamics. Removing HUDs would make this footage directly usable for learning world dynamics. However, training a removal model requires paired clips with and without HUDs, whereas real recordings contain only HUD-overlaid footage. Existing work synthesizes pairs by compositing HUD graphics onto HUD-free footage, requiring a separately curated clean corpus and producing HUDs that only approximate real ones. Models trained on such pairs leave 40 to 50% of real HUD elements untouched. We instead recover pseudo-clean targets directly from real recordings by inpainting HUD regions with a pretrained video diffusion model. Preventing HUD traces from leaking into recovered targets is challenging because latent video autoencoders mix information across mask boundaries. Our training-free recovery pipeline, GameScrub-Data, pre-fills HUD regions with flow-guided background estimates before encoding, excludes HUDs from scene conditioning, and confines restoration to masked regions through pixel-space compositing. The resulting pairs train GameScrub, a video diffusion removal model that handles diverse HUDs without inference-time masks or clean reference images. On the in-the-wild Game2World benchmark, GameScrub achieves an artifact-adjusted removal score of 71.95, compared with 57.86 for the strongest reference-free GameCleaner configuration, and removes 90.06% of annotated HUD elements versus 59.07%. These results demonstrate that real recordings with recovered targets can support effective HUD removal, advancing HUD-free gameplay data for world models and controllable video generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 在真实录屏上 GameScrub 的去 HUD 分数达 71.95，最强无参考配置的 GameCleaner 只有 57.86；标注 HUD 元素移除率 90.06% 对 59.07%，而用合成配对训练的方法会漏掉 40% 到 50% 的真实 HUD，推理端也不需要掩码或干净参考图。</p>
+<hr>
+<h3 id="paper-15">15. Zero to Four Views: Unified Panorama Generation and Preference RL for Unobserved Regions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.25389" rel="noopener noreferrer" target="_blank">2611.25389</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, panorama-generation, grpo, preference-reward, view-conditioning, reinforcement-learning, George Mason University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Rui Hong; Xugang Ye; Jana Košecká; Kai Fan</p>
+<p><strong>Affiliation</strong>: George Mason University; Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Panoramas can serve as shared scene backgrounds for multi-shot video generation, but most existing panorama generators take text alone or a single input image. We present a single model that generates a full equirectangular panorama from a text caption and K in {0,...,4} perspective conditioning views taken by a four-camera rig at one viewpoint. We fine-tune a pretrained text-to-image rectified-flow transformer in two stages. In the first stage, each conditioning view is appended to the token sequence together with the ID of its camera slot, and the number of views varies during training, so one set of weights serves every input setting. In the second stage, we improve the region not covered by any conditioning view. Supervised training computes its loss on noisy latents of the ground truth and never scores a panorama the model has generated and decoded, so we propose Uncovered-Region GRPO (UR-GRPO), a reinforcement-learning recipe that rewards the candidates a vision-language model prefers in pairwise comparisons on crops around this region. Because the slot ID alone does not tell the model which way the rig points, we also offer an optional variant that writes each view&#39;s camera direction into its position encoding, which lets the user decide where each view appears in the output. With one conditioning view, our model outperforms the previous state of the art, 360Anything, trained on the same data and evaluated with the same code, on Laval Indoor and gives mixed results on an indoor subset of SUN360; the second stage improves the results for every number of conditioning views.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: UR-GRPO 让同一套权重支持 K=0 到 4 个条件视角，Laval Indoor 上 K=1 的 crop FID 从 Stage 1 的 34.25 降到 13.44，双边都开 CFG 时为 14.91 降到 10.20，SUN360 上从 23.03 降到 21.11；奖励来自视觉语言模型对未覆盖区域裁剪块的两两偏好比较。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-24">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

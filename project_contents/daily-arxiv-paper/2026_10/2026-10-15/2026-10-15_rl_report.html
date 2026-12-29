@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-15 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-15">← Daily arXiv Digest</a><span>/</span><span>2026-10-15</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-15 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling</a>
+<a href="#paper-2">2. ForkGRPO: Efficient Exploration and Fine-Grained Credit Assignment for Diffusion Language Models</a>
+<a href="#paper-3">3. Where to Start, How to Move: Analyzing Curricula under GRPO for Long-Horizon LLM Agents</a>
+<a href="#paper-4">4. C3: Rethinking Process Supervision via Confidence-Guided Credit Correction in Multi-Turn Reinforcement Learning</a>
+<a href="#paper-5">5. When Pairwise Preferences Cycle: A Reliability-Anchored Preference Walk for Video GRPO</a>
+<a href="#paper-6">6. RM-OPD: On-Policy Distillation for Generative Reward Models</a>
+<a href="#paper-7">7. More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic Reinforcement Learning</a>
+<a href="#paper-8">8. Explorer-Zero: Improving Self-Play for Long-Horizon Tasks with Decomposable Verifiable Rewards</a>
+<a href="#paper-9">9. When Does Momentum Help in Reinforcement Learning with Verifiable Rewards?</a>
+<a href="#paper-10">10. Learning Perception to Action Rules through Reinforcement Learning for Theory-of-Mind Reasoning</a></details></aside><article><h3 id="paper-1">1. Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20497" rel="noopener noreferrer" target="_blank">2610.20497</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Wei Chen, Yubing Wu, Zhou Xu, Haoyue Zhang, Delu Zeng, Jiahao Wang, Junmei Yang, Pan tiewen, Jingfeng Liu, Zhiheng Zhou, Bo Li, Min Chen</p>
+<p><strong>Affiliation</strong>: 1South China University of Technology | 2Tsinghua University | 3The Hong Kong University of Science and Technology | 4Huawei 2012 Laboratories</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) trains language models from checked task outcomes, but assigning a terminal reward to individual reasoning tokens or actions remains difficult. Group-relative methods such as Group Relative Policy Optimization (GRPO) sample several attempts per prompt, but lose their reward-based learning signal when all attempts receive the same outcome. We propose Hindsight-Privileged RLVR (HP-RLVR), a single-rollout method that turns a completed trajectory&#39;s own future into token-level update weights. The generating policy snapshot scores each eligible token under its causal history and under a hindsight context containing the realized future and verifier feedback. A normalized Jensen--Shannon divergence between the two views weights the reward relative to a historical baseline, yielding bounded token credit for both successful and failed attempts, with no reference solution or learned critic. In paired Qwen3-8B runs over a shared <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn></mrow><annotation encoding="application/x-tex">100</annotation></semantics></math></span>-step schedule, HP-RLVR trains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.21</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.21\times</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.46</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.46\times</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.30</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.30\times</annotation></semantics></math></span> faster than GRPO on mathematics, code generation, and ALFWorld, using one eighth the rollouts per prompt. Accuracy is comparable overall, with HP-RLVR ahead on mathematics at all three sizes and GRPO ahead on code and ALFWorld. In ALFWorld, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>43.2</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">43.2\%</annotation></semantics></math></span> (4B) and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>49.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">49.0\%</annotation></semantics></math></span> (8B) of GRPO&#39;s gradient-norm records are zero, versus none for HP-RLVR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批 RL 第一篇：它攻击的不是 GRPO 的信用分配粒度，而是 GRPO <strong>必须多次采样</strong>这个结构性成本。</p>
+<hr>
+<h3 id="paper-2">2. ForkGRPO: Efficient Exploration and Fine-Grained Credit Assignment for Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19408" rel="noopener noreferrer" target="_blank">2610.19408</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zhaoyan Jia, Chengwei Zhou, Gourav Datta, Massoud Pedram</p>
+<p><strong>Affiliation</strong>: 2Case Western Reserve University, Cleveland, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion large language models (dLLMs) have advanced rapidly, yet strengthening their reasoning through reinforcement learning (RL) remains an open challenge. Any-order generation can suffer from entropy degradation, which narrows the reasoning paths available for exploration. Recent work mitigates this issue by applying standard GRPO with left-to-right generation. However, independently generating every rollout from the input prompt can leave alternative continuations from intermediate states underexplored, while trajectory-level advantages assign uniform credit to all tokens without distinguishing the contributions of individual reasoning segments. We propose ForkGRPO, an RL framework that couples efficient exploration with fine-grained segment-level credit assignment. It samples multiple continuations from high-entropy intermediate states along a reference trajectory, prioritizing textual boundaries and reusing shared prefixes. The continuations provide complementary learning signals: within-state group-relative advantages guide which continuations to reinforce, while Monte Carlo state-value differences indicate which reasoning segments improve expected outcomes. Among the evaluated architecture-preserving RL methods, ForkGRPO achieves the best performance on three of four benchmarks, while improving over the directly comparable JustGRPO by up to 1.2 percentage points and using up to 27.8% fewer generated tokens. ForkGRPO-Fast further achieves a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.49</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.49\times</annotation></semantics></math></span> training wall-clock speedup with negligible accuracy loss.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 GRPO 家族的诊断移植到扩散 LLM，说明这些问题是架构无关的。</p>
+<hr>
+<h3 id="paper-3">3. Where to Start, How to Move: Analyzing Curricula under GRPO for Long-Horizon LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19349" rel="noopener noreferrer" target="_blank">2610.19349</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Minchan Kim, Sungho Bae, Youngjin Kim, Hyunwoo Park</p>
+<p><strong>Affiliation</strong>: 1Graduate School of Data Science, Seoul National University | 2Department of Computer Science and Engineering, Konkuk University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Group Relative Policy Optimization (GRPO) provides no reward-relative learning signal when all rollouts receive identical rewards. In long-horizon tasks that require multiple interactions, rewards are given only upon successful task completion, making all-fail groups common early in training and limiting opportunities to practice later steps. Guide Assisted GRPO replays a successful reference prefix before the learner continues. We study how initial positions, handoff units, and movement rules affect unassisted task completion. Across three model sizes on BFCL, starting near completion is more effective under a fixed turn-level threshold rule. Finer handoffs alone do not consistently help, but outcome-informed tool-call selection outperforms GRPO on trained and untrained task categories. Guided starts also improve AppWorld success on both evaluation splits. These findings highlight where learning starts and how starting positions move as key curriculum choices.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「全失败组」被明确命名为长时程训练的结构性障碍，而不只是实现细节。</p>
+<hr>
+<h3 id="paper-4">4. C3: Rethinking Process Supervision via Confidence-Guided Credit Correction in Multi-Turn Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19695" rel="noopener noreferrer" target="_blank">2610.19695</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Ai Jian, Haoran Pan, Eryu Guo, Haojin Yang, Jinghan He, Xiaoyun Zhang, Jiangbo Pei, Peiyu Liu</p>
+<p><strong>Affiliation</strong>: 1 Beijing University of Posts and Telecommunications | 2 Peking University | 3 Institute of Automation, Chinese Academy of Sciences | 4 University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models are increasingly trained as multi-turn agents that interact with external tools. However, outcome-only reinforcement learning can produce a form of misguided reinforcement: even on successful trajectories, undesirable local behaviors may receive positive token-level advantages and be favored by the policy update. To address this issue, we propose Confidence-Guided Credit Correction (C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>), a plug-in method for local credit correction. C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> identifies spans corresponding to undesirable behaviors and selectively corrects positive credit after advantage estimation, with the correction strength adaptively controlled by the behavior policy&#39;s confidence in the corresponding behavior, while leaving the task reward and original credit estimation unchanged. Across multiple multi-turn benchmarks, C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> improves performance under both {critic-based and critic-free reinforcement learning methods}. Injecting the same behavioral signals as turn-level or outcome rewards does not consistently improve performance. Our results show that local credit correction provides an effective form of process supervision for outcome-driven RL.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「成功轨迹上仍存在被强化的坏行为」是本批最精确的一个失效命名。</p>
+<hr>
+<h3 id="paper-5">5. When Pairwise Preferences Cycle: A Reliability-Anchored Preference Walk for Video GRPO</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20089" rel="noopener noreferrer" target="_blank">2610.20089</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Xinrui Lin, Fan Li, Shumin Wang, Dehong Kong, Yanyong Zhang</p>
+<p><strong>Affiliation</strong>: 2Huawei Noah’s Ark Lab | ing its relational information?</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pairwise preference feedback has become a widely adopted supervision signal for reinforcement learning in video generation models, as pairwise comparisons provide a more reliable alternative than pointwise scalar ratings for evaluating the quality of generated videos. Specifically, we define a preference graph for each GRPO group under a pairwise evaluator, where nodes represent sampled rollouts and edges encode pairwise preferences. Auditing 6,976 on-policy comparison graphs, we find that cyclic preferences are prevalent and persist throughout training. Naive pairwise reward aggregation based on average win rates discards the underlying comparison structures and treats each rollout independently, which may introduce unreliable advantage estimates for certain rollouts and consequently affect reinforcement learning optimization. Therefore, we propose the \emph{Reliability-Anchored Preference Walk} (\ours{}), a graph-aware advantage aggregation method that strengthens the global preference signal from win rates with reliable relational evidence from cyclic preference graphs through a reliability-guided preference walk. Under matched evaluator, comparison protocol, group size, prompt schedule, and query budget, \ours{} requires no additional evaluator queries beyond the observed comparisons within each rollout group and improves over Pairwise-GRPO across controlled comparisons, transfer settings, and blind human evaluations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「偏好图会成环」是一个结构性问题——偏好比较在成对可靠并不意味着传递可靠。</p>
+<hr>
+<h3 id="paper-6">6. RM-OPD: On-Policy Distillation for Generative Reward Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20174" rel="noopener noreferrer" target="_blank">2610.20174</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Qinglin Su, Licheng Pan, Zhen Fang, Jiakang Wang, Qingnan Ren, Yunsheng Lu, Yan Gao, Zhixuan Chu</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University | 3Xiaohongshu Inc. | DeepSeek-AI, 2026; Xiaomi, 2026; GLM, 2026). On-policy context distillation further shows that a</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning on Mixed-domain preference data (Mix-RL) has become the mainstream approach for training general-purpose Generative Reward Models (GRMs). However, Mix-RL suffers from two critical bottlenecks: the reward sparsity induced by outcome rewards, and the cross-domain interference arising from jointly optimizing heterogeneous capabilities, which together give rise to imbalanced capability acquisition and pervasive reward hacking. Inspired by the success of On-Policy Distillation (OPD) in multi-domain capability integration, we introduce RM-OPD (Reward Modeling via On-Policy Distillation), a two-stage framework that separates specialist acquisition from capability integration. First, we cultivate domain-specialized teacher models via single-domain GRPO fine-tuning, allowing each expert to reach its performance ceiling in isolation; then we consolidate these teachers into one student model through (i) routed on-policy distillation, which provides dense signed token-level supervision on student-generated critiques; (ii) domain contribution reweighting, which reweights token guidance toward target domain shares, preventing specific domains from dominating optimization; and (iii) optional criteria context distillation, which conditions teachers on domain-specific evaluation criteria to sharpen token-level supervision. Across multiple RM benchmarks and two base models, RM-OPD consistently outperforms vanilla Mix-RL and other strong baselines, achieving overall superior performance and exhibiting an emergent &quot;teacher-surpassing&quot; effect. These results establish RM-OPD as a promising paradigm for building generalist GRMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把奖励模型的训练瓶颈与策略训练的瓶颈并置处理，是一个少见的视角。</p>
+<hr>
+<h3 id="paper-7">7. More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19789" rel="noopener noreferrer" target="_blank">2610.19789</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Linhao Zhong, Bozhen Fang, Xuehao Wang, Duochao Shi, Zekai Luo, Guangming Yao, Yi Yuan, Hao Chen, Jingdong Chen, Chunhua Shen</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University, State Lab of CAD &amp; CG</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Self-distillation in agentic reinforcement learning has produced a growing number of methods. However, existing evaluations often reuse published baseline scores under differing experimental conditions, provide few direct comparisons among contemporaneous methods, and give limited attention to training stability and computational cost. These limitations obscure the source of reported gains and the practical strengths and weaknesses of competing methods. Costly agent training further motivates a common basis for comparison. To address these gaps, we compare ten representative methods against GRPO on ALFWorld, ScienceWorld, Search-QA, and WebShop across three model sizes. Our study comprises 132 training runs totaling 12,124.4 recorded H800 GPU-hours, with repeated evaluations over eight rollout seeds for the pretrained backbones and all eleven trained methods. Beyond final task performance, we examine training progress, stability, and measured computational cost. Our evaluation yields three key findings. First, gains over GRPO remain limited in scope, with no method consistently outperforming it across settings. Second, strong final performance can mask unstable training. Third, additional training cost does not consistently translate into better performance. We establish this benchmark to support fair, comprehensive comparison and guide future research toward reliable and cost-effective improvements in agent training. Project page: <a href="https://aim-uofa.github.io/Self-Distillation-AgentRL/" rel="noopener noreferrer" target="_blank">https://aim-uofa.github.io/Self-Distillation-AgentRL/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「复用已发表基线分数」是当前自蒸馏方法评测的一个系统性缺陷，值得被明确指出。</p>
+<hr>
+<h3 id="paper-8">8. Explorer-Zero: Improving Self-Play for Long-Horizon Tasks with Decomposable Verifiable Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19868" rel="noopener noreferrer" target="_blank">2610.19868</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: multi-agent-rl, rlhf | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Tianyu Liu, Davide Belli, Bence Major, Arash Behboodi, Tribhuvanesh Orekondy</p>
+<p><strong>Affiliation</strong>: 1 ETH Zurich | 2 Qualcomm AI Research‡ | ‡Qualcomm AI Research is an initiative of Qualcomm Technologies, Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training LLM agents on long-horizon interactive tasks with reinforcement learning typically relies on human-annotated tasks and reliable verification, both expensive to construct for stateful environments. Self-play offers an alternative, but must generate achievable, compositional tasks and provide feedback beyond binary outcomes. We propose Explorer-Zero, a self-play framework that jointly generates tasks and fine-grained, verifiable rewards through environment interaction. A learned proposer explores the environment, constructs tasks, and records intermediate and final states as verification targets. These checkpoints reward partial completion, while alternating proposer--solver training adapts the generated curriculum. We show theoretically that subtask rewards reduce collapse among unsuccessful rollouts when they complete different numbers of subtasks. Without human-annotated training tasks, Explorer-Zero outperforms the evaluated self-play baselines across ALFWorld, ScienceWorld, and AppWorld; on AppWorld, our 30B agent reaches 59.67% task success, approaching 62.65% for RL on human-annotated tasks. Further analyses support task-relevant composition and benefits on complex tasks, while self-play initialization improves subsequent human-data RL across all three benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「可组合的可验证奖励」是对自博弈瓶颈的一个精确表述。</p>
+<hr>
+<h3 id="paper-9">9. When Does Momentum Help in Reinforcement Learning with Verifiable Rewards?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20413" rel="noopener noreferrer" target="_blank">2610.20413</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rl-algorithm, rlhf | <strong>Categories</strong>: cs.AI, cs.LG, math.OC, stat.ML | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Kaifei Wang, Zikang Shan, Liwei Wang, Yinyu Ye, Han Zhong</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Momentum is a classical tool for accelerating convex optimization and a standard component of modern large language model training. Yet recent empirical work has questioned the usefulness of first-moment momentum in reinforcement learning with verifiable rewards (RLVR). We study this question through a bandit formulation of RLVR with bias-corrected exponential moving average (EMA) momentum, where the EMA coefficient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span> controls how quickly the weights on past gradients decay. When policy gradients are evaluated exactly, we prove that increasing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span> within a range that prevents overshoot strictly accelerates optimization. When gradients are estimated from sampled responses, a positive expected gain can be obscured by sampling fluctuations. We show that as the learning rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">η</annotation></semantics></math></span> decreases, the expected gain with fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span> vanishes faster than these fluctuations, whereas increasing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span> to keep <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">η/(1-β)</annotation></semantics></math></span> within the safe regime preserves a nonvanishing gain that eventually dominates them. Bandit simulations quantitatively validate these predictions. RLVR experiments on Qwen3-4B-Base using SGD with EMA and AdamW support our principle of choosing larger coefficients in practical LLM post-training. On Qwen2.5-32B with AdamW, simply increasing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">β_1</annotation></semantics></math></span> improves mean validation accuracy by nearly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> percentage points over the conventional choice, demonstrating the principle&#39;s effectiveness at a larger model scale.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「动量在 RLVR 里可能无用」是一个会改变默认训练配置的问题。</p>
+<hr>
+<h3 id="paper-10">10. Learning Perception to Action Rules through Reinforcement Learning for Theory-of-Mind Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19796" rel="noopener noreferrer" target="_blank">2610.19796</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rl-algorithm <code>[wild-card]</code> | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Soyoung Oh, Nursulu Sagimbayeva, Nicholas Jennings, Paulina Hussein, Mehwish Alam, Vera Demberg</p>
+<p><strong>Affiliation</strong>: 1Saarland University, 2Deutsches Forschungszentrum für Künstliche Intelligenz | 3Télécom Paris, 4Max Planck Institute for Informatics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In Theory-of-Mind (ToM) reasoning, large language models may correctly infer the agent&#39;s mental state but fail to use that inference when predicting or judging the agent&#39;s subsequent actions. In this work, we investigate whether explicitly connecting perception, belief, and action with rules improves ToM reasoning. We generate concise \textit{if--then} rules that express relations between perception to action and use Group Relative Policy Optimization (GRPO) to train Qwen2.5 and Llama3 models across four ToM benchmarks. GRPO with rule generation outperforms prompting, supervised fine-tuning, and think reasoning. Moreover, rules generated by larger models (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo></mrow><annotation encoding="application/x-tex">\geq</annotation></semantics></math></span>3B) provide transferable knowledge that improves downstream performance of GPT-4o-mini. These findings suggest that explicit rules help models bridge the reasoning gap in ToM and support knowledge transfer across models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card：把 RL 用于社会认知而非控制，设定较特殊。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-15">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

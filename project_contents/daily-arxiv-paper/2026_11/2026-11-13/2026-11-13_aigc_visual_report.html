@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-13 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-13">← Daily arXiv Digest</a><span>/</span><span>2026-11-13</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-13 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>12</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 12 篇</summary><a href="#paper-1">1. ThermalSplat: Generalizable Pose-Free Gaussian Splatting for Sparse-View Thermal 3D Reconstruction</a>
+<a href="#paper-2">2. CoCode-World: Shared 3D Proxy Representation for Multi-Player World Models</a>
+<a href="#paper-3">3. MatrixSplat: Matrix-Parallel and Feature-Scalable 3D Gaussian Splatting Rendering on GPUs</a>
+<a href="#paper-4">4. Escaping the Curse of Dimensionality in One-Step Flow-Based Generative Models</a>
+<a href="#paper-5">5. Where to Generate Touch: Do Image Latents Preserve Material Recognition?</a>
+<a href="#paper-6">6. Reframing Video Inverse Tone Mapping as Blind Posterior Inference via Latent Luminance Supervision</a>
+<a href="#paper-7">7. Learning Motion-Appearance Coupling Priors for Solving Video Inverse Problems</a>
+<a href="#paper-8">8. Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning</a>
+<a href="#paper-9">9. Image Deblending with Diffusion Models</a>
+<a href="#paper-10">10. WaveFlow-UIE: A Single-Pipeline Wavelet-Domain Flow Model for Efficient Underwater Image Restoration</a>
+<a href="#paper-11">11. Verifier Choice is a Benchmark Design Variable: Auditing Structural Counting Evaluation in Text-to-Image Models</a>
+<a href="#paper-12">12. Estimating Image Creativity</a></details></aside><article><h3 id="paper-1">1. ThermalSplat: Generalizable Pose-Free Gaussian Splatting for Sparse-View Thermal 3D Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15435" rel="noopener noreferrer" target="_blank">2611.15435</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, thermal-3d, gaussian-splatting, sparse-view, pose-free, feed-forward, Indian Institute of Technology Madras | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Prasanna S; Gopi Raju Matta; Divya Madhuri Vemunuri; Kaushik Mitra</p>
+<p><strong>Affiliation</strong>: Indian Institute of Technology Madras</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Thermal infrared imaging is vital for applications like search-and-rescue and autonomous navigation, yet trans- lating it into 3D scene representations remains a critical bottleneck. The low-texture nature and view-dependent emissivity of thermal images cause standard pose estima- tors to fail catastrophically, collapsing standard 3D Gaus- sian Splatting pipelines under sparse-view constraints. Fur- thermore, existing thermal reconstruction methods rely heavily on dense capture and computationally expensive per-scene optimization. Critically, many of these ap- proaches depend on aligned RGB-thermal datasets to ob- tain reliable camera poses and initial point clouds, ren- dering them unusable in purely thermal, unposed envi- ronments. To break this bottleneck, we present Thermal- Splat, the first generalizable, feed-forward Gaussian splat- ting framework that reconstructs 3D scenes directly from sparse thermal images without requiring known camera poses, RGB guidance, or per-scene training. We over- come thermal-specific challenges using a soft census loss for brightness-invariant structural matching and a bound- ary structure loss to explicitly supervise temperature discon- tinuities. Trained on an aggregated multi-source dataset, ThermalSplat synthesizes sharp reconstructions of unseen scenes in a single feed-forward pass. Extensive experi- ments demonstrate that ThermalSplat holds a strict advan- tage over scene-specific thermal splatting methods in the sparse regime. Furthermore, even compared against these baselines operating under their ideal dense capture set- tings, ThermalSplat achieves superior perceptual fidelity. By eliminating the need for computationally expensive per scene optimization, ThermalSplat offers an efficient and generalizable approach to thermal 3D reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 热成像低纹理使位姿估计在两视图稀疏下彻底失效：COLMAP、VGGT、VGGSfM 注册图像数全为 0。ThermalSplat 单次前向 80 ms 即得 24.964 dB PSNR 与 0.8194 SSIM，而同输入下逐场景优化的 Thermal3DGS 仅 11.889 dB、PhysIR 仅 19.025 dB。</p>
+<hr>
+<h3 id="paper-2">2. CoCode-World: Shared 3D Proxy Representation for Multi-Player World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15602" rel="noopener noreferrer" target="_blank">2611.15602</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, multiplayer-world-model, cross-view-attention, lora-adapter, proxy-video, game-engine, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Qirui Li; Xin Zhang; Yabo Chen; Jinkun Hao; Paul L Rosin; Yu-Kun Lai; Haibin Huang; Yin Chen; Ran Yi; Chi Zhang</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Institute of Artificial Intelligence, China Telecom (TeleAI); Cardiff University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multiplayer generative world models must produce observations that agree on shared entities despite different camera motions and occlusions. Explicit world representations provide spatial control, but precise modeling of individual game maps limits scene diversity, while shared geometry alone cannot ensure consistent appearance across views. We present CoCode-World, a shared 3D proxy framework that separates structural control from visual synthesis for two-player video generation. Programmable proxies specify scene layout, motion, and occlusion, while RGB references guide character and scene appearance. To coordinate visual details across players, we concatenate paired proxy videos, appearance references, and target views in a consistent spatial layout and generate both views jointly with a pretrained video model. This formulation uses the model&#39;s native attention for cross-view communication within a single generation branch, with LoRA adaptation learning proxy adherence and appearance correspondence from paired observations. We construct a two-player GTA~V dataset that pairs synchronized RGB observations with proxy videos derived from shared map geometry and game-engine state. Experiments demonstrate appearance transfer to characters and scene styles unseen during training, with improvements in video quality and cross-view player identity over the evaluated baseline. Ablations further examine how proxy construction and cross-view communication affect generation. Project page: <a href="https://iapple233.github.io/CCW/" rel="noopener noreferrer" target="_blank">https://iapple233.github.io/CCW/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 冻结 MiniMax-H3 33B Ref2VA 骨干并只训 LoRA，把共享 3D proxy 视频沿宽度拼接后联合生成两个玩家视角。在 150 个双人用例基准上 DOVER 0.524、跨视角玩家身份分 3.847，均高于 Seedance 2.5 的 0.469 与 3.552。</p>
+<hr>
+<h3 id="paper-3">3. MatrixSplat: Matrix-Parallel and Feature-Scalable 3D Gaussian Splatting Rendering on GPUs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15153" rel="noopener noreferrer" target="_blank">2611.15153</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, gaussian-splatting, tensor-core, matrix-parallel, semantic-features, rendering-acceleration, University of Texas at Arlington | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Yangming Zhang; Siyi Wu; Jian Wang; Bingzhe Li; Wei Niu; Sheng Di; Ming Li; Miao Yin</p>
+<p><strong>Affiliation</strong>: The University of Texas at Arlington; Snap Inc.; The University of Texas at Dallas; Argonne National Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian Splatting (3DGS) has emerged as a mainstream representation for real-time novel view synthesis and 3D reconstruction. However, existing 3DGS rendering pipelines are poorly aligned with modern GPU architectures: depth-sorted alpha compositing introduces strong per-pixel sequential dependencies, limiting parallelism and resulting in scalar FMA-dominated execution that underutilizes high-throughput matrix units such as Tensor Cores. This mismatch becomes more severe for multimodal and semantically enriched 3DGS, where high-dimensional features must be accumulated from millions of Gaussians, leading to rapidly increasing computation and memory costs. We propose MatrixSplat, a matrix-parallel rendering framework for feature-scalable 3DGS on modern GPUs. We first identify the sequential dependency of alpha compositing as a key obstacle to efficient high-dimensional feature rendering, and adopt an order-independent weighted accumulation formulation that transforms feature rendering into matrix-oriented computation. Our framework features three key designs: (i) a tile-based splatting pipeline that maps feature accumulation to warp-level matrix-multiply-accumulate execution on Tensor Cores; (ii) a warp-granularity Gaussian packing strategy that mitigates visibility irregularity and improves feature reuse; and (iii) a lazy channel-batched feature-fetching pipeline that reduces shared-memory pressure, maintains high warp occupancy, and overlaps memory access with matrix execution for high-dimensional features. On Mip-NeRF 360, LERF, and 3D-OVS, MatrixSplat achieves up to 3.8<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup over 3DGS and 2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> over TC-GS while maintaining rendering quality and semantic accuracy, and further reduces render-kernel time by up to 36.7<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> for high-dimensional features. Integrated into existing fast renderers, it provides an additional 1.69-2.84<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 剖析显示 3DGS 渲染时 ALU 占用 57.9%、Tensor Core 使用率为 0，其 330.3 TFLOPS 峰值完全闲置。改用顺序无关的加权累加把特征累积映射到 warp 级 MMA 后，Mip-NeRF 360 上由 156.0 FPS 提升到 599.9 FPS，高维特征下渲染核时间最多缩短 36.7 倍。</p>
+<hr>
+<h3 id="paper-4">4. Escaping the Curse of Dimensionality in One-Step Flow-Based Generative Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15447" rel="noopener noreferrer" target="_blank">2611.15447</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, consistency-model, flow-map, curse-of-dimensionality, low-rank-manifold, self-distillation, HSE University | <strong>Categories</strong>: cs.LG, math.ST | <strong>Pages</strong>: 52</p>
+<p><strong>Authors</strong>: Konstantin Yakovlev</p>
+<p><strong>Affiliation</strong>: HSE University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow and diffusion-based generative models achieve state-of-the-art quality, but require multiple forward passes at inference time, making them computationally costly. Consistency models overcome this by learning a flow map directly, enabling few-step generation and dramatically reducing the computation needed at test time. However, formal statistical guarantees for such one-step generators are scarce. Existing results either suffer from the curse of dimensionality or rely on impractical loss functions. We investigate whether one-step flow-based models can escape the curse of dimensionality under the assumption that the data distribution is generated by a low-dimensional surface perturbed with Gaussian noise. In this setup, we derive approximation and generalization error bounds for the flow map estimate that circumvent the curse of dimensionality. Our findings provide the first principled explanation for practical success of one-step flow-based generative models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 在数据分布为低维流形加高斯噪声的假设下，给出自蒸馏 flow map 估计器 Õ(n^{-2β/(5β+2d)}) 的收敛上界，指数只取决于内在维度 d。对照之下，Li 等人的迭代一致性模型需要从零训练 O(D^{5/2}/ε) 个模型，实际不可行。</p>
+<hr>
+<h3 id="paper-5">5. Where to Generate Touch: Do Image Latents Preserve Material Recognition?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15834" rel="noopener noreferrer" target="_blank">2611.15834</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, tactile-generation, latent-space-selection, material-recognition, sd-vae, gelsight, University of Maryland | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Wanghao Ye; Aarosh Das; Sihan Chen; Yiting Wang; Bowei Tian; Guoheng Sun; Shwai He; Zheyu Shen; Ziyao Wang; Yexiao He; Zhaoyi Liu; Meng Liu</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; Carnegie Mellon University; Stanford University; Texas A&amp;M University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generated touch could extend robot learning beyond recorded contacts. A tactile generator needs a latent space, and we choose one by testing whether a material classifier trained on real GelSight presses still works on encode-decode reconstructions from pretrained image models. On ObjectFolder Real, the classifier loses 6.5 to 9.7 points on reconstructions from three 16x discrete tokenizers and 0.3 points on those from the Stable Diffusion VAE (SD-VAE). The 16x tokenizers again lose far more on Touch and Go and on DIGIT object recognition (YCB-Slide). Retraining the classifier on reconstructions, with no new labels, narrows the discrete gap. SD-VAE reconstructions also keep object identity, with 76.7% object-matching accuracy against 78.9% for real touch and 67.0% for MAGVIT-v2. We therefore select SD-VAE latents and show a photo-to-touch generator trained in them. Code will be released upon acceptance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 在同一批真实 GelSight 按压上做编解码迁移测试：ObjectFolder Real 的 71 个物体、2,093 次按压中，三个 16 倍离散 tokenizer 让材料分类器掉 6.5、9.7、8.1 分，而 SD-VAE 只掉 0.3 分；YCB-Slide 上离散 tokenizer 掉 21.1 到 28.0 分，SD-VAE 仅 1.2 分。</p>
+<hr>
+<h3 id="paper-6">6. Reframing Video Inverse Tone Mapping as Blind Posterior Inference via Latent Luminance Supervision</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15146" rel="noopener noreferrer" target="_blank">2611.15146</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, inverse-tone-mapping, hdr-video, video-diffusion, luminance-error, expectile-loss, Seoul National University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Hanwool Sul; Chang-Hoon Jeong; Kisung Shin; Bomseok Park; Donghoon Cha; Hansl von Kwon; DoHyung Ku; Byoung-Tak Zhang</p>
+<p><strong>Affiliation</strong>: Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-dynamic-range (HDR) displays are now common, but most video content, such as archival footage, broadcast material, and the output of generative video models, exists only in standard dynamic range (SDR). The need is sharpest for generated video, which has no HDR master at all and is graded alongside live-action and visual-effects material finished in HDR. Converting SDR to HDR means undoing a tone-mapping operation that was never recorded, and clipping destroys the radiance wherever it acts, so HDR recovery is a blind inverse problem. Methods built on generative video priors fill clipped regions with plausible structure, but their reconstructions are systematically biased: in every public method we test, saturated content leans too bright or too dark, and the direction of the lean moves with the tone operator behind the input. We call this failure the luminance error, measure both its magnitude and its sign, and make it the focus of this work. Reframing ITM as posterior inference under an unknown operator locates the failure in two places and yields two corrections. A fixed affine functional of the video-diffusion latent reads log-luminance without decoding; on that coordinate an asymmetric loss selects an expectile of the posterior, applied only where clipping leaves luminance unconstrained. We also synthesize training SDR through an explicit family of tone operators, so the model marginalizes over what the observation cannot show. Trained this way, our luminance error stays flatter across operators and smaller on average than any public method, and the full system achieves the best perceptual quality on all three benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把 SDR 转 HDR 重构为未知色调算子下的盲后验推断：在未参与拟合的片段上，用视频扩散潜变量的固定仿射泛函直读对数亮度可得 R² 为 0.96，而最佳单个主成分只有 0.27；经五个算子族边缘化训练后平均亮度误差 0.141，优于公开方法的 0.179 到 0.341。</p>
+<hr>
+<h3 id="paper-7">7. Learning Motion-Appearance Coupling Priors for Solving Video Inverse Problems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15420" rel="noopener noreferrer" target="_blank">2611.15420</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-inverse-problems, motion-prior, diffusion-regularizer, cardiac-mri, temporal-consistency, School of Computation | <strong>Categories</strong>: cs.CV, cs.LG, eess.IV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Anselm Krainovic; Reinhard Heckel</p>
+<p><strong>Affiliation</strong>: School of Computation, Information and Technology, Technical University of Munich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing video from degraded measurements requires priors that capture both frame appearance and temporal dynamics. Many recent approaches combine pretrained image diffusion priors with motion guidance, sidestepping the costs of training large video models. Temporal consistency is often enforced via photometric losses or warping-based constraints, which implicitly assume that motion explains frame-to-frame or latent-to-latent changes up to small deviations, an assumption that fails under occlusions, lighting changes, and non-rigid deformation. In this paper, we propose to learn the coupling between motion and frame appearance as a generative prior. We learn the distribution of motion-induced appearance residuals with a conditional diffusion model and use it to regularize reconstruction in video inverse problems. Our motion-appearance prior acts as a plug-in regularizer for diffusion-based video reconstruction, preserving the benefits of image diffusion models while remaining compatible with existing appearance regularization techniques. Experiments on dynamic video inverse problems show that reconstruction with a learnt motion-appearance coupling prior outperforms photometric-consistency and noise-warping baselines, and that the approach also transfers to cardiac MRI reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在 4 倍欠采样的动态压缩感知上，用预训练 ADM 图像扩散先验加学到的运动外观耦合先验重建达 44.50 dB，而积分噪声扭曲只有 28.3 dB、置信度加权光度一致性基线为 40.21 dB；该先验是即插即用的，并可迁移到心脏 MRI 重建。</p>
+<hr>
+<h3 id="paper-8">8. Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15449" rel="noopener noreferrer" target="_blank">2611.15449</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, text-aware-super-resolution, reasoning, gttca-metric, mllm-caption, benchmark, CIPLAB | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Jaeseong Lee; Jinwoo Kim; Jinho Jeong; Seon Joo Kim</p>
+<p><strong>Affiliation</strong>: CIPLAB, Yonsei University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-aware image super-resolution (TAISR) aims to recover high-resolution images from low-resolution inputs while preserving textual content. Existing methods treat this as a visual restoration problem, yet severely degraded text often cannot be read from local visual evidence alone. Humans instead read it by reasoning over image context, logical patterns, and prior knowledge. This raises a fundamental question: Does TAISR need reasoning? To answer this, we introduce two diagnostic tools. The first, ReasonText, is a human-curated benchmark that separates reasoning-required text from locally recoverable text. The second, Ground-Truth Text-Crop Accuracy (GTTCA), is a recognition-based metric that measures text restoration quality without text detection errors. Evaluating twelve recent super-resolution (SR) models, we find a consistent and substantial performance drop on reasoning-required text, revealing a systematic blind spot. Two observations point to a remedy. One is that text-conditioned SR models restore text substantially better when given ground-truth text. The other is that multimodal large language models (MLLMs) can read degraded text in low-resolution images through reasoning. We therefore propose Reasoning Transfer via Captioning (RTC), a training-free plug-in that uses an external MLLM to infer the degraded text and feeds the resulting caption to a text-conditioned SR model. RTC consistently improves all six text-conditioned SR models we evaluate, especially on reasoning-required text. Surprisingly, a real-world SR model with RTC can even outperform the TAISR model with RTC, suggesting that reasoning should be a core design axis for future TAISR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 新构建的 ReasonText 基准含 513 对低清高清图、2,463 个文本实例，其中 709 个属于必须靠推理才能读出的 Level 2。12 个超分模型在 Level 2 上的最高 GTTCA 仅 24.54%，仍低于任何模型最低的 Level 1 得分 45.72%，而高清真值可达 90.69%。</p>
+<hr>
+<h3 id="paper-9">9. Image Deblending with Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15760" rel="noopener noreferrer" target="_blank">2611.15760</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, alpha-deblending, diffusion-posterior-sampling, training-free, cross-negative-prompting, blind-inverse, Reichman University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Dan Botchan; Ohad Fried; Yacov Hel-Or</p>
+<p><strong>Affiliation</strong>: Reichman University, Herzliya, Israel</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image deblending is the task of decomposing a composite image back into its source images, which is an ill-posed problem, as a single blended image can be decomposed into multiple plausible source layers. While diffusion models are often used to solve inverse problems, they typically address single-output reconstruction problems. In this work, we formulate deblending as a joint inverse problem, employing diffusion posterior sampling to simultaneously reconstruct two source images, demonstrating that a single diffusion prior is expressive enough to disentangle two full images at once rather than just one. Drawing inspiration from human perception, where semantic understanding helps disentangle visual inconsistencies, we propose a training-free framework that leverages text prompts to constrain this solution space. We address the blind deblending task through a two-stage architecture: text-guided latent diffusion performs semantic separation using prompts as high-level cues, followed by a pixel-space refinement to recover fine details. Stochastic sampling produces multiple plausible decompositions that can be ranked without ground truth. Extensive experiments show that our training-free method achieves state-of-the-art results on unseen domains and extends to spatially-varying alpha maps, while remaining competitive with supervised baselines on standard scalar blending benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把 alpha 混合分解写成联合逆问题，用同一个冻结扩散先验同时去噪两张源图并联合优化 alpha。在两个未见域上三种混合设定全部取得最佳 PSNR、SSIM 与 LPIPS，已知标量场景达 20.23 dB，而监督式 BIDeN 只有 15.44 dB、LCD 只有 17.21 dB。</p>
+<hr>
+<h3 id="paper-10">10. WaveFlow-UIE: A Single-Pipeline Wavelet-Domain Flow Model for Efficient Underwater Image Restoration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15457" rel="noopener noreferrer" target="_blank">2611.15457</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, underwater-restoration, wavelet-domain, flow-matching, single-step, physics-prior, King Fahd University of Petroleum &amp; | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Abdulaziz Alfaraj; Mohammed Al Naser; Hassan Al Nasser; Muzammil Behzad</p>
+<p><strong>Affiliation</strong>: King Fahd University of Petroleum &amp; Minerals, Dhahran, Saudi Arabia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Underwater image restoration remains challenging because color distortion, scattering, and detail loss affect low- and high-frequency image components differently. Recent diffusion-based methods have shown strong restoration quality, but often rely on multi-stage pipelines and costly iterative refinement. We present WaveFlow-UIE, a single-pipeline wavelet-domain flow model that directly learns to transform degraded underwater wavelet representations into clean ones. Our method applies a discrete wavelet transform, estimates lightweight physics-inspired degradation cues including transmission and ambient light, and conditions a velocity network trained with flow matching in wavelet space. The training objective combines flow-matching, frequency-weighted reconstruction, perceptual, color-consistency, and physics-consistency losses. Across UIEB, LSUI, UFO-120, and EUVP, WaveFlow-UIE achieves a strong quality-efficiency tradeoff, with especially competitive results on perceptual metrics. Relative to a strong wavelet-based diffusion baseline, the proposed model substantially reduces inference cost while maintaining or improving restoration quality on several paired benchmarks. We show that reducing the inference process from five flow steps to a single step preserves nearly all of the restoration quality while providing an additional speedup of about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math></span> on UIEB at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math></span> resolution. This single-step result suggests that a single-pass wavelet-domain model is an effective alternative to heavier diffusion-style refinement.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 单管线小波域流匹配模型在 UIEB 的 256 乘 256 设定下 LPIPS 0.1390 为全场最佳，PSNR 24.98 dB 仅次于 DiffWater 的 25.80 dB，而单张推理只要 79.31 ms，DiffWater 用 2,000 步需 38437.57 ms。</p>
+<hr>
+<h3 id="paper-11">11. Verifier Choice is a Benchmark Design Variable: Auditing Structural Counting Evaluation in Text-to-Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15433" rel="noopener noreferrer" target="_blank">2611.15433</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, t2i-evaluation, verifier-audit, structural-counting, mllm-verifier, benchmark-reliability, REASONS Lab | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Shurun Li; Michael Hua Wang; Haibo Zeng; Long Wang</p>
+<p><strong>Affiliation</strong>: REASONS Lab, Institute for Network Sciences and Cyberspace, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic evaluation is now central to text-to-image benchmarking, but the verifier that converts generated images into scores is often treated as an implementation detail. We argue that this is unsafe: an automatic benchmark score is a property of the image generator, prompt distribution, verifier, verifier-use protocol, and scoring rule, not of the generator alone. We study this issue in structural counting, a controlled setting where human-visible counts can be audited. We construct a verifier-centric audit suite over seven counting objects: cell phones, chairs, and traffic lights for object counting, and clover leaflets, dresser drawer fronts, power-strip sockets, and turbine blades for substructure counting. Across 6,240 generated images from Qwen-Image-2512 and FLUX.2-dev, we compare open MLLM verifiers under count-only, reject-aware, zero-shot and few-shot protocols, plus TIFA-like target queries, a detector baseline, and frontier closed-model checks on two hard objects. On a balanced 2,280-image evaluation split, aggregate score matching can coexist with image-level disagreement, and verifier-use protocols and generator distributions change the measured reliability. Every verifier-protocol configuration also shrinks the human score difference between the two generators, by 7.5-25.0 pp, and with a third generator, Z-Image, all four tested protocols reverse the human ordering of Z-Image and FLUX.2-dev on our fixed prompt suite. GPT-5.5 and Claude Opus 4.7 checks do not remove the failure modes: GPT-5.5 still has only 59.92% clover valid-count fidelity, while Claude Opus 4.7 has lower same-slice agreement (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0.432</mn></mrow><annotation encoding="application/x-tex">κ=0.432</annotation></semantics></math></span>). We propose reporting automatic benchmark scores with a factorized verifier reliability profile: aggregate score gap, image-level agreement, generator-comparison distortion, valid-image count fidelity, rejection behavior, output compliance, and directional bias.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 在 7 类计数目标、3 个提示模板、2 个生成器共 6,240 张生成图上审计开放 MLLM verifier：任一 verifier 与协议组合都会把两个生成器的人类评分差压缩 7.5 到 25.0 个百分点；加入第三个生成器 Z-Image 后，四种受测协议全部把 Z-Image 与 FLUX.2-dev 的人类排序颠倒。</p>
+<hr>
+<h3 id="paper-12">12. Estimating Image Creativity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15044" rel="noopener noreferrer" target="_blank">2611.15044</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, creativity-scoring, vlm-regression, human-ratings, novelty-surprise-arousal, mturk, NC State University | <strong>Categories</strong>: cs.AI, cs.CV, cs.HC, cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Nisan Chhetri; Christopher G. Healey; Sina Baghbanijam</p>
+<p><strong>Affiliation</strong>: NC State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>What makes an image creative? Although this may seem like a highly subjective decision, research in psychology suggests that creativity may be based on a set of fundamental creativity dimensions such as novelty, surprise, and arousal. A deeper understanding of image creativity can benefit both research and practical applications. Exploring how human viewers use creativity dimensions to evaluate image creativity may allow us to predict a target image&#39;s human-rated creativity automatically. We present a novel framework to estimate the perceived creativity of an image by: (1) predicting the strengths of an image&#39;s novelty, surprise, and arousal creativity dimensions, and (2) combining the creativity dimension strengths to estimate an image creativity score. Controlled human-subject experiments were conducted on Amazon Mechanical Turk to collect data to train supervised machine learning models to estimate an image&#39;s strengths on the three creativity dimensions. A final machine learning model takes the predicted dimension strengths as input to produce an estimated image creativity score. Results showed that our estimated creativity scores are statistically equivalent to human ratings of creativity for the images we tested. The novel contributions of our research are: (1) identification and validation of three psychological creativity dimensions used to estimate image creativity; (2) supervised machine learning models to automatically estimate novelty, surprise, and arousal strengths for an input image; (3) a supervised machine learning model to predict a creativity score from novelty, surprise, and arousal strengths for an input image, and (4) experimental methods to confirm the accuracy, advantages, and limitations of our approach.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 用 60 名 Mechanical Turk 被试在 3 个创造力维度各 45 张图上收集 900 组评分，维度强度与创造力分数的 Pearson 相关分别为 0.82、0.76、0.60，均 p 小于 0.0001；VLM 估计新颖性、惊讶、唤醒的相对准确率为 90%、76%、72%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-13">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

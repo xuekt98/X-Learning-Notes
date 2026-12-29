@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-26 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-26">← Daily arXiv Digest</a><span>/</span><span>2026-10-26</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-26 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Scaling Transformer Energy-based Models For High Quality Image Synthesis</a>
+<a href="#paper-2">2. SyncVid: World-Equivariant Diffusion for Synchronized Video Generation</a>
+<a href="#paper-3">3. LOCI: Localized Continuous Control for Multi-Subject Image Editing</a>
+<a href="#paper-4">4. AlphaAnything: Extending Pretrained RGB Generators to RGBA</a>
+<a href="#paper-5">5. PASTA: Prompt-Aware Annealed Diffusion Sampling</a>
+<a href="#paper-6">6. ChoreoStudio: Planning What, When, and Who in Music-Driven Group Choreography</a>
+<a href="#paper-7">7. CityLift: Compositional 3D Urban Generation from a Single Image</a>
+<a href="#paper-8">8. TIE: Training-free CLIP Embedding Guidance for Compositional Text-to-Image Alignment</a>
+<a href="#paper-9">9. CompMVR: Compression-Aware Multi-View Restoration Using Diffusion Models for Geometrically Consistent 3D Reconstruction</a>
+<a href="#paper-10">10. PixGR: Pixel-Space Generative Decoding for Fast Feed-Forward 3D Reconstruction</a></details></aside><article><h3 id="paper-1">1. Scaling Transformer Energy-based Models For High Quality Image Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31889" rel="noopener noreferrer" target="_blank">2610.31889</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-image, energy-based-model, latent-diffusion, inference-time-scaling, FID, representation-alignment | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Jungsoo Lee, Alexi Gladstone, Yilun Du</p>
+<p><strong>Affiliation</strong>: MIT; UIUC; Harvard University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Energy-Based Models (EBMs) are a flexible class of generative models that decouple probabilistic modeling from the generation process. This decoupling directly enables compositional generation and inference-time scaling, where sample quality can be refined simply by increasing sampling steps. However, severe challenges in high-dimensional sampling and training instabilities with deep architectures have restricted EBMs to low-dimensional regimes. To resolve these bottlenecks, we introduce the Transformer Energy-Based Model (TEM), a scalable transformer energy function operating entirely within a latent space. On top of this backbone, we extract energies at multiple layers and sum them, composing complementary constraints from local texture to global semantics. Furthermore, two components make this high-quality at scale: Positive Representation Alignment (PRA), which supervises TEM&#39;s intermediate representations with a vision foundation model, and advanced sampling strategies that improve sample quality at inference. TEM-XL achieves an FID-50K of 3.82 on class-conditional ImageNet 256<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>256 without classifier-free guidance, showing that a contrastive EBM can generate high-fidelity images. On ImageNet 512<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>512, TEM achieves an FID-50K of 8.24, demonstrating that the approach scales to higher resolution. We further validate the core promises of EBMs: compositional generation, zero-shot inpainting, and out-of-distribution detection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 不用 classifier-free guidance 就在 ImageNet 256 打到 FID-50K 3.82——EBM 回到高保真生成的第一梯队。</p>
+<hr>
+<h3 id="paper-2">2. SyncVid: World-Equivariant Diffusion for Synchronized Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31765" rel="noopener noreferrer" target="_blank">2610.31765</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, diffusion, camera-control, multi-view, world-equivariance, LoRA, structured-noise | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Farhad G. Zanjani, Animesh Karnewar, Fatih Porikli, Amirhossein Habibian</p>
+<p><strong>Affiliation</strong>: Qualcomm AI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating multiple videos of a dynamic scene from a single reference video requires synthesizing both observed and unobserved content consistently across viewpoints. Existing camera-control methods for video diffusion typically rely on architectural mechanisms, including camera embeddings, cross-view attention, and geometric conditioning. Although effective for static scene content, these approaches often struggle with the fine-grained, dynamic geometry that must remain coherent across views and over time. We synchronize the diffusion process itself by sampling the Gaussian noise prior in a canonical 3D space derived from the source video and rasterizing it into target cameras, rather than sampling independently in each 2D image plane. Our method, SyncVid, lifts a monocular video into a canonical 4D representation, associates noise with scene geometry and unseen space, and rasterizes the resulting structured noise into arbitrary views. Because rendering can introduce local correlations, we further propose a cross-view-consistent whitening procedure that decorrelates neighboring pixels while preserving correspondence across views. The structured noise serves as the diffusion prior for a LoRA-adapted pretrained video diffusion model, requiring no architectural modifications. By enforcing spatiotemporal and cross-view coherence at the source of stochasticity, SyncVid generates synchronized videos and improves both perceptual quality and cross-view consistency in our experiments. Project page: <a href="https://qualcomm-ai-research.github.io/SyncVid-Webpage" rel="noopener noreferrer" target="_blank">https://qualcomm-ai-research.github.io/SyncVid-Webpage</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把相机控制从「加 embedding」换成「在世界等变的前噪声里采样」，动态几何跨视角跨时间都能对齐。</p>
+<hr>
+<h3 id="paper-3">3. LOCI: Localized Continuous Control for Multi-Subject Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31950" rel="noopener noreferrer" target="_blank">2610.31950</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-edit, multi-subject, spatial-localization, LoRA, Flux-Kontext, continuous-strength | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Sai Vidyaranya Nuthalapati, Shlok Kumar Mishra</p>
+<p><strong>Affiliation</strong>: Meta AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent instruction-following image editors such as Flux.1-Kontext enable text-driven editing but lack fine-grained control over where and how much an edit is applied. Existing approaches provide either continuous but global control or spatially localized editing at a fixed strength. To our knowledge, none jointly supports explicit spatial localization, continuous per-region strength, and independent simultaneous control of multiple subjects. We present LOCI (LOcalized Continuous control for multi- subject Image editing). Given a multi-subject image with per-subject regions and instructions, LOCI edits each subject at an independently chosen, continuously adjustable strength, for instance gradually aging one person while adding a beard to another with minimal cross-region leakage. LOCI pairs subject-level attention binding for spatial isolation with a Regional LoRA layer that replaces the LoRA&#39;s scalar coefficient with a per-token scaling vector aligned to the spatial layout. A single adapter is trained at one suppression point, and continuous edit strengths follow by rescaling its regional residual at inference. Experiments on multi-subject scenes demonstrate that LOCI achieves strong edit fidelity with significantly reduced cross-region interference compared to baselines, while maintaining continuous control over edit strength</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把 LoRA 的标量系数换成按 token 对齐空间布局的缩放向量，一次训练即可连续调节每个主体的编辑强度。</p>
+<hr>
+<h3 id="paper-4">4. AlphaAnything: Extending Pretrained RGB Generators to RGBA</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32413" rel="noopener noreferrer" target="_blank">2610.32413</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, RGBA, alpha-channel, VAE-decoder, LoRA, transparent-generation, shared-latent | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Qijie Wang, Zhixin Xu, Zhe Li, Haowei Zhu, Honghao Qiao, Bo Peng, Dawei Li, Bin Wang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; ByteDance; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing RGBA generation methods commonly learn a transparency-specific representation through reconstruction, introducing an additional training stage and potentially altering the RGB decoding function inherited from pretrained models. We present AlphaAnything, a lightweight framework that extends pretrained RGB generators to RGBA directly in their original latent space, without RGBA reconstruction pretraining. AlphaAnything inserts LoRA modules into the generative transformer and attaches an alpha branch to the frozen RGB VAE decoder. Unidirectional RGB-to-alpha feature sharing allows opacity supervision to shape the generative latent while guaranteeing that, for any fixed latent, RGB decoding remains identical to that of the pretrained decoder. We further introduce Endpoint-Aware Alpha Loss (EA Loss), which derives opacity supervision from the complementary foreground--background weights used in compositing. It supports exact opacity endpoints and continuous partial transparency while emphasizing localized alpha errors. Experiments on text-to-RGBA and image-to-RGBA tasks across multiple pretrained RGB backbones demonstrate competitive generation quality, and controlled ablations validate the shared-latent training design and EA Loss.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 不重训 VAE、不加重建阶段，直接在预训练 RGB 生成器的原隐空间里长出透明度分支。</p>
+<hr>
+<h3 id="paper-5">5. PASTA: Prompt-Aware Annealed Diffusion Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32390" rel="noopener noreferrer" target="_blank">2610.32390</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, layout-control, training-free, masked-guidance, shared-latent, reserved-region, UI-design | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Ren Ajiki, Ryugo Morita, Stanislav Frolov, Brian Bernhard Moser, Ko Watanabe, Riku Takahashi, Andreas Dengel, Jinjia Zhou</p>
+<p><strong>Affiliation</strong>: Hosei University; RPTU Kaiserslautern-Landau and DFKI GmbH</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While Diffusion models produce high-quality images, real-world visual design requires intentionally preserving clean regions for headlines, logos, or UI elements. Existing layout-aware text-to-image methods struggle to strictly preserve reserved regions, often introducing unwanted content that complicates downstream editing. Existing approaches either manipulate attention to displace content or suppress conditioning via noise-level interventions. However, these methods sacrifice visual coherence, producing flat regions or noticeable style inconsistencies between reserved and non-reserved areas. To address this limitation, we propose a Prompt-Aware Shared-Latent Training-Free Annealed Diffusion Sampling (PASTA), a training-free framework that enforces reserved-region constraints by selectively applying semantic guidance to object-allowed regions during sampling. PASTA operates on a shared latent trajectory, where full-prompt and context-prompt guidance are fused through mask-guided sampling. An annealed schedule suppresses semantic leakage during early denoising stages while gradually restoring visual consistency in later stages. Extensive experiments demonstrate that PASTA improves reserved-region fidelity while preserving overall image realism and perceptual consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: training-free 就把标题/logo/UI 区域「留白」保住，而且不留扁平色块、不破坏风格一致性。</p>
+<hr>
+<h3 id="paper-6">6. ChoreoStudio: Planning What, When, and Who in Music-Driven Group Choreography</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32325" rel="noopener noreferrer" target="_blank">2610.32325</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, motion-generation, music-conditioned, group-dance, formation-planning, diffusion | <strong>Categories</strong>: cs.AI, cs.CV, cs.SD | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jing Xu, Cunjian Chen, Qiuhong Ke</p>
+<p><strong>Affiliation</strong>: Monash University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music-driven group dance generation must decide not only how each dancer moves, but also what formation the group should form, when it should change, and who should execute each transition. Existing methods can generate orderly and rhythmically synchronized group motion, but remain limited in formation evolution and inter-dancer interaction. In human choreography, formation transitions often align with changes in high-level musical structure, such as the progression from an introduction to a chorus or from a chorus to a climax. We present ChoreoStudio, which makes choreography planning explicit. A music disentangler first decomposes the audio into frame-level rhythmic features and segment-level structural features. Given the segment-level features and sparse labels, a frozen omni-modal model acts as a scriptwriter, producing a global semantic description that guides the Director&#39;s choreography planning. Based on this context, the Director produces three coupled interaction decisions: a centroid-relative point set specifies what formation to produce, a transition gate determines when it should change, and a mobility allocation indicates who should execute the transition. The transition gate and mobility allocation are further conditioned on the planned geometric change, coupling formation targets with their temporal and dancer-specific execution. At a finer temporal scale, frame-aligned music features condition the diffusion generator to control detailed body motion and preserve beat-level alignment. The segment-level interaction plan is injected in parallel through frame-aligned instruction tokens and cross-dancer attention biases, coordinating how the generator realizes each transition. Experiments on AIOZ-GDance demonstrate that ChoreoStudio follows the planned interactions while achieving state-of-the-art performance in motion quality, group organization, and formation dynamics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把编舞的「演什么队形、什么时候变、谁去变」显式拆成三个决策，再交给扩散生成器执行——AIOZ-GDance 上 SOTA。</p>
+<hr>
+<h3 id="paper-7">7. CityLift: Compositional 3D Urban Generation from a Single Image</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32728" rel="noopener noreferrer" target="_blank">2610.32728</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, urban-scene, building-mesh, flow-model, spatial-inheritance, single-image-to-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Haoran Gong, Jie Feng, Chenxu Wang</p>
+<p><strong>Affiliation</strong>: Xi&#39;an Jiaotong University; Zhongguancun Academy Beijing</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating editable 3D urban scenes from a single image requires detailed building assets with a coherent spatial arrangement. Occlusion and perspective ambiguity make it difficult to infer complete building geometry together with consistent relative scales and positions. We present CityLift, a framework that generates individual textured building meshes from an urban image by coupling scene-level spatial modeling with building-level synthesis. CityLift first learns building shape and placement jointly through coupled scene and instance streams, producing coarse sparse structures in a common coordinate system. We then introduce generative spatial inheritance, which maps each building&#39;s coarse occupancy and scene-conditioned 3D feature field into a local volume to guide a flow model that generates finer structure. The same coordinate mapping places the generated meshes back into the scene, preserving their spatial relationship to the scaffold. To address the scarcity of urban data pairing scene images with individual 3D buildings, we construct CityLift-5K, comprising 4,997 synthetic scenes with instance masks, building meshes, and placement annotations. Experiments on CityLift-5K and scene blocks from UrbanScene3D and InstanceBuilding demonstrate improved building geometry and scene composition. The project page is available at <a href="https://ranhaogong.github.io/CityLift/" rel="noopener noreferrer" target="_blank">https://ranhaogong.github.io/CityLift/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 从单张街景图生成<strong>可编辑的</strong>带纹理建筑 mesh，还能保持建筑之间的相对尺度与位置关系。</p>
+<hr>
+<h3 id="paper-8">8. TIE: Training-free CLIP Embedding Guidance for Compositional Text-to-Image Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32407" rel="noopener noreferrer" target="_blank">2610.32407</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, training-free, CLIP-embedding, compositional-alignment, concept-loss, concept-confusion, inference-time | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Sujung Hong, Tae Eun Choi, Youngjun Jun, Chanyong Yoon, Seong Jae Hwang</p>
+<p><strong>Affiliation</strong>: Yonsei University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image (T2I) diffusion models have advanced notably, but still fail to satisfy prompt conditions, resulting in attribute mismatches and missing objects. These errors normally fall into two categories: concept loss, when an object or attribute (i.e., concept) goes missing, and concept confusion, when an attribute is assigned to the wrong object or multiple objects blend together. Recent studies suggest that these challenges are caused by the limited capacity of CLIP text encoder to capture fine-grained semantic details. Although several methods have been proposed, concept loss and concept confusion persist in recent T2I models when handling multi-object, multi-attribute prompts. In this paper, we conduct an embedding-level analysis to develop a training-free, inference-time solution for concept loss and concept confusion across CLIP-based T2I models. We find that (1) concepts mentioned later exhibit higher embedding entropy, reflecting less concentrated representations that are more often associated with concept loss, and (2) the first CLIP attention layer captures the strength of binding between each object and its attribute. Guided by our findings, we introduce TIE, a method that improves semantic alignment through a single text-embedding update. TIE addresses concept loss via entropy-aware singular value amplification and resolves concept confusion through interpolation-extrapolation binding based on CLIP attention scores, all in a training-free manner. Extensive experiments demonstrate that TIE enhances semantic fidelity in multi-concept scenarios with minimal sampling overhead. The project page is available at <a href="https://hong-sujung.github.io/TIE/" rel="noopener noreferrer" target="_blank">https://hong-sujung.github.io/TIE/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把 T2I 的「概念丢失 / 概念混淆」归因到 CLIP 文本嵌入，然后用一次文本嵌入更新在推理期修好。</p>
+<hr>
+<h3 id="paper-9">9. CompMVR: Compression-Aware Multi-View Restoration Using Diffusion Models for Geometrically Consistent 3D Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32800" rel="noopener noreferrer" target="_blank">2610.32800</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, multi-view-restoration, diffusion, compression-artifacts, novel-view-synthesis, camera-pose | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Dong-hwi Kim, Chaewon Moon, Hojun Song, Dongbeom Kim, Junyeong Jang, Aro Kim, Gahyeon Kim, Heejung Choi, Jehee Kim, Gianella Cravioto, Sohyun Lee, Gyeongjin Choi</p>
+<p><strong>Affiliation</strong>: Kyungpook National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world 3D reconstruction pipelines often rely on multi-view images degraded by lossy compression. While compression artifacts have been extensively studied in single-image or video restoration, their impact on multi-view geometry remains largely overlooked. In this work, we identify compression-induced cross-view geometric inconsistency as a critical failure mode, where view-dependent artifacts disrupt feature matching, dense correspondence, camera parameter estimation, and downstream 3D reconstruction tasks such as novel view synthesis. To address this problem, we propose CompMVR, a compression-aware multi-view diffusion restoration framework that jointly refines compressed views while preserving cross-view consistency, and construct compressed datasets for systematic evaluation. Unlike conventional restoration methods that optimize each image independently for 2D perceptual quality, CompMVR leverages learned compression priors and cross-view correspondence to recover visual details while improving geometric reliability across views. Experiments across diverse datasets, codecs, and compression levels demonstrate gains in restoration quality and downstream 3D tasks, including novel-view synthesis, camera pose estimation, and view matching. These results establish compressed multi-view restoration as a distinct problem and highlight its importance for 3D reconstruction under lossy compression. Code and data for this paper are available at <a href="https://mchaewon.github.io/CompMVR-project-page/" rel="noopener noreferrer" target="_blank">https://mchaewon.github.io/CompMVR-project-page/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 指出被忽略的一环：压缩伪影先破坏跨视角几何一致性，再毁掉整个 3D 重建管线。</p>
+<hr>
+<h3 id="paper-10">10. PixGR: Pixel-Space Generative Decoding for Fast Feed-Forward 3D Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31908" rel="noopener noreferrer" target="_blank">2610.31908</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-3D, feed-forward-reconstruction, 3D-gaussian, flow-matching, pixel-space, sparse-view, differentiable-rendering | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Ranran Huang, Wenjing Bian, Weixun Luo, Ye Mao, Krystian Mikolajczyk</p>
+<p><strong>Affiliation</strong>: Imperial College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present PixGR, an efficient framework that integrates lightweight pixel-space generative modeling into feed-forward 3D Gaussian reconstruction to model scene uncertainty. Context observations are encoded once into a scene latent representation, which conditions generative decoding from noisy target views to produce a shared 3D Gaussian representation. We formulate this process using pixel-space flow matching, enabling end-to-end optimization of 3D reconstruction with direct pixel-space generative supervision through differentiable rendering. This avoids VAE-based latent compression and error propagation inherent in previous two-stage pipelines. To preserve feed-forward efficiency, PixGR caches the scene representation and performs iterative inference using a lightweight DiT decoder. Experiments demonstrate that PixGR outperforms regression-based approaches in challenging sparse-view settings, particularly with widely spaced observations and view extrapolation. Meanwhile, it maintains sub-second inference and remains competitive with substantially heavier pretrained generative models. Our project page is available at <a href="https://ranrhuang.github.io/pixgr/" rel="noopener noreferrer" target="_blank">https://ranrhuang.github.io/pixgr/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把 3D 重建的监督从「VAE 隐空间」搬回像素空间，用流匹配端到端学共享的 3D 高斯。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-26">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-30 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-30">← Daily arXiv Digest</a><span>/</span><span>2026-10-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-30 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. EmpDPO: Enabling Emphasis Control in TTS via Direct Preference Optimization</a>
+<a href="#paper-2">2. DeCoRL: Decomposed Consistency Reinforcement Learning for Multi-Image Composition</a>
+<a href="#paper-3">3. EditAgent: Rethinking Agentic Image Editing</a>
+<a href="#paper-4">4. Skillful and realistic precipitation forecasting with reinforced diffusion</a>
+<a href="#paper-5">5. SelfThinker: Self-Evolving Reasoning via Reliability-Verified Intrinsic Visual Thoughts</a>
+<a href="#paper-6">6. VEvo-Harness: Causally-Guarded Self-Evolving Harness for Agentic Image Generation</a>
+<a href="#paper-7">7. ROAD: Modern Adversarial Training for Simple One-Step Distillation at Scale</a>
+<a href="#paper-8">8. sDMD: Sinkhorn Distribution Matching Distillation</a>
+<a href="#paper-9">9. Efficient Covariance-Aware Vicinal Latent Diffusion for Continuous Conditional Image Generation</a>
+<a href="#paper-10">10. An ODE-based Sampler for Discrete Diffusion Models</a></details></aside><article><h3 id="paper-1">1. EmpDPO: Enabling Emphasis Control in TTS via Direct Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39427" rel="noopener noreferrer" target="_blank">2610.39427</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, tts, direct-preference-optimization, emphasis-control, diffusion-tts, multilingual-zero-shot, Adobe Research | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Haonan Chen; Yunyun Wang; Megan Wei; Zeyu Jin</p>
+<p><strong>Affiliation</strong>: Adobe Research; Brown University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Word-level emphasis conveys meaning that text alone cannot express and is therefore essential for a practical text-to-speech (TTS) system. In this work, we study how to add emphasis control post hoc to a pretrained TTS model that has never been trained with emphasis annotations. We present EmpDPO, a simple, efficient, and effective two-stage recipe that adds emphasis control to a multilingual zero-shot diffusion TTS model through supervised fine-tuning followed by direct preference optimization (DPO). The training signals for both stages come from an off-the-shelf multilingual emphasis detector, so that no manual emphasis annotation or task-specific reward design is needed. We find that DPO can substantially strengthen emphasis control with only a few thousand preference pairs and training steps. Objective and subjective evaluations against strong public systems show that our model produces perceptible emphasis while preserving naturalness and overall quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它用现成的多语种重音检测器充当训练信号，几乎零标注成本地给后训练 TTS 补上重音控制。</p>
+<hr>
+<h3 id="paper-2">2. DeCoRL: Decomposed Consistency Reinforcement Learning for Multi-Image Composition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39265" rel="noopener noreferrer" target="_blank">2610.39265</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, multi-image-composition, reward-decomposition, object-level-consistency, vlm-reward, image-editing, Xiaohongshu Inc. | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zhiqiang Wu; Shuang Sun; Jiale Zhang; Jing Li; Yibo Chen; Xu Tang; Yao Hu</p>
+<p><strong>Affiliation</strong>: Xiaohongshu Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-image composition (MICo) is a critical yet challenging capability for large-scale image editing models, where consistency degrades rapidly as the number of reference images increases. While supervised fine-tuning (SFT) can equip models with basic MICo ability, it provides only implicit supervision on the composed image and often fails to learn reliable object-level correspondence across multiple references. We propose DeCoRL, a reinforcement-learning (RL) framework that improves MICo consistency by decomposing holistic MICo consistency into object-level consistency. DeCoRL first establishes instruction-relevant object correspondences across reference images and localizes the corresponding regions in the generated image. It then uses a VLM-based reward model trained on single-object consistency annotations to produce fine-grained, object-wise feedback, which is aggregated into a multi-object consistency reward to guide RL post-training. We further introduce DeCo-Bench, a benchmark covering compositions from 2 to 6 reference images. Experiments on DeCo-Bench and the public MICo-Bench demonstrate consistent improvements in MICo consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 多图编辑真正失败的是跨参考图的物体对应错位，DeCoRL 把笼统的整体一致性奖励拆成逐物体的奖励再聚合。</p>
+<hr>
+<h3 id="paper-3">3. EditAgent: Rethinking Agentic Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39664" rel="noopener noreferrer" target="_blank">2610.39664</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, agentic-image-editing, listwise-judging, verification-record, vlm-judge, data-engine, UC San Diego | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Haiyang Xu; Tianyu Wang; Jialu Li; Jiteng Mu; Yuanjun Xiong; Jianming Zhang; Zhuowen Tu; Mingze Xu</p>
+<p><strong>Affiliation</strong>: UC San Diego; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic image editors decompose complex requests into steps, but when a step fails, they mostly retry with the same narrow set of tools and a judge that scores each output by eye directly. We argue that such agents are bounded by two spaces: the action space of what the agent can do, and the observation space of what its judge can see. On our expert-annotated benchmark, a general-purpose editor yields no usable result in over 40% of the cases, and no judge is reliable across edit types. We present EditAgent, which expands both spaces. It routes each step to general editors and specialized methods, and attaches to each candidate a verification record. With these records, off-the-shelf VLM judges outperform finetuned reward models. Candidates are generated in parallel and judged in one listwise call: experts prefer this to sequential refinement in 78.5% of decided comparisons, at no more than half the judge calls. EditAgent improves two open-weight editors on three benchmarks and serves as a data engine for training stronger editors.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它同时扩张 agent 的动作空间与 judge 的观测空间，并证明现成的 VLM judge 比微调过的 reward model 更能挑出好结果。</p>
+<hr>
+<h3 id="paper-4">4. Skillful and realistic precipitation forecasting with reinforced diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38775" rel="noopener noreferrer" target="_blank">2610.38775</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, reinforced-diffusion, precipitation-forecasting, physics-consistency, discrete-diffusion, extreme-events, Apple | <strong>Categories</strong>: cs.LG, physics.ao-ph | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Ozan Sener; Anand Avati; David Hafner; Jierui Lin; Laura Manduchi; Xiaoying Pang; Langwen Huang; Torsten Hoefler; Russ Schumacher; Vladlen Koltun</p>
+<p><strong>Affiliation</strong>: Apple; ETH Zurich; Colorado State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Accurate precipitation forecasting remains elusive as physics-based models struggle to resolve mesoscale convection and machine learning often yields physically inconsistent, blurred results that consistently underestimate extreme events. We present FitzRoy, the first system that simultaneously achieves state-of-the-art predictive skill and physical realism over the continental United States. Through a reinforced diffusion framework, where a conditional discrete diffusion model is refined via reinforcement learning, FitzRoy effectively resolves the long-standing trade-off between pointwise accuracy and structural fidelity. Across lead times up to 24 hours, FitzRoy consistently matches or exceeds state-of-the-art models while preserving structural realism and capturing extreme events. Its low-latency inference further enables deployment in real-time operational settings. In case studies such as the 2025 Texas Hill Country floods and the 2026 Missouri floods, FitzRoy signals record-breaking accumulations that existing models largely missed. By bridging the gap between realism and skill, FitzRoy establishes a new frontier for high-fidelity precipitation forecasting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把 RL 接到 conditional discrete diffusion 上，让降水预报第一次同时拿到 pointwise accuracy 与结构真实性。</p>
+<hr>
+<h3 id="paper-5">5. SelfThinker: Self-Evolving Reasoning via Reliability-Verified Intrinsic Visual Thoughts</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40115" rel="noopener noreferrer" target="_blank">2610.40115</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, visual-chain-of-thought, flow-matching, self-distillation, cpmi-scoring, unified-multimodal, Tsinghua Shenzhen International Graduate School | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Zhangquan Chen; Ruqi Huang</p>
+<p><strong>Affiliation</strong>: Tsinghua Shenzhen International Graduate School, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified multimodal models can both generate and understand images within a single set of weights, offering an opportunity to use image synthesis as training supervision for visual comprehension. However, existing visual chain-of-thought methods rely on human-annotated helper images during training and require slow image generation at test time. We present SelfThinker, the first self-evolving framework that turns a unified model&#39;s self-generated visual thoughts into stronger understanding without human image annotations. Given a visual problem, SelfThinker samples candidate helper images from its generation pathway and uses its frozen understanding pathway to score each candidate via conditional pointwise mutual information. High-utility visual thoughts then refine the generator via flow matching and serve as privileged teacher context for on-policy self-distillation. At inference, SelfThinker reasons directly from the original image in text without generating intermediate images. Although trained only on small synthetic visual-search and navigation datasets, SelfThinker transfers broadly to natural-image and spatial benchmarks, raising the seven-benchmark average of ThinkMorph-7B from 52.7 to 64.0 (+11.3 points). Controlled image-perturbation probes further show that SelfThinker surpasses ThinkMorph-7B by up to 40.4 points and its pretrained BAGEL-7B backbone by up to 23.2 points across fine-grained and spatial perception tasks. Our code is available at <a href="https://github.com/zhangquanchen/SelfThinker" rel="noopener noreferrer" target="_blank">https://github.com/zhangquanchen/SelfThinker</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它让模型用自己的图像生成通路造出视觉思维来监督自己的理解能力，既免人工标注又在推理时省掉生成中间图像。</p>
+<hr>
+<h3 id="paper-6">6. VEvo-Harness: Causally-Guarded Self-Evolving Harness for Agentic Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39158" rel="noopener noreferrer" target="_blank">2610.39158</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, agentic-generation, causal-verification, skill-library, vlm-judge, continual-learning, Taobao &amp; Tmall group of Alibaba | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yuan Wang; Yuhang Yu; Mengting Chen; Tianrun Xu; Zihao Pan; Xuetao Feng; Wei Li</p>
+<p><strong>Affiliation</strong>: Taobao &amp; Tmall group of Alibaba; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The central bottleneck in visual generation and editing has migrated from achieving pixel-level fidelity to satisfying densely constrained user specifications through increasingly agentic workflows. Prevailing agentic generation pipelines remain shallow generate-verify-rewrite loops treating VLM judgments as coarse visual feedback, either discarding repair experience or admitting ungated updates that poison skill library. With memorize and govern periods left open, they degrade into ungoverned iterators of repeated trial-and-error rather than continual self-evolving harness. Towards this issue, we present \textbf{VEvo-Harness}, the first causally-guarded continual self-evolving harness system for agentic visual generation. VEvo-Harness introduces four coupled innovations: (1) \textit{a visual traceback} that densifies sparse judgments into root-cause attributions with a hierarchical verification tree; (2) \textit{a visual continual governance} that admits only causally valid skill patches through counterfactual dual-arm image generation replay; (3) \textit{a lifecycle-managed harness state} that hierarchically distills root-cause-anchored episodes across working, experience, and pattern tiers into a persistent skill library of routable and causally verified capabilities; (4) \textit{a heterogeneous sandbox policy} that orchestrates a diverse action space of repair primitives, dynamically routing cost-aware interventions based on root causes to select the most effective strategy. VEvo-Harness surpasses state-of-the-art agentic methods and rivals proprietary generators (\textit{e.g.}, GPT-Image, Nano-Pro) while maintaining the continual harness evolution and generalization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它不解决单张图好不好看，而是解决生成技能库会不会被无效修补污染这一 agentic 生成的核心治理问题。  [wild-card=yes] 自我进化 harness 的治理机制（视觉回溯 + 因果门控技能库），由验证反馈驱动但不是策略梯度式 RL。</p>
+<hr>
+<h3 id="paper-7">7. ROAD: Modern Adversarial Training for Simple One-Step Distillation at Scale</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39539" rel="noopener noreferrer" target="_blank">2610.39539</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, adversarial-distillation, one-step-generator, text-to-image, critic-head, representation-space, Shanghai Jiao Tong | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Xiaoou Li; Shan You; Tao Huang</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; SenseTime</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>One-step distillation turns pretrained diffusion models into fast generators, but strong results often require substantial training machinery and compute. Pure adversarial distillation offers a simpler route, yet has struggled at modern text-to-image scale. To address this limitation, we propose ROAD (Representation-grounded One-step Adversarial Distillation), a one-stage framework that distills text-to-image models with one adversarial objective and a lightweight representation-space critic. First, we replace the classical convolutional head with a Lipschitz-controlled Transformer head with token-level text conditioning, which matches the semantic tokens of modern visual encoders. Second, we observed a fixed random feature mixing leads to long-horizon degradation. We attribute it to generator-critic co-adaptation around one realization-specific view, and periodically re-draw the mixing to keep the randomization effective. Third, for our dense and vector-valued logits, we introduce Jacobian R1 which penalizes the full input-logit Jacobian, overcoming pooled R1&#39;s limitation of neglecting most of logit sensitivities. A single adversarial objective then suffices: in one step, ROAD reaches 11.03 FID on SDXL and 13.73 on SD3.5-M on COCO-10K, surpassing the multi-step teachers at a fraction of distribution matching&#39;s training compute.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它用单一对抗目标和轻量表征空间 critic，把 one-step 蒸馏从需要庞大训练机器的路线拉回简单可复现的路线。  [wild-card=yes] 对抗蒸馏的极小极大目标等价于一种对抗式奖励，但不是策略梯度 / 可验证奖励式 RL。</p>
+<hr>
+<h3 id="paper-8">8. sDMD: Sinkhorn Distribution Matching Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39889" rel="noopener noreferrer" target="_blank">2610.39889</a> | <strong>Score</strong>: 6.7 (relevance 6.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, distribution-matching-distillation, sinkhorn-divergence, few-step-sampling, mode-coverage, wasserstein-flow, KAIST | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Jaihoon Kim; Lingxiao Li; Soshi Shimada; Roshni Cooper; Minhyuk Sung; Yiwei Zhao</p>
+<p><strong>Affiliation</strong>: KAIST; Netflix</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution Matching Distillation (DMD) distills multi-step diffusion models into few-step generators by minimizing reverse KL divergence. Despite its strong performance, DMD guides samples by local density alone, which introduces two limitations: teacher scores can be unreliable in regions of low teacher density, and the mode-seeking behavior of reverse KL can collapse the student onto a subset of the teacher modes. We first connect DMD to Wasserstein gradient flow, showing that its gradient follows from a fixed-point formulation with integral KL (IKL) as the energy functional. This perspective motivates augmenting IKL with an optimal transport term that addresses these limitations by guiding outlier samples toward the target and promoting mode coverage. We realize this term using Sinkhorn divergence estimated from finite batches. In practice, however, errors in the estimated Sinkhorn velocity can perturb in-domain samples for which IKL guidance is already accurate. To this end, we introduce sDMD, which adaptively activates the Sinkhorn correction based on discriminator outputs, focusing on outlier samples where IKL may be unreliable. With 2--4 sampling steps on FLUX.1-dev, Qwen-Image-20B, and Wan2.1-14B, sDMD outperforms distillation baselines on GenEval, DPG, WISE, and VBench while improving sample diversity over DMD2.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它指出 DMD 只靠局部密度会把学生钉在教师模式的一个子集上，并用按需启用的 Sinkhorn 修正来补这块短板。  [wild-card=yes] 分布匹配蒸馏（Sinkhorn 正则），奖励来自分布差异而非策略奖励。</p>
+<hr>
+<h3 id="paper-9">9. Efficient Covariance-Aware Vicinal Latent Diffusion for Continuous Conditional Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39277" rel="noopener noreferrer" target="_blank">2610.39277</a> | <strong>Score</strong>: 6.5 (relevance 6.5 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: rl-aigc, continuous-conditional-generation, cfg-distillation, latent-diffusion, vicinal-learning, progressive-distillation, Nanjing | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Xin Ding; Shuo Huang; Zhenglong Ding; Sen Zhang; Nenglun Chen; Peibei Cao; Yongwei Wang; Fei Wu</p>
+<p><strong>Affiliation</strong>: Nanjing University; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous Conditional Generative Modeling (CCGM) aims to synthesize high-dimensional data conditioned on continuously valued scalar labels. However, existing continuous diffusion models face severe data sparsity under imbalanced and long-tailed label distributions, which can lead to visual artifacts and condition inconsistency. Moreover, inference-time classifier-free guidance and dense pixel-space integration introduce substantial sampling overhead, limiting practical deployment. To address these challenges, we propose CAViLD, an efficient latent diffusion framework for continuous conditional generation. CAViLD first constructs a purified condition-aware latent space through density-adaptive vicinal learning, auxiliary semantic regularization, and NIQE-guided negative data augmentation. It then internalizes the conditional guidance direction through an EMA teacher, enabling single-branch conditional inference, and introduces covariance-aware progressive distillation for label-dependent probability-flow ODEs, supporting sampling down to four NFEs. Experiments on RC-49, UTKFace, and Steering Angle demonstrate a favorable trade-off among generation fidelity, continuous condition consistency, and sampling efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把 classifier-free guidance 的方向内化进单分支推理，并用协方差感知的渐进蒸馏把采样压到四步以内。  [wild-card=yes] 用 EMA 教师把条件引导方向内化（CFG 蒸馏），属蒸馏而非 RL 优化。</p>
+<hr>
+<h3 id="paper-10">10. An ODE-based Sampler for Discrete Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40618" rel="noopener noreferrer" target="_blank">2610.40618</a> | <strong>Score</strong>: 6.1 (relevance 6.0 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: rl-aigc, discrete-diffusion, ode-sampler, consistency-distillation, probability-flow-ode, flow-matching, CMAP | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 76</p>
+<p><strong>Authors</strong>: Samson Gourevitch; Yazid Janati; Eric Moulines; Eric P. Xing; Alain Durmus; Giacomo Zanella</p>
+<p><strong>Affiliation</strong>: CMAP, Ecole polytechnique; Institute of Foundation Models; MBZUAI; EPITA LRE; Bocconi University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The marginals of a continuous diffusion model can be reproduced by a deterministic ordinary differential equation (ODE), known as the probability flow ODE, which provides a foundation for accelerated sampling and consistency distillation. In this paper we address the question whether an analogous formulation exists for discrete diffusion models and answer it affirmatively by introducing exponential residual flows (ERFs). Our framework augments the discrete state with a continuous residual variable for each token and position. These residuals evolve deterministically according to piecewise-defined ODEs whose vector fields depend on the current discrete state and the forward and backward rate matrices of the prescribed diffusion model. The discrete state changes whenever a residual reaches zero. We prove that this construction preserves the marginals of the original diffusion. We derive a practical discretization of our sampler and specialize it to masked and uniform diffusion. The deterministic trajectories of ERFs support consistency distillation and yield empirical improvements over previous approaches across a variety of benchmarks including code and text generation tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它回答了一个基础问题：离散扩散能不能像连续扩散那样有确定性的 ODE 采样器，答案是可以，而且轨迹还能拿来蒸馏。  [wild-card=yes] 离散扩散的确定性 ODE 采样器与一致性蒸馏，属采样加速而非 RL。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

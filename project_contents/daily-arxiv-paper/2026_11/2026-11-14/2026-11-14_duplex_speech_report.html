@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-14 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-14">← Daily arXiv Digest</a><span>/</span><span>2026-11-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-14 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. An LLM Is All You Need: Data-Efficient Adaptation to Full-Duplex, Word-Level Spoken Dialogue</a>
+<a href="#paper-2">2. Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR</a>
+<a href="#paper-3">3. Kezek: Splitting Mono Two-Person Conversations into Per-Speaker Tracks for Full-Duplex Dialogue Data</a>
+<a href="#paper-4">4. Duo: A Reciprocal World Model for Full-Duplex Interaction</a>
+<a href="#paper-5">5. RSE-TTS: Compact Text-to-Speech through Shared Text-Aware Reference Encoding and Generation</a>
+<a href="#paper-6">6. Low Language Transfer Speech-to-Text</a>
+<a href="#paper-7">7. Beyond Word Error Rate: A Failure Taxonomy of Streaming Dictation ASR</a>
+<a href="#paper-8">8. JEV-VAD: Efficient Semantic Endpointing via Task-First Conditioning and Decoder-Prefix Pruning</a>
+<a href="#paper-9">9. DeALR: Decoupled Audio-Latent Optimization with Acoustic Backtracking for Test-Time Reasoning</a>
+<a href="#paper-10">10. ZONOS3-Mini Technical Report</a></details></aside><article><h3 id="paper-1">1. An LLM Is All You Need: Data-Efficient Adaptation to Full-Duplex, Word-Level Spoken Dialogue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14774" rel="noopener noreferrer" target="_blank">2611.14774</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, full-duplex, frozen-llm, turn-taking, data-efficient, AveraLabs | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Tairan Chen; Richard Yucheng He; Yihang Liu; Baodong Cao; Chen Xu</p>
+<p><strong>Affiliation</strong>: AveraLabs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex spoken dialogue, in which a system listens while it speaks and can backchannel, yield the floor, and be interrupted, is usually obtained by training on hundreds of thousands to millions of hours of speech. This is costly, rewrites the language model that supplies the system&#39;s knowledge, and still leaves turn-taking either implicit or decided coarsely rather than word by word. We show that a frozen, general-purpose multimodal LLM can instead be adapted into a word-level full-duplex system with little data. Our system is a thinker-talker cascade on an 80 ms frame clock. The thinker keeps the LLM frozen and trains only lightweight adapters and a few new token embeddings (97M parameters); at every frame it emits one token of agent text, with pauses, yields, and onsets represented as tokens of the same vocabulary and kept legal by a finite-state machine. A four-stage curriculum, each stage anchored to the model&#39;s own behavior under the previous format, performs the conversion in about 30 GPU-hours. The talker reads only the thinker&#39;s discrete tokens, so the two halves are trained independently. On Full-Duplex-Bench and InteractionBench, the system is competitive with open-source full-duplex systems built through large-scale speech training: among them, it is the least likely to take the floor when the user merely pauses, backchannels most often, and leads in spoken-task accuracy, groundedness, and coherence over long conversations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 冻结 Qwen3-Omni-30B-A3B 骨干，只训练 97.4M 参数（注意力 rank-16 LoRA 13.4M + 音频适配器 75.5M + 通道融合层 8.4M + 17 个时间 token embedding），在 12.5 Hz（80 ms）帧时钟上用约 30 GPU 小时跑完四阶段课程，就把只会轮次对话的模型改成逐词级全双工系统，代价远低于主流动辄几十万到上百万小时语音训练，因此排在全双工方向首位。</p>
+<hr>
+<h3 id="paper-2">2. Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16371" rel="noopener noreferrer" target="_blank">2611.16371</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, target-speaker-asr, speaker-conditioning, diarization, low-rank-modulation, University of Science and Technology of | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Ruoyu Wang; Shutong Niu; Jun Du; Weixin Zhu; Yannan Wang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Ethereal Audio Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose structured speaker conditioning (SSC) for diarization-guided target-speaker recognition. SSC combines local activity structure with session-level acoustic identity to construct identity-consistent target conditions that control the acoustic encoder. Target-centric relational encoding (TCRE) retains per-speaker activity histories and factorized second- and third-order relations, capturing overlap and turn changes with aggregation cost linear in the number of tracks. Reference-based speaker conditioning (RSC) supplies session-derived identities that disambiguate local activity patterns within TCRE. Conditional low-rank modulation (CLRM) converts the joint condition into channel-wise affine modulation and a low-rank cross-channel residual with a condition-dependent core. On Qwen3-ASR-0.6B with oracle diarization, SSC uses 1.46M conditioning parameters and achieves a 6.23% mean relative reduction in concatenated minimum-permutation error rate (cpER) over four-state diagonal conditioning across four meeting test sets. SSC also transfers across audio foundation models. With predicted diarization and target-error group sequence policy optimization, the FireRedAudio text system achieves mean relative error reductions of 17.9% and 17.3% over DiCoW and MOSS-TD on the same four sets, and also outperforms both on three unseen domains. Scenario analyses identify gains under challenging overlap conditions, while fixed-checkpoint interventions support the contributions of session identity and the condition-dependent core. A timestamp variant jointly produces sentence boundaries and text. With predicted diarization, macro-average cpER across the four sets is 15.60% for text and 15.96% with timestamps.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把「谁在说」和「谁在什么时候说」编成条件去调制声学编码器，而不是去堆更大的骨干：SSC 在 Qwen3-ASR-0.6B 上只引入 1,464,312 个条件参数，就在 AliMeeting/AISHELL-4/AMI-SDM/NOTSOFAR-1 四个会议集上相对四状态对角条件取得 6.23% 的平均 cpER 相对下降。</p>
+<hr>
+<h3 id="paper-3">3. Kezek: Splitting Mono Two-Person Conversations into Per-Speaker Tracks for Full-Duplex Dialogue Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16933" rel="noopener noreferrer" target="_blank">2611.16933</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, speaker-separation, full-duplex-data, short-reply-retention, two-stage, Manifestro | <strong>Categories</strong>: cs.AI, eess.AS | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Bagzhan Karl; Alizhan Karl</p>
+<p><strong>Affiliation</strong>: Manifestro</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex spoken dialogue models learn turn-taking, overlaps and backchannels from conversations recorded with one channel per speaker, but most available conversational audio is a single mono mix. We present Kezek, a model that turns a mono recording of exactly two people into one track per person with the original length and timing; overlaps and short replies (&quot;yeah&quot;, &quot;mm-hm&quot;) stay on the track of the person who said them. Kezek decides who speaks when and who is who once for the whole recording (stage 1: a two-voice activity model guided by a speaker fingerprint trained to be insensitive to phase), and a conditioned time-domain separator only carries out that decision (stage 2), with outputs that always sum to the input. Standard separation metrics miss the failures that matter for dialogue data, so we report short-reply retention, leakage onto the other person&#39;s solo, channel swaps and coverage. Against the open pipeline pyannote -&gt; DialogueSidon on the same recordings, Kezek keeps more short replies (0.83 vs. 0.69 on Open Yap test; 0.80 vs. 0.71 over the other&#39;s speech on unseen telephone speech from CallHome English), mostly because it returns the whole recording while the external pipeline drops part of it (on the audio both return, reply retention is about the same: 0.859 vs. 0.865 on Open Yap); it also leaks less, swaps channels less often, and runs 4-5 times faster (about 230 hours of audio per GPU-hour). We also report negative results and an ideal-mask ceiling that locate the remaining gap: quiet replies under a louder voice. Code and weights are released under permissive licences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 全双工训练需要一路一人的干净双轨，而现实语料多为单声道混音；Kezek 在 Open Yap 上把短回应保留率做到 0.83（对 pyannote→DialogueSidon 的 0.69）、CallHome 上 0.80 对 0.71，且每 GPU 小时处理 231 小时音频、比基线快 4–5 倍，是本批唯一直接解决双轨数据供给的工作。</p>
+<hr>
+<h3 id="paper-4">4. Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15131" rel="noopener noreferrer" target="_blank">2611.15131</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, full-duplex, world-model, audio-visual, streaming, Ant Group (inclusionAI) | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Hengyuan Cao; Biao Gong; Guoshan Lu; Qiyuan Zhang; Lin Liu; Yiding Tian; Yilei Jiang; Yuxin Ma; Chengzhang Wu; Kun Chen; Yiqian Xie; Ting Liu</p>
+<p><strong>Affiliation</strong>: Ant Group (inclusionAI)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time. The RWM treats intelligence and physical reality as equally fundamental to what constitutes a world. Existing world models largely focus on simulating the latter, leaving reasoning and decision-making as external controls rather than intrinsic parts of the world itself. In RWM, we identify two equally fundamental capabilities: Intent, which provides the cognition underlying world interactions, and Realization, which generates coherent audio-visual behavior. To realize this formulation, Duo v1 introduces three key technical designs: (1) Leveraging autoregressive modeling for continuous interaction reasoning and participation decisions, rather than restricting it to instruction understanding for diffusion models. (2) Constructing chunk-specific conditions and synchronize tokens across Intent and Realization on a unified timeline. Module-specific attention masks enforce causal dependencies both within and across chunks, preventing access to future inputs. (3) Mitigating distribution shift in both modules through dual rollout distillation, training on autoregressively generated Intent tokens and synthesized audiovisual histories from Realization. Both modules continuously perceive real-time audio, video, and text, enabling full-duplex interaction with spontaneous conversations and interruptions. Beyond conversation, users can share real objects, reshape virtual scenes, guide assistants, or play audiovisual games without mouse or keyboard controls. The release of Duo v1 makes our first step, with the next version coming soon. We look forward to broader exploration of this emerging field.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 论文把“智能”与“物理现实”并列为世界的基本构成，由此拆出 Intent 与 Realization 两种同等根本的能力；交互按 17 帧一块推进（24 fps 下约 0.71 s 一块），音频每通道每秒压成 40 个 32 维潜向量，是本批中唯一把全双工放到音视频世界模型框架下、而非纯语音 pipeline 的工作。</p>
+<hr>
+<h3 id="paper-5">5. RSE-TTS: Compact Text-to-Speech through Shared Text-Aware Reference Encoding and Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15464" rel="noopener noreferrer" target="_blank">2611.15464</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, tts, voice-cloning, reference-encoding, parameter-sharing, VoxNexus | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Ming Ma; Mingjie Chen; Yuanzhong Zheng; Hengyao Bao; Hailin Yu; Shijing Yu; Hao Qiu; Gongfan Cao; Xiao Li; Xuemin Zhao; Youhai Jiang</p>
+<p><strong>Affiliation</strong>: VoxNexus</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Can a speech generator also serve as an effective voice encoder? We show that a pretrained autoregressive text-to-speech (TTS) backbone can be repurposed for reference compression, improving speaker similarity in subsequent synthesis. Jointly encoding reference speech and its transcript further strengthens this capability. Controlled ablations and activation interventions trace the text benefit through intermediate acoustic representations into the compressed vectors that condition generation. Building on these findings, we introduce RSE-TTS, whose Reconstructive Speaker Encoder (RSE) shares the generation backbone and compresses paired reference text and speech into eight continuous vectors. Sharing reduces encoder-generator parameters by 48% relative to independent pretrained encoding. Large-scale English training yields a 118M-parameter generator that improves both word error rate and speaker similarity over the corresponding official MOSS-TTS-Nano cloning modes on all three English benchmarks. Combined with acoustic continuation, RSE-TTS approaches the speaker similarity of substantially larger systems while achieving lower WER than the evaluated CosyVoice 3 and MOSS-TTS-Local models. Audio samples are available at <a href="https://voxnexusai.github.io/RSE-TTS/" rel="noopener noreferrer" target="_blank">https://voxnexusai.github.io/RSE-TTS/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 让预训练 TTS 骨干兼任参考音频编码器，把参考文本与语音压成 8 个连续向量喂给生成端，编码加生成的参数从 228.5M 降到 118.2M（省 48%）；在这批紧凑 TTS 里，它同时给出了可核对的 WER 与说话人相似度双指标改善。</p>
+<hr>
+<h3 id="paper-6">6. Low Language Transfer Speech-to-Text</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16260" rel="noopener noreferrer" target="_blank">2611.16260</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, low-resource-asr, cross-lingual-transfer, multilingual-speech, cer-evaluation, Scicom (MSC) Berhad | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Husein Zolkepli</p>
+<p><strong>Affiliation</strong>: Scicom (MSC) Berhad, Malaysia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A multilingual speech recogniser has heard much speech in its own languages. We ask how much of that it brings to a language it was never trained on, when it is fine-tuned on the little that language has. We score 28 open multilingual models untouched on Low-Language-TTS, 50 low-resource languages in 11 writing systems, and fine-tune 24 of them on at most 1,000 clips a language, 82 hours in all, with a dev set choosing every epoch. Fine-tuning lowers every model&#39;s macro character error rate (CER), by 16.6 to 53.1 points, to 9.5 at best, and a word language model takes three CTC models 1.2 to 1.4 points lower; WER is still 34.4 at best. On the 12 languages that no model lists, every model starts at 46 or worse and the best ends at 11.7. The same architectures from random weights stay 60 points or more behind, so the gain is transfer, and an encoder left untouched already gives a Whisper or Qwen decoder most of what it needs. It is the language, not the corpus: on FLEURS recordings that ours do not share, the median model keeps 79% of its gain. It costs the languages the models knew, 5.7 points of CER on English, Spanish, French and German in the median model. Low-rank adapters on 4% of the weights come within 1.1 points of tuning everything, and on 2 of 3 models forget less. Seq2seq and language-model decoders are done within three to five epochs, while a new CTC head is still improving at twenty or thirty. Data beats epochs: 25 clips a language take Qwen3-ASR 0.6B from 60.9 to 39.3, and at equal clips presented, ten times the data is worth 9.7 points. A model that first learned forty of the languages learns the other ten no faster. On a public Malay benchmark, untouched Whisper large-v3 scores 8.9 when it detects the language and 14.9 when told the clip is Malay, because it then translates the English that speakers mix in; trained on the Scicom telephony dataset it scores 6.0.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 低资源语言的语音识别到底能不能靠别的语言「带过来」：论文在 Low-Language-TTS 上给 28 个多语种开源模型直接打分，再挑 24 个用每语言最多 1,000 段、合计 82 小时音频微调，宏字符错误率一律下降 16.6 到 53.1 个点、最佳到 9.5，而同架构随机初始化始终落后 60 点以上。</p>
+<hr>
+<h3 id="paper-7">7. Beyond Word Error Rate: A Failure Taxonomy of Streaming Dictation ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16919" rel="noopener noreferrer" target="_blank">2611.16919</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, streaming-asr, failure-taxonomy, dictation, whisper-speech, HeyLemon (heylemon.ai) | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Harras Mansoor; Muhammad Wisal; Hassan Bhatti; Masood Shakir</p>
+<p><strong>Affiliation</strong>: HeyLemon (heylemon.ai)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech recognition (ASR) systems are usually compared by word error rate (WER) on recorded files, after punctuation, capital letters and number format are removed. In dictation, the audio is streamed live and the text goes into the user&#39;s message as written, so what matters is which mistakes the user has to fix. The test set, streamed to eleven ASR systems, comprises 106 scripted English dictations from one speaker (read in a quiet room, with a fan on, and whispered), 20 clips in each of eleven other language and dialect sets, and 400 recordings that join clips in two languages. Every error was sorted by a fixed rule into four levels: recognition, output formatting, language handling and, for the self-hosted models, audio dropped before the model. Systems with similar WER failed in different ways. Zoom Scribe and OpenAI&#39;s GPT-Live-Transcribe have almost the same WER on quiet English (7.4% and 7.3%), but 34.7% and 8.8% on whispered English. Zoom and both AssemblyAI models left out 26-28% of whispered words, and still 21-26% with their end-of-turn detection relaxed or off; seven other systems left out at most 3%. Qwen3-ASR&#39;s 32% came from the speech detection in our own deployment (6% when relaxed). Across 107 EARS speakers, the same four systems lost 7-31% of whispered words, while six others lost under 2%. With only English selected, Gemini, Deepgram and our self-hosted Whisper lost the non-English part of a two-language recording in 86-99% of recordings, against 33-46% with both languages selected, while GPT-Live-Transcribe, OpenAI&#39;s realtime Whisper and Meta lost it in at most 20%. Running Whisper behind a Silero voice activity detector that drops audio judged to be silence raised whispered WER from 10.1% to 51.4%. Most English results come from one read speaker. The code, the recordings, both references and every transcript are released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 106 段英语听写流式送给 11 个 ASR 系统，错误按识别、输出格式、语言处理、模型前丢弃四层归类；Zoom Scribe 与 GPT-Live-Transcribe 安静英语 WER 几乎相同（7.4% 对 7.3%），耳语下却拉开到 34.7% 对 8.8%，说明只看 WER 会选错系统。</p>
+<hr>
+<h3 id="paper-8">8. JEV-VAD: Efficient Semantic Endpointing via Task-First Conditioning and Decoder-Prefix Pruning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15362" rel="noopener noreferrer" target="_blank">2611.15362</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, turn-taking, endpointing, asr-free, rlcd-calibration, decoder-pruning, Tianjin University | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Jintao Liang; Nan Li; Longbiao Wang; Tubin Huang; Min Xu</p>
+<p><strong>Affiliation</strong>: Tianjin University; Tianjin Normal University; Shanghai Shenqijiyuan Intelligent Terminal Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Semantic endpointing must distinguish a completed turn from a temporary pause, yet its binary output does not require the full generation pathway of an audio-language model. We propose JEV-VAD, an ASR-free framework that combines task-first conditioning, a scalar endpoint readout, and decoder-prefix pruning. The question and completion criteria are placed before audio tokens, allowing causal decoder attention to construct audio states conditioned on the endpointing objective. A dedicated scalar head maps the assistant-prefix state directly to a stop probability, removing transcript generation, answer decoding, and vocabulary-sized output projection. To reduce representation cost, decoder-prefix pruning physically retains only the initial decoder blocks. Matched head refitting then identifies which retained depths provide useful endpoint information under a common adaptation budget. The framework is built on Qwen3-ASR-0.6B and adapted through supervised fine-tuning followed by reinforcement learning for calibrated decisions. Together, these components address input conditioning, output complexity, and decoder depth within one endpointing framework. Experiments on EOT-bench show cross-language transfer from English endpoint supervision and useful discrimination in shallow prefixes, supporting a selectable quality-resource trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 端点检测只需要一个标量的停与不停概率，不必背上完整生成链路；JEV-VAD 基于 Qwen3-ASR-0.6B，先 SFT 再用 RLCD 从 SFT 检查点出发对 32 个采样二值动作做重要性加权策略更新，全程只解冻解码器 LoRA 加 1025 个参数的标量头共 458 万参数，在 14 语言 EOT-bench 上中文 cut@300ms 19.57%，是所有对比系统中最低。</p>
+<hr>
+<h3 id="paper-9">9. DeALR: Decoupled Audio-Latent Optimization with Acoustic Backtracking for Test-Time Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15439" rel="noopener noreferrer" target="_blank">2611.15439</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, test-time-optimization, audio-latent, backtracking, policy-gradient, HKUST(GZ) | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Haoyu He; Yan Rong; Li Liu</p>
+<p><strong>Affiliation</strong>: HKUST(GZ)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio-language models (LALMs) typically encode audio once and conduct subsequent multi-step reasoning in a language-dominated space, weakening access to fine-grained acoustic evidence. Although recent multimodal approaches have explored re-engaging perceptual inputs during reasoning, whether a frozen LALM can actively revisit crucial acoustic evidence in the latent space at test time remains underexplored. To bridge this gap, we introduce Decoupled Audio Latent Reasoning (DeALR), a novel test-time latent reasoning framework that shifts the paradigm from text-dominated deliberation to active audio-latent interaction. Inspired by the human cognitive process of &quot;backtracking&quot; to specific acoustic cues during complex listening tasks, DeALR establishes a dynamic interaction between learnable thought tokens and acoustic segments. Specifically, we introduce Span-Level Acoustic Backtracking, which traces initial attention distributions to dynamically isolate contiguous, key acoustic spans. Furthermore, we propose Decoupled Audio-Latent Optimization (DALO), a test-time reinforcement learning algorithm that jointly refines thought vectors and acoustic patches via confidence-guided policy gradients. Crucially, DALO explicitly decouples trajectory search from response generation by reinstating uncorrupted, high-fidelity audio embeddings prior to text synthesis, entirely eliminating optimization-induced distribution drift while retaining the navigation of the refined thoughts. Comprehensive experiments on benchmarks demonstrate that DeALR consistently outperforms prior test-time optimization approaches, delivering substantial improvements in both confidence calibration and reasoning accuracy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 让冻结的音频语言模型在推理时用测试时强化学习主动回到声学证据做回溯优化，DALO 以置信度引导的策略梯度联合更新思维 token 与声学片段，MMAR 从 57.7 升到 60.3、MMAU 从 70.2 升到 73.1、AudioMCQ 从 83.4 升到 88.4，而全程只动 32 个可学习向量、底层权重不训练。</p>
+<hr>
+<h3 id="paper-10">10. ZONOS3-Mini Technical Report</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16525" rel="noopener noreferrer" target="_blank">2611.16525</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, zero-shot-cloning, on-device-tts, grpo-post-training, dpo-filtering, latent-moe, Zyphra | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Gabriel Clark; Sofian Mejjoute; George Close; Beren Millidge</p>
+<p><strong>Affiliation</strong>: Zyphra</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>ZONOS3-Mini is an ultra-compact, ultra-fast, zero-shot voice-cloning TTS model. The model can run in real time on a laptop or smartphone. For its latency and size, it achieves state-of-the-art accuracy and cloning fidelity. To achieve this we propose a latent MoE backbone with only 886M parameters (100M active per token) and a new audio codec, Zyphra Audio Codec 1 (ZAC-1), which represents 44.1 kHz audio at a 15 Hz frame rate. On the new ZTTS2-Eval benchmark, ZONOS3-Mini reaches a 6.71% macro-average WER over 55 language sets (35 clean and 20 in the wild), which is competitive with larger and slower state-of-the-art models. We release the model weights, inference, and training code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 886M 总参、每 token 只激活 100M 的潜空间 MoE 骨干，配 44.1 kHz、15 Hz 帧率的 ZAC-1 编解码器（1.80 kbit/s，音频序列比上一代短 5.7 倍），在 55 个语言集上宏平均 WER 6.71%；后训练先用 DPO（β=0.1，每个提示采 11 个候选）筛掉早停与失控生成，再用 587 步 GRPO 直接优化说话人相似度与字错率。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

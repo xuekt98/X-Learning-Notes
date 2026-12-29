@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-22 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-22">← Daily arXiv Digest</a><span>/</span><span>2026-10-22</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-22 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Omnilingual-MsASR: Benchmarking Multimodal, Multilingual, Long-Form Multi-Speaker ASR of Omni Large Language Models</a>
+<a href="#paper-2">2. MOSAIC: An Omni-Modal Benchmark for Long-Term Memory and Cross-Modal Reasoning in Conversational Agents</a>
+<a href="#paper-3">3. Heard But Not Said: Prompting Understates Temporal Information of Musical Moments in Frozen Large Audio-Language Models</a>
+<a href="#paper-4">4. Derivation Depth Exposes Reasoning Failures in Tool-Augmented Music Analysis</a>
+<a href="#paper-5">5. AT-Differ: Dataset for Audio-Text Difference Captioning</a>
+<a href="#paper-6">6. Bio-Inspired Auditory Processing: Coupling Parallel Resonate-and-Fire Dynamics with Ternary Recurrent Networks for Speech Recognition</a>
+<a href="#paper-7">7. KIRA: A Full-Stack Reading Screening System with Dual-Pathway Analysis for Children</a>
+<a href="#paper-8">8. MERP: A Latent-Bottleneck Framework for Robust Multi-Modal Multi-Label Emotion Recognition</a>
+<a href="#paper-9">9. OSynth: A Longitudinal, Context-Sensitive Evaluation of Meeting Understanding</a>
+<a href="#paper-10">10. Multi-level Encoder with Global Topic for Task-oriented Dialogue Summarization</a></details></aside><article><h3 id="paper-1">1. Omnilingual-MsASR: Benchmarking Multimodal, Multilingual, Long-Form Multi-Speaker ASR of Omni Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29455" rel="noopener noreferrer" target="_blank">2610.29455</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, ASR, benchmark, multi-speaker | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yuan Ge, Pei Zhang, Xize Cheng, Lingzhou Mu, Mingyang Wang, Jin Xu, Baosong Yang, Shengxiang Gao et al.</p>
+<p><strong>Affiliation</strong>: Northeastern University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni-modal large language models (LLMs) have achieved remarkable progress in audio and video understanding. However, existing models struggle with long-form, multi-speaker videos, especially in understanding the entire video and recognizing who says what and when. To characterize the capability limit of current omni LLMs and guide future model development, we introduce Omnilingual-MsASR, a multilingual, multimodal benchmark for long-form Multi-speaker Automatic Speech Recognition (MsASR) covering six languages, recordings up to 30 minutes, and scenarios with up to 20 speakers. Omnilingual-MsASR provides parallel audio and video inputs to evaluate models&#39; cross-modal consistency and their ability to exploit complementary cues across modalities. Extensive evaluations of leading omni-modal LLMs reveal substantial performance bottlenecks, while their tcpWERs frequently exceed 100%. These findings highlight fine-grained temporal localization, speaker disambiguation, and cross-modal synergy as key challenges for future omni-modal foundation models. Our work is available at <a href="https://github.com/QwenLM/Omnilingua-Bench/tree/main/Omnilingua-MSpeaker" rel="noopener noreferrer" target="_blank">https://github.com/QwenLM/Omnilingua-Bench/tree/main/Omnilingua-MSpeaker</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把 omni 模型的评测从「能不能听懂」推到「<strong>长视频里谁在什么时候说了什么</strong>」，暴露出现有模型在多说话人长音频上的系统短板。</p>
+<hr>
+<h3 id="paper-2">2. MOSAIC: An Omni-Modal Benchmark for Long-Term Memory and Cross-Modal Reasoning in Conversational Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29249" rel="noopener noreferrer" target="_blank">2610.29249</a> | <strong>Score</strong>: 7.6 (relevance 7.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, memory, benchmark, omni-modal | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Hong Ting Tsang, Boyi Zhang, Haoyu Huang, Jiaxin Bai, Yufei Li, Yisen Gao, Zhongwei Xie, Hongyu Luo et al.</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology, University of Edinburgh</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni-modal assistants must remember not only what users say, but also what they show and convey. Existing long-term memory benchmarks are mostly text-and-image or report a single end-to-end score, so they cannot locate whether evidence is lost when it is represented, retrieved, delivered, or read. We introduce MOSAIC, a benchmark of 923 questions over persona-grounded histories of 11-24 sessions spanning text, image, video, and audio. MOSAIC constructs targeted spatial, temporal, and prosodic signals rather than decorative media, with the strongest causal validation for spatial information and selector-level validation for annotated prosody, and pairs them with a matched diagnostic protocol that freezes the question, reader, prompt, and budget while intervening on representation, retrieval, and delivery. Matched decomposition shows that representation loss is modality-dependent, residual reading dominates even under gold evidence, and abstention remains weak on these controls: strong answerable scores coexist with failures to refuse. MOSAIC thus turns omni-modal memory evaluation from a leaderboard into a diagnosis of write, retrieve, deliver, and read failures.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把长期记忆基准的评测从「一个总分」拆成<strong>可定位的失效环节</strong>（表示 / 检索 / 交付 / 阅读），这正是诊断型基准该有的样子。</p>
+<hr>
+<h3 id="paper-3">3. Heard But Not Said: Prompting Understates Temporal Information of Musical Moments in Frozen Large Audio-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29256" rel="noopener noreferrer" target="_blank">2610.29256</a> | <strong>Score</strong>: 7.6 (relevance 7.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, music, temporal-grounding, probing | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Eunsik Shin</p>
+<p><strong>Affiliation</strong>: Department of Intelligence and Information, Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio-language models (LALMs) understand music, yet struggle to locate a described moment in time. We ask whether this reflects missing temporal information or a bottleneck in how the time span is extracted. Using a paired-query probe built from Slakh2100 stem activations, we attach a state query (e.g., <code>only piano and bass are playing&#39;&#39;) and a change query (e.g., </code>the guitar drops out, leaving piano and bass&#39;&#39;) to the same span and vary how much preceding audio the model is shown. Across frozen LALMs, three ways of extracting the span ask different questions: full-track prompting asking whether the model can say when; windowed yes/no scoring asking whether it verifies the moment when handed the segment, and whether it needs what came before; attention asking whether it can find the moment on its own. State queries score above baseline without context, while change queries improve with preceding context in most short-segment models; 30s padded encoders show no comparable recovery. Prompting and attention expose almost none of this. Prompting failures thus understate what LALMs can verify, though not what they can locate, by an amount set by query type and encoder.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它用一个配对查询探针证明：<strong>冻结 LALM 找不到某个音乐时刻，不等于它验证不了那个时刻</strong>——差别全在提问方式。</p>
+<hr>
+<h3 id="paper-4">4. Derivation Depth Exposes Reasoning Failures in Tool-Augmented Music Analysis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29060" rel="noopener noreferrer" target="_blank">2610.29060</a> | <strong>Score</strong>: 7.6 (relevance 7.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, music, tool-augmented, reasoning | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Rupali Rajesh, Sethuraman T, Savya Khosla, Srinidhi Sunkara, Aditya Shanmugham, Rohan Maheshwari, Derek Hoiem</p>
+<p><strong>Affiliation</strong>: IIT Madras</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-language models remain unreliable at extracting basic musical properties from audio, motivating pipelines that place a music information retrieval (MIR) tool between the audio and the model. The tool reports measurements such as keys, chords, and structural similarity, and the model is expected to derive the answer. We test whether it can. Holding the musical information fixed, we vary derivation depth: the number of reasoning steps between the tool output and the answer. When the report states the conclusion, all five models score near 100%, and they follow it even when it is wrong. One step away, accuracy drops. On modulation, open models fall to 57-81%, although they answer that single step correctly when asked directly, and reach 0% at greater depths. Frontier models degrade less, but still degrade. Adding the audio does not recover the loss. The bottleneck in tool-augmented music analysis is not access to musical information but reasoning from it, so tool design must account for how much derivation it leaves to the model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把工具增强的音频分析失败原因定位到<strong>推理深度</strong>而不是信息可得性，并给出一个可以照着改工具设计的量化结论。</p>
+<hr>
+<h3 id="paper-5">5. AT-Differ: Dataset for Audio-Text Difference Captioning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29836" rel="noopener noreferrer" target="_blank">2610.29836</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, captioning, dataset, multimodal-alignment | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Akihiro Fujii, Yuki Okamoto, Yuki Saito, Hiroshi Saruwatari</p>
+<p><strong>Affiliation</strong>: The University of Tokyo, AIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Evaluating audio-text semantic alignment is important in various audio-language tasks. Existing methods mainly quantify audio-text semantic alignment using a single score and cannot explicitly describe how audio and text differ. In this paper, we propose audio-text difference captioning, a task that generates textual descriptions of differences between audio and text. We also construct a new dataset AT-DIFFER containing audio-text pairs with systematically simulated differences and corresponding difference captions. Using AT-DIFFER, we fine-tune an existing multimodal large language model to describe differences between audio and text. The experimental results show that the original model has limited ability to describe such differences, whereas fine-tuning on AT-DIFFER substantially improves this ability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它指出音频-文本对齐评估的一个结构性缺口：只有<strong>一个标量</strong>永远说不清「哪里不一致」，于是提出「描述差异」这个新任务并配了数据集。</p>
+<hr>
+<h3 id="paper-6">6. Bio-Inspired Auditory Processing: Coupling Parallel Resonate-and-Fire Dynamics with Ternary Recurrent Networks for Speech Recognition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29720" rel="noopener noreferrer" target="_blank">2610.29720</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, ASR, spiking-network, energy-efficient | <strong>Categories</strong>: cs.AI, cs.NE, cs.SD, eess.AS | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Pavlos Poulos, Katelyn Sadorf, Themos Stafylakis, Costas A. Anastassiou</p>
+<p><strong>Affiliation</strong>: Department of Informatics, Athens University of Economics and Business, Greece / California Institute of Technology, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spiking Neural Networks (SNNs) promise energy-efficient inference through sparse, event-driven computation, yet remain constrained on continuous, context-dependent tasks such as automatic speech recognition (ASR). A key bottleneck is the Leaky Integrate-and-Fire (LIF) neuron, whose membrane decay erases information across pauses and phonetic boundaries while it must both extract features and retain long-range context. Inspired by cortical separation of nonlinear filtering and somatic integration, we introduce the Spiking Ternary GRU (stGRU): a ternary-weight gated recurrent unit performs temporal filtering, while downstream Resonate-and-Fire (RF) neurons generate the binary spike stream driving the next block&#39;s event pathway. This makes binary event transmission a native training constraint rather than a separate deployment-time activation quantization step; together with ternary weights, learned projections avoid dense floating-point matrix MACs. Trained end-to-end on LibriSpeech-960, Small, Medium, and Large stGRUs reach 8.09%, 7.04%, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.44</mn><mo>±</mo><mn>0.17</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">6.44 \pm 0.17\%</annotation></semantics></math></span> WER on test-clean without an external language model. To our knowledge, these are the first matrix-MAC-free spiking networks without a learned ANN sequence decoder to achieve single-digit WER on LibriSpeech. The architecture also achieves 10.88% test CER on Aishell-1 (9.28% on dev) when trained from scratch. Internally, trained networks develop a depth-graded hierarchy: shallow layers act as fast acoustic filters, while deep layers form slower semantic integrators whose latent representations segregate into part-of-speech manifolds and word-level spike events. Deep-layer firing rates follow lognormal distributions with a sparsity gradient, mirroring hierarchical processing observed in human cortex in vivo. Our biologically grounded architecture combines competitive ASR with favorable modeled compute and memory cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它针对 SNN 在 ASR 上的真实瓶颈给出机制层面的解释：LIF 神经元的膜衰减在<strong>停顿与音素边界</strong>处抹掉信息，于是用「共振-发放」把非线性滤波与胞体积分分工。</p>
+<hr>
+<h3 id="paper-7">7. KIRA: A Full-Stack Reading Screening System with Dual-Pathway Analysis for Children</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28840" rel="noopener noreferrer" target="_blank">2610.28840</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, speech, screening, phoneme | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 4</p>
+<p><strong>Authors</strong>: Maggie Dong, Rohit Mekkoth, Zixuan Wang, Cheol Jun Cho, Jiachen Lian, Gopala Anumanchipalli</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Early-grade reading screening is critical for identifying children at risk of reading difficulty. Existing AI-based screeners are often limited in the scope of their analyses and evaluation metrics, or are proprietary systems that lack transparent model specifications and evaluation. We present KIRA, a dual-pathway screening system that pairs word-level fluency scoring with detailed phoneme-level error detection. We adapt pretrained word and phoneme recognizers to children&#39;s speech, reducing word error rate from 13.88% to 8.84% and phoneme error rate from 41.66% to 23.00%. Powered by these child-adapted models, we implement Word Reading (WRE) and Oral Reading Fluency (ORF), two foundational tasks in K-2 screening. The system integrates these recognizers with a web-based teacher-facing interface presenting fluency scores alongside phoneme feedback for potential targeted intervention. KIRA brings modern child-speech recognition into a full-stack, deployable, classroom-ready reading screener.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把儿童阅读障碍筛查做成<strong>全栈可审计</strong>的系统：词级流畅度 + 音素级错误定位，并公开模型规格与评测口径——在这个领域这很罕见。</p>
+<hr>
+<h3 id="paper-8">8. MERP: A Latent-Bottleneck Framework for Robust Multi-Modal Multi-Label Emotion Recognition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29430" rel="noopener noreferrer" target="_blank">2610.29430</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, emotion-recognition, missing-modality, robustness | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Chuangxin Zhao, Meimei Zhang, Canran Xiao, Jiachen Luo, Jiajun He, Kaijie Chen, Huy Phan, Tomoki Toda et al.</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal multi-label emotion recognition is important for affect-aware systems, but models trained with complete text, visual, and acoustic streams often degrade sharply when some streams are unavailable at deployment. We address this train-test gap by learning a compact representation that preserves emotion-specific evidence from any available subset of modalities. We propose the Multi-modal Emotion Recognition Perceiver (MERP), which maps the joint sequence into a fixed-size latent bank, thereby keeping repeated reasoning independent of raw input length; it extracts label-specific evidence before and after latent reasoning and aligns the two levels through reconstruction. MERP further uses positive and negative class prototypes, a noise-gated feature enhancer with frequency-shaped perturbations during training, and confidence-aware class-wise fusion to strengthen separability, reduce sensitivity to missing inputs, and combine complementary predictors. Under 20 percent test-time random modality drop, MERP achieves micro-F1 scores of 0.563 on CMU-MOSEI and 0.780 on M3ED, exceeding the strongest evaluated baselines by 0.004 and 0.005, respectively; in the severe CMU-MOSEI audio-only setting, it retains 0.473 micro-F1 versus 0.022 for LDDU. These results show that fixed latent reasoning provides a practical, testable route to robust multimodal emotion recognition without requiring missing-modality examples during training. Code is available at <a href="https://github.com/Creative-zcx/MERP" rel="noopener noreferrer" target="_blank">https://github.com/Creative-zcx/MERP</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它处理的是一个部署时才会暴露的问题：模态在训练时齐全、部署时缺失。多标签情感识别里，作者用<strong>固定大小的隐库</strong>把「任意子集可用」变成了训练目标。</p>
+<hr>
+<h3 id="paper-9">9. OSynth: A Longitudinal, Context-Sensitive Evaluation of Meeting Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29319" rel="noopener noreferrer" target="_blank">2610.29319</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, meeting-understanding, dataset, longitudinal | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Ian Porada, Suraj Tripathi, Chaitanya Animesh, Leda Sari, Chaitanya Narisetty, Austin R. Matthews, Bohan Yu, Ramesh L. Thulasiram et al.</p>
+<p><strong>Affiliation</strong>: Otter.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Meeting notetakers are increasingly deployed in settings where longitudinal context is available including calendar metadata, prior meetings, emails, slides, and speaker enrollments; however, meeting corpora remain limited in terms of size, domain coverage, and available context. We present OSynth, a large-scale synthetic dataset of simulated organizations comprising 570 hours of meeting audio together with associated artifacts and a latent ground-truth state. In a pairwise comparison, human raters distinguish OSynth meetings from real meeting transcripts with only 56% accuracy based on excerpts of 150-300 words. Across state-of-the-art LLMs, additional context yields significant gains on several entity-sensitive dimensions, demonstrating limitations of contemporary approaches and the potential usefulness of OSynth in developing better-contextualized meeting-understanding systems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它给出的数字很说明问题：人类只凭 150–300 词摘录就能以 <strong>56%</strong> 准确率区分合成与真实会议录音——也就是说现有的会议理解基准<strong>已经接近饱和或可被模板化绕过</strong>。</p>
+<hr>
+<h3 id="paper-10">10. Multi-level Encoder with Global Topic for Task-oriented Dialogue Summarization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29097" rel="noopener noreferrer" target="_blank">2610.29097</a> | <strong>Score</strong>: 4.9 (relevance 4.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, dialogue, summarization, text-only | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Zhuoqi He, Peijie Huang, Yuhong Xu, Youming Peng, Mingzhi Xu, Xinyang Lin</p>
+<p><strong>Affiliation</strong>: College of Mathematics and Informatics, South China Agricultural University, Guangzhou, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Task-oriented dialogue summarization aims to automatically extract key information to generate domain summaries to improve service efficiency and quality. Task-oriented dialogue is inherently logical and surrounds specific topic. How to effectively capture the dialogue topic and the most salient information becomes one of the major challenges of this task. In this paper, we propose a task-oriented dialogue summarization model utilizing a multi-level encoder with global topic (MLEGT). This model discovers temporal and spatial dependencies through a multi-level encoder, while simultaneously obtaining a simple yet effective global topic in the process of graph construction. It not only captures the crucial details but also breaks the long-range limit and discover the intrinsic structure across the dialogue. Then, a global topic guided pointer mechanism is added into the summrizer to capture ignored but important information, which is helpful to improve the accuracy of the summary. A comprehensive study of two public datasets, including a real-world large-scale Chinese police interrogation dataset and a medical reporting service dataset proves the superiority of our method on several strong baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: [wild-card] 它本身是纯文本的对话摘要工作，与音频无关；放进这条线是因为它触及了<strong>对话摘要</strong>这个语音助手至今没做好的能力面。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-22">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

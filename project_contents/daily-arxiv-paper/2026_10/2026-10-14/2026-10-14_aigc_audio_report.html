@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-14 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-14">← Daily arXiv Digest</a><span>/</span><span>2026-10-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-14 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. VoTSpeech: Decoupling Voice Design from Speech Generation in Instruction-Following TTS</a>
+<a href="#paper-2">2. AnyEdit: A Unified Framework for Speech and Singing Voice Editing with Real-World Environmental Consistency</a>
+<a href="#paper-3">3. Training a Compact, Strong, and Realistic Text-to-Speech Model</a>
+<a href="#paper-4">4. MSVAE: Rethinking Musical Semantics in Continuous Latent Spaces</a>
+<a href="#paper-5">5. PhysicsSliders: Learning Physical Controls for Audio Foley Generation</a>
+<a href="#paper-6">6. High-Fidelity Song Generation with Joint Discrete and Continuous Modeling</a>
+<a href="#paper-7">7. Prime-EVC: One-Step Expressive Emotional Voice Conversion via Emotion-Primed Flow Matching</a>
+<a href="#paper-8">8. FLOMSS: Generative Source Separation by Flow Matching</a>
+<a href="#paper-9">9. SyncReward: Human-Aligned Synchronization Reward for Audio-Visual Generation</a>
+<a href="#paper-10">10. GAMW: Generation-Aware Mel-Domain Watermarking for TTS Traceability</a></details></aside><article><h3 id="paper-1">1. VoTSpeech: Decoupling Voice Design from Speech Generation in Instruction-Following TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14694" rel="noopener noreferrer" target="_blank">2610.14694</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Wenbing Yang, Qihang Lu, Zihan Sun, Peilei Jia, Yingming Gao, Ya Li, Jun Gao</p>
+<p><strong>Affiliation</strong>: 1Beijing University of Posts and Telecommunications, Beijing, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-following text-to-speech (TTS) typically leaves voice design implicit, as conventional speaker embeddings encode reference audio rather than text-driven targets. We propose VoTSpeech, which decouples voice design from speech generation via an explicit intermediate voice latent. Built on a shared language model backbone, VoTSpeech first predicts a continuous voice latent from text instructions using a flow-based module. This latent serves as a shared condition for both the language model and the Acoustic DiT, guiding autoregressive sequence modeling and acoustic latent generation, respectively, before an audio VAE decoder converts the acoustic latents into waveforms. To capture speaker identity and complementary acoustic nuances, the voice latent is jointly supervised by speaker embeddings and temporally pooled audio VAE features. With task-specific adaptation, VoTSpeech performs strongly on InstructTTSEval-ZH, demonstrating competitive capabilities against strong open-source models while maintaining high naturalness. These results confirm that explicit voice latent design and its conditioning interface effectively empower text-driven voice design for controllable speech synthesis. Code, model, and audio samples are available at <a href="https://github.com/ywbn/VoTSpeech" rel="noopener noreferrer" target="_blank">https://github.com/ywbn/VoTSpeech</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 「显式中间变量」是本批最干净的一次解耦，与 10-09 日报 E3-System 的数据/控制解耦同族。</p>
+<hr>
+<h3 id="paper-2">2. AnyEdit: A Unified Framework for Speech and Singing Voice Editing with Real-World Environmental Consistency</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.15665" rel="noopener noreferrer" target="_blank">2610.15665</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yunjia Zhang, Junan Zhang, Jing Yang, Xueyao Zhang, Fan Fan, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: 1The Chinese University of Hong Kong, Shenzhen | 2Institute of Media Technology and Experience Design, Huawei | 3City University of Macau | 4Amphion Technology Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present AnyEdit, a unified, separation-free framework for speech and singing voice editing that preserves real-world acoustic environments, including noise, reverberation, and background music. Recent unified generative models already achieve strong speech and singing generation in clean conditions, but real-world vocal editing remains challenging because the model must revise content while simultaneously preserving speaker identity, prosody, and the surrounding acoustic scene. Directly modeling noisy audio end-to-end entangles semantic editing with environmental acoustics, weakening the core vocal generation capability. We therefore adopt a two-stage design that preserves clean-domain editing ability while deferring acoustic rendering to a separate stage: an instruction-guided autoregressive editor first predicts clean prosody and content-style tokens, supported by a teacher-student noise-robust prosody tokenizer that distills clean prosodic tokens from degraded recordings; a flow-matching acoustic model then performs in-context rendering conditioned on the source acoustic context, so the edited segment inherits surrounding noise, reverberation, and background sound while maintaining consistent speaker timbre. To stabilize unedited regions, we introduce unmodified-area-aware supervision; after pre-training, we further apply direct preference optimization on mined real-to-real singing pairs. We also release AnyEditBench, a benchmark covering both speech and singing voice editing under clean, simulated, and in-the-wild acoustic conditions. Experiments on Chinese and English speech and singing datasets showed that AnyEdit consistently outperforms strong baselines in content accuracy, subjective quality, and background consistency under noisy and reverberant conditions. Demo: <a href="https://any-edit.github.io/" rel="noopener noreferrer" target="_blank">https://any-edit.github.io/</a>. AnyEditBench: <a href="https://huggingface.co/datasets/Ririiiii/anyeditbench" rel="noopener noreferrer" target="_blank">https://huggingface.co/datasets/Ririiiii/anyeditbench</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「保留真实声学环境」是语音编辑此前普遍忽略的一环，且直接决定输出可用性。</p>
+<hr>
+<h3 id="paper-3">3. Training a Compact, Strong, and Realistic Text-to-Speech Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14776" rel="noopener noreferrer" target="_blank">2610.14776</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Runyuan Cai, Yu Lin, Yiming Wang, Xiaodong Zeng</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-speech (TTS) systems are conventionally optimized for intelligibility and speaker similarity. However, neither objective captures the prosodic detail that distinguishes human performances from synthetic speech, leaving a realism gap that larger models and higher-quality data can narrow but not close. In the absence of an objective that directly targets this gap, realism remains a persistent challenge in TTS. We present Audio8-TTS, a compact 0.6B-parameter model for zero-shot voice cloning that achieves state-of-the-art performance in intelligibility and speaker similarity, with particularly strong results in perceptual naturalness. To align the training signal with human perception rather than signal-level fidelity, we construct a quality ladder from widely used open-source TTS systems and train a realism critic to assess generated speech against matched human recordings of the same sentences. An identity-erasure objective discourages the critic from relying on generator fingerprints. We train the model in three stages: multilingual supervised fine-tuning; group relative policy optimization (GRPO) with word error rate (WER) and speaker similarity (SIM) rewards; and GRPO guided by the realism critic. The final stage improves perceived prosodic naturalness and speaker similarity while preserving WER performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「两个目标都不刻画韵律」是对 TTS 训练目标的一个精确缺口陈述。</p>
+<hr>
+<h3 id="paper-4">4. MSVAE: Rethinking Musical Semantics in Continuous Latent Spaces</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17187" rel="noopener noreferrer" target="_blank">2610.17187</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Guobin Ma, Yuepeng Jiang, Dake Guo, Huakang Chen, Yuan Zhou, Lingxin Xiong, Wenkai Cheng, Jingbin Hu, Hanke Xie, Chunbo Hao, Wenhao Li, Ziqian Ning</p>
+<p><strong>Affiliation</strong>: School of Software, Northwestern Polytechnical University, China | 2Geely Automobile Research Institute (Ningbo) Company Ltd, China | 4Faculty of Electronic and Information Engineering, Xi’an Jiaotong University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous latent representations underlie recent diffusion-based lyrics-to-song and text-to-music systems, yet aligning lyric conditions with these latents remains difficult: existing systems resort to generator-side machinery such as sentence-level timestamps, auxiliary alignment objectives, or semi-autoregressive decoding, while the latents they predict are still produced by autoencoders trained purely for reconstruction. We address this difficulty from the representation side. We propose MSVAE (Music Semantic Variational Autoencoder), which structures its continuous latent around two complementary semantic streams: work-level compositional content and lyric-level linguistic-vocal content. Partitioned dual-stream alignment makes both streams explicit by aligning disjoint latent subspaces with frozen lead-sheet and ASR references, while a semantic-first gated residual posterior derives its base from a frozen music-SSL encoder and admits acoustic information only through gated, bounded corrections. MSVAE achieves competitive stereo reconstruction and stronger MARBLE probing than continuous-autoencoder baselines, and improves downstream lyrics-to-song and text-to-music generation. Notably, with only an untimed phoneme prefix and no lyric timing, MSVAE yields the lowest phoneme error rate, whereas all baseline representations require sentence-level alignment to produce intelligible vocals.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 指出既有系统把对齐问题推给生成器侧，而问题其实在潜空间本身。</p>
+<hr>
+<h3 id="paper-5">5. PhysicsSliders: Learning Physical Controls for Audio Foley Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.18597" rel="noopener noreferrer" target="_blank">2610.18597</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.AI, cs.LG, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Peiwei Chang, Yongqiang Chen, Yuelan Cheng, Liting Gao, Yishun Lu, Li Zhang, Mark D. Plumbley, Philip J. B. Jackson, Wenwu Wang</p>
+<p><strong>Affiliation</strong>: 1Centre for Vision, Speech and Signal Processing, University of Surrey, UK | 2Department of Engineering Science, University of Oxford, UK | 3Department of Computer Science, Royal Holloway, University of London, UK | 4Department of Informatics, King’s College London, UK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Physical properties provide intuitive controls for sounds made by interacting objects. The challenge is to make a generative model respond predictably to these controls, both individually and in combination. We present \method\ (PXS), trained on simulated contact sounds with 15 material, geometry and contact parameters. Two separately trained variants accept direct parameter inputs or numerical captions. PXS controls hardness, size, speed and damping, supports room descriptions and produces spectrally distinct outputs at fixed targets. When controlling damping and size together, specifying thickness improves frequency accuracy and joint target delivery. Measurements from real recordings define effective-damping targets, which simulator inversion maps to generation inputs without real-audio fine-tuning. Across 18 impact classes from five real-audio datasets, PXS-Physical follows these targets with mean grouped Spearman correlation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.976</mn></mrow><annotation encoding="application/x-tex">ρ=0.976</annotation></semantics></math></span> and class-median error 0.094 dex (a factor of 1.24).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「物理属性作为生成旋钮」把可控音频生成从风格维度扩展到物理维度。</p>
+<hr>
+<h3 id="paper-6">6. High-Fidelity Song Generation with Joint Discrete and Continuous Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.15802" rel="noopener noreferrer" target="_blank">2610.15802</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Zheqi Dai, Zhiyue Wu, Ruibin Yuan, Haolin He, Chunyat Wu, Xuerui Yang, Qiuqiang Kong, Chao Yan</p>
+<p><strong>Affiliation</strong>: 1The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating a full song from lyrics and a style description requires long-range musical planning without sacrificing vocal and instrumental detail. Low-rate discrete semantic tokens make this tractable, but quantization constrains the information available to acoustic rendering, while separately optimized stages prevent downstream generation objectives from shaping the planner. We propose joint discrete and continuous modeling for high-fidelity song generation. A VQ tokenizer supplies tokens for autoregressive planning, and a separately trained SSL-derived variational encoder supplies continuous semantic targets. Conditioned on the completed token plan and differentiable readouts of the planner&#39;s predictive states, a full-sequence flow model generates semantic features for acoustic rendering. Its flow-matching gradients reach the language model through the readouts, without differentiating through token sampling; the standard pathway keeps continuous features out of autoregressive feedback. On 192 shared prompts, its 48D configuration improves SongEval from 4.152 to 4.269 and reduces micro-PER from 20.26% to 14.47% relative to a discrete baseline, while receiving substantially higher expert listening scores. We further analyze the system through downstream semantic probes and conditioned reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 量化限制信息 + 分阶段优化阻止信息传递，两个问题被并列指出。</p>
+<hr>
+<h3 id="paper-7">7. Prime-EVC: One-Step Expressive Emotional Voice Conversion via Emotion-Primed Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16036" rel="noopener noreferrer" target="_blank">2610.16036</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yu Pan, Xiaojuan Cai, Liang Zhang, Yang Hou, Tianjiao Zhang, Yuguang Yang, Jixun Yao, Hiroshi Koide, Lei Ma, Jianjun Zhao</p>
+<p><strong>Affiliation</strong>: 1Kyushu University, Japan | 2Donghua University, China | 3Tencent Hunyuan, China | 4National Institute of Informatics, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent diffusion- and conditional flow matching (CFM)-based emotional voice conversion (EVC) systems achieve strong conversion quality. However, they typically rely on multiple sampling steps, because the conditioning specifies which emotion to impose while its acoustic realization is left to the sampler. In this paper, we propose Prime-EVC, a one-step expressive EVC architecture based on emotion-primed flow matching. Our key idea is to reallocate the emotional conversion between the conditioning and the sampler: a FiLM-fused speaker-emotion style, an emotional variance adaptor, and direct emotion and spectro-temporal supervision assemble an emotion-rich conditioning upstream, rendering the residual conversion left to the CFM decoder attainable within one Euler step. Experiments on the ESD corpus demonstrate that single-step Prime-EVC surpasses five representative EVC systems on every quality metric and exceeds 4- and 100-step DurFlex-EVC in subjective naturalness and emotion while running 3.4--50 times faster than both.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「条件只指定情感、实现留给采样器」是对多步依赖的一个精确解释。</p>
+<hr>
+<h3 id="paper-8">8. FLOMSS: Generative Source Separation by Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17821" rel="noopener noreferrer" target="_blank">2610.17821</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Shuyang Cui, Zhi Zhong, Keisuke Toyama, Koichi Saito, Qiyu Wu, Yukara Ikemiya, Junghyun Koo, Kin Wai Cheuk, Woosung Choi, Giorgio Fabbro, Wei-Hsiang Liao, Shusuke Takahashi</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music source separation (MSS) has been conventionally addressed by discriminative methods. Recently, flow matching has emerged as a strong generative paradigm for modeling complex data distributions, with successful applications across diverse domains. These advances motivate us to systematically investigate flow matching for MSS in a four-source (Vocals, Bass, Drums, Other) setting in full-band stereo. Specifically, we investigate prediction targets, flow paths, single-source versus multi-source modeling, and mixture consistency constraints. Beyond the signal-level metrics commonly used for MSS, such as signal-to-distortion ratio, we further evaluate MSS methods using embedding-based metrics, as well as a listening test, providing a comprehensive benchmark. On MUSDB18-HQ, our proposed model exhibits competitive performance in both objective and subjective tests, highlighting the potential of flow matching for generative MSS. Demo: <a href="https://ik4sumii.github.io/FLOMSS/" rel="noopener noreferrer" target="_blank">https://ik4sumii.github.io/FLOMSS/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 流匹配正在系统性入侵判别式任务，这是本批跨领域的一贯趋势。</p>
+<hr>
+<h3 id="paper-9">9. SyncReward: Human-Aligned Synchronization Reward for Audio-Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16338" rel="noopener noreferrer" target="_blank">2610.16338</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio, AIGC-video | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Kaisi Guan, Ying Ba, Wenjing Wang, Xihua Wang, Chen Li, Jing Lyu, Ruihau Song</p>
+<p><strong>Affiliation</strong>: 1 Gaoling School of Artificial Intelligence, Renmin University of China | 2 WeChat, Tencent Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent years have witnessed rapid progress in joint audio--visual generation. However, audio--visual synchronization remains a challenge, as generated speech and sound often temporally misalign with visual events. A key bottleneck is the lack of human-annotated data, reliable evaluation benchmarks, and synchronization-aware evaluation models for generated audio--visual outputs. To address these limitations, we conduct a comprehensive study spanning data, benchmarking, and reward modeling. We first introduce SyncReward-Data-80K, a dataset containing 80K professional synchronization ratings for clips from eight audio--visual generators. A taxonomy-guided construction pipeline covers four sound-event families: Speech, Onset, Instrument, and Ambient. We further construct \textbf{SyncReward-Bench}, a held-out benchmark of 1K clips, each independently rated by multiple professionals. Using this benchmark, we systematically evaluate specialized synchronization metrics and omni-modal models, revealing their substantial misalignment with human judgments. Finally, we develop SyncReward, a reward model that combines semantic--temporal contrastive pretraining on real clips with human supervision on generated clips. As an evaluation metric, SyncReward achieves the strongest agreement with human ratings among the evaluated methods. As a reward, it improves synchronization through inference-time best-of-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> selection and reinforcement learning based post-training. We will release the data, benchmark, model, and code at <a href="https://github.com/WeChatCV/SyncReward" rel="noopener noreferrer" target="_blank">https://github.com/WeChatCV/SyncReward</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「缺乏人工标注」被明确列为瓶颈，这是数据层面的硬约束。</p>
+<hr>
+<h3 id="paper-10">10. GAMW: Generation-Aware Mel-Domain Watermarking for TTS Traceability</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.15082" rel="noopener noreferrer" target="_blank">2610.15082</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.AI, cs.CR, cs.SD | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yihang Zhang, Weicai Yan, Qifei Zhang, Yangyang Wu, Tao Jin</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As text-to-speech (TTS) systems continue to advance, provenance tracking and security verification of synthesized speech have become increasingly important. Audio watermarking provides active provenance by embedding imperceptible, machine-recoverable information into speech. However, existing post-hoc methods typically modify the waveform after synthesis, leaving the watermark vulnerable to compound perturbations. To address this limitation, we propose GAMW, a watermark injection framework integrated into the TTS generation process. Before waveform synthesis, GAMW embeds a content-adaptive multi-bit watermark residual into the generated representation, and its decoding objective combines focal modulation with dynamic per-bit weighting. We train and evaluate GAMW separately on two TTS backbones. With a 16-bit payload, GAMW improves decoding accuracy over the strongest baseline by 9.2 and 23.5 percentage points under individual and compound perturbations, respectively, while maintaining competitive speech quality. Reliable clean-speech decoding is also retained at higher payloads. Code is available at <a href="https://github.com/ZConJugaTe/GAMW" rel="noopener noreferrer" target="_blank">https://github.com/ZConJugaTe/GAMW</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「事后方法修改波形」是水印与生成质量冲突的根源，生成感知的做法试图绕开。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

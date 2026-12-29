@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-30 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-30">← Daily arXiv Digest</a><span>/</span><span>2026-10-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-30 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Streaming Speech Recognition on a Microcontroller: a 65.7M-Parameter Transducer in 2 and 4 Bits on the ESP32-P4</a>
+<a href="#paper-2">2. Towards Multilingual End-of-Turn Detection using Frozen Speech Encoders</a>
+<a href="#paper-3">3. The Importance of Speech Genre for End-of-Turn Detector Training</a>
+<a href="#paper-4">4. Efficient Agentic Audio-Visual Question Answering through Toolset Pruning and Modality Consolidation</a>
+<a href="#paper-5">5. How Architecture, Typology, and Adaptation Strategies Shape ASR for Low-Resource African Languages: A Controlled Empirical Study</a>
+<a href="#paper-6">6. SpeakerTurn: Target-Speaker Semantic Turn Detection in Multi-Speaker Environments</a>
+<a href="#paper-7">7. Wav2Aug: A Drop-In Speech Augmentation Policy</a>
+<a href="#paper-8">8. Youtu-Parsing-Omni: One Encoder, One Schema, All Modalities</a>
+<a href="#paper-9">9. Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions</a>
+<a href="#paper-10">10. AVPS-360: A Spatial Audio-Visual Benchmark for Instance Segmentation and Tracking of Sound-Producing Persons</a></details></aside><article><h3 id="paper-1">1. Streaming Speech Recognition on a Microcontroller: a 65.7M-Parameter Transducer in 2 and 4 Bits on the ESP32-P4</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38739" rel="noopener noreferrer" target="_blank">2610.38739</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, on-device-asr, post-training-quantization, microcontroller, simd-kernels, edge-deployment, University of Science and Technology Houari Boumediene (USTHB) | <strong>Categories</strong>: cs.AR, cs.LG, eess.AS | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Billal Boumedine</p>
+<p><strong>Affiliation</strong>: University of Science and Technology Houari Boumediene (USTHB)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We run Kroko, a 65.7M-parameter streaming Zipformer2 transducer for English, on the ESP32-P4, a microcontroller with two 400 MHz RISC-V cores, a 128-bit SIMD extension (PIE) and 32 MB of PSRAM, but no neural accelerator. Without any training, the encoder&#39;s 290 matrices are stored with 2 or 4 bits per weight in Hadamard-rotated groups: the width of each matrix comes from its measured sensitivity, and each matrix is first corrected toward the original model&#39;s output, then rounded with GPTQ and a search over the group norms. The released 71 MB of int8 weights become a 26.65 MB file. Activations are int16 between the matrix products and int8 into them. A C engine with hand-written PIE kernels processes each 1.28 s chunk of audio in 0.90 s on both cores, beam search included, and its PC build computes the same bits as the chip, so accuracy is measured on whole test sets. LibriSpeech WER is 4.34% on test-clean and 10.26% on test-other, against 3.94% and 9.17% for the released model; on FLEURS and Common Voice the gap grows to 2.3 and 1.1 points. A GPU simulator shows that the integer arithmetic costs nothing and that the whole gap comes from the weights, and an ablation on all of test-clean shows that GPTQ does most of the work. We also report the port&#39;s speed history, from 51.3 s to 0.62 s of encoder time per chunk, each design step measured again in one build, an attempt to reach 16 MB that stopped at 19.63 MB, and what did not work. We did not measure energy. The inference engine, the firmware and the 2/4-bit weights are available at <a href="https://github.com/BoumedineBillal/esp32-pie-asr" rel="noopener noreferrer" target="_blank">https://github.com/BoumedineBillal/esp32-pie-asr</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把 6570 万参数的流式 transducer 真正塞进没有 NPU 的 ESP32-P4，并用 2/4 bit 权重把体积压到 26.65 MB，是这条线上最硬核的端侧部署结果。</p>
+<hr>
+<h3 id="paper-2">2. Towards Multilingual End-of-Turn Detection using Frozen Speech Encoders</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39755" rel="noopener noreferrer" target="_blank">2610.39755</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, end-of-turn, multilingual, frozen-encoder, zero-shot-transfer, dialogue-system, Uniphore | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Rini Sharon; Kadri Hacioglu; Andreas Stolcke</p>
+<p><strong>Affiliation</strong>: Uniphore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A spoken dialogue system must judge when the user has yielded the floor. This end-of-turn (EoT) detector is normally trained and tuned afresh for each language, which is costly to scale to new languages. We instead build one on a frozen multilingual encoder, training only a small fixed-size head. Using five CALLHOME languages, we investigate three questions. First, how well a head trained on one language transfers zero-shot to the others. Second, how much target-language adaptation is required to recover full task performance. Third, whether a single fixed decision threshold holds across languages without per-language tuning. We find that the head transfers well, even between tonal and pitch-accent languages, and that a few hours of audio recover nearly all the loss, matching in-language training. A frozen multilingual encoder with one lightweight head is a practical, language-agnostic baseline for EoT detection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把端到端检测从「每种语言重训一个模型」改成「冻结多语编码器加一个小头」，给多语种语音助手铺了一条低成本的路。</p>
+<hr>
+<h3 id="paper-3">3. The Importance of Speech Genre for End-of-Turn Detector Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39742" rel="noopener noreferrer" target="_blank">2610.39742</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, end-of-turn, training-data-genre, convlstm, false-alarm, annotation-pipeline, Uniphore | <strong>Categories</strong>: cs.AI, eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Rini Sharon; Kadri Hacioglu; Jeena Prakash; Andreas Stolcke</p>
+<p><strong>Affiliation</strong>: Uniphore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-of-turn (EoT) detection has been studied mostly through features, models, and modalities, while the speech genre of the training data has drawn far less attention. We isolate this factor. Using one reproducible annotation pipeline, we build a matched pair of corpora, multi-turn human-human conversational and single-turn human-machine, and train the same streaming ConvLSTM EoT detector on each. Across four test sets the conversational model reaches up to +0.45 higher F1, driven by fewer false alarms on the mid-turn pauses and hesitations that are rare in single-turn corpora. This conversational-training effect is not specific to frame-level decoding. Under a matched complete-or-not test it also appears at the utterance level, across two encoders, but only on conversational test data. Testing only on single-turn speech, as most prior work does, therefore hides the benefit of conversational training data. Against open-source baselines, our 1.8M-parameter model attains the highest F1 on every test set.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它指出端到端检测研究普遍忽略的一个变量——训练语料体裁，并用严格配对的实验证明这一项能带来最多 0.45 F1 的差距。</p>
+<hr>
+<h3 id="paper-4">4. Efficient Agentic Audio-Visual Question Answering through Toolset Pruning and Modality Consolidation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38960" rel="noopener noreferrer" target="_blank">2610.38960</a> | <strong>Score</strong>: 7.3 (relevance 7.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, audio-visual-qa, agentic-perception, toolset-pruning, inference-efficiency, omni-modal, University of Edinburgh | <strong>Categories</strong>: cs.AI, cs.CL, eess.AS | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yi Wang; Tianzi Wang; Peter Bell</p>
+<p><strong>Affiliation</strong>: University of Edinburgh; Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fine-grained audio-visual question answering (AVQA) requires models to resolve complex cross-modal correspondences and temporally grounding from sparsely distributed evidence. Omni-modal agents, which autonomously orchestrate perception tools to actively collect evidence, achieve strong performance, but it remains unclear whether active perception from both audio and visual modalities depends on broad specialized toolsets, especially audio or visual modality-specific tools. Such systems may also introduce long execution trajectories and substantial inference cost. We investigate whether comparable performance can be retained with a compact workflow exposing only essential perceptual capabilities. Starting from the specialized-tool OmniAgent, we conduct staged controlled experiments that prune the toolset and progressively consolidate modality-specific tools into omni-modal tools, motivating a two-tool agent comprising only Omni-modal captioning and Omni-modal QA. Across three widely used AVQA benchmarks, our compact agent achieves comparable or better accuracy than the specialized-tool agent while reducing inference cost by around 70%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它用受控实验证明音视频智能体根本不需要一整套专用工具，把工具箱砍到两个反而更准更省，这条线少见地给出了效率账。</p>
+<hr>
+<h3 id="paper-5">5. How Architecture, Typology, and Adaptation Strategies Shape ASR for Low-Resource African Languages: A Controlled Empirical Study</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39004" rel="noopener noreferrer" target="_blank">2610.39004</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, low-resource-asr, african-languages, model-adaptation, whisper-mms, typology, Microsoft Research Africa | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Mercy Muchai; Kevin Chege; Nick Mumero Mwangi; Samuel Chege Maina; Felermino Ali; Elizabeth Ankrah; Ignatius Ezeani</p>
+<p><strong>Affiliation</strong>: Microsoft Research Africa; Lancaster University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite recent advancements in ASR, identifying effective architectures, fine-tuning approaches, and data adaptation strategies for low-resource languages remains challenging. We present a systematic comparison across five low-resource African languages and Swahili as a mid-resource contrast, fine-tuning three models from distinct architectures: Phi-4-multimodal-instruct, Whisper-large-v3-turbo, and MMS-1B-all. We analyze data sufficiency, monolingual versus multilingual adaptation, domain fine-tuning, and language-adapter transfer. Phi-4 achieves the best overall accuracy, MMS shows comparable CER, while Whisper exhibits high CER, consistent with known hallucinations and repetition loops. Performance saturates at different data scales, offering practical data-efficiency targets, while typological complexity consistently shapes error rates. Domain fine-tuning benefits Phi-4 and Whisper but degrades MMS, revealing limitations of adapter-based adaptation. Proxy language adapters outperform training MMS adapters from scratch.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它在五种非洲低资源语言上把架构、微调策略和语言适配放在同一套实验里横向比，是这条线上少见的可复现选型参考。</p>
+<hr>
+<h3 id="paper-6">6. SpeakerTurn: Target-Speaker Semantic Turn Detection in Multi-Speaker Environments</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39828" rel="noopener noreferrer" target="_blank">2610.39828</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-lm, target-speaker, turn-detection, backchannel, speech-mixture, speaker-attribution, Tianjin Normal | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Nan Li; Hetao Shan; Jintao Liang; Jiahao Yan; Longbiao Wang; Tubin Huang; Min Xu</p>
+<p><strong>Affiliation</strong>: Tianjin Normal University; Tianjin University; Shanghai Shenqijiyuan Intelligent Terminal Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Semantic completeness alone cannot determine when an assistant should respond in a multi-speaker environment: a completed utterance may belong to an interfering speaker, while the designated user is still speaking, acknowledging, or requesting time. We therefore study semantic turn inference conditioned on speaker identity. We propose SpeakerTurn, a framework that jointly predicts the target transcript and turn state from a speech mixture and an independent target-speaker reference. Built on CocktailASR-1, it links semantic decisions to the corresponding target content through joint supervision, distinguishing complete, incomplete, backchannel, wait, and target-absent states, with a separate interruption task. We also examine whether structured chain-of-thought (CoT) supervision improves decisions by representing speaker presence and semantic cues. On a synthetic multi-speaker test set, SpeakerTurn achieves five-state macro F1 of 0.811 and target-transcription character error rate (CER) of 4.20%, correctly resolving all ten reference-swapped interruption pairs. Joint-format transcription and native-interface recognition nevertheless behave differently, and CoT improves validation transcription without improving turn macro F1. These results show why target attribution, semantic turn discrimination, and recognition retention require separate assessment when adapting speech language models for speaker-conditioned interaction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它指出语义完整不等于该助手可以接话，把目标说话人归属和语义轮次判定绑在一起做，是多人场景下助手响应时机的一把钥匙。</p>
+<hr>
+<h3 id="paper-7">7. Wav2Aug: A Drop-In Speech Augmentation Policy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38656" rel="noopener noreferrer" target="_blank">2610.38656</a> | <strong>Score</strong>: 6.1 (relevance 6.0 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: audio-lm, data-augmentation, waveform-domain, multi-view-training, spec-augment, calibrated-pool, Concordia | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Gianfranco Dumoulin Bertucci; Mirco Ravanelli</p>
+<p><strong>Affiliation</strong>: Concordia University; Mila-Quebec AI Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>SpecAugment is the dominant speech augmentation policy, but researchers have studied it primarily for automatic speech recognition (ASR), and it operates on spectrograms, limiting its applicability to other speech tasks and waveform models. We propose Wav2Aug, a drop-in waveform augmentation policy that randomly samples two augmentations from a calibrated pool of waveform transformations. We calibrate the augmentation hyperparameters once and reuse them across tasks and architectures, eliminating task-specific tuning. Experiments on ten speech benchmarks show that Wav2Aug achieves ASR performance comparable to SpecAugment while improving over it on average across non-ASR tasks, yielding an average relative error reduction of 12.8% over the strongest compatible SpecAugment baseline. We further show that multi-view training provides additional gains, with two augmented views offering the best tradeoff between performance and computational cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把语音增强从频谱域挪到波形域，参数一次校准全局复用，直接打破 SpecAugment 只能服务 ASR 的格局。</p>
+<hr>
+<h3 id="paper-8">8. Youtu-Parsing-Omni: One Encoder, One Schema, All Modalities</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39301" rel="noopener noreferrer" target="_blank">2610.39301</a> | <strong>Score</strong>: 6.0 (relevance 6.0 x 0.7 + quality 6.0 x 0.3) | <strong>Tags</strong>: audio-lm, omni-modal-parser, unified-encoder, self-evolving-distillation, structured-extraction, audio-video, Tencent Cloud ADP (Youtu-Parsing-Omni Team) | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 53</p>
+<p><strong>Authors</strong>: Yunhang Shen; Zhangquan Chen; Xiaotian Li; Zhongpeng Cai; Qing Zhou; Zekai Zhang; Kun Zhang; Zezhong Wu; Jian Hu; Haihan Gao; Heting Gao; Xin Li</p>
+<p><strong>Affiliation</strong>: Tencent Cloud ADP (Youtu-Parsing-Omni Team)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Youtu-Parsing-Omni, an omni-modal parser that converts documents, images, audio, and video into structured records grounded in space and time, providing a perception layer for agents that read, locate, and cite evidence across modalities. Its design rests on one encoder for every modality and one schema for every task. Youtu-Omni-Encoder, initialized from a pre-trained language model to strengthen text reading, encodes all modalities with shared weights in a unified space-time coordinate system, and a few fusion layers let video frames attend to concurrent audio, bringing cross-modal fusion and temporal alignment into perception itself. OmniSchema unifies the outputs of all ten parsing tasks, allowing a single self-evolving post-training procedure, OmniSchema-Aware On-Policy Distillation (OSAD), to provide a shared token-role-based objective across tasks. In each round, the model is trained on its own rollouts against token-level targets from a reference-conditioned copy of itself, which is then refreshed with the trained weights, so that the parser and its supervision co-evolve. With a single 5 B-parameter checkpoint, Youtu-Parsing-Omni achieves state-of-the-art performance on OmniDocBench v1.6 (96.96 Overall) and leads all open-weight models on OmniParsingBench (75.08 Avg.), with its advantage concentrated on audio and video. It also achieves the best overall chart-parsing score (95.02) and the highest exact chemical-fingerprint agreement among compared systems, and matches a dedicated optical-music model in character-level transcription of typeset sheet music while staying far ahead of general-purpose systems. Code and model weights are publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 一个编码器加一套 schema 就统一了十类解析任务，并把跨模态融合与时间对齐拉进感知本身，是这条线上格局最大的一篇。  [wild-card=yes] 全模态解析器（文档 / 图像 / 音频 / 视频）主体是文档解析，音频只是其中一支，属超模态感知模型的补位。</p>
+<hr>
+<h3 id="paper-9">9. Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39955" rel="noopener noreferrer" target="_blank">2610.39955</a> | <strong>Score</strong>: 5.6 (relevance 5.5 x 0.7 + quality 6.0 x 0.3) | <strong>Tags</strong>: audio-lm, audio-description, accessibility, mllm-evaluation, dataset, inline-timing, Google Research | <strong>Categories</strong>: cs.AI, cs.CV, cs.HC | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Subhashini Venugopalan; Jenny Tan; Taylor Roper; Jimmy Tobin; Anton Kast; Alicia Martin; Sam Sepah; Amy Pavel</p>
+<p><strong>Affiliation</strong>: Google Research; UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio descriptions (AD) are essential for making visual media accessible to blind and low-vision (BLV) users. While Multimodal Large Language Models (MLLMs) offer a scalable solution for generating audio descriptions on-demand, their performance on ``inline&#39;&#39; audio descriptions -- which must fit within existing silences in a video -- remains under-explored, particularly for diverse user-generated content (UGC). We present a comprehensive investigation into MLLM-generated inline audio descriptions. First, we introduce MTG-AD, a professionally annotated dataset of 36 hours of videos, each averaging <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo></mrow><annotation encoding="application/x-tex">\sim</annotation></semantics></math></span>5 mins. and 8k+ descriptions in total, co-created by paired blind and sighted AD professionals to provide a high-quality benchmark for this task. Second, we propose MTG-AD-Eval, an evaluation framework based on audio description expert guidelines that provides fine-grained, reference-free actionable metrics for model improvement. Crucially, our framework evaluates the end-to-end task: it renders the generated scripts into audio tracks to assess their fit within the original video&#39;s natural silences, minimizing disruptive overlaps. Our analysis across frontier MLLMs reveals that while models accurately describe visual events and substantially reduce speech overlaps, gaps persist in narrative pacing and flow. Finally, we empirically validate that our automated and reference-free metrics correlate significantly with human quality ratings from sighted raters and 7 BLV participants, finding that while users narrowly prefer human-authored audio descriptions, they find MLLM-generated audio descriptions highly beneficial for comprehension. We provide actionable system design guidance and release MTG-AD at <a href="https://hf.co/datasets/google/mind-the-gap-inline-ad" rel="noopener noreferrer" target="_blank">https://hf.co/datasets/google/mind-the-gap-inline-ad</a> and MTG-AD-Eval at <a href="https://github.com/google/mtg-ad" rel="noopener noreferrer" target="_blank">https://github.com/google/mtg-ad</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把音频描述从「能说清画面」推进到「必须塞进原视频的静音空档」，并给出能渲染回时间轴做端到端评估的评测框架。  [wild-card=yes] 面向视障人群的行内音频描述数据集与细粒度评测，属数据 / 评测资源，不含语音交互建模方法。</p>
+<hr>
+<h3 id="paper-10">10. AVPS-360: A Spatial Audio-Visual Benchmark for Instance Segmentation and Tracking of Sound-Producing Persons</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40480" rel="noopener noreferrer" target="_blank">2610.40480</a> | <strong>Score</strong>: 5.2 (relevance 5.0 x 0.7 + quality 5.5 x 0.3) | <strong>Tags</strong>: audio-lm, spatial-audio, sound-source-localization, instance-segmentation, benchmark, ambisonics, Audio Research Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yifu Sun; Parthasaarathy Sudarsanam; Tuomas Virtanen; Archontis Politis</p>
+<p><strong>Affiliation</strong>: Audio Research Group, Tampere University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-visual instance segmentation (AVIS) segments and tracks individual sound-producing objects in videos. Existing benchmarks predominantly use monaural audio, which lacks inter-channel cues for spatially distinguishing concurrent sound sources. We introduce AVPS-360 (Audio-Visual Person Segmentation 360), a spatial audio-visual benchmark bridging AVIS and sound event localisation and detection (SELD). Built upon STARSS23, it pairs first-order Ambisonics audio with synchronised 360° video across 230 recordings totalling 10.5 hours. Recordings average 164.0 seconds. The dataset captures intermittent sound production in real-world interactions dominated by speech, alongside laughter, clapping, and footsteps. It provides 31,678 manually reviewed instance masks linked to source identities and sound-event labels. We also present a baseline that integrates spatial audio with visual features for frame-level segmentation and identity association across frames. Experiments on AVPS-360 show that existing AVIS methods struggle with detection and identity association in long recordings with intermittent sound production, while our baseline substantially improves performance in both aspects.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它把一阶 Ambisonics 搬进音视频实例分割，让并发声源的空间信息真正参与分割与身份关联，是这条线上偏感知侧的基准工作。  [wild-card=yes] 空间音视实例分割基准，评测对象是分割与声音源身份关联，不涉及语音交互或音频语言模型。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

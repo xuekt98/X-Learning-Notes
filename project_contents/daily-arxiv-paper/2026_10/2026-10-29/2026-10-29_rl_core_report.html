@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-29 · 强化学习核心算法 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-29">← Daily arXiv Digest</a><span>/</span><span>2026-10-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-29 &nbsp; / &nbsp; rl core</div><h1>强化学习核心算法</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Learning from Relative Action Credit for Escaping Local Minima</a>
+<a href="#paper-2">2. Cooperative EV Charging Assignment Using Multi-Agent Reinforcement Learning: A Comparison of QMIX and Independent Q-Learning Under Urban Traffic Uncertainty</a>
+<a href="#paper-3">3. Multi-Agent Reinforcement Learning for Global Climate Policy Cooperation</a>
+<a href="#paper-4">4. EARS-Info: Information-Aware Event-Driven Reallocation for Multi-Robot Exploration</a>
+<a href="#paper-5">5. GARDEN: Generalist Autonomous Reward Design Through Evidence Navigation for Cooperative Multi-Agent Reinforcement Learning</a>
+<a href="#paper-6">6. Variational Consequence-Driven Offline Reinforcement Learning</a>
+<a href="#paper-7">7. CSO: Refining Robotic Policies via Skill Distribution Alignment and Skill-Grained Optimization</a>
+<a href="#paper-8">8. Game-Theoretic Foundations for Undiscounted Bisimulation Metrics</a>
+<a href="#paper-9">9. Echo: Scaling Visual Reinforcement Learning with Off-policy Experience</a>
+<a href="#paper-10">10. Transportable Offline Reinforcement Learning in Presence of Unmeasured Confounding</a></details></aside><article><h3 id="paper-1">1. Learning from Relative Action Credit for Escaping Local Minima</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38034" rel="noopener noreferrer" target="_blank">2610.38034</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, credit-assignment, action-conditioned-critic, local-minima, peg-insertion, exploration-noise, Istituto Italiano di Tecnologia | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 2</p>
+<p><strong>Authors</strong>: Giovanni Minelli; Giulio Turrisi; Lorenzo Amatucci; Victor Barasuol; Claudio Semini</p>
+<p><strong>Affiliation</strong>: Istituto Italiano di Tecnologia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning holds the promise of robots that learn manipulation skills from interaction alone, without pretrained priors or demonstration data. In practice, on-policy methods such as PPO routinely stall on long-horizon, contact-rich tasks: dense reward shaping carries the policy through stages, yet stitching them together and discovering sparsely rewarded events rarely succeeds. We trace this failure to the missing action discrimination in state-value credit assignment: a state-value critic judges progress only by episode outcomes, so when the policy converges to a partial solution all outcomes coincide, and improvement stops because no action can prove better than another. We therefore extend PPO with an action conditioned value critic which, can compare the executed action with alternatives sampled at the same state and aid the learning signal. Combined with Generalized Advantage Estimation and a bound on exploration noise, we show how the extended algorithm escapes the plateau and completes precise peg insertion within a training budget where PPO with identical exploration fails.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把 PPO 在接触密集长时程任务上的平台期归因到 state-value critic 无法区分同状态不同动作，并用 action-conditioned critic 做相对比较后成功完成精密 peg insertion。</p>
+<hr>
+<h3 id="paper-2">2. Cooperative EV Charging Assignment Using Multi-Agent Reinforcement Learning: A Comparison of QMIX and Independent Q-Learning Under Urban Traffic Uncertainty</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38053" rel="noopener noreferrer" target="_blank">2610.38053</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, multi-agent-rl, ctde, ev-charging, sumo-sim, ablation, Mohammed V | <strong>Categories</strong>: cs.LG, cs.MA | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Nour-Eddine Moumni; Rachid Alaoui; Driss Kiouach</p>
+<p><strong>Affiliation</strong>: Mohammed V University; Sidi Mohamed Ben Abdellah University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The allocation of electric vehicles to public charging stations is increasingly constrained by the fact that several heterogeneous facilities often serve the same stream of requests while observing only partial local information. An accept/reject decision that is defensible for one station may nevertheless reduce the efficiency of the charging district as a whole. We formulate this operational problem as a Decentralized Partially Observable Markov Decision Process (Dec-POMDP) and examine whether Centralized Training with Decentralized Execution (CTDE), instantiated through QMIX, improves assignment performance relative to a cooperative Independent Q-Learning baseline (IQL). The evaluation uses a six-station urban network simulated with SUMO, five independent random seeds, 200 training episodes, and four traffic flux scenarios ranging from 100 to 250 vehicles/hour. Under this protocol, QMIX reaches a mean reward per evaluated decision of +0.776, versus +0.578 for IQL (delta = +0.198, seed-paired Cohens dz = 2.98, exact two-sided Wilcoxon p = 0.0625, the minimum attainable value at this sample size), and raises the acceptance rate from 72.4% to 94.0% (delta = +21.6 pp, dz = 5.24, Wilcoxon p = 0.0625). A five-variant ablation suggests this gain is primarily attributable to the CTDE architecture when holding cooperative reward terms fixed, though not formally isolated with a single seed. By contrast, cooperative reward shaping and experience sharing show no clear descriptive benefit and may slightly reduce performance. These findings support the view that, for multi-station charging assignment, coordination should be embedded in the learning architecture rather than added only through heuristic cooperation terms.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它在同一 Dec-POMDP 协议下把 QMIX 与合作式 IQL 正面对照，并用五变体消融指出差距来自 CTDE 架构本身，而不是常见的 reward shaping 套路。</p>
+<hr>
+<h3 id="paper-3">3. Multi-Agent Reinforcement Learning for Global Climate Policy Cooperation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37870" rel="noopener noreferrer" target="_blank">2610.37870</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, climate-policy, negotiation, free-riding, compliance-penalty, cooperation, Technical | <strong>Categories</strong>: cs.GT, cs.LG, cs.MA | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Anne Moll-Elsborg; Oskar Bohn Lassen; Francisco Camara Pereira</p>
+<p><strong>Affiliation</strong>: Technical University of Denmark</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>International climate policy requires coordination among countries whose mitigation decisions impose local costs but generate global benefits. Classical game-theoretic and integrated assessment approaches can study these incentives, but typically rely on prescribed behavioural assumptions or equilibrium concepts. Recent work has therefore explored Multi-Agent Reinforcement Learning as a way to model climate-policy cooperation as an emergent outcome of repeated strategic interaction. We extend an existing MARL climate framework with a multi-stage negotiation mechanism in which agents propose agreements, accept or reject commitments, and face penalties for non-compliance. This allows us to study how agreement design affects learned mitigation behaviour, compliance, and climate outcomes. In an idealized setting with four homogeneous agents, we find that non-binding agreements do little to overcome free-riding, while moderate non-compliance penalties improve cooperation and reduce warming. However, excessively strong penalties discourage ambitious commitments, revealing a trade-off between enforcement and participation. We position the framework as a methodological contribution for testing agreement design rather than a predictive model of real negotiations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它把「协议怎么签」变成 MARL 里可实验的变量，并给出反直觉结论：中等惩罚改善合作，过强惩罚反而让各方不敢承诺。</p>
+<hr>
+<h3 id="paper-4">4. EARS-Info: Information-Aware Event-Driven Reallocation for Multi-Robot Exploration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38040" rel="noopener noreferrer" target="_blank">2610.38040</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, multi-robot-exploration, information-gain, event-driven-reallocation, openstreetmap, communication-dropout, University of Klagenfurt | <strong>Categories</strong>: cs.AI, cs.MA, cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Kabeh Mohsenzadegan; Vahid Tavakkoli; Kyandoghere Kyamakya</p>
+<p><strong>Affiliation</strong>: University of Klagenfurt; Université de Kinshasa</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce EARS-Info, an information-aware extension of Event-Driven Ant Reallocation Search for multi-robot exploration on OpenStreetMap-derived grids. It combines marginal sensing gain, feasible relocation, return-aware routing, sensing reservations, and cached shortest paths. Across 168,000 episodes comparing 30 implementations on eight city maps, EARS-Info achieves the highest mean operational score in every evaluation panel. With eight robots and 3% communication dropout, it improves the score over EARS-Safe by 5.43%, increases weighted discovery from 88.88% to 98.46%, and reduces mean energy use by 2.62%. Score differences are positive in all eight cities (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0078125</mn></mrow><annotation encoding="application/x-tex">p=0.0078125</annotation></semantics></math></span>; descriptive 95% city-bootstrap interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0.0159</mn><mo separator="true">,</mo><mn>0.0694</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0.0159,0.0694]</annotation></semantics></math></span>), with no simulated incidents across 5,600 EARS-Info episodes. These results support the complete controller; individual component advantages remain uncertain. Generalization is limited by reused geography, one training replicate, coarse maps, and adapted comparison methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把「感知能带来多少信息」显式写进多机器人重分配决策，在 8 张城市地图的 168000 回合里全面领先，并把发现率从 88.88% 推到 98.46% 而能耗反而下降。</p>
+<hr>
+<h3 id="paper-5">5. GARDEN: Generalist Autonomous Reward Design Through Evidence Navigation for Cooperative Multi-Agent Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37926" rel="noopener noreferrer" target="_blank">2610.37926</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, reward-design, llm-agent, reward-transfer, overcooked, smax, Karabuk | <strong>Categories</strong>: cs.AI, cs.MA, eess.SY | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Dogan Urgun</p>
+<p><strong>Affiliation</strong>: Karabuk University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cooperative multi-agent reinforcement learning (MARL) enables teams of agents, such as robots and autonomous vehicles, to learn coordinated behavior, but what such teams learn is largely determined by their reward function. Because task success alone provides too little guidance for learning, intermediate rewards are usually designed by hand, and this effort must often be repeated whenever the environment or the team changes. Large language models (LLMs) can automate the effort by writing reward functions as code, yet the resulting rewards are typically designed and tested in a single setting. To enable their reuse across settings, GARDEN (Generalist Autonomous Reward Design through Evidence Navigation) is proposed, in which one reward program is developed for a family of related scenarios and transferred, unchanged, to scenarios that were not available during its design. During development, environment code, training records, and agent behavior are investigated by an LLM reward engineer, and draft rewards are tested in trial training runs, while the learning algorithm and the rule for selecting the final reward are held fixed. On unseen scenarios of the Overcooked and SMAX benchmarks, task returns were increased by 58.2% and 52.5% over the default rewards on two kitchen layouts, and the mean win rate in two combat scenarios was raised from 51.0% to 89.9%. Under matched candidate and probe budgets, this exceeded the 84.2% and 79.2% obtained with fixed diagnostic feedback and Eureka-inspired reward reflection. These results show that a single autonomously engineered reward can be reused effectively across related cooperative scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它把 LLM 自动写 reward 从一次性脚本升级成可迁移资产：一个奖励程序原封不动搬到设计时没见过的场景，仍把 Overcooked 与 SMAX 的成绩拉高一大截。</p>
+<hr>
+<h3 id="paper-6">6. Variational Consequence-Driven Offline Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38238" rel="noopener noreferrer" target="_blank">2610.38238</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, offline-rl, distribution-shift, latent-divergence, consequence-aware, kl-regularization, Nanjing | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Wen Jiang; Ke Jiang; Xiaoyang Tan</p>
+<p><strong>Affiliation</strong>: Nanjing University of Aeronautics and Astronautics; MIIT Key Laboratory of Pattern Analysis and Machine Intelligence; The University of Osaka</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Offline reinforcement learning (RL) typically mitigates distribution shift by imposing divergence constraints on the action distributions of the learned and behavior policies. However, this paradigm cannot ensure the underlying dynamic consistency structure: even minor action deviations can lead to drastically different transitions, inadvertently driving the agent away from the offline dataset. To address this, we explore policy constraints through their induced state-consequence distributions rather than relying on pure action-distribution matching. Nevertheless, directly enforcing such consequence-aware constraints is computationally intractable without access to the true underlying dynamics model. To bypass this issue, we propose Structural Behavior Regularization (StBR), which replaces the intractable objective with a closed-form latent divergence. Structuring this latent space to reflect transition dynamics renders the latent divergence a theoretically bounded surrogate for the true consequence-distribution divergence. By regularizing the learned policy with this latent divergence, StBR adaptively tightens the behavior constraint in dynamics-sensitive regions, effectively preventing deviations outside the offline dataset. Empirically, we demonstrate that StBR achieves superior performance across diverse offline RL benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它指出离线 RL 只约束动作分布并不能保证动态一致性，改成约束诱导出的状态后果分布，并用闭式 latent 散度绕开需要真实动力学模型的困难。</p>
+<hr>
+<h3 id="paper-7">7. CSO: Refining Robotic Policies via Skill Distribution Alignment and Skill-Grained Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38357" rel="noopener noreferrer" target="_blank">2610.38357</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, skill-quantization, rejection-sampling, policy-optimization, libero, real-robot, Harbin | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Zhiyuan Xiang; Xiang Deng; Wanjie Tao; Xu Chen; Zhao Jielun; Weili Guan</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology (Shenzhen); Mashang Consumer Finance; Shenzhen Institute for Advanced Study; University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Discretizing continuous actions into discrete skills using methods like VQ-VAE has emerged as a powerful paradigm for robotic manipulation. However, quantization errors yield a suboptimal distribution for the skill prior, degrading its performance. While reinforcement learning offers a path for refinement, its direct application faces unstable encoder updates and a granularity dilemma in importance sampling. To address these challenges, we introduce Cascaded Skills Optimization (CSO), a two-stage post-training framework. First, Rejection-Sampling Supervised Fine-tuning aligns the model&#39;s observation-to-skill mapping with the distribution of successful online trajectories via supervised fine-tuning. Second, with the observation encoder frozen, Skills Policy Optimization computes an independent, clipped importance ratio for each complete skill, enabling stable and efficient updates. With a lightweight QueST-style policy, CSO raises overall LIBERO success from 80.1% to 97.5%, improves performance on RoboTwin2.0, and achieves 61.0% success across five physical single-arm tasks. Additional comparisons with FAST, discrete BEAST, and fixed-buffer IQL further validate the effectiveness of our two-stage post-training strategy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把 skill 量化后的策略后训练拆成两步：先用拒绝采样监督微调稳住 skill 分布，再对整段 skill 做独立裁剪重要性比更新，把 LIBERO 成功率从 80.1% 推到 97.5% 并落到真机。</p>
+<hr>
+<h3 id="paper-8">8. Game-Theoretic Foundations for Undiscounted Bisimulation Metrics</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38313" rel="noopener noreferrer" target="_blank">2610.38313</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, bisimulation-metrics, undiscounted-mdp, game-theory, total-reward, average-reward, University of Wisconsin–Madison | <strong>Categories</strong>: cs.AI, cs.GT, cs.LG, math.OC | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Matthew Zurek; Yudong Chen; Josiah P. Hanna</p>
+<p><strong>Affiliation</strong>: University of Wisconsin–Madison</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bisimulation metrics offer a principled notion of task-relevant state similarity in reinforcement learning, but existing constructions and methods are largely confined to discounted MDPs, where contraction arguments ensure well-defined fixed points and downstream guarantees. We develop a unified foundation for bisimulation metrics in undiscounted settings, that is total- and average-reward problems, by replacing the standard operator-centric view with a game-centric one: we interpret prior metric operators as Bellman-Shapley operators of zero-sum turn-based games and define metrics as the corresponding game value functions, yielding unique definitions even when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">γ=1</annotation></semantics></math></span>. This game-theoretic foundation facilitates transfer of dynamic-programming theory and algorithms. We also use this game-centric perspective to characterize how metric finiteness depends on structural properties of the underlying MDP and motivate certain directed metrics that remain finite in weakly communicating MDPs. We further introduce an abstract framework for modifying the games&#39; action spaces, allowing general transition coupling sets, that recovers many existing metrics and guides new constructions. Finally, we prove that these metrics bound total-reward and, when the optimal gain is state-independent, optimal relative value differences. We also provide error and suboptimality guarantees for aggregation-based planning in total- and average-reward settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把双模拟度量从 operator 视角换成零和博弈的 Bellman-Shapley 视角后，γ=1 的 total-reward 与 average-reward 世界第一次有了唯一且有理论支撑的度量定义。</p>
+<hr>
+<h3 id="paper-9">9. Echo: Scaling Visual Reinforcement Learning with Off-policy Experience</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37865" rel="noopener noreferrer" target="_blank">2610.37865</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, visual-rl, off-policy, inverse-distillation, fasttd3, genesis-sim, Columbia | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Gagan Khandate</p>
+<p><strong>Affiliation</strong>: Columbia University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Scaling visual reinforcement learning (RL) with GPU-accelerated simulation is computationally expensive due to rendering and visual-policy inference costs. Consequently, two-stage teacher--student distillation is commonly used to train visual policies, but introduces an imitation gap. In this preliminary study, we introduce \echomethod{}, \textbf{a single-stage off-policy RL framework that scales experience collection without proportionally increasing visual computation}. Through \textbf{inverse distillation}, a state-based auxiliary policy imitates the evolving visual policy and collects inexpensive, unrendered experience. Echo leverages this experience for off-policy value learning, directly improving the visual policy through a shared privileged critic. We instantiate \echomethod{} with FastTD3 and evaluate it on three visual control tasks and two dexterous manipulation tasks in Genesis. Relative to \sdpgmethod{} under the evaluated configurations, Echo reduces time to reference returns by an average of \textbf{60% across the three locomotion tasks} and \textbf{56% across both hand tasks}, while improving peak mean returns by \textbf{62% and 12%}, respectively. Both hand tasks also achieve higher mean returns at matched simulator-transition budgets. These initial results suggest that scaling off-policy experience is a promising approach to efficient direct visual RL.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它用逆向蒸馏让 state-based 辅助策略替视觉策略收集不渲染的廉价经验，绕开 teacher-student 蒸馏固有的 imitation gap，把视觉 RL 拉回单阶段。</p>
+<hr>
+<h3 id="paper-10">10. Transportable Offline Reinforcement Learning in Presence of Unmeasured Confounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38253" rel="noopener noreferrer" target="_blank">2610.38253</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, offline-rl, unmeasured-confounding, transportability, instrumental-variables, pessimistic-policy, Duke | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 97</p>
+<p><strong>Authors</strong>: Junyi Liao; Hangqi Ren; Zhuoran Yang</p>
+<p><strong>Affiliation</strong>: Duke University; Vanderbilt University; Yale University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Offline reinforcement learning seeks to learn decision policies from previously collected data, but deployment environments may differ from the domains in which the data were collected, and logged variables may omit confounders that affected both historical actions and outcomes. We study offline policy learning under the joint challenges of domain discrepancy and unmeasured confounding, where multiple heterogeneous source datasets provide complementary information about a target domain. We develop a causally adjusted transportability framework combining transportability theory with instrumental variables, negative controls, and proxies to identify target-domain causal quantities. For confounded contextual bandits, identification reduces to systems of bridge-function integral equations, enabling minimax estimation from finite samples. Confidence sets for the identified quantities are then used for pessimistic policy optimization, yielding CAT-CCB. We extend the framework to episodic confounded Markov decision processes, where complementary sources identify target reward and transition mechanisms under structural and completeness conditions. Under Gaussian dynamics and linear function approximation, this yields CAT-CMDP. We establish high-probability finite-sample suboptimality guarantees that quantify the effects of approximation, estimation, source-to-target shift, offline coverage, and sample size. For bounded finite-dimensional linear classes, the contextual-bandit guarantee recovers the standard <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi mathvariant="script">O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{\mathcal O}(N^{-1/2})</annotation></semantics></math></span> rate. Numerical experiments support the effectiveness of the framework for learning target-domain policies from heterogeneous confounded data. Together, the results provide a principled approach when no single source dataset suffices for causal identification and policy optimization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它把 offline RL 的两个硬问题——部署域与数据域不同、且日志里漏掉了同时影响历史动作与结果的混淆变量——放在一起，给出可证明的因果识别与悲观策略优化。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

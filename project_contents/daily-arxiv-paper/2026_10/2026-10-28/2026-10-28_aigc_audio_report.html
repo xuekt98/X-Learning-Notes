@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-28 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-28">← Daily arXiv Digest</a><span>/</span><span>2026-10-28</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-28 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Expressive Guitar Synthesis via Controllable Latent Flow Matching</a>
+<a href="#paper-2">2. StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference</a>
+<a href="#paper-3">3. SMEBENCH: Benchmarking Neural Music Editing with Synthetized MIDI Edits</a>
+<a href="#paper-4">4. Partially Edited Audio: Generation, Defense, and Open Problems</a>
+<a href="#paper-5">5. TAC2: Timestamped Audio Captioning as composable functions</a>
+<a href="#paper-6">6. The Content Leash: Mitigating Degenerate Solutions in Invertible Speaker Anonymization</a>
+<a href="#paper-7">7. ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling</a>
+<a href="#paper-8">8. Physiology-Informed Audio Quality and Listening Effort Estimation</a>
+<a href="#paper-9">9. Perceptual Differences and Preferences in Speech Enhancement</a>
+<a href="#paper-10">10. EEG-Based Decoding of Musical Mode and Melodic Direction Using Empirical Mode Decomposition</a></details></aside><article><h3 id="paper-1">1. Expressive Guitar Synthesis via Controllable Latent Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36786" rel="noopener noreferrer" target="_blank">2610.36786</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-generation, flow-matching, guitar, controllable-synthesis | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hsueh-Wei Fu; Yen-Tung Yeh; Yi-Hsuan Yang</p>
+<p><strong>Affiliation</strong>: National Taiwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Realistic guitar synthesis requires both audio fidelity and interpretable control over how notes are performed. The input timed MIDI events decide what is played but not how, leaving the continuous within-note decisions of guitar performance--such as pitch inflection and per-string articulation--unspecified. A model that directly maps MIDI to audio must therefore realize the performance implicitly, and users are left with limited control over the synthesized performance. We therefore propose a two-stage guitar synthesis pipeline that predicts editable, per-string <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span> and amplitude trajectories from timed note events and note-level dynamics, and renders them into audio using latent flow matching. Experimental results show that the proposed system outperforms a matched single-stage counterpart and DDSP-Guitar in control fidelity and perceived quality, while keeping the controls editable. Sound examples can be found online.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 吉他的「怎么弹」和「弹什么」必须拆开，否则 MIDI 到音频的映射里全是隐式演奏。</p>
+<hr>
+<h3 id="paper-2">2. StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37024" rel="noopener noreferrer" target="_blank">2610.37024</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-enhancement, neural-audio-codec, streaming, on-device | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hyunjin Choi; Zinu Kim; Junwon Moon; Jeongyun Chae; Seungbeom Kim; Kyuhong Shim</p>
+<p><strong>Affiliation</strong>: Sungkyunkwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent generative speech enhancement (SE) models achieve high perceptual quality, but their non-causal processing and expensive computation make them difficult to use for streaming, on-device inference. We propose StreamSE, a 20M-parameter streaming SE model that operates in the latent space of a frozen pretrained neural audio codec. At each frame, StreamSE directly regresses a clean continuous latent from the noisy continuous latent while conditioning on its own predictions from previous frames. Enhancement therefore requires a single forward pass per frame and no iterative sampling or look-ahead. We further truncate the codec&#39;s residual vector quantizer (RVQ) to its coarse levels, halving the number of tokens per frame while improving robustness to reverberation. StreamSE is the only streaming generative model in our comparison, yet it matches or exceeds the perceptual quality of the offline generative baselines. Furthermore, the complete StreamSE pipeline runs in real time on a single smartphone CPU core. Our results show that continuous latent regression provides a practical route to generative SE under fully causal, on-device streaming constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 生成式语音增强要上手机，就不能每帧跑迭代采样——改成潜空间的单次回归。</p>
+<hr>
+<h3 id="paper-3">3. SMEBENCH: Benchmarking Neural Music Editing with Synthetized MIDI Edits</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36715" rel="noopener noreferrer" target="_blank">2610.36715</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-editing, benchmark, MIDI, Mila, paired-target | <strong>Categories</strong>: cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Matthieu Cervera; Francesco Paissan; Micael Antunes; Mirco Ravanelli; Ricard Marxer; Cem Subakan</p>
+<p><strong>Affiliation</strong>: Mila - Quebec Artificial Intelligence Institute; Universite Laval; National University of Ireland Maynooth; Concordia University; Univ Toulon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Neural music editing requires a system to perform a requested change while preserving the musical content that should remain unchanged. Existing evaluations often lack a paired target edit, making these requirements difficult to measure separately. We introduce SMEBench, a large-scale benchmark of controlled music edits constructed by modifying symbolic MIDI performances and rendering matched source and target audio. Each example contains a source, an instruction, a paired target, edit metadata, and complementary descriptions. The benchmark covers twelve instrumentation, articulation, dynamics, and pitch operations and includes a balanced 3,600-example test set together with a smaller real-audio complement derived from multitrack recordings. The paired targets allow source preservation, target agreement, and textual compatibility to be evaluated independently. We use these references to diagnose common audio-editing metrics and benchmark six representative editing systems, showing that the metric used to rank a system can materially change the conclusion. The dataset is available at our repository.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 音乐编辑评测最难的是没有配对目标，合成 MIDI 正好能补上这一对。</p>
+<hr>
+<h3 id="paper-4">4. Partially Edited Audio: Generation, Defense, and Open Problems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37640" rel="noopener noreferrer" target="_blank">2610.37640</a> | <strong>Score</strong>: 7.7 (relevance 8.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-editing, survey, forensics, detection, privacy | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Lin Zhang; You Zhang; Nicholas Evans; Xin Wang; David Harwath; Abhinav Dhall; Bowen Shi; Chengzhe Sun; Siwei Lyu; Sanjeev Khudanpur</p>
+<p><strong>Affiliation</strong>: Independent Researcher; Telecom Paris; EURECOM; National Institute of Informatics; The University of Texas at Austin; Monash University; University at Buffalo; Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in generative audio models facilitate increasingly flexible and selective editing of linguistic content and paralinguistic, extralinguistic, and other attributes. This paradigm, named partially edited audio, differs from full audio generation as only portions of the real recording are edited. This technique can serve both beneficial and harmful applications. We therefore present a concise survey from both generation and defense perspectives, focusing on audio, as a contribution to the ICASSP 2027 special session entitled &quot;Partially Edited Media: Perspectives from Synthesis and Defense.&quot; We first define partially edited audio and argue that what counts as ``fake&#39;&#39; or harmful is an application-dependent judgment, not a fixed property of the edit. We then survey audio editing by editing target, approaches, and evaluation, and then defense methods by detection, localization, diarization, and interpretability, summarizing representative benchmarks and toolkits. Finally, we discuss future directions and open problems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 只改一部分的音频算不算「假」，是应用相关的判断，而不是音频的固有属性。</p>
+<hr>
+<h3 id="paper-5">5. TAC2: Timestamped Audio Captioning as composable functions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36568" rel="noopener noreferrer" target="_blank">2610.36568</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-captioning, foundation-model, weak-teacher-fusion, text-to-audio, wild-card | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Swapnil Bhosale; Prem Seetharaman; Ke Chen; Haonan Chen; Justin Salamon; Zeyu Jin</p>
+<p><strong>Affiliation</strong>: University of Surrey; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world audio applications require precise, queryable representations grounded in physical time. Yet modern Large Audio-Language Models (LALMs) increasingly favor conversational generation, producing free-form descriptions that conflate acoustic perception with higher-level reasoning and lack precise temporal grounding. We introduce TAC2, a foundation model that casts timestamped audio captioning as composable functions to construct granular, speaker-attributed acoustic timelines directly from in-the-wild audio. To avoid prohibitively expensive manual annotation, we programmatically fuse complementary predictions from specialized weak teachers through time-registered IoU matching. We model the resulting multi-granularity schema of timestamped events, speaker turns, and fine-grained speech attributes using an Instruction-Input-Output (IIO) completion format, in which each task is a function of the audio, an instruction, and an optional input. A single call decodes the full description autonomously, while composing calls lets earlier outputs or external priors, such as a reference transcript, condition later ones. We further extend TAC2 with expressive speech attributes to obtain TAC2-S, using parameter-efficient specialists to elicit latent paralinguistic capabilities from the pre-trained backbone and distill them into a unified model. We validate the resulting representation in two complementary settings. Paired with frozen text-only LLMs, it yields strong spoken audio understanding across diverse reasoning backends, demonstrating the utility of decoupling fine-grained acoustic perception from downstream reasoning. Used as paired supervision for text-to-audio generation, it supports semantically and temporally grounded reconstruction, together with explicit zero-shot control over event timing, speaker attributes, and word-level emphasis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把带时间戳的音频描述拆成可组合函数，既是理解工具，也是文本到音频生成的监督信号。  [wild-card=yes] 该批次 eess.AS / cs.SD 全站仅 20 篇，纯音频生成方向不足 10 篇；TAC2 提供了文本到音频生成的成对监督与事件时序、说话人、词级重音的零样本控制，计入生成侧。</p>
+<hr>
+<h3 id="paper-6">6. The Content Leash: Mitigating Degenerate Solutions in Invertible Speaker Anonymization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36768" rel="noopener noreferrer" target="_blank">2610.36768</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-anonymization, privacy, speech-degradation, speaker-verification | <strong>Categories</strong>: cs.CR, cs.SD | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Nirjon Mobarak Talukder; Rafid Ahmed; Mohammad Ishrak Abedin; Abu Raihan Mostofa Kamal</p>
+<p><strong>Affiliation</strong>: Islamic University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice anonymization aims to protect a speaker&#39;s identity while preserving the linguistic content of speech, enabling voice data to be shared and processed with reduced privacy risk. This work focuses on reversible voice anonymization, where the original voice can be recovered by an authorized user rather than being permanently discarded. However, existing approaches can achieve apparent speaker anonymization by degrading the speech itself, while their effectiveness may also depend on the speaker-verification representation used during training. This creates a need for methods that protect speaker identity without sacrificing speech intelligibility and that remain effective against unseen speaker verifiers. We introduce content preserving training constraints to improve the privacy-utility trade-off by preventing anonymization from being achieved primarily through speech degradation. We further introduce a verifier-generalization strategy that incorporates a stronger speaker-verification representation during training, improving anonymization robustness beyond the verifier used in the original training setup. The resulting approach maintains intelligible speech, strengthens anonymization, and preserves reliable voice restoration, with evaluation on unseen speakers and held-out speaker verification models. On 38 unseen speakers, the approach raises the attacker&#39;s equal error rate from a measured floor of 2.8% to 26.3%, and to 27.9% against a held-out verifier, with 11.8% word error rate and 94.9% speaker similarity on key-based restoration. These improvements advance reversible voice anonymization toward practical privacy-preserving speech applications, where anonymized speech can be safely processed or shared while the original voice remains recoverable under authorized conditions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 可逆匿名化最容易被「把声音毁掉」这条捷径糊弄过去，得加约束堵住。</p>
+<hr>
+<h3 id="paper-7">7. ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36126" rel="noopener noreferrer" target="_blank">2610.36126</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, MOS-prediction, conformal-prediction, TTS, voice-conversion, uncertainty | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Kehinde Elelu; Joshua E. Siegel; Mohammadali Saffary; Tashfain Ahmed; Simeon Babatunde; Ebuka Okpala</p>
+<p><strong>Affiliation</strong>: Michigan State University; Clemson University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Accurate prediction of human Mean Opinion Scores (MOS) is crucial for evaluating synthetic speech quality in text-to-speech (TTS) and voice conversion (VC). Most MOS predictors output only point estimates and ignore uncertainty, limiting reliability in model selection and deployment. We propose ConformalMOS, a framework that augments MOS prediction with conformal prediction to produce statistically valid prediction intervals with guaranteed coverage under exchangeability, alongside point estimates. During training, MOS labels are modeled in an ordinal-aware manner by converting one-hot targets into Gaussian-smoothed distributions, preserving score ordering. This improves uncertainty calibration, particularly when softmax confidence is overconfident on out-of-distribution speech. On BVCC datasets, ConformalMOS achieves competitive accuracy (MSE = 0.08) while delivering empirically validated coverage, enhancing reliability for real-world TTS and VC deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 合成语音的质量预测只给一个分数是不够的，还要给一个覆盖率有保证的区间。</p>
+<hr>
+<h3 id="paper-8">8. Physiology-Informed Audio Quality and Listening Effort Estimation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36865" rel="noopener noreferrer" target="_blank">2610.36865</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, MOS-estimation, neurophysiology, listening-effort, wearable, MSR | <strong>Categories</strong>: cs.NE, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Niall McGuire; Dimitra Emmanouilidou</p>
+<p><strong>Affiliation</strong>: University of Strathclyde; Microsoft Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio systems aim to maximise the listener&#39;s perceived quality, traditionally evaluated through mean opinion scoring (MOS), a subjective process that is slow, costly, and collected only after playback. Machine learning now predicts MOS directly from the audio, but in generalising across participants it tends to discard the subject variance that defines individual perception. Neurophysiological measures may offer a complementary signal taken directly from the listener, objective, implicit, and continuous, though prior work has relied on laboratory-grade EEG and fNIRS. We ask how practical consumer-grade devices compare, and whether they might recover population-level audio-quality trends and, when calibrated per listener, track that listener&#39;s effort. Recording 32-channel laboratory EEG alongside wearable EEG, fNIRS, and eye tracking from thirty listeners, our results suggest commercial wearable and optical sensing can decode audio quality at statistically significant levels and recover listening effort per listener. These findings may point towards platforms tuned not only to perceived quality but to the effort a clip demands, read from the listener&#39;s own response as they listen.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 音频质量的主观打分又慢又贵，能不能在听的过程中直接读出来？</p>
+<hr>
+<h3 id="paper-9">9. Perceptual Differences and Preferences in Speech Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36892" rel="noopener noreferrer" target="_blank">2610.36892</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-enhancement, evaluation, crowdsourcing, perceptual, Aalborg | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Simon Dahl Jepsen; Jesper Rindom Jensen</p>
+<p><strong>Affiliation</strong>: Aalborg University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech enhancement (SE) systems are commonly evaluated with objective metrics, with and without references, and with categorical subjective listening tests, all measuring speech quality and intelligibility. So far, it is unclear from such evaluations whether the processed speech is perceptually different or is preferred by everyday listeners. We investigate discrimination and preference as complementary dimensions of SE evaluation through crowdsourced triangle and pairwise preference tests across four SE systems, with comparisons to clean references. Results show that both listeners&#39; ability to distinguish and whether they exhibit systematic preference vary across systems and substantially across acoustic conditions. Pairwise evaluations of objective metrics showed variable correlation with both discriminability and preference, motivating further studies into these novel aspects in speech enhancement evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 客观指标测不出的「听得出区别吗」和「更喜欢哪个」，是两个独立维度。</p>
+<hr>
+<h3 id="paper-10">10. EEG-Based Decoding of Musical Mode and Melodic Direction Using Empirical Mode Decomposition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37148" rel="noopener noreferrer" target="_blank">2610.37148</a> | <strong>Score</strong>: 5.3 (relevance 5.0 x 0.7 + quality 6.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-perception, EEG, empirical-mode-decomposition, wild-card | <strong>Categories</strong>: cs.SD, eess.SP | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Sergio Guillén; Lorenzo J. Tardón; Ana M. Barbancho; Isabel Barbancho</p>
+<p><strong>Affiliation</strong>: Universidad de Malaga</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Electroencephalography (EEG) has proven to be a powerful tool for decoding neural activity in real-life scenarios, including the perception and processing of emotions elicited by music. Among the various musical features that modulate these responses, musical mode and melodic direction (or contour) play a central role. This work proposes a novel EEG feature extraction framework based on Empirical Mode Decomposition (EMD) to decompose EEG signals recorded during active piano performance for the detection of these two musical features. Energy-based descriptors were computed from the first four Intrinsic Mode Functions (IMFs) obtained through EMD and used to train a Wide Neural Network classifier. The model performance was benchmarked against several standard classifiers commonly employed in EEG classification tasks. Two experimental scenarios were explored: intra-subject and intersubject. In the former case, the proposed framework achieved average accuracies of 84%, whereas in the inter-subject case, accuracies reached 81% on average using the first IMF, with AUC-ROC values of 0.9 on average in both cases. A frequency-domain analysis revealed a strong correspondence between the IMFs and conventional EEG sub-bands, except for certain specific frequency components that were not fully represented. Predominant activations were observed over the frontal, temporal, and parietooccipital regions, areas consistently associated with music processing. Furthermore, the proposed method demonstrated robustness to handedness, successfully classifying EEG data across participants regardless of their dominant hand. These findings highlight the potential of EMD-based feature extraction for identifying music-related neural patterns and contribute to advancing research in Music Information Retrieval (MIR), affective neuroscience, and the broader understanding of the neural encoding of musical structure.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 音乐方向补位：用脑电解码演奏中的调式与旋律走向，属于音乐感知而非音乐生成。  [wild-card=yes] 音频生成方向候选严重不足，用音乐感知方向的论文补位（解码音乐调式与旋律走向），仅作音乐向延伸阅读。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-28">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-24 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-24">← Daily arXiv Digest</a><span>/</span><span>2026-12-24</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-24 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>19</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 19 篇</summary><a href="#paper-1">1. DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision</a>
+<a href="#paper-2">2. MV-JEPA: A World Model for Planning across Observation Conditions</a>
+<a href="#paper-3">3. The Geometry of Action-Induced Change in World Models</a>
+<a href="#paper-4">4. Bidirectional Latent World Models</a>
+<a href="#paper-5">5. Roll-JEPA: Compressing the World Without Losing Control</a>
+<a href="#paper-6">6. PAVE: Prompt-Aligned Video Exploration via Training-Free Inpainting-to-Video World Model</a>
+<a href="#paper-7">7. ERP-JEPA: A Latent World Model for Planning in Enterprise Software</a>
+<a href="#paper-8">8. WorldVerse: Any Views To Compose, One World To Traverse</a>
+<a href="#paper-9">9. MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation</a>
+<a href="#paper-10">10. 4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation</a>
+<a href="#paper-11">11. Not Your Average Joe: Role-Guided Robot Acclimation at Deployment</a>
+<a href="#paper-12">12. ShiftBack: Coordinated Spatial and Visual Correction for Imitation-Learned Robot Manipulation</a>
+<a href="#paper-13">13. OmniCone: Beyond Dense Depth with Compact Panoramic Geometry for Lightweight Omnidirectional Autonomous Flight</a>
+<a href="#paper-14">14. Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video</a>
+<a href="#paper-15">15. DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success</a>
+<a href="#paper-16">16. TrackMotif: Compositional Generalization for Visual Navigation on Nano-Quadrotors</a>
+<a href="#paper-17">17. Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation</a>
+<a href="#paper-18">18. SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation</a>
+<a href="#paper-19">19. OpenXNav: A Generalist Physical Agent for Any Open-World Navigation</a></details></aside><article><h3 id="paper-1">1. DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.35193" rel="noopener noreferrer" target="_blank">2612.35193</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa-world-model, long-horizon-planning, dead-reckoning, unreliable-vision, manipulation, School of Automation Science and | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yonghao Wang; Yunpeng Zhang; Dalong Du; Shuai Shen; Yang Li</p>
+<p><strong>Affiliation</strong>: School of Automation Science and Electrical Engineering, Beihang University; SynapX; School of Biological Science and Medical Engineering, Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>JEPA world models learn to predict the consequences of actions in a compact latent space. However, most existing methods focus on short-horizon visual goal reaching. Recent methods combine JEPA with behavior cloning to solve more complex tasks, making it difficult to isolate the contribution of the world model itself. Moreover, the predictive ability of JEPA remains underused during execution, which still relies heavily on the latest observation. We propose DR-JEPA, a lightweight JEPA world model that jointly learns forward and inverse dynamics to build a shared latent space for prediction and control. In this space, DR-JEPA decomposes long-horizon language-conditioned tasks into subgoals and reaches them through inverse dynamics, without imitating expert actions or performing online search. During execution, the forward predictor estimates the robot&#39;s current state from executed actions, as in dead reckoning. This estimate, which we call the belief state, is corrected by new observations and guides both subgoal prediction and action generation. The robot can thus continue acting when frames are missing, delayed, or corrupted. With only 30M parameters, a single DR-JEPA model handles all 40 tasks across four LIBERO suites and is further validated on OGBench and Push-T. Even with one image every 50 steps, twice the subgoal horizon, it still achieves 75.7% average success on LIBERO. Under stale camera streams in LIBERO-VPro, it achieves the highest success rate (58.9%) among vision-language-action models and world action models, using only a single camera. Code is available at <a href="https://anonymous.4open.science/r/DR-JEPA" rel="noopener noreferrer" target="_blank">https://anonymous.4open.science/r/DR-JEPA</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 提出轻量 JEPA 世界模型 DR-JEPA，联合学习前向与逆向动力学构建共享潜在空间用于预测与控制；仅 30M 参数的单模型覆盖 LIBERO 四个套件的全部 40 个任务，在每 50 步仅有一帧（子目标时域两倍）时 LIBERO 平均成功率仍达 75.7%，LIBERO-VPro 陈旧相机流下以 58.9% 居首。</p>
+<hr>
+<h3 id="paper-2">2. MV-JEPA: A World Model for Planning across Observation Conditions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39254" rel="noopener noreferrer" target="_blank">2612.39254</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa-world-model, cross-view-prediction, goal-conditioned-planning, observation-invariance, latent-world-model, Hosei University | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Kaibo Xiang; Qingfeng Liu</p>
+<p><strong>Affiliation</strong>: Hosei University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Goal-conditioned planning can fail when the current observation and the goal image differ in camera pose or background, even if the world model has encountered both observation conditions during training. We propose the Multi-View Joint-Embedding Predictive Architecture (MV-JEPA), a latent world model for planning across observation conditions. The key idea is cross-view prediction. Given synchronized views of a trajectory, MV-JEPA makes a single action-conditioned prediction per view at each time step and matches it to the latent representations of the next world state across all views. We show that the resulting prediction loss decomposes exactly into a consensus prediction term and a pairwise alignment term, explaining how cross-view prediction encourages invariance to observation conditions. At planning time, MV-JEPA requires only a single current view and one goal image. Across three simulated environments, mean planning success under mismatched observation conditions is 1.2% for the original LeWorldModel and 0.6% for a baseline trained on both views without cross-view prediction. With the same paired training data, MV-JEPA outperforms this baseline under mismatched conditions in all 18 combinations of environment, model capacity and training seed. Its mean success rate reaches 28.6% under mismatched conditions, close to its 27.4% under matched conditions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 提出多视角联合嵌入预测世界模型 MV-JEPA，每个时间步对每个视角做一次动作条件预测并匹配下一世界状态的全部视角潜在表示，预测损失可精确分解为共识预测项与成对对齐项；在三个仿真环境观测条件错配下平均规划成功率 28.6%，远超 LeWorldModel 的 1.2% 与同数据基线 0.6%，且在全部 18 种环境、容量与种子组合中占优。</p>
+<hr>
+<h3 id="paper-3">3. The Geometry of Action-Induced Change in World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39633" rel="noopener noreferrer" target="_blank">2612.39633</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, latent-world-model, low-rank-transition, action-conditioned-prediction, visual-planning, planning-efficiency, Pennsylvania State University | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yupu Yao; Lu Cheng</p>
+<p><strong>Affiliation</strong>: Pennsylvania State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality. Counterfactual simulator probes across four visual control benchmarks reveal that immediate action-induced latent responses are locally low-dimensional even when states are high-dimensional, and that the dominant response subspaces rotate across physical configurations. Motivated by this geometry, we introduce the Locally Linear WM (L<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>WM), which preserves the full latent state through a residual connection while factoring each transition into a history-conditioned low-rank update subspace and an action-dependent coordinate mixer. This separation lets candidate actions be encoded in parallel without discarding recurrent state updates. Across four benchmarks, L<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>WM reaches 93.3% average planning success across three seeds, improving on LeWM by 10.0 percentage points while cutting mean planning latency by a factor of 9.66. Holding the learned update subspace fixed along a rollout lowers planning success by 5.9 percentage points and degrades multi-step action ranking. The local geometry of action-induced change thus offers a practical principle for designing fast, accurate WMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用反事实模拟器探针在四个视觉控制基准上发现动作诱导的潜在响应局部低维且响应主子空间随物理构型旋转，据此提出 L2WM：以残差连接保留完整状态，将每步转移分解为历史条件低秩更新子空间与动作条件坐标混合器；四个基准三个种子平均规划成功率 93.3%，较 LeWM 提升 10.0 个百分点，并把平均规划延迟降至原来的 1/9.66。</p>
+<hr>
+<h3 id="paper-4">4. Bidirectional Latent World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34388" rel="noopener noreferrer" target="_blank">2612.34388</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa-world-model, bidirectional-dynamics, backward-subgoals, long-horizon-planning, latent-world-model, Humboldt Universität zu Berlin | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Filipe Laitenberger; Patrick Haller; Alan Akbik</p>
+<p><strong>Affiliation</strong>: Humboldt Universität zu Berlin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent world models plan by imagining the future from the current observation, a search that becomes unreliable when the goal lies far away. We introduce ReWorldModel, a joint-embedding predictive world model that learns the dynamics of an environment in both directions of time and uses both directions to plan. ReWorldModel (1) trains a single predictor to predict the next latent from the current one and the previous latent from the next one, and (2) plans with subgoals that it generates itself by rolling out actions backward from the (given or imagined) goal. This planner requires neither stored observations nor a learned distance, a subgoal generator or a policy. Furthermore, a backward predictor can be added to a world model that has already been trained, which leaves the original model unchanged. Across all four environments of LeWorldModel (Two-Room, PushT, Reacher and Cube) and a nine-room maze, ReWorldModel reaches distant goals more often than forward planners given the same number of predictions, with the largest gains in navigation and PushT. More broadly, learning dynamics in both directions of time offers a simple, general way to unlock long-horizon planning in joint-embedding world models without pixel decoders, replay buffers or extra networks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 提出 ReWorldModel，用单一预测器同时学习正向与反向时间动力学（预测下一潜在与上一潜在），并在规划时从给定或想象的目标反向 rollout 自生成子目标，无需存储观测、学习距离函数或额外策略；在四环境与九室迷宫上，反向子目标把 PushT 远距离目标成功率从 45.7% 提到 68.0%、Two-Room 从 51.8% 提到 82.7%，且优势随目标距离增大。</p>
+<hr>
+<h3 id="paper-5">5. Roll-JEPA: Compressing the World Without Losing Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37438" rel="noopener noreferrer" target="_blank">2612.37438</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa-world-model, representation-compression, manipulation, action-chunking, robot-learning, Tianjin University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Fan Yang; Yuting Su; Yuncheng You; Zesen Gan; Fugui Fan; Ningyuan Zhao; Xiaobo Wang; Peiguang Jing</p>
+<p><strong>Affiliation</strong>: Tianjin University; The Hong Kong University of Science and Technology; Shenzhen University of Advanced Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7% success across 40 LIBERO tasks after two hours of training on one RTX<del>5090. It also achieves 64.3% on DexJoCo and 86.3%/83.7% on RoboTwin</del>2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world. Homepage: \href{<a href="https://teee000.github.io/Roll-JEPA/}{https://teee000.github.io/Roll-JEPA/}" rel="noopener noreferrer" target="_blank">https://teee000.github.io/Roll-JEPA/}{https://teee000.github.io/Roll-JEPA/}</a> \quad Code: \href{<a href="https://github.com/teee000/Roll-JEPA/}{https://github.com/teee000/Roll-JEPA}" rel="noopener noreferrer" target="_blank">https://github.com/teee000/Roll-JEPA/}{https://github.com/teee000/Roll-JEPA}</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出端到端 Roll-JEPA，将未来潜在预测分解为按短专家动作块条件的逐步更新，并与动作监督联合优化：未来预测抑制不可预测变化以获紧凑性，动作监督保留控制相关信息并防止表征坍缩，无需目标网络或显式防坍缩正则；推理仅 20M 参数，单张 RTX 5090 训练两小时后 40 个 LIBERO 任务成功率达 96.7%，DexJoCo 64.3%、RoboTwin 2.0 为 86.3%/83.7%。</p>
+<hr>
+<h3 id="paper-6">6. PAVE: Prompt-Aligned Video Exploration via Training-Free Inpainting-to-Video World Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37847" rel="noopener noreferrer" target="_blank">2612.37847</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, video-world-model, training-free, image-inpainting, 3d-anchors, long-horizon-exploration, University of Chicago | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Cheng Yang; Chen Shi; Li Jiang</p>
+<p><strong>Affiliation</strong>: University of Chicago; The Chinese University of Hong Kong, Shenzhen; Shenzhen Loop Area Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating explorable photorealistic worlds that faithfully follow text instructions while remaining consistent over long camera trajectories is essential for interactive world generation. Explicit 3D methods coupled with inpainting offer strong geometric grounding, camera control, and control over newly synthesized content, but often accumulate rendering artifacts and appearance inconsistencies as the world expands. Video diffusion models produce realistic and temporally coherent transitions, yet provide limited control over the content and spatial layout of newly revealed regions. We formulate multi-segment text-guided world generation and present PAVE, a training-free framework that bridges text-guided image inpainting and a frozen video world model through virtual 3D anchors. For each camera-motion segment, an inpainting model synthesizes prompt-specified content in a coverage-guided target view. We align the completed view with the current reconstruction, lift newly authored regions into a posed RGB-D virtual anchor, and reproject the anchor along the trajectory to guide video generation. For long-horizon exploration, generated observations are incrementally registered into a persistent global 3D map, complementing the video model&#39;s native short-range memory with a reusable world representation for subsequent generation and revisitation. On the photorealistic split of WorldScore-Static, PAVE raises Object Control from 53.50 to 88.12 over the same video backbone. In 81 multi-segment rollouts with static objects, PAVE improves insertion and retention at the cost of lower photographic consistency. Tracking individual objects shows a larger advantage over FantasyWorld during continued exploration than on return visits.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 提出免训练框架 PAVE，把文本引导图像修复与冻结视频世界模型通过虚拟 3D 锚点衔接：每段相机运动由修复模型在覆盖引导目标视角合成提示指定内容，对齐并提升为新区域 RGB-D 虚拟锚点再沿轨迹重投影以引导视频生成；在 WorldScore-Static 写实划分上把 Object Control 从 53.50 提升到 88.12，81 条静态物体多段 rollout 中对象插入与保持改善但照片一致性下降。</p>
+<hr>
+<h3 id="paper-7">7. ERP-JEPA: A Latent World Model for Planning in Enterprise Software</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38630" rel="noopener noreferrer" target="_blank">2612.38630</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa-world-model, enterprise-software, action-conditioned-prediction, hidden-state, gui-agent, Runtime Agent Labs | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Ayush Adarsh; Harshit Samrat; Abhay Shukla; Shivam Kumar; Devyesh Tandon; Abhipray Dohane</p>
+<p><strong>Affiliation</strong>: Runtime Agent Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Enterprise resource planning (ERP) software hides most of its state: one click can change the visible form while also moving stock or posting ledger entries in the database, so a world model of ERP software must predict both the next page and the hidden business state. We present ERP-JEPA, an action-conditioned joint-embedding world model that predicts learned latents of the next page and of the database, without generating text. We also release ERP-200k, 218,509 ERPNext transitions recorded with the database before and after every action in a self-hosted deployment with synthetic records; to our knowledge it is the first public dataset that pairs enterprise GUI actions with hidden business states. We evaluate on four document types never seen in training. In Planning, choosing which candidate action produces a given database change, ERP-JEPA picks the correct action in 68.9% of cases on average over three runs and ranks it above each wrong candidate 94.8% of the time; the same network trained to predict values instead of latents, and a fine-tuned 2-billion-parameter language model, pick it in only 1.6% and 1.0% of cases. Our results suggest that planning on unseen parts of an ERP system requires predicting hidden state in a learned latent space.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把企业 ERP 软件建模为动作条件联合嵌入世界模型 ERP-JEPA，同时预测下一页面的潜在表示与数据库隐藏业务状态，不生成文本，并发布 218,509 条 ERPNext 转移的 ERP-200k 数据集；在四种训练未见文档类型的规划任务上平均选对动作 68.9%、把正确动作排在每个错误候选之上的比例 94.8%，而预测值的同类网络仅 1.6%、微调 2B 参数语言模型仅 1.0%。</p>
+<hr>
+<h3 id="paper-8">8. WorldVerse: Any Views To Compose, One World To Traverse</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39578" rel="noopener noreferrer" target="_blank">2612.39578</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, video-diffusion-world-model, camera-control, novel-view-synthesis, 3d-rendering-guidance, spatial-memory, School of Artificial Intelligence | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yuxue Yang; Chenjie Cao; Yisu Zhang; Xuhui Zuo; Yuyang Yin; Junta Wu; Lue Fan; Chunchao Guo; Tengfei Wang; Zhaoxiang Zhang</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence, University of Chinese Academy of Sciences; Institute of Automation, Chinese Academy of Sciences; Tencent Hunyuan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at <a href="https://world-verse.github.io" rel="noopener noreferrer" target="_blank">https://world-verse.github.io</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出统一视频扩散世界模型 WorldVerse，三项设计解耦视角与序列：逐帧 VAE 潜变量加双向联合注意力在一次前向中组合离散、连续与混合视角布局；RankRoPE 用 3D 相机位姿排名替代帧索引以获得轨迹平滑、置换不变与重访空间记忆；统一 3D 渲染引导注入点云或 3DGS 先验与 Plücker 射线；并可改为 4 步自回归变体支持流式长程探索。</p>
+<hr>
+<h3 id="paper-9">9. MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34555" rel="noopener noreferrer" target="_blank">2612.34555</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, humanoid-imitation, monocular-video, differentiable-world-model, real-time-control, zero-shot-deployment, Nanjing University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Yi Lu; Tianyu Xiong; Qiu Shen; Xun Cao</p>
+<p><strong>Affiliation</strong>: Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Monocular video-driven humanoid imitation typically chains human pose estimation, motion retargeting, and motion tracking. Because the first two stages optimize separate objectives open-loop and only the tracker observes robot execution, estimation and retargeting errors compound along the chain and cap physical stability, while multi-frame optimization over future video adds seconds of latency. We propose MirrorMan, an end-to-end framework that closes the loop over the entire video-to-action chain under one system-level objective -- the consistency between executed robot motion and the true human -- while demoting pose estimation and retargeting from hard targets to guiding priors. Specifically, a video encoder maps frozen visual motion features directly into a compact motion token for a pretrained motion controller and receives closed-loop analytic gradients through a learned differentiable world model alongside motion-token prior distillation. To resolve monocular foot-ground ambiguity and subtle upper-body attenuation without deployment tactile sensors, we introduce asymmetric pressure-guided contact and fine-motion optimization during training using synchronized plantar pressure carpets and torso-relative upper-limb supervision. Adapted to causal streams, frame drops, control delays, and onboard IMU yaw and root feedback, MirrorMan reduces falls by 2.6-14x over two-stage cascades, surpasses pure prior distillation and general-purpose offline cascades while running causally at 30 frames/s (0.26 s lag), and deploys zero-shot on a Unitree G1 with one RGB camera and a laptop GPU. Project page: <a href="https://yeelou.github.io/MirrorMan-web" rel="noopener noreferrer" target="_blank">https://yeelou.github.io/MirrorMan-web</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 提出端到端 MirrorMan，把姿态估计与重定向从硬目标降级为引导先验，以执行机器人动作与真实人体的系统级一致性为单一目标，用视频编码器把冻结视觉运动特征映射为预训练控制器运动 token 并经可学可微世界模型闭环回传梯度；相对两阶段级联把摔倒减少 2.6–14 倍（级联即使有真值人体动作仍减少 45%–85%），因果运行 30 帧/秒、延迟 0.26 秒，零样本部署于 Unitree G1。</p>
+<hr>
+<h3 id="paper-10">10. 4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36281" rel="noopener noreferrer" target="_blank">2612.36281</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, tactile-sensing, pseudo-tactile-rendering, world-action-model, contact-rich-manipulation, sensor-free, Arizona State University | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Haoming Li; Yezhou Yang; Taha Shaheen; Xuechao Zhang; Tingyu Zhang; Heni Ben Amor; Yu Zhang; Xu Xie</p>
+<p><strong>Affiliation</strong>: Arizona State University; Neural Motion Inc.; Physical AI Stealth Startup</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tactile sensing is critical for contact-rich manipulation, yet tactile sensors remain costly, fragile, and absent from most robot datasets. We present 4DTac, which lets robot policies perceive and predict contact without tactile hardware by treating touch as 3D geometry. 4DTac introduces three components. (i) A geometry-driven procedure that synthesizes pseudo-tactile signals from object geometry and pose. (ii) A lightweight 3D-aware renderer that infers these signals from camera-derived scene geometry and robot kinematics alone, enabling sensor-free deployment. (iii) A dedicated tactile expert that integrates the rendered signals into a world action model as a 4D tactile modality, jointly predicting tactile dynamics, video, 3D pointmaps, and actions. Without a tactile sensor, adding 4DTac raises the world action model flex-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">π</annotation></semantics></math></span> on the touch-centric UniVTAC benchmark from 78.8% to 82.8%, above the sensor-reading TacDyn-WAM, and a Code-as-Policies pipeline from 64.0% to 97.4%; flex-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">π</annotation></semantics></math></span> + 4DTac reaches 98.7% and 92.3% on LIBERO and LIBERO-Plus. On real tactile data, rendered images keep the open-loop errors of the visuo-tactile policy VTAM far closer to those with its GelSight input than with no contact. Fine-tuned only in a digital twin, flex-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">π</annotation></semantics></math></span> + 4DTac raises zero-shot success over flex-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">π</annotation></semantics></math></span> on a real UR5 arm without tactile sensors from 63.3% to 73.3%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出 4DTac，把触觉视为 3D 几何：由特权几何与位姿合成伪触觉画布，训练 1.9M 参数轻量 3D 感知渲染器仅凭相机几何与机器人运动学推断，并设专门触觉专家将其作为 4D 触觉模态并入世界动作模型，联合预测触觉动态、视频、3D 点图与动作；无触觉传感器时把 flex-π 在触觉密集的 UniVTAC 上从 78.8% 提到 82.8%（超过带传感器读数的 TacDyn-WAM），把 Code-as-Policies 从 64.0% 提到 97.4%，UR5 真机零样本从 63.3% 提到 73.3%。</p>
+<hr>
+<h3 id="paper-11">11. Not Your Average Joe: Role-Guided Robot Acclimation at Deployment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38641" rel="noopener noreferrer" target="_blank">2612.38641</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, robot-acclimation, deployment-exploration, value-of-information, role-prior, planner-specialization, Stanford University | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Jadelynn Dao; Milan Ganai; Yasmina Abukhadra; Mozhgan Nasr Azadani; Clark Barrett; Jiajun Wu; Marco Pavone</p>
+<p><strong>Affiliation</strong>: Stanford University; University of Waterloo; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generalist robot policies transfer skills across environments, but effective deployment requires site-specific knowledge, such as where things are kept, that can only be acquired by physically exploring the site. Exploration before any task is given is typically task-agnostic and aims at coverage, which spends a limited budget on knowledge no future decision will use. We propose to condition this pre-task exploration, a stage we call acclimation, on coarse prior knowledge of the decisions the robot will face. Even information as generic as the robot&#39;s role suffices: a foundation model turns it into a prior over the object categories future tasks will involve, and a value-of-information objective under this prior decides which places to inspect and which experiences to retain to specialize the embodied planner, with the skill policy unchanged. Across about 440,000 simulated task evaluations and 255 real-world trials on a Franka DROID arm and a GALAXEA R1 Pro, conditioning on anticipated decisions yields its largest gains exactly when budgets are tight, nearly tripling task success over coverage-based exploration at the smallest warehouse budget and approaching exploration that knows the future tasks. Our findings suggest that coarse information about anticipated decisions is an effective and inexpensive way to specialize exploration to a deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 提出部署前的「适应期（acclimation）」探索阶段，用机器人角色这类粗粒度先验经基础模型转为未来任务涉及物件类别分布，再以决策加权价值信息量目标选择要勘察的地点与要保留的经验来特化具身规划器，技能策略不变；在约 440,000 次仿真任务评估与 Franka DROID、GALAXEA R1 Pro 上的 255 次真机试验中，按预期决策条件化的探索在预算最紧时增益最大，最小仓储预算下任务成功率接近覆盖式探索的三倍。</p>
+<hr>
+<h3 id="paper-12">12. ShiftBack: Coordinated Spatial and Visual Correction for Imitation-Learned Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32225" rel="noopener noreferrer" target="_blank">2612.32225</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, inference-time-adaptation, out-of-distribution-robustness, manipulation, policy-frozen, no-retraining, National University of Singapore | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Xinjian Deng; Zhixiang Wang; Yifeng Zhang; Jingsong Liang; Shizhe Zhang; Zhenxi Dai; Maurice Alexander Purnawan; Junkai Lu; Yuhong Cao; Chengyang He; Guillaume Sartoretti</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In robotic manipulation, imitation-learned policies typically perform well in in-distribution (ID) layouts but struggle with out-of-distribution (OOD) object configurations. Adapting these policies to new layouts often requires substantial additional data collection and policy retraining, even when the manipulation task remains unchanged. We propose ShiftBack, an inference-time method that brings the inputs of a frozen manipulation policy back within its training distribution through inexpensive, coordinated corrections to the robot&#39;s starting pose and visual observations. ShiftBack first extracts spatial references for grasping and placement from gripper events in the original demonstrations. At test time, we use an open-vocabulary object detector (OWLv2) to localize the target object and placement destination, and estimate their spatial displacements using a calibrated third-person camera and the demonstrated grasp and release heights, without requiring depth sensing or additional manual annotations. Based on the estimated displacement, we reposition the robot arm&#39;s starting pose and translate the third-person images to align the target object with its location in the demonstrations. Once the object is grasped, the same procedure is applied to the placement destination. Across the four LIBERO-Pro relocation suites, ShiftBack substantially improves the OOD success rates of frozen <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> from 16/46/34/7,% to 74/70/50/17,% with no measurable loss on ID layouts, with gains extending to four other manipulation policies. On a real Franka robot, ShiftBack increases successful trials from 1/10 to 7/10 under object relocation and from 0/10 to 7/10 under placement-target relocation, without additional demonstrations or retraining. Code and videos: <a href="https://github.com/ThoughtToTorque/ShiftBack" rel="noopener noreferrer" target="_blank">https://github.com/ThoughtToTorque/ShiftBack</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 提出推理期方法 ShiftBack，无需额外示范或重训，从原示范的夹爪事件提取抓取与放置空间参考，测试时用开放词表检测器 OWLv2 与标定第三人称相机及示范抓放高度估计位移（不需要深度），再协调平移机器人起始位姿与第三人称图像使目标对齐示范位置；在四个 LIBERO-Pro 重定位套件上把冻结 π0.5 的 OOD 成功率从 16/46/34/7% 提到 74/70/50/17% 且 ID 无损失，真机 Franka 物体重定位从 1/10 提到 7/10、放置目标重定位从 0/10 提到 7/10。</p>
+<hr>
+<h3 id="paper-13">13. OmniCone: Beyond Dense Depth with Compact Panoramic Geometry for Lightweight Omnidirectional Autonomous Flight</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33360" rel="noopener noreferrer" target="_blank">2612.33360</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, omnidirectional-navigation, free-space-field, panoramic-geometry, lightweight-uav, collision-avoidance, Nanyang Technological University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Jianping Li; Pengfei Wan; Shaonan Yu; Zhongyuan Liu; Xinhang Xu; Muqing Cao; Sebastian Scherer; Lihua Xie</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Singapore University of Technology and Design; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present OmniCone, a framework for omnidirectional flight on small aerial robots. A single compact panoramic free-space field supports local guidance, trajectory generation, and verification. For each angular cone, an ordinal survival function estimates the probability that free space extends to a queried distance. We reduce swept-volume containment in this field to one distance comparison per intersected cone and bound the additional clearance required by finite angular and radial resolution. From four fisheye images, a network predicts the field and proposes stopping trajectories using 2.8,GMAC per frame. A verification-aware loss penalizes candidates that exceed the predicted bounds. We train the network solely on simulated scenes and public panoramas and deploy it without fine-tuning on the test scenes. We conducted real-world flight experiments in a parking garage and building passages unseen during training. Our quadrotor flew safely at speeds up to 3.1,m/s. On board, a single low-power RK3588 chip with a 6-TOPS neural processor ran OmniCone at 10,Hz alongside visual--inertial odometry and flight control. OmniCone reached the goal without collision in 95.0,% of 160 closed-loop tasks in Gaussian-splatting twins of eight real scenes, compared with 80.0,% for the best of seven baselines. We will open-source our implementation at <a href="https://kafeiyin00.github.io/OmniCone/" rel="noopener noreferrer" target="_blank">https://kafeiyin00.github.io/OmniCone/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 提出 OmniCone，用单张紧凑全景自由空间场表示全向飞行所需几何：每个角锥用序数生存函数估计自由空间延伸到查询距离的概率，把扫掠体包含判定化为每个相交角锥一次距离比较并给出有限角度与径向分辨率所需附加间隙界；四张鱼眼图预测该场并提议停止轨迹仅需 2.8 GMAC/帧，在 RK3588 低功耗芯片以 10 Hz 板载运行，八个真实场景高斯泼溅孪生 160 个闭环任务无碰撞到达 95.0%，真机最高 3.1 m/s。</p>
+<hr>
+<h3 id="paper-14">14. Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37691" rel="noopener noreferrer" target="_blank">2612.37691</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, humanoid-loco-manipulation, contact-representation, generated-video, differentiable-world-model, dexterous-grasp, Stanford University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Hojune Kim; Vishal Subbiah; Kota Kondo; Evonne Johnson; Timothy Chen; Mac Schwager</p>
+<p><strong>Affiliation</strong>: Stanford University; Rovo Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recording human demonstrations for every new humanoid loco-manipulation task is costly. A video model can instead generate one from an image and an instruction. Errors in 3D reconstruction and retargeting can shift the hands away from the demonstrated contacts, leaving the policy to rediscover how to grasp each object. We present Keep-In-Touch (KIT), which represents when and where the body contacts objects and the floor in a generated demonstration. The same contacts guide 3D human reconstruction, retargeting to a humanoid with dexterous hands, and policy learning through a differentiable world model of the robot and multiple objects. We evaluate KIT on three multi-object tasks, each learned from one generated video. The humanoid loads a box onto a wheeled carrier and moves the carrier by its handle. The retargeted hands meet the reference proximity and penetration criteria in over 99% of evaluated hand-frames. Successful delivery alone can conceal substantial differences in grasp fidelity. On the suitcase task, policies trained on KIT and OmniRetarget references both deliver the load in 98.1% of trials, yet only 92.5% and 17.2%, respectively, also reproduce the demonstrated grasps. Across all three tasks, KIT achieves 83.8-92.5% success. Removing contact supervision during training lowers success on all three tasks. KIT averages 2.7 GPU hours per policy. With the same number of simulator steps, PPO completes no deliveries in testing. In extended runs with modified settings, PPO first delivers both objects in validation after 10-18 times as many steps. We demonstrate all three tasks on a real Unitree G1 humanoid. Project website: <a href="https://hojjunekim.github.io/kit" rel="noopener noreferrer" target="_blank">https://hojjunekim.github.io/kit</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 提出 Keep-In-Touch，在由图像与指令生成的示范视频中显式表示身体与物体/地面的接触时间和位置，并用同一组接触引导 3D 人体重建、带灵巧手的仿人重定向及基于机器人与多物体可微世界模型的策略学习；在三项多物体任务中每项仅从一个生成视频学习即达 83.8–92.5% 成功率，重定向手的参考邻接与穿透判据在超过 99% 手部帧上满足，平均每条策略 2.7 GPU 小时，而同样模拟步数下 PPO 测试无一次交付。</p>
+<hr>
+<h3 id="paper-15">15. DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38303" rel="noopener noreferrer" target="_blank">2612.38303</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, dexterous-manipulation, benchmark, tactile-sensing, constraint-violation, simulation, LinkerBot Evolabs | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Langyong Shi; Pengfei Wang; Runru Zhang; Chengjin Pi; Yulong Zhao; Zhengxu Hou; Shuo Gao; Wenli Li; Lingfei Liao; Qiangang Zhu; Wei Cheng; Chaojie Dong</p>
+<p><strong>Affiliation</strong>: LinkerBot Evolabs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A robot can prevent an object from falling either by gripping it tightly from the start or by tightening its grip when tactile sensors detect slippage. Task success alone cannot distinguish between these strategies. We introduce DexGauge, a simulation benchmark for evaluating vision-tactile-language-action policies in dexterous manipulation. Seven tasks cover single-hand control, bimanual coordination, and manipulation of deformable objects. We provide 700 scripted demonstrations for two hand designs, LinkerHand L20 and O6. An independent evaluator tracks task progress and detects constraint violations through measurements of contact forces, object motion, and deformation. Across all 11 controllers on the O6 leaderboard, only cup stacking and ball grasping yielded successful trials, leaving success rates unable to distinguish controllers on the remaining five tasks. To examine how policies rely on touch, we conduct paired trials from identical initial states with tactile feedback intact or removed. In ten paired handover trials, an imitation policy never completed the transfer. With tactile feedback, the receiving hand secured the box in every trial. Without it, the two hands never supported the box together. In 20 paired slip recovery trials, removing tactile feedback increased the number of trials reaching every stage from 13 to 15. However, the number of trials with excessive initial grip force also rose from five to 20. The controller passed no trials after tactile feedback was removed, whereas a controller trained without touch passed four. These findings demonstrate how DexGauge reveals differences in manipulation strategies that task success alone cannot capture.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 提出 DexGauge，面向视觉-触觉-语言-动作策略的灵巧操作仿真基准，覆盖单手控制、双手协调与变形物体三类共七个任务、LinkerHand L20 与 O6 两种手型及 700 条带视觉、本体与触觉观测的脚本示范；独立评估器基于接触力、物体运动与形变同时度量任务完成、中间进度与物理约束违反，O6 榜单 11 个控制器仅在叠杯与抓球上产生成功试验，其余五个任务成功率无法区分控制器。</p>
+<hr>
+<h3 id="paper-16">16. TrackMotif: Compositional Generalization for Visual Navigation on Nano-Quadrotors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38358" rel="noopener noreferrer" target="_blank">2612.38358</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, visual-navigation, nano-quadrotor, compositional-generalization, onboard-inference, gate-track, University of Illinois at Urbana-Champaign | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Ege Yuceel; Abhishek Pai; Teodor Tchalakov; Sayan Mitra</p>
+<p><strong>Affiliation</strong>: University of Illinois at Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Quadrotor policies today fly gate tracks at the level of human champions. Flying a new track, however, still requires either retraining or access to the drone&#39;s actual velocity and attitude, which in real flights usually come from motion capture. We address the problem of flying unseen gate tracks without any estimate of the drone&#39;s state. Our policy makes observations only via an onboard monocular camera and a gyroscope, and runs within the compute budget of a nano-quadrotor. Our key hypothesis is that training on a fixed family of primitives, short sequences of two or three gates, may be enough to fly any track composed of primitives from the same family. This is possible because a policy that sees only the next few gates receives roughly the same input on a primitive as on the matching segment of the full track, modulo changes in the environment. Building on this idea, we present TrackMotif, a framework for generalizable visual navigation in which a vision-based policy learns maneuvers on primitives. During flight, the policy composes these maneuvers to fly full tracks, guided by the given track layout and a learned switch that advances to the next gate once the current one is passed. TrackMotif achieves a 100% success rate (190/190 gates) over 40 trials on all unseen tracks at speeds of up to 2.8 m/s in real flights on a nano-quadrotor, while running entirely onboard. We also probe the limits of this generalization in simulation, tracing failures to out-of-distribution segments and indistinguishable states.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出 TrackMotif，在无任何状态估计（仅机载单目相机与陀螺仪）且满足纳米四旋翼算力预算的前提下飞未见门赛道：视觉策略只在两到三道门的短序列基元上学习机动，飞行时按给定赛道布局组合基元并由学习式切换器在通过当前门后推进；在全部未见赛道 40 次真机飞行中 190/190 道门通过（100% 成功率），速度最高 2.8 m/s，全程机载，并指出泛化失败源于分布外片段与不可区分状态。</p>
+<hr>
+<h3 id="paper-17">17. Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39328" rel="noopener noreferrer" target="_blank">2612.39328</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, jepa-world-model, representation-collapse, action-head, manipulation, end-to-end-finetuning, Zhejiang University | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Kunyi Tang; Shupei Gong; Haojie Zhang; Jing Wang; Shuailong Mou; Jun Wu; Qiuguo Zhu</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Representation collapse is a central challenge in training joint-embedding predictive architectures (JEPAs). LeWorldModel (LeWM) uses sketched isotropic Gaussian regularization (SIGReg) to prevent collapse. Whether a closer Gaussian match yields more useful visual features for manipulation remains unclear. We study a compact LeWM variant pretrained on robot demonstrations. Across four adaptation settings, neither a closer Gaussian match nor higher effective rank consistently predicts better control. Retaining SIGReg during fine-tuning improves the match but lowers success in all three training runs. Paired trials on three tasks indicate that projector adaptation mainly affects contact, whereas full adaptation mainly improves completion after contact. To adapt the visual encoder end-to-end, we design a compact action head that combines consecutive observations with a separate task token and decodes action chunks through a conditional mixer. Training the 17M-parameter base policy end-to-end raises mean success on 40 LIBERO tasks from 54.77% with frozen features to 86.82%, compared with 83.08% for OFT-style regression (58M) and 81.13% for flow matching (83M). With history and gripper readers, the full policy achieves 91.54% under the main protocol and 95.25% in a separate full-data experiment. On three Piper tasks, it succeeds in 101 of 120 trials versus 83 for a PSG-JEPA baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 系统研究紧凑 LeWM 的 SIGReg 高斯匹配程度及有效秩与操控性能的关系：在四种适应设定下二者都不能稳定预测控制效果，微调期保留 SIGReg 还在三次训练中全部降低成功率；据此设计紧凑动作头（拼接连续观测、独立任务 token 与条件混合器解码动作块），端到端训练 17M 参数基础策略把 40 个 LIBERO 任务平均成功率从冻结特征 54.77% 提到 86.82%，高于 58M 的 OFT 式回归（83.08%）与 83M 流匹配（81.13%），带历史与夹爪读取器的主协议达 91.54%。</p>
+<hr>
+<h3 id="paper-18">18. SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.35137" rel="noopener noreferrer" target="_blank">2612.35137</a> | <strong>Score</strong>: 8.1 (relevance 9 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, safety-dataset, robot-manipulation, continued-pretraining, embodied-foundation-model, real-world-data, Ant Group | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Pengteng Li; Ruxue Wen; Xijie Wang; Xiqin Zhou; Dong Fan; Bowen Sun; Mingyang Yang; Hui Xiong</p>
+<p><strong>Affiliation</strong>: Ant Group; Ant AI Security Lab; HKUST(GZ)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embodied foundation models are advancing rapidly, yet learning safe physical behavior remains constrained by the scarcity of large-scale real-world robot data that connect risk handling with task execution. We introduce SafeRobo, the first real-world safety dataset for robot manipulation. To establish a consistent basis for SafeRobo, we develop a manipulation safety framework that specifies the physical risks to address and the expected robot responses. SafeRobo comprises 500 hours of real-world manipulation data, organized into 38,148 complete trajectories across four robot platforms, covering bare-hand interference, hand-held-object interference, and non-target obstacle avoidance. These trajectories connect motion adjustment, stopping, and task resumption after clearance, preserving safety responses within complete, general manipulation. We then study how embodied foundation models learn from this safety experience through continued pretraining (CPT) followed by task-specific post-training. Real-robot experiments show improvements in safety responses and autonomous recovery alongside broad gains in task performance. We further examine how this safety experience generalizes to unfamiliar interference, downstream tasks, and different robot embodiments. SafeRobo CPT also supports safety adaptation with limited downstream safety data. Increasing training scale improves safety-constrained success and generalization, while studies of data diversity show further gains in scene generalization and cross-robot transfer. These findings guide the use and expansion of real-world safety data, providing a data foundation for training general-purpose robots that combine safe behavior with broad manipulation competence.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出首个机器人操作真实世界安全数据集 SafeRobo，含 500 小时真实操作数据、38,148 条完整轨迹、14,924 条不同指令，覆盖四类机器人平台与徒手干扰、手持物干扰、非目标障碍回避三类风险，并把运动调整、停止与清障后恢复等安全响应嵌入完整通用操作轨迹；继续预训练加任务后训练后真机实验显示安全响应与自主恢复改善并伴随广泛任务性能提升，且支持用少量下游安全数据做安全适配。</p>
+<hr>
+<h3 id="paper-19">19. OpenXNav: A Generalist Physical Agent for Any Open-World Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39195" rel="noopener noreferrer" target="_blank">2612.39195</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied, open-world-navigation, generalist-agent, foundation-model, field-trials, pixel-goal, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Han Zheng; Zhe Chen; Yijian Li; Guli Zhang; Kaixuan Wang; Xiaozhi Chen; Shaojie Shen; Ming Yang; Tong Qin</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Zhuoyu Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>How much navigational intelligence must we build into a robot, and how much do foundation models already possess? We introduce OpenXNav, a generalist physical agent for open-world navigation across any environments and any tasks. Without predefined task categories or explicit subtask decomposition, the model decides what information to seek and where to move. It uses a history of panoramic views and robot poses as context, queries digital maps and guides motion through pixel goals. Across 16 field trials totalling 5.270 km, the robot navigated at night using daytime photographs, independently found and read a site map to locate multiple buildings, negotiated stairs, escalators, lifts and footbridges, navigated metro stations, boarded a bus and completed a 1.723-km indoor-outdoor meal delivery. Foundation models already exhibit strong semantic generalization. Overengineering agent harnesses or skills constrains the model&#39;s inherent intelligence. Appropriate context, digital tools and physical interfaces unlock this intelligence for various open-world navigation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 提出通用物理智能体 OpenXNav，不设预定义任务类别或显式子任务分解，以全景观测与机器人位姿历史为上下文，自行决定查询哪些数字地图或物理工具并用像素目标引导运动；在 16 次共 5.270 km 的实地试验中夜间借助白天照片导航、自主找到并阅读站点地图定位多栋建筑，完成 1.723 km 室内外送餐，途中过楼梯、扶梯、电梯、天桥、地铁站并登上公交。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-24">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

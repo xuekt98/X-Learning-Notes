@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-09 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-09">← Daily arXiv Digest</a><span>/</span><span>2026-12-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-09 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>20</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 20 篇</summary><a href="#paper-1">1. Shortening Reasoning Traces in Quantized Models via Risk-Adaptive Probe Scheduling</a>
+<a href="#paper-2">2. LiTe: A Linear Probe Is Enough to Stop Latent Reasoning</a>
+<a href="#paper-3">3. Same Text, Different Bindings: Relational Memory in Contextualized KV States</a>
+<a href="#paper-4">4. Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</a>
+<a href="#paper-5">5. Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention</a>
+<a href="#paper-6">6. Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving</a>
+<a href="#paper-7">7. ForeAct: Training Autoregressive LLM Agents to Look Ahead, Not by Searching</a>
+<a href="#paper-8">8. Scaling Looped Language Models: Regularization and Efficiency in Depth</a>
+<a href="#paper-9">9. CausalViT: A Native Causal Vision Encoder at Million-Token Scale</a>
+<a href="#paper-10">10. RetractBench: Measuring, Explaining, and Repairing Answer Retraction Failures in Streaming Video MLLMs</a>
+<a href="#paper-11">11. REVIVE: REVisable Inference-time Visual Event Memory for Streaming Video Understanding</a>
+<a href="#paper-12">12. VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces</a>
+<a href="#paper-13">13. Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding</a>
+<a href="#paper-14">14. Proximal Actor-Critic</a>
+<a href="#paper-15">15. Interleaving and Process-Supervising Logical Reasoning with Verifiable Reasoning Structure</a>
+<a href="#paper-16">16. DecompilAI: Training LLM Decompilers on Behaviour, Not Tests</a>
+<a href="#paper-17">17. cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding</a>
+<a href="#paper-18">18. When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents</a>
+<a href="#paper-19">19. Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution</a>
+<a href="#paper-20">20. OfficeRL: Training Office-Editing Agents via Verified Task Synthesis</a></details></aside><article><h3 id="paper-1">1. Shortening Reasoning Traces in Quantized Models via Risk-Adaptive Probe Scheduling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12491" rel="noopener noreferrer" target="_blank">2612.12491</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, quantized-reasoning, probe-scheduling, early-stopping, gptq-w4a4, token-efficiency, Institute of Automation | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Zhilei Liu; Peisong Wang; Yuantian Shao; Chuangyi Li; Yuanteng Chen; Qinghao Hu; Gang Li; Jian Cheng</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; School of Artificial Intelligence, University of Chinese Academy of Sciences; Zhongguancun Academy; NJUST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-bit quantization reduces per-token decoding costs, but quantized reasoning models often generate longer trajectories that offset these savings. Prior work seeks to reduce redundant reasoning but often relies on stopping cues that quantization can alter. We observe that asking quantized models for short answers during reasoning often yields stable, correct answers well before generation ends. This creates an opportunity to shorten reasoning through answer consistency, but closely spaced probes can repeat a temporary error, while widely spaced probes prolong redundant generation. We therefore propose Risk-Adaptive Probe Scheduling (RAPS), which builds a lightweight risk estimator using a small calibration set to adaptively choose a probe interval for each question and stops when two consecutive probe answers agree. Across four GPTQ W4A4 models and six benchmarks, RAPS improves mean accuracy by 14.61 percentage points and reduces generated-token cost by 50.8% on average relative to unmodified generation with the same quantized models, including all probe outputs. Qwen3.5-27B achieves measured speedups ranging from 1.20 to 3.61 times across five benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 低比特量化会拉长推理链，作者用小校准集训练风险估计器，按题自适应选探测间隔，并以连续两次探测答案一致作为停止条件；四个 GPTQ W4A4 模型、六个基准上平均准确率提升 14.61 个百分点，生成 token 成本平均降低 50.8%，且已计入全部探测输出。</p>
+<hr>
+<h3 id="paper-2">2. LiTe: A Linear Probe Is Enough to Stop Latent Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12575" rel="noopener noreferrer" target="_blank">2612.12575</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, latent-cot, linear-probe, adaptive-compute, stopping-gate, inference-speedup, [unverified] | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Jinho Ju; Minhyeok Lee</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent chain-of-thought (CoT) models reason through a fixed number K of continuous latent steps and spend the same computation on easy and hard questions. Their answers usually settle before step K, at a step that varies across questions. We show that a linear probe on the latent thoughts of a frozen model is enough to decide when to stop. LiTe (Linear Thought Exit) uses such a probe, a logistic regression with d+1 parameters, as a plug-and-play stopping gate. Its training labels are derived from the number of steps in the reference solution and require no additional annotation. At inference, reasoning ends at the first step whose stop probability exceeds a threshold chosen on validation data. Across 20 frozen models (five backbones, four methods), LiTe reduces latent steps by 30% on average and by up to 73% while keeping average accuracy within 0.31 points of the original models. This also lowers end-to-end latency. The number of steps adapts to difficulty, growing with the length of the reference solution and shrinking on easier test sets. Compared with two stopping methods that retrain the backbone (a reinforcement-learning policy and a jointly trained exit head), LiTe loses less accuracy and trains in minutes rather than tens of GPU-hours.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 隐式 CoT 模型固定跑 K 步，答案其实早就收敛：作者用一个只有 d+1 个参数的逻辑回归线性探针读取冻结模型的隐式思维状态充当停止门，在 20 个冻结模型（5 个骨干、4 种方法）上平均减少 30% 隐式步数、最多 73%，平均准确率与原模型相差不超过 0.31 分，训练只需几分钟而非几十 GPU 小时。</p>
+<hr>
+<h3 id="paper-3">3. Same Text, Different Bindings: Relational Memory in Contextualized KV States</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12618" rel="noopener noreferrer" target="_blank">2612.12618</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, kv-cache, relational-memory, contextualized-state, training-free, dual-recovery, Computer Science and Engineering | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Jeongho Yoon; Heuiseok Lim</p>
+<p><strong>Affiliation</strong>: Department of Computer Science and Engineering, Korea University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Two conversations can yield the same summary even when they assign a project to different teams. Can a language model still tell which team is responsible once the original conversation is gone? We show that the key-value(KV) states of summary tokens can preserve relationships that the text leaves unstated. We introduce CarryKV, a training-free method that retains the states computed in the original context and repositions their keys for reuse in a new context. We evaluate CarryKV using controlled entity and value lists and NatRel, a collection of 120 pairs of synthetic conversations spanning eight everyday relations. Within each pair, we swap the values assigned to two entities while keeping the memory and question tokens identical. We measure dual recovery, the fraction of swapped entities for which the model answers correctly in both histories. On NatRel, we compare CarryKV with head-wise SnapKV across 13 models at equal KV budgets. When the question is unknown at cache construction, CarryKV achieves higher dual recovery on all 13 models, averaging 80.3% versus 39.9% for SnapKV using the full memory to select source tokens. When the question is known, both methods exceed 92% mean dual recovery on that question. Reusing the same caches for other questions yields 81.4% for CarryKV and 19.2% for SnapKV.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 同一份摘要文本背后可能绑定了不同的实体关系，作者证明 KV 状态本身就保存了文本没写出的关系：免训练的 CarryKV 保留原上下文算出的键值状态并重新定位其键，在 NatRel 的 120 对、覆盖八种日常关系的合成对话上，13 个模型的双恢复率平均 80.3%，而 SnapKV 只有 39.9%。</p>
+<hr>
+<h3 id="paper-4">4. Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12933" rel="noopener noreferrer" target="_blank">2612.12933</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, sparse-moe, attention-init, rope-bias, expert-starvation, pretraining-efficiency, Independent Researcher | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jiang Wu; Yutong Song; Hongbo Wang; Guanghe Cao; Jeff Lei Liang</p>
+<p><strong>Affiliation</strong>: Independent Researcher; University of California, Irvine; Google DeepMind; Oracle</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse Mixture-of-Experts (MoE) architectures substantially improve language model scaling, but routed experts in shallow layers are observed to stop updating and shrink early in pretraining as expert sparsity grows under AdamW. We address this issue with a simple, hyperparameter-free multi-scale attention initialization based on the Poisson kernel. Given standard rotary attention, our method initializes rotary query-key biases via RoPE&#39;s frequency hierarchy into local-to-global lookback windows across heads, and rescales each head&#39;s output projection to match the initial variance of uniform attention. On a 5B-parameter MoE activating 8 of 512 routed experts per token, our initialization reaches the 20k-step validation loss of standard, local-convolution, and auxiliary-loss baselines using 39%, 26%, and 18% fewer tokens, respectively. It also activates attention across all layers and keeps shallow experts actively learning without altering the model architecture or training objective. This approach is motivated by our finding that in bias-free rotary attention, purely positional scoring starts at a zero-gradient saddle point that deeper layers escape first. Once deeper layers monopolize local context, earlier attention layers stay idle and pass only single-token inputs to shallow experts, starving them of learnable signal.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 稀疏 MoE 预训练早期浅层路由专家会停止更新：作者指出无偏置 RoPE 下纯位置打分停在零梯度鞍点，深层先逃离、浅层注意力闲置，浅层专家因此收不到可学习信号；基于罗氏频率层级的多尺度初始化在 5B、每 token 激活 8/512 专家的 MoE 上少用 39% token 即达到基线的 20k 步验证损失。</p>
+<hr>
+<h3 id="paper-5">5. Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12939" rel="noopener noreferrer" target="_blank">2612.12939</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, linear-attention, state-pruning, fisher-importance, calibration-bias, decoding-speedup, Electrical and Computer Engineering | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Sangheon Lee; Hyuk-Jae Lee</p>
+<p><strong>Affiliation</strong>: Department of Electrical and Computer Engineering, Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In linear attention, pruning channels from recurrent states reduces memory and decoding costs, but uniform pruning can severely degrade retrieval performance. We show that per-head capacity allocation substantially affects pruning quality and identify a limitation of Fisher importance estimates for the allocation: when measured within a finite calibration window, they underestimate the relative importance of heads whose memory lengths are long compared with the window. This calibration-window bias appears in retrieval performance but is largely hidden in perplexity and zero-shot accuracy. We propose Corrected Fisher, a training-free state pruning method that corrects this bias using per-head memory lengths and the calibration-window length. A truncation model estimates the fraction of temporal contributions observed within the window, allowing importance to be corrected across heads while preserving intra-head channel rankings. On Gated DeltaNet 1.3B, Corrected Fisher uses only 2K-token calibration to achieve retrieval performance comparable to Fisher-based pruning with a 32K-token window and outperforms DRRQR with recovery fine-tuning on retrieval. At a 30% keep ratio, our method achieves a 2.03<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> end-to-end decoding speedup over the dense model on an A100 GPU at a batch size of 256. The correction also improves retrieval performance on the hybrid model Qwen3.5-2B, and an adapted correction reduces a similar calibration-window bias in recurrent-state quantization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 线性注意力裁剪状态时用 Fisher 重要性分配各头容量，但有限校准窗口会低估长记忆头的相对重要性，且这一偏置在检索上暴露、在困惑度和零样本准确率上几乎看不见；作者用每头记忆长度与窗口长度做训练无关的修正，Gated DeltaNet 1.3B 上仅用 2K token 校准就达到 32K 窗口的效果，30% 保留率下端到端解码加速 2.03 倍。</p>
+<hr>
+<h3 id="paper-6">6. Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12957" rel="noopener noreferrer" target="_blank">2612.12957</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, quantization-search, agent-harness, gpu-kernel, llm-serving, pareto-frontier, Imperial College London | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jeffrey T. H. Wong; Cheng Zhang; Wayne Luk; Yiren Zhao</p>
+<p><strong>Affiliation</strong>: Imperial College London; Quettaflop AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on the RTX PRO 6000 and NVIDIA&#39;s NVFP4 by 1.23<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 量化收益高度依赖部署环境，专家通常只押一种通用方法；作者提出全自动 agent 框架 QScientist，让多个 agent 在沙箱中协同搜索面向特定模型与硬件对的量化方案并与 GPU kernel 协同设计，4 小时探索内就在 RTX PRO 6000 上以同等精度超过 MACaQ 1.26 倍、在 H200 上超过 NVFP4 1.23 倍，最高相对 BF16 加速 3.15 倍。</p>
+<hr>
+<h3 id="paper-7">7. ForeAct: Training Autoregressive LLM Agents to Look Ahead, Not by Searching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12987" rel="noopener noreferrer" target="_blank">2612.12987</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, lookahead, action-myopia, agent-finetuning, action-sketch, dead-end-avoidance, Xi&#39;an Jiaotong-Liverpool University | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Taoran Fu; Ziqian Wang; Shugong Xu</p>
+<p><strong>Affiliation</strong>: Xi&#39;an Jiaotong-Liverpool University; Beijing Institute of Technology, Zhuhai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive LLM agents decode one action at a time, yet their next-token objective never asks the representation to encode whether future actions remain feasible. The result is action myopia: agents walk into irreversible dead ends on tasks that demand lookahead. Diffusion language models owe part of their planning advantage to jointly predicting future tokens, and ForeAct brings this joint prediction into agent training at action granularity, without test-time search. Two objectives act on lightweight heads attached to action-boundary states. Latent Future-Action Prediction forecasts distributions over future action sketches estimated from offline teacher continuations, while Plan-Consistency Regularization keeps successive forecasts consistent as the environment branches. The heads are removed at deployment, leaving the unchanged single-pass ReAct loop. Finetuned separately on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">τ^2</annotation></semantics></math></span>-Bench Airline and Retail, AppWorld, and SWE-bench Verified, ForeAct improves macro-average success by 8.6 points over a ReAct agent finetuned on the same demonstrations, 4.3 times the gain of a deployment-matched multi-token-prediction control. On <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">τ^2</annotation></semantics></math></span>-Bench, dead-end entry falls from 9.7% to 3.4%. The effective lookahead depth, the farthest future action whose information still changes the next decision, rises from 2.1 to 6.5 actions on Airline and from 2.2 to 6.1 on Retail, a roughly threefold gain.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 自回归 LLM 智能体逐 token 解码，目标函数从不要求表征编码“未来动作是否还可行”，于是陷入动作短视；作者在动作边界状态上加两个轻量目标（隐式未来动作预测与计划一致性正则），部署时直接删掉这些头，τ²-Bench 上死路进入率从 9.7% 降到 3.4%，有效前视深度从约 2 个动作提升到 6 个以上。</p>
+<hr>
+<h3 id="paper-8">8. Scaling Looped Language Models: Regularization and Efficiency in Depth</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13385" rel="noopener noreferrer" target="_blank">2612.13385</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, looped-transformer, moe, depth-upcycling, agentic-sft, token-efficiency, LLM-Core Xiaomi | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Boyi Zeng; Jianyu Wei; Bo Yang; Zekang Li; Shijie Cao; Zhouhan Lin; Fuli Luo</p>
+<p><strong>Affiliation</strong>: LLM-Core Xiaomi; LUMIA Lab, Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model&#39;s pass rates are 8.5 to 20.9 points higher than the unlooped model&#39;s with 11% to 36% fewer generated tokens per rollout.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 以往对循环层的研究止步于百亿级模型，作者把它推到 700B 的 MoE：在 HySparse2 自解码器的一个 22 层块上再跑一遍，最优的专家共享环只增加 0.74% 参数，就追平了参数增加 38% 的深度升级方案，在 87B token 的智能体轨迹微调下验证损失还低 11%，每次 rollout 的生成 token 还少 11% 到 36%。</p>
+<hr>
+<h3 id="paper-9">9. CausalViT: A Native Causal Vision Encoder at Million-Token Scale</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11463" rel="noopener noreferrer" target="_blank">2612.11463</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, causal-vision-encoder, streaming-video, hybrid-attention, token-pruning, vision-pretraining, KlingAI Research | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Muxi Diao; Lele Yang; Jiankang Chen; Bin Wen; Jiapeng Chen; Yulong Chen; Haonan Fan; Kaiyu Jiang; Yingxin Li; Changyi Liu; Xinwei Long; Na Nie</p>
+<p><strong>Affiliation</strong>: KlingAI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirectional interaction with strict cross-frame causality: Kimi Delta Attention (KDA) propagates long-range temporal context through a fixed-size recurrent state, while Mixture-of-Time Attention (MoTA) provides direct access to bounded recent neighborhoods, backed by continuous-time encoding and bespoke hardware-efficient kernels. Pretrained in two stages---first on 20B image-text pairs, then on 5B image-text and 1M-hour video-text data (captions and QA)---CausalViT serves as a standalone, transferable visual backbone. To further cut downstream LLM prefill cost, we pair it with PatchSelector, a query-independent sparse token selector over CausalViT&#39;s contextualized features, and dense-to-sparse on-policy distillation (D2S-OPD). Under fair comparisons, CausalViT surpasses mainstream vision encoders across image retrieval, image understanding (+3.40 average), and frozen-encoder long-video benchmarks, while PatchSelector removes 60%-75% of visual tokens with near-lossless accuracy and delivers a 2.23x LLM prefill speedup at 256K context. These results establish CausalViT as a scalable, drop-in causal vision backbone for image understanding, hour-long video reasoning, live video streams, and multi-turn multimodal agents.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 帧式 ViT 没有时序上下文，全局时空注意力又无法流式：作者用 3:1 混合时空骨干把帧内双向交互与严格跨帧因果结合起来（Kimi Delta Attention 的定长循环状态加 Mixture-of-Time Attention 的有界近邻），两阶段预训练用 20B 图文对、再用 5B 图文与 1M 小时视频文本，图像理解平均提升 3.40 分。</p>
+<hr>
+<h3 id="paper-10">10. RetractBench: Measuring, Explaining, and Repairing Answer Retraction Failures in Streaming Video MLLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12398" rel="noopener noreferrer" target="_blank">2612.12398</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, answer-retraction, streaming-video, self-commitment-anchoring, benchmark, attention-knockout, Shanghai Research Institute for | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Siqing Wu; Yu Wang; Shengjie Zhao</p>
+<p><strong>Affiliation</strong>: Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University; School of Computer Science and Technology, Tongji University; Engineering Research Center of Key Software Technologies for Smart City Perception and Planning, Ministry of Education; Key Laboratory of Embedded System and Service Computing, Ministry of Education</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming video MLLMs can answer while a scene unfolds, but later frames can invalidate an answer that was correct when emitted. Existing benchmarks evaluate the current video state without testing whether a model withdraws its own standing answer. We introduce RetractBench, the first benchmark that evaluates whether a streaming video MLLM retracts its own prior answer while that answer remains readable as a standing commitment. It contains 8,005 items from 6,141 videos and 869.5 hours across nine sources. Overturn items require commitment, correction after invalidating evidence, and persistence, while stable controls penalize unwarranted revision. RetractF1 balances persistent retraction with stable hold. Before intervention, RetractF1 ranges from 0.176 to 0.578 across backbone configurations and streaming systems. Matched replays that vary only the readable answer history show that the retained answer suppresses revision, which reveals self-commitment anchoring. Targeted attention knockout traces this failure to a causal read path from the current decision to the retained answer. Deleting answer history increases initial correction but destabilizes it. We therefore propose CLAIM, a training-free framework that preserves claims as records while removing their evidential authority through provenance-aware attention quarantine, contrastive execution, and lifecycle control. CLAIM improves RetractF1 on all 12 backbone configurations by 0.122 to 0.304 and on all nine streaming systems by 0.135 to 0.215.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 流式视频模型能边看边答，后续帧却会让先前的正确答案失效，现有基准只测“当前状态答得对不对”：作者提出 RetractBench（8005 条题目、6141 段视频、869.5 小时），把模型自己的旧答案当作仍可读的承诺来测能否持续撤回，干预前 RetractF1 仅 0.176–0.578。</p>
+<hr>
+<h3 id="paper-11">11. REVIVE: REVisable Inference-time Visual Event Memory for Streaming Video Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12422" rel="noopener noreferrer" target="_blank">2612.12422</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, streaming-video, revisable-memory, event-belief-state, training-free, memory-budget, School of Computer Science and Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Dezhen Wang; Yu Wang</p>
+<p><strong>Affiliation</strong>: School of Computer Science and Technology, Tongji University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming video understanding requires models to answer queries at arbitrary times from an ever-growing observed prefix under bounded memory and unknown future queries. Existing training-free controllers limit memory growth by evicting, merging, or summarizing visual tokens, but these irreversible operations prevent later evidence from correcting early event boundaries and linkages. The problem is acute near emerging boundaries, where transient changes, recurring objects, and delayed cues make early assignments uncertain. We call this Premature Memory Commitment (PMC). To address this problem, we propose REVIVE, a training-free controller that represents the history of a frozen MLLM as a versioned, revisable event belief state. A Provisional Event Ledger retains recent evidence for direct querying, while Versioned Event Subspace Memory compresses older evidence into event-local subspaces supporting bounded move, split, merge, and reopen operations. Source-linked boundary witnesses retain traceability, and revision-risk allocation directs fixed token and rank budgets toward unstable events. Across Qwen2.5-VL-7B, Qwen3-VL-4B, and LLaVA-OneVision-7B, REVIVE achieves the best StreamingBench score and OVO Real-Time/Backward mean for every backbone. At the same 6K-token budget, it outperforms HERMES by 1.16-3.32% and 1.70-5.08%, respectively. Capacity-matched ablations show that revision improves OVO Backward Tracing by 2.62 points and reduces residual revision regret from 18 to 7 points. These results highlight REVIVE&#39;s potential for robust long-horizon streaming video understanding under fixed memory by preserving both evidence and its organizational revisability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 现有免训练流式记忆靠淘汰、合并、摘要压缩视觉 token，这些不可逆操作让早期事件边界无法被后来的证据修正：作者把冻结 MLLM 的历史表示成带版本、可修订的事件信念状态，在三个骨干、同样 6K token 预算下比 HERMES 高 1.16–3.32 分（Stream-RT）与 1.70–5.08 分（OVO RT/BW 均值）。</p>
+<hr>
+<h3 id="paper-12">12. VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12509" rel="noopener noreferrer" target="_blank">2612.12509</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, long-video, agentic-workflow, file-system-workspace, temporal-addressing, visual-verification, University of Science and Technology of | <strong>Categories</strong>: cs.AI, cs.CL, cs.CV, cs.MA, cs.MM | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zetong Zhao; Pengyu Wang; Benfeng Xu; Shaohan Wang; Zheren Fu; Licheng Zhang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Institute of Automation, Chinese Academy of Sciences; Metastone Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-form video understanding remains challenging for multimodal large language models. Videos often exceed practical context windows, while question-relevant evidence is sparse, temporally dispersed, and may depend on fine-grained visual details. We find that a file-system workspace offers a simple and effective way to address these challenges. We introduce VideoFS, which materializes each video into a searchable, time-organized textual workspace that provides a low-cost representation of the full timeline. Rather than repeatedly processing the entire video, the agent iteratively searches and reads the workspace to locate relevant evidence and follows temporal addresses to navigate the timeline. Because textual materialization inevitably loses visual information, VideoFS incorporates visual verification, allowing the agent to revisit the corresponding source frames when textual evidence is insufficient. To fairly evaluate agent methods, we compare complete systems using the same backbone and tool models within each setting. Across three backbones, VideoFS matches or outperforms the strongest baselines on Video-MME v2 while maintaining low online latency, and leads the strongest baseline by 8.4 points on LVBench. Ablations show that temporal addresses improve evidence navigation, while visual verification mitigates the information loss introduced by textual materialization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 长视频远超出上下文窗口，而证据稀疏且时间分散：作者把视频离线物化成可检索、带时间戳的纯文本工作区，agent 反复搜索阅读并沿时间地址跳转，文本不足时再回看原始帧做视觉校验，在 Video-MME v2 上以不到一半的在线延迟追平最强基线，在 LVBench 上领先 8.4 分。</p>
+<hr>
+<h3 id="paper-13">13. Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12852" rel="noopener noreferrer" target="_blank">2612.12852</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, counterfactual-grounding, language-prior-bias, inverse-scaling, sparse-autoencoder, visual-arbitration, Technical University of Munich | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Fabian Grob; Sanghwan Kim; Cordelia Schmid; Zeynep Akata</p>
+<p><strong>Affiliation</strong>: Technical University of Munich; Helmholtz Munich; Munich Center for Machine Learning (MCML); Inria, École normale supérieure, CNRS, PSL Research University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Images that violate everyday semantic expectations, such as a dog with five legs, expose a limitation of multimodal large language models (MLLMs): they may rely more on learned priors than on the visual evidence itself. We ask when such failures worsen, why they arise, and how to mitigate them. Across six MLLM families and three counterfactual visual grounding benchmarks, language-prior bias grows with model size on VAB and ViLP and does not shrink on VLind-OE (when). Linear probing reveals that visual information is faithfully encoded throughout the LLM backbone, yet the model fails to act on it, reflecting an arbitration failure rather than a perceptual one. Further analysis suggests that language priors are shaped in the early layers, before visual signals integrate in the middle of the network, so the imbalance is best addressed at the first LLM layers (why). We propose Visual Arbitration for MLLMs (VisArb), where a sparse autoencoder (SAE) is inserted between the vision backbone and the MLP connector, replacing dense feature maps with sparse, concept-aligned representations that are legible to the arbitration mechanism from the first LLM layer onward (how). VisArb substantially improves counterfactual conflict recognition and reduces language-prior dominance on LLaVA-1.5 13B (VLind-Bench S_CB 0.35 to 0.67, S_LP 0.24 to 0.46) while preserving performance on standard VQA benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 反常图像（五条腿的狗）暴露 MLLM 更信语言先验：作者在六个 MLLM 家族的 22 个检查点上系统测量，发现 VAB 与 ViLP 上语言先验偏置随模型规模上升而加剧（VLind-OE 上不降），并用线性探针证明视觉信息其实被忠实编码——问题是仲裁失败而非感知失败。</p>
+<hr>
+<h3 id="paper-14">14. Proximal Actor-Critic</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10857" rel="noopener noreferrer" target="_blank">2612.10857</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, actor-critic, value-model, pretraining-aligned-loss, multi-turn-tool-use, sample-efficiency, Peking University | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Zikang Shan; Han Zhong; Xiaoyu Chen; Hangxing Wei; Li Zhao; Liwei Wang</p>
+<p><strong>Affiliation</strong>: Peking University; Microsoft Research Asia; Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Credit assignment drives sample efficiency in reinforcement learning (RL), especially as large language model (LLM) RL shifts toward long-horizon, multi-turn tool use. Although actor-critic methods address credit assignment via a learned value model, critics are largely abandoned in LLM RL because they are difficult to train reliably and rarely justify their cost. We revisit value modeling and identify two root causes of critic failure: a) squared-error regression conflicts with cross-entropy pretraining, failing to leverage pretrained representations, and b) under proximal policy updates, small value drift is buried in large return variance, corrupting the critic online. To address both, we propose Proximal Actor-Critic (PAC), which pairs a pretraining-aligned binary cross-entropy objective with proximal online critic regularization. This regularization reduces in closed form to value-space smoothing, suppressing return noise without letting estimation errors compound. Changing only a few lines of code at zero overhead over PPO, PAC scales critics reliably from 0.6B to 32B, tracks the evolving policy online, and unlocks aggressive bootstrapping. On multi-turn search, PAC accelerates training over GRPO with up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.7</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.7\times</annotation></semantics></math></span> higher sample efficiency and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.4\times</annotation></semantics></math></span> end-to-end wall-clock speedup. Surprisingly, PAC also learns distinct policy behavior, improving accuracy by +3.3 points in-distribution and +7.4 points zero-shot out-of-distribution while generating <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.1</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.1\times</annotation></semantics></math></span> fewer tokens and 26% fewer tool calls. These gains emerge only when bootstrapping on our pretraining-aligned critic, introducing a favorable bias that we hypothesize stems from pretrained prior regularization against reward misspecification. Our results challenge prevailing skepticism toward value models, unlocking fine-grained credit assignment for efficient and generalizable LLM RL.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 在 PPO 底座上把 critic 重新扶正：用与预训练一致的二分类交叉熵替代 MSE，并加 proximal 在线正则做值空间平滑。critic 规模从 0.6B 到 32B 全部可靠，相对无 critic 的 GRPO 最高 3.7 倍采样效率、2.4 倍端到端 H100 墙钟加速，零样本分布外准确率还高 7.4 分。</p>
+<hr>
+<h3 id="paper-15">15. Interleaving and Process-Supervising Logical Reasoning with Verifiable Reasoning Structure</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10679" rel="noopener noreferrer" target="_blank">2612.10679</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, process-supervision, formal-verification, smt-lib, logical-reasoning, rlvr, National Key Laboratory for Novel | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Zhening Li; Renfei Dang; Shujian Huang</p>
+<p><strong>Affiliation</strong>: National Key Laboratory for Novel Software Technology, Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models have demonstrated strong reasoning capabilities through Reinforcement Learning with Verifiable Rewards (RLVR). However, RLVR typically uses outcome correctness as a binary reward and lacks a strict check on the logical validity of intermediate steps, which matters more in logical reasoning. In this paper, we propose VERST (VErifiable Reasoning Structure Training), a training framework that obtains a process supervision signal from a symbolic solver&#39;s formal verification. The framework introduces VERS, a verifiable reasoning structure of atomic facts and explicit inferences, which can be easily translated into SMT-LIB format and verified by a symbolic solver. Based on this, our two-stage training applies: In Reasoning Structure Learning stage, the model is trained to generate VERS at each step by supervised fine-tuning. In the Process-supervised RLVR stage, reinforcement learning is performed with a reward computed from the formal verification results of the VERS. On five logical reasoning benchmarks, VERST improves Qwen3-4B-Instruct-2507 from 75.2% to 86.5%, outperforming Qwen3-235B-A22B (84.2%) and becoming competitive with DeepSeek-V4-Pro-0813 (86.8%) and GPT-5.6-sol (87.8%). Further analysis shows that it improves reasoning quality and brings the impact to other reasoning domains. Our code is available at <a href="https://github.com/NJUNLP/VERST" rel="noopener noreferrer" target="_blank">https://github.com/NJUNLP/VERST</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 把每步推理改写成可形式化验证的 VERS 结构，用符号求解器的验证结果充当过程奖励，补上 RLVR 只看最终对错、缺中间步校验的短板：Qwen3-4B-Instruct-2507 在五个逻辑推理基准上从 75.2% 提到 86.5%，同底座的 outcome RL 只有 83.5 分。</p>
+<hr>
+<h3 id="paper-16">16. DecompilAI: Training LLM Decompilers on Behaviour, Not Tests</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11061" rel="noopener noreferrer" target="_blank">2612.11061</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, behaviour-equivalence, differential-testing, reward-design, decompilation, grpo, Independent researcher | <strong>Categories</strong>: cs.CR, cs.LG, cs.SE | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Shreyas Avadhoot Gosavi</p>
+<p><strong>Affiliation</strong>: Independent researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) now rewrite decompiler output into readable C, and they are trained and evaluated by whether that C compiles and passes a function&#39;s shipped tests. We show that this signal is weak: on HumanEval-Decompile, 8-33% of the outputs of five open models that pass every shipped test still behave differently from the original function on other inputs. We present DecompilAI, a test-free behaviour checker that uses no predefined or human-written test cases. It runs the original and the candidate side by side on seeded, type-aware inputs and a coverage-guided corpus, under sanitizers, and compares return values, written memory, reachable heap objects and printed output. Finding no divergence is evidence of agreement on the inputs tried, not a proof of equivalence. Comparing each of 164 functions with itself raises no false alarm, and the checker finds 41% of the injected bugs that the shipped tests miss. A cheap setting of the same checker is fast enough to serve as a reinforcement learning reward; of the outputs it accepts, 0.86-2.2% are rejected by the full setting. Using it as the only reward, six hours of GRPO with LoRA on a single L4 GPU raise Decaf-Gen-1.3B from 27.1% to 41.2% of the 656 HumanEval-Decompile prompts with no divergence found (+14.1 points; +13.6 after removing six evaluation functions found copied into the training data). The share of test-passing outputs that diverge falls from 33% to 11%. A second run with a different seed and prompt order reaches 41.8%. On FreshCode, a new set of 227 C functions (908 prompts) from repositories created after the evaluated models were released, the trained model goes from 13.4% to 25.8%. With options for structs and callees, added after these experiments, the checker can check 67% of 5,000 real functions from AnghaBench (65% against their gcc -O2 binaries), up from 2.8%. We release the checker under Apache-2.0.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 指出「能编译且跑通自带测试」这个反编译训练信号太弱：五个开源模型中 8%–33% 通过全部自带测试的输出在其他输入上行为已经变了。论文改用无预定义测试用例的行为差分检查器作唯一奖励，六小时单张 L4 上的 GRPO 把 Decaf-Gen-1.3B 从 27.1% 提到 41.2%。</p>
+<hr>
+<h3 id="paper-17">17. cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11346" rel="noopener noreferrer" target="_blank">2612.11346</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, diffusion-language-model, exact-likelihood, parallel-decoding, policy-optimization, math-code-reasoning, Hong Kong University of Science and | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Qi He; Yiyang Fang; Minghao Liu; Guanyu Jiang; Zhennan Shen; James Kwok; Yi R. Fung</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Causal diffusion language models (DLMs) combine the parallel decoding of diffusion with the tractability of autoregressive models. However, existing practice largely inherits its decoding order and reinforcement learning (RL) objective from bidirectional DLMs, leaving principles specific to the causal setting underexplored. We show that the confidence-based arbitrary order adopted from bidirectional DLMs is harmful, as it lets the model commit leap tokens before the context on their left is decided, and it lowers accuracy, exploration capability and decoding speed at inference. Decoding in the sequential order, in which every pass commits a contiguous run of tokens, removes leap tokens while keeping parallel commits and raises average code accuracy from 53.7% to 63.9%. We further show that under this contiguous parallel decoding the likelihood of a decoding trajectory can be computed exactly in a single forward pass, and propose Exact Likelihood Policy Optimization (ELPO), which optimizes the parallel decoding policy that is executed at inference. ELPO outperforms all baselines on math and code benchmarks across different backbones, exceeding the strongest baseline by up to 13.4 points in average accuracy, and it remains the most accurate method when all methods are decoded at the same speed. Together, contiguous parallel decoding and ELPO form cd1, a unified framework for decoding and reinforcing causal DLMs. Our code is publicly available at <a href="https://github.com/H0key-22/cd1" rel="noopener noreferrer" target="_blank">https://github.com/H0key-22/cd1</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 先修解码顺序再修 RL 目标：因果扩散语言模型改用连续并行解码取代从双向 DLM 沿用的置信度任意顺序，WeDLM-7B 代码域平均准确率从 53.7% 升到 63.9%；再借该顺序下轨迹似然可单次前向精确计算的性质提出 ELPO，比最强基线最高高 13.4 分。</p>
+<hr>
+<h3 id="paper-18">18. When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11854" rel="noopener noreferrer" target="_blank">2612.11854</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, rlvr-diagnosis, tool-use-agent, multi-turn-rollout, reward-informativeness, small-model-post-training, IntelCast | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Ajitabh Kumar</p>
+<p><strong>Affiliation</strong>: IntelCast</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Single-turn reinforcement learning with verifiable rewards (RLVR) is the default recipe for post-training small tool-use agents after supervised fine-tuning (SFT) on distilled trajectories. We report a controlled null result: across seven RLVR objective formulations, spanning token-, sequence-, chunk-, and multi-objective-level ratios, sharing one anchor checkpoint, reward stack, and training budget, no formulation improves over its SFT initialization beyond seed noise. Training telemetry reveals why. On-policy importance ratios degenerate to unity, within-group reward variance collapses early, and the dominant evaluation failures, multi-turn trajectory pathologies such as redundant-reload loops, never occur inside single-turn rollouts, leaving the reward blind. Raising rollout entropy extends gradient-alive windows yet moves outcomes by nothing: the bottleneck is information, not exploration. We close the loop by executing the tool loop during rollout so the same rewards observe whole trajectories. This repairs the smallest model&#39;s collapse: the 2B SFT anchor, which completes only 4.3% of evaluation trajectories, reaches 58.7% under multi-turn GRPO (p = 4.5e-129, n = 3 seeds), matching a 4B SFT agent at half the parameters; and grounded finals (answers traceable to tool payloads) rise in lockstep, 3.7% to 56.0%. Checkpoint analysis traces the gain to the pre-saturation window: 48 of 52 points land by step 25; later steps neither help nor preserve the peak. Whether credit is assigned per trajectory or per turn is secondary (p = .086, consistent across seeds): once outcome rewards saturate at structural correctness, per-turn signal is largely redundant and the binding constraint shifts to reward informativeness. Two infrastructure masquerades each moved scores 10-14 points before trace forensics exposed them. We contribute the diagnosis, the repair, and the forensic protocol behind both.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 报告一个受控零结果：七种 RLVR 目标形式在共享同一 SFT 锚点、奖励栈与训练预算下都没能超过种子噪声，因为多轮轨迹病灶在单轮 rollout 里根本不出现，奖励是瞎的。把工具循环搬进 rollout 后，2B 锚点的轨迹完成率从 4.3% 升到 58.7%。</p>
+<hr>
+<h3 id="paper-19">19. Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12500" rel="noopener noreferrer" target="_blank">2612.12500</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, binary-decompilation, differential-execution, behavioural-verifier, gspo, security-poc, Rexion Intelligence | <strong>Categories</strong>: cs.AI, cs.CR, cs.LG, cs.SE | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Rahul Chandelkar</p>
+<p><strong>Affiliation</strong>: Rexion Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM decompiler refiners rewrite noisy static-decompiler pseudocode into cleaner C, yet models trained with supervised cross-entropy or sparse unit tests often fail agreement on verifier-tested behaviour, hallucinate symbols, and silently erase memory-safety vulnerabilities (Crash Absence). We introduce Rosetta, a 3.4B-active rank-32 LoRA family on Inkling-2-Mini (Rosetta, zero-thinking Rosetta-Fast, and an optional blind repair loop Rosetta-Repair on the same weights) trained over free Ghidra 12.2 inputs via four-stage reinforcement learning (GSPO, privileged-teacher Decomp-SDPO, and KL-anchored GSPO) on 5,908 tasks with no duplicate or near-duplicate rows detected by our audit. Every rollout is graded inside a bubblewrap sandbox by a four-gate verifier combining differential fuzzing, AddressSanitizer/UBSan, explicit Crash Parity, behaviour-gated readability, and AST anti-invention checks. On HumanEval-Decompile Track B, Rosetta&#39;s output passes the re-execution tests on 85.37% of stripped binaries, compared with 76.83% for the same backbone before post-training, using the same prompt and inference effort setting, while generating 62% fewer tokens. At higher effort, it achieves 86.59% re-execution on Track B and 81.09% exact agreement on differential fuzz tests across eight benchmarks (N = 1,481). On 454 out-of-distribution builds spanning 169 functions, it reaches 91.41%, a 3 74-point gain over the base model (paired, function-clustered 95% CI: 0.66-6.77 points), and yields 78/108 live ASan-verified PoCs under an independent Qwen3.8-27B security auditor (3.39x Raw Ghidra). With up to two rounds of repair using feedback from the binary, the same model reaches 90.48% across all eight benchmarks and 95.59% on the out-of-distribution builds without access to ground-truth signatures.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 用四阶段 RL（Stage-0 GSPO、特权教师 Decomp-SDPO、KL 锚定 GSPO、长度校准 KL-GSPO）在 5,908 个无重复任务上训练 3.4B 激活的 rank-32 LoRA，每次 rollout 都在 bubblewrap 沙箱里过差分模糊测试、ASan/UBSan 等四道门，Track B 重执行通过率从 76.83% 升到 85.37%，token 还少 62%。</p>
+<hr>
+<h3 id="paper-20">20. OfficeRL: Training Office-Editing Agents via Verified Task Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13448" rel="noopener noreferrer" target="_blank">2612.13448</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, office-editing-agent, verifiable-reward, ooxml-rules, group-relative-rl, document-editing, College of Computer Science and | <strong>Categories</strong>: cs.AI, cs.CL, cs.HC | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Mingxuan Li; Jingbo Zhou; Le Zhang; Dejing Dou; Hua Wu</p>
+<p><strong>Affiliation</strong>: College of Computer Science and Artificial Intelligence, Fudan University; Large Model Frontier Research Department, Baidu Inc.; BEDI Cloud</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language model (LLM) agents show promise for improving productivity in knowledge work, where editing documents, spreadsheets, and presentations is a routine activity. Prior work has focused largely on application-specific tasks such as generating slides and performing spreadsheet calculations. How to systematically train agents through reinforcement learning (RL) to make precise, user-specified edit actions across applications remains underexplored. A central challenge is to translate the intended effects of diverse Office operations into conditions that can be verified reliably in the saved file. We present OfficeRL, to our knowledge the first open RL environment for training Office-editing agents with verifiable rewards across Word, Excel, and PowerPoint. We unify editing tasks across the three applications by encoding the expected effects of Office operations as 675 executable rules over Office Open XML (OOXML) files. Then we use a synthesis pipeline that combines rules to create multi-goal editing tasks for documents retrieved from Common Crawl or generated by LLMs. A deterministic scorer applies the relevant rules and whole-file integrity checks to each submitted document. We train Qwen3.5-9B on these tasks in OfficeRL using group-relative RL (DPPO-TV). The resulting model, OfficeRL-9B, outperforms its base model on four external professional benchmarks (SpreadsheetBench Verified, PPT-Eval, WordEval, and OmegaUse-OfficeVal) and surpasses the larger Qwen3.5-35B-A3B on each benchmark&#39;s primary metric. Relative to Qwen3.5-9B, it improves the success rate on PPT-Eval by 20.0 percentage points and the pass rate on SpreadsheetBench Verified by 18.8 points. We openly release all assets at <a href="https://github.com/baidu-frontier-research/OfficeRL" rel="noopener noreferrer" target="_blank">https://github.com/baidu-frontier-research/OfficeRL</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 把 Word、Excel、PowerPoint 三类编辑意图统一编码成 675 条针对 OOXML 的可执行规则，再用确定性打分器作奖励，以 group-relative RL（DPPO-TV）训练 Qwen3.5-9B。得到的 OfficeRL-9B 在 PPT-Eval 上成功率高 20.0 个百分点、SpreadsheetBench Verified 通过率高 18.8 点，并超过更大的 Qwen3.5-35B-A3B。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

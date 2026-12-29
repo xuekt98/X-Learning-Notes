@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-28 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-28">← Daily arXiv Digest</a><span>/</span><span>2026-10-28</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-28 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop</a>
+<a href="#paper-2">2. From Structural Feedback to Prompt Policies: Learning Faithful Text-to-Image Prompt Editors</a>
+<a href="#paper-3">3. ExecDiffuser: Closing the Sample-to-Execution Gap in Diffusion Planning</a>
+<a href="#paper-4">4. Nemotron-Labs-Diffusion-Uni: Elastic Self-Refining Unified Diffusion LLM with Cross-Paradigm On-Policy Distillation</a>
+<a href="#paper-5">5. Live-OPSD: On-Policy Self-Distillation for Proactive Streaming Large Video Models</a>
+<a href="#paper-6">6. MVRCap: Towards Comprehensive Video Captioning via Hierarchical Multi-Dimensional Verifiable Rewards</a>
+<a href="#paper-7">7. ScIntBench: Physical Interaction Plausibility in 3D Scene Generation</a>
+<a href="#paper-8">8. ALADDIN: Adversarial Latent Diffusion Distillation for One-Step Identity Swapping</a>
+<a href="#paper-9">9. Taming Noise Initialization for Zero-shot Video Restoration with Image Diffusion Priors</a>
+<a href="#paper-10">10. Provenance Signatures for Low Rank Adaptations of Image Diffusion Models</a></details></aside><article><h3 id="paper-1">1. How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37196" rel="noopener noreferrer" target="_blank">2610.37196</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, best-of-n, world-action-model, test-time-selection, counterfactual, Tsinghua | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Haojia Gao; Yue Cao; Yumin Liu; Haohua Que; Mingkai Liu; Guanqiu Guo; Zhuo Zou; Bokui Chen; Xueqian Wang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Everwise-Tech; Fudan University; Research Institute of Tsinghua University in Shenzhen; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World action models (WAMs) predict the visual consequences of the actions they generate, which makes test-time selection a natural way to improve a fixed policy: imagine the futures of candidate actions and execute the best one. The benefit of selection is bounded by the selectable headroom, how much better the best candidate truly is, but the standard estimate, which executes each candidate once and keeps the best outcome, conflates candidate quality with the randomness of everything that follows. We introduce a denoised counterfactual protocol, based on bitwise-reproducible branching, repeated continuations, held-out oracles, and common random numbers, that measures the headroom a selector can realize, and use its measurements to build a fail-gated selector. Across four WAMs, two benchmarks, over 100,000 branched rollouts, and pre-registered tests, we find that (i) the standard estimate overstates the selectable headroom of native samples: bounds from 17 continuations per candidate place its selectable share between 24% and 66% for three WAMs; (ii) structured action perturbations create up to 16 points of selectable headroom; and (iii) in both WAMs with action-conditioned imagination, imagined futures carry candidate-outcome information with no detectable loss relative to real futures, information that the value head of Cosmos Policy leaves unused. Deviating from the policy chunk only when a readout of the WAM predicts failure, the selector raises closed-loop task success from 76.9% to 81.6% on held-out episodes of training tasks, with the largest gain where the policy fails most often, and from 62.6% to 69.8% on unseen tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: Best-of-N 到底能带来多少收益？标准估计把「候选质量」和「运气」混在了一起。</p>
+<hr>
+<h3 id="paper-2">2. From Structural Feedback to Prompt Policies: Learning Faithful Text-to-Image Prompt Editors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36146" rel="noopener noreferrer" target="_blank">2610.36146</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, text-to-image, GRPO, prompt-optimization, scene-graph, reward-shaping | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Wentao Ye; Yali Ye; Zhiqing Xiao; Ru Peng; Xinpeng Ti; Liyao Li; Zhanming Shen; Peng Lu; Jie Zhang; Haobo Wang</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Tencent AI Lab; China Telecom Artificial Intelligence Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Prompt optimization should improve the image a user receives without changing the scene the user requested. Yet stylistic rewriting can weaken object attributes and relations even when global text--image similarity remains high. We propose StruPO, a structure-aware prompt editor that uses a calibrated scene graph as a shared representation for policy conditioning and image-grounded supervision. The graph exposes what should be preserved, while deletion, reordering, and insertion provide a token-aligned way to modify the prompt. This turns structural feedback from an external critique into a training signal for a reusable editing policy. Learning from that signal requires handling both uncertain grounding and stochastic image generation. StruPO retains grounding confidence through smooth reward shaping and averages multiple images for each edit before computing group-relative advantages. Experiments span three disjoint 2K-prompt test sets and four frozen generation backbones, with comparisons to learned prompt optimizers, iterative structural feedback, diffusion-model fine-tuning, and inference-time attention control. StruPO improves the faithfulness--aesthetics trade-off, with consistent gains in relational fidelity. Independent automatic evaluators and a 15-annotator study provide complementary evidence, and human preference margins increase with relation complexity. Controlled ablations connect these gains to graph conditioning, local editing, and image-grounded learning. The resulting policy produces reusable optimized text in one pass after graph calibration, without an iterative critique--rewrite loop.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 文生图的整体相似度高，不代表关系对了——场景图把「哪里错了」显式化。</p>
+<hr>
+<h3 id="paper-3">3. ExecDiffuser: Closing the Sample-to-Execution Gap in Diffusion Planning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36837" rel="noopener noreferrer" target="_blank">2610.36837</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, diffusion-planning, trajectory-selection, closed-loop, driving, HKU | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Shuo Pei; Bosun Liang; Saihui Zha; Chen Sun; Huachun Tan; Yong Wang</p>
+<p><strong>Affiliation</strong>: Beijing Institute of Technology; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative planners are often evaluated by the trajectories they can generate, although closed-loop driving ultimately depends on the single candidate committed to control. We identify this mismatch as the sample-to-execution gap and show that improving proposal quality alone can worsen the executed decision. Here, we introduce ExecDiffuser, a recurrent proposal-to-execution framework that couples candidate generation, trajectory selection, and subsequent replanning through shared execution semantics. Intent-Guided Diffusion Proposal (IGD) assigns hypothesis responsibility and shapes trajectories with execution-conditioned supervision. Execution-Grounded Selection (EGS) learns a candidate-conditioned publication utility, commits one trajectory to control, and returns it as context for the next planning cycle. Across nuPlan, InterPlan, and NAVSIM, ExecDiffuser achieves leading closed-loop performance against strong state-of-the-art baselines. Under a unified five-seed protocol, it obtains an average score of 85.62, improving over Diffusion Planner and FlowDrive by 4.02 and 1.31 points, respectively. On NAVSIM, it achieves 92.6 PDMS under the official evaluation pipeline. Matched counterfactual analysis further shows that ExecDiffuser more reliably converts strong candidates into committed decisions, while prefix interventions confirm that this advantage persists after physical execution and subsequent replanning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 生成出一堆候选轨迹不代表执行的那条就是对的——样本质量与执行质量之间隔着一条沟。</p>
+<hr>
+<h3 id="paper-4">4. Nemotron-Labs-Diffusion-Uni: Elastic Self-Refining Unified Diffusion LLM with Cross-Paradigm On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36466" rel="noopener noreferrer" target="_blank">2610.36466</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, diffusion-LLM, on-policy-distillation, flow-matching, unified-model, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Shufan Li; Hanrong Ye; Greg Heinrich; Yonggan Fu; Haotian Zhang; Sifei Liu; Aditya Grover; Pavlo Molchanov</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose Nemotron-Labs-Diffusion-Uni (NLD-Uni), a unified discrete diffusion large language model (DLLM) for visual understanding and generation tasks. Compared with prior unified diffusion models, NLD-Uni introduces two major innovations. First, we propose a unified cross-paradigm on-policy distillation (OPD) framework that successfully transfers the visual understanding ability of autoregressive VLMs and visual generation ability of continuous flow models, to a unified DLLM. Second, NLD-Uni incorporates a novel progressive self-refining diffusion process that gradually corrupts each token across multiple steps during training, as opposed to adopting the conventional masked diffusion formulation that directly corrupts a clean image token to an uninformative mask token. At inference, this design allows NLD-Uni to make intermediate commit to a token, enabling progressive self-refinement for better visual quality. Through extensive experiments, we show that NLD-Uni achieves state-of-the-art performance among unified DLLMs on diverse tasks including visual question-answering, multi-modal reasoning, object grounding, text-to-image generation, and image editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 统一扩散模型要同时吃下「理解」和「生成」两种能力，在线蒸馏是比混合损失更干净的接法。</p>
+<hr>
+<h3 id="paper-5">5. Live-OPSD: On-Policy Self-Distillation for Proactive Streaming Large Video Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36959" rel="noopener noreferrer" target="_blank">2610.36959</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, on-policy-distillation, streaming-video, proactive-response, privileged-hint, Alibaba | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Kaixuan Du; Xin Wan; Dai Guan; Ming Chen; Xiaoxi Jiang; Guanjun Jiang</p>
+<p><strong>Affiliation</strong>: Alibaba (Qwen Business Unit)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming multimodal assistants must make response decisions while events are still unfolding. They need to recognize when the available evidence warrants a response, produce an appropriate continuation, and remain silent otherwise. Supervised fine-tuning learns from recorded assistant turns, but does not directly train on the response prefixes produced by the evolving policy itself. We introduce Live-OPSD, an on-policy self-distillation method that uses privileged hints available only during training to supervise the policy on its own outputs. The policy first generates a continuation from the streaming context alone. The same model then re-evaluates that continuation with a hint describing the relevant evidence, and the resulting distributions guide the unhinted policy. On Qwen3-Omni-30B-A3B, Live-OPSD attains an average score of 59.64 on LiveProBench, 5.26 points above the strongest continued-SFT baseline, and stays competitive on OVO-Bench (65.84). These results indicate that guiding the policy on its own outputs with privileged hints improves both when and how a streaming assistant responds.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 流式助手要自己判断「该不该说」，用训练期才有的特权信息来教它判断最省。</p>
+<hr>
+<h3 id="paper-6">6. MVRCap: Towards Comprehensive Video Captioning via Hierarchical Multi-Dimensional Verifiable Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36838" rel="noopener noreferrer" target="_blank">2610.36838</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, video-captioning, verifiable-reward, RL-for-generation, dense-reward, Xiamen | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Weihuang Lin; Xianing Chen; Zhibin Wang; Congzhi Zhang; Yiwei Ma; Jiayi Ji; Miao Chen; Jun Song; YuCheng; Bo Zheng; Xiaoshuai Sun; Rongrong Ji</p>
+<p><strong>Affiliation</strong>: Xiamen University; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite significant progress, current models struggle to generate comprehensive video captions, constrained primarily by coarse-grained supervision, which often fails to capture spatial-temporal dynamics and the underlying logical intent. To address this issue, we introduce MVRCap, a novel framework that reformulates video captioning as a reinforcement learning task steered by structured verification. Central to our approach is a Fine-Grained Verifiable Reward mechanism, serving as dense supervision to enforce rigorous visual-semantic alignment. Specifically, we construct this reward system anchored by three complementary pillars: a Hierarchical Concept Coverage Reward utilizing our newly constructed MVRCap-QA dataset to ensure multi-dimensional completeness and semantic depth, a Factuality Verification Reward to enhance factual consistency, and a Conciseness Constraint to maximize semantic density. Furthermore, we curate the high-quality MVRCap-SFT dataset, providing structured annotations across six key dimensions, to serve as a robust foundational initialization for the RL policy in this training pipeline. Extensive experiments demonstrate that MVRCap achieves state-of-the-art performance on authoritative benchmarks including VDC, CAPability, and VC4VG.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 视频字幕要「全面」，光靠最终结果奖励太粗，得拆成可验证的几根支柱。</p>
+<hr>
+<h3 id="paper-7">7. ScIntBench: Physical Interaction Plausibility in 3D Scene Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37326" rel="noopener noreferrer" target="_blank">2610.37326</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, 3D-scene-generation, benchmark, physical-plausibility, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Wendi Ying; Daochang Liu; Leonid Sigal; Ajmal Saeed Mian</p>
+<p><strong>Affiliation</strong>: The University of Western Australia; University of British Columbia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing evaluations of text-conditioned 3D indoor scene generation largely emphasize semantic fidelity and physical validity at rest, leaving interaction-time physical reliability insufficiently assessed. To address this gap, we introduce ScIntBench, a unified benchmark centered on interaction readiness: it executes prescribed manipulation actions (e.g., pushing, opening, and surface probing) in physics simulation and measures task success, capability and progress, post-interaction integrity, and dynamic plausibility. Multi-view semantic and static physical evaluations complement these metrics and help explain interaction outcomes. We systematically evaluate 12 state-of-the-art scene generation systems across 10 room types. Our results reveal that strong semantic and static physical performance does not necessarily translate into interaction readiness: a system with near-perfect static plausibility completes only 11.54% of interactions, 7 of the 12 systems produce scenes that cannot support any interaction, and even the best system succeeds in only 36.92% of prescribed tasks. These findings highlight two fundamental challenges in generating interaction-ready scenes: providing the necessary physical interaction capabilities and ensuring reliable physical behavior under active manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 生成的 3D 场景「看起来对」不等于「能被物理引擎跑」，这条线补的是后者。  [wild-card=yes] 该批次真正把 RL / 奖励 / 偏好用于扩散、流匹配与生成模型的论文仅 6 篇；本文是 3D 场景生成评测，属生成式内容模型方向，作补位。</p>
+<hr>
+<h3 id="paper-8">8. ALADDIN: Adversarial Latent Diffusion Distillation for One-Step Identity Swapping</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37503" rel="noopener noreferrer" target="_blank">2610.37503</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, one-step-generation, face-swap, adversarial-distillation, flow-matching, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Ivan Shchekotov; Timofei Gritsaev; Viacheslav Pirogov; Dmitry Vetrov</p>
+<p><strong>Affiliation</strong>: Constructor University; Sumsub</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Face swapping transfers a source identity onto a target image while preserving the target&#39;s pose, expression, hair, and lighting. The most realistic current methods are diffusion-based, but they need many network evaluations per image. GAN-based methods are fast, yet trained from scratch they must learn realism from the adversarial signal alone and produce visibly weaker results. We present ALADDIN (Adversarial Latent Diffusion Distillation for One-Step Identity Swapping), a one-step face swapper obtained by initialising the generator from a pre-trained multi-step flow-matching model and training it adversarially under identity and target-preservation constraints. We expose a controllable trade-off between identity transfer and target-attribute preservation by training a student model with triplet pseudo-label supervision. We additionally identify a bias in the standard evaluation protocol, which favours methods trained against the same identity encoder used to score them, and re-evaluate all baselines with an independent one. ALADDIN is state-of-the-art among one-step methods in realism and target preservation at comparable identity transfer, and matches the best multi-step model with 28 times fewer network evaluations and an order of magnitude fewer training pairs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 一步换脸想要好画质，常规蒸馏的逐样本匹配不够，得用对抗信号。  [wild-card=yes] 同上（生成式内容模型方向）：本文是单步扩散蒸馏与身份替换的生成模型论文，本批次该方向没有 RL 类论文。</p>
+<hr>
+<h3 id="paper-9">9. Taming Noise Initialization for Zero-shot Video Restoration with Image Diffusion Priors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37290" rel="noopener noreferrer" target="_blank">2610.37290</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, video-restoration, diffusion-priors, DDIM-inversion, noise-initialization, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Chong Wang; Zixuan Fu; Hao Cheng; Siyuan Yang; Alex C. Kot; Bihan Wen</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Hebei University; KTH Royal Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in diffusion models have achieved remarkable success in restoring high-quality images in a zero-shot manner. Unfortunately, extending this success to video restoration is challenging due to the substantial computational resources required to pre-train video diffusion models. A rising trend seeks to address video restoration by utilizing a pre-trained image diffusion model, initiating restoration from either frame-wise independent or identical Gaussian noise. Yet, these approaches often fall short, as such simple noise initiations fail to capture and utilize the inherent temporal correlations within degraded video frames. In this work, we propose taming noise initialization for zero-shot video restoration, which preserves the intrinsic temporal correlations by generating initial noises directly using DDIM inversion on the corrupted video frames themselves. Building on this, we introduce an adaptive noise blending strategy that suppresses degradation patterns encoded during DDIM inversion while gradually steering the noise toward a Gaussian distribution. To further emphasize temporal consistency, we propose measurement-guided trajectory attention to better align features across frames. Extensive experiments on multiple video restoration tasks demonstrate that our method outperforms existing zero-shot approaches, consistently achieving superior results on the DAVIS, REDS4, and Set8 datasets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 零样本视频复原里，初始噪声本身就是一路偏置的来源。  [wild-card=yes] 同上（生成式内容模型方向）：本文是图像扩散先验驱动的视频复原，属生成模型应用，本批次该方向没有 RL 类论文。</p>
+<hr>
+<h3 id="paper-10">10. Provenance Signatures for Low Rank Adaptations of Image Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36933" rel="noopener noreferrer" target="_blank">2610.36933</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, diffusion-LoRA, provenance, model-detection, auditing, wild-card | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Tobias Cheung; Mohan Dantam; Marc Juarez; Rik Sarkar</p>
+<p><strong>Affiliation</strong>: University of Edinburgh; University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have revolutionized the generation of realistic artificial images. Efficient techniques such as Low Rank Adaptation (LoRA) can modify these models for particular use cases, making them more diverse and widely usable. At the same time, open base models may be adapted to deliver biased, harmful or illegal images in an online service. In this paper, we develop a protocol to detect when a service may be using an adaptation of an otherwise standard model. We describe the precise setup and threat model for this provenance question and define two different problems arising due the presence of multiple model families and multiple adaptations. In contrast to previous works that have considered model identification within lists of known candidate models, we consider the realistic open world scenario where the set of possible adaptations and alternative models are unknown. Using a hypothesis testing approach, our protocols can distinguish between the base model, a LoRA adaptation and other completely different families of models. For this test, we develop a black box signature of the models based only on intrinsic dimension of sets of images generated by the models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 服务方偷偷换成了微调版模型，能被审计出来吗？  [wild-card=yes] 同上（生成式内容模型方向）：本文是图像扩散 LoRA 的溯源与审计方法，属生成模型方向，本批次该方向没有 RL 类论文。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-28">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

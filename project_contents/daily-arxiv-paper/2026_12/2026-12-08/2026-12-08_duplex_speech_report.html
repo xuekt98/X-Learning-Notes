@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-08 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-08">← Daily arXiv Digest</a><span>/</span><span>2026-12-08</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-08 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>8</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 8 篇</summary><a href="#paper-1">1. AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks</a>
+<a href="#paper-2">2. 2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling</a>
+<a href="#paper-3">3. Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech</a>
+<a href="#paper-4">4. EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech</a>
+<a href="#paper-5">5. Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs</a>
+<a href="#paper-6">6. VoXtream3: Efficient Streaming Multilingual TTS</a>
+<a href="#paper-7">7. AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue</a>
+<a href="#paper-8">8. Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving</a></details></aside><article><h3 id="paper-1">1. AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04598" rel="noopener noreferrer" target="_blank">2612.04598</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, voice-agent-benchmark, tool-use, multi-turn, error-cascading, turn-level-diagnostics, Intelligence Company | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Gardenia Liu; Yi-Hao Peng; Kamryn Ohly; Oliver Johansson; Hileamlak Yitayew; Jaden Zhang; Grace Li</p>
+<p><strong>Affiliation</strong>: The Intelligence Company</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Realtime voice agents increasingly support appointment scheduling, grocery orders, and event planning. Reliable deployment requires accurate listening, grounded tool use, state tracking, knowledge base access, and recovery from user corrections. Existing benchmarks often score final database state or per-call tool accuracy, obscuring cascading errors. We introduce AudioAgentBench, a fixed-trace benchmark with six multi-turn tasks, 221 turns of prerecorded audio, golden tool calls, tool schemas, knowledge bases, and matched TTS and human-recorded variants. Fixed audio traces enable reproducible turn-level evaluation across tool use, state tracking, ambiguity handling, knowledge grounding, and instruction following. An LLM judge compares model outputs against golden tool calls, task state, and knowledge bases, using realignment and penalty absorption to avoid double-counting cascading errors. We evaluate seven realtime voice agent systems across 420 continuous session runs. The top model achieves an 80.3% average pass rate, but the top four models have overlapping 95% confidence intervals, and no model leads on more than two tasks. Across 408 runs and 14,907 judged turns, tool use accuracy on action-bearing turns peaks at 61.4% and drops to 32.3% on a confusable-name scheduling task. Errors cascade by up to 3.15x in stateful tasks, and tool use accuracy on a 30-turn grocery task falls by 40.5 percentage points between halves. Scoring only action-bearing turns reduces apparent tool use accuracy by 22-44 percentage points across models. Additional text/ASR and open-weight audio baselines also exhibit an action bottleneck. AudioAgentBench identifies action, state, and recovery failures that final success metrics obscure.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它是 duplex_speech_core 里第一个把实时语音 agent 的失败定位到「哪一轮、哪一维」而不是只看最终数据库状态的基准：六个多轮任务、221 轮预录音频配黄金工具调用与知识库，七个实时语音系统跑 420 场连续会话（210 场 TTS、210 场真人录音），共 14,907 个被判分轮次；它给出三个可核对的硬结论——领先模型平均通过率 80.3%，但前四名相差 3.2 个点以内且 95% 置信区间互相重叠，没有任何模型在六个任务里领先超过两个；带动作轮的 tool use 准确率最高只有 61.4%，在 25 轮的牙医预约任务上掉到 32.3%；按前后半段对比，30 轮杂货任务 tool use 掉 40.5 个点而 75 轮会议任务只掉 11.5 个点——退化由状态拓扑而不是对话长度决定。</p>
+<hr>
+<h3 id="paper-2">2. 2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04940" rel="noopener noreferrer" target="_blank">2612.04940</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, neural-audio-codec, learned-image-compression, time-frequency, entropy-coding, multi-rate, School of Information Science and | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yuhan Liu; Jun Xu; Fengxi Zhang; Zhengxue Cheng; Li Song</p>
+<p><strong>Affiliation</strong>: School of Information Science and Electronic Engineering, Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Neural speech codecs often compress speech into a one-dimensional sequence, making it difficult to model time and frequency explicitly across sampling rates. We introduce CA2D, a codec that applies learned image compression to the two-dimensional time-frequency field of a complex short-time Fourier transform. CA2D organizes tokens according to local content, stabilizes entropy skipping, and merges coded streams into a compact bitstream. A single 69M-parameter model processes speech at 16, 24, and 48 kHz without sampling-rate-specific branches. At around 800 bps, CA2D achieves quality comparable to or better than BigCodec (159M parameters, 1040 bps). At 48 kHz, its quality is comparable to that of FlowDec operating at 6 kbps.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把语音编解码从「一维时间序列」改写成「时间-频率二维场」上的学习图像压缩：复数 STFT 的对数幅度、实部、虚部三通道成为显式空间轴，采样率只改变频率轴分辨率而不改模型结构，于是 69M 参数的单一模型直接覆盖 16/24/48 kHz 而不需要按采样率分支；关键数字是它在约 800 bps 就达到或超过 159M 参数、1040 bps 的 BigCodec，48 kHz 下 978 bps 的 ViSQOL-A 4.154 与 2fmodel 52.91 超过 FlowDec 在 3–7.5 kbps 的全部工作点，十名听者的 MUSHRA 在 16 kHz 给到 92.50（隐藏参考 92.42）、48 kHz 给到 93.39；它还顺手修掉了熵编码的算法规缺陷——原始 11 路算术流每路带 32-bit 头，在 2.55 秒 16 kHz 语音上是 138 bps、占 1 kbps 码流的 13.8%，合并成单流 8-bit 头后降到约 3.14 bps。</p>
+<hr>
+<h3 id="paper-3">3. Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05410" rel="noopener noreferrer" target="_blank">2612.05410</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, text-to-speech, speech-pretraining, conversational-speech, codec-token-model, naturalness, Manifestro | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Bagzhan Karl</p>
+<p><strong>Affiliation</strong>: Manifestro</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most text-to-speech systems are trained on read speech and sound like it: even, clean and a little too perfect. People talking to each other pause, hesitate, speed up and change pitch, and these habits are learned most easily from conversation, which rarely comes with transcripts. We present Caesura, an English text-to-speech model built in two stages. First, a 515M speech language model is pretrained without any text on about 96k hours of conversational speech, as Mimi codec tokens. Second, the same model is taught to read: the script, a voice prompt and an optional turn of the other speaker are placed before the target speech in one sequence, and the model is fine-tuned on 7,053 hours of transcribed speech. New inputs start at zero, so fine-tuning begins exactly from the pretrained model. With equal reading budgets, starting from the pretrained model gives a validation loss 0.19 nats lower on the first codebook and 0.86 nats lower on the acoustic codebooks than starting from scratch, and predicted naturalness (UTMOS) 0.9 higher, although single takes are not read more accurately. We find that text normalisation, not phoneme input or model changes, fixes most reading errors on hard words; that the model reads with a tempo close to real speech and adds fillers on its own; and that the voice prompt is used strongly while the other speaker&#39;s turn is hardly used, so the reply does not yet take its manner from it. A manner level from calm to lively, with guidance at inference, sets how many fillers the model adds. On a 30-text comparison set, with the best of five takes chosen by a different recogniser than the scoring one and no manner level, Caesura reaches a word error rate of 0.016 (0.025 with a single take), against 0.014 and 0.002 for single takes of two commercial systems, at the same speaking rate. Code and weights are released under Apache-2.0.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它回答的是「朗读像不像人话」这个被读语音语料掩盖的问题：先在没有文本的条件下用约 96k 小时对话语音预训练一个 515M 的语音 LM（Mimi 前 8 个码本、12.5 Hz），再用 7,053 小时转写语音教它朗读，等预算对照下从预训练起步比从零训练在第一码本上验证交叉熵低 0.19 nats、声学码本上低 0.86 nats（3.80 对 4.66），UTMOS 在 30 句比较集上高 0.9（3.76 对 2.84）；但它诚实地说明预训练买到的是「自然度」而不是「单次朗读更准」——预训练版的 30 句里有 5 句单次采样直接撞上帧上限，从零训练的一句都没有。</p>
+<hr>
+<h3 id="paper-4">4. EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05671" rel="noopener noreferrer" target="_blank">2612.05671</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, emotion-control, zero-shot-tts, prompt-retrieval, label-free, speaker-prompt, University of Zurich | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Yiyang Chen; Tianze Xu; Aref Farhadipour; Sergio Burdisso; Pawel Cyrta; Volker Dellwo; Srikanth Madikeri; Ricard Marxer; Petr Motlicek</p>
+<p><strong>Affiliation</strong>: University of Zurich; Idiap Research Institute; Stenograf; CNRS, ILLS &amp; LIS, Université de Toulon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern zero-shot text-to-speech (TTS) systems can clone a speaker from a short reference prompt. Yet expressive emotional control still relies on a suitable emotion prompt manually provided by the user, which is labor-intensive for long-form generation where each sentence may require a different emotional delivery. Existing automatic attempts reduce manual prompting by mapping text to symbolic emotion labels; however, this label-based abstraction can collapse subtly different emotional deliveries into the same category. We propose EmoPilot, a family of label-free systems that predict TTS backend emotion embeddings from target text alone or together with a speaker prompt. The predictors learn from paired audio embeddings without explicit emotion-category or Valence-Arousal-Dominance (VAD) annotation targets. The predicted embeddings support audio-prompt retrieval or direct latent conditioning. On MSP-Podcast with IndexTTS2, our best label-free retrieval system achieves 0.81 prompt-level cosine similarity (Prompt-CoS) and 3.42 generation mean opinion score (G-MOS), approaching the 3.67 G-MOS upper bound obtained with the ground-truth emotion prompt. Label-free prediction thus offers scalable emotional expressiveness for long-form TTS.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把「长文本 TTS 每句都要手工挑情绪提示」变成自动预测，而且不经过离散情绪标签：预测器直接输出 TTS 后端的情绪嵌入空间（IndexTTS2 的 1,280 维），用冻结的 Qwen3-Embedding-0.6B 文本向量做监督，预测结果既可拿去检索音频提示也可直接作隐变量条件；在 MSP-Podcast 96 句平衡测试集与 148,911 条说话人无关的检索池上，最佳无标签检索系统 Prompt-CoS 达 0.81、G-MOS 3.42，逼近用配对真值录音当情绪提示的 3.67 上界，而显式 VAD 路由只有 0.66 与 2.56。</p>
+<hr>
+<h3 id="paper-5">5. Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.06192" rel="noopener noreferrer" target="_blank">2612.06192</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, multi-token-prediction, speech-llm, masked-training, decoding-speedup, kv-cache, Chinese University of Hong Kong | <strong>Categories</strong>: cs.AI, eess.AS | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Haoning Xu; Zhaoqing Li; Shuang Liu; Huimeng Wang; Youjun Chen; Wenqian Cui; Jiajun Deng; Tianzi Wang; Wang Geng; Xiang Wen; Xunying Liu</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong; Tencent Hunyuan; Huawei Technologies</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech language models encode a few seconds of audio as hundreds of acoustic tokens. Predicting several tokens in one forward pass can shorten synthesis, but inserting extra prediction positions during training leaves less room for real speech in each sequence. We introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions. The decoder learns to predict the next real token even where part of its acoustic history is missing. At inference, its native output head predicts up to K+1 tokens from the final real position and K appended masks. The decoder commits those predictions directly and removes the masks from its cache. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation (seed 2026). On SEED-TTS English and Chinese, generating up to three speech tokens per forward pass (K=2) accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800. English word and Chinese character error rates rose by 0.25 and 0.10 percentage points on CosyVoice 2, respectively, and by 1.23 and 1.38 points on CosyVoice 3. Mean naturalness scores from five listeners ranged from 4.40 to 4.95 out of five at this setting. MSMTP thus combines lower training cost with faster speech generation in a single model, without a separate draft model or verification stage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它解决语音 LM 加速里一个被忽略的代价：为了多 token 预测而插 mask 会把训练序列撑长、挤掉真实语音；MSMTP 把连续语音 token 原地替换成 mask，序列长度保持 1×，推理时只用原生头一次提交最多 K+1 个 token，既不需要草稿模型也不需要验证阶段。在 VocalNet-8B 上四个 epoch 只要 116 GPU 小时（TiDAR 161、YLKF 467），WER 2.816 对 3.012 与 3.285；K=2 时 CosyVoice 2 与 CosyVoice 3 的端到端加速分别是 1.71–1.77 倍与 1.34–1.45 倍。</p>
+<hr>
+<h3 id="paper-6">6. VoXtream3: Efficient Streaming Multilingual TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.07804" rel="noopener noreferrer" target="_blank">2612.07804</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, streaming-tts, multilingual, ipa-phoneme, mixture-of-gaussians, codec-tokenizer, Speech | <strong>Categories</strong>: cs.CL, cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Nikita Torgashov; Gustav Eje Henter; Gabriel Skantze</p>
+<p><strong>Affiliation</strong>: Department of Speech, Music and Hearing, KTH Royal Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present VoXtream3, a zero-shot text-to-speech (TTS) model that speaks 80 languages and streams both its text input and its audio output. It extends the full-stream VoXtream models in two ways. First, a hybrid head generates the 32 codebooks of the Mimi codec in four steps per frame, three autoregressive steps and one mixture-of-Gaussians step that predicts the continuous latent of the remaining 28 codebooks, instead of one autoregressive step per codebook. Second, text is represented by phonemes of the International Phonetic Alphabet rather than by subwords: every phoneme is decomposed into a root and its stress, length, tone and articulation attributes, so that 157 root phonemes are shared by all languages, and a language embedding is added to every phoneme. Trained on 103.3k hours of speech, against 0.6M to more than 10M hours for comparable systems, VoXtream3 is competitive with much larger models on English, Chinese, multilingual and cross-lingual zero-shot benchmarks, and its character error rate is below 10% in 71 of the 72 FLEURS languages it was evaluated on. It generates speech 11 times faster than real time with a first-packet latency of 20 ms on a consumer GPU, runs in real time on a single CPU core, and keeps both intelligibility and the voice of the prompt over several minutes of speech. The code <a href="https://github.com/herimor/voxtream" rel="noopener noreferrer" target="_blank">https://github.com/herimor/voxtream</a> and the model <a href="https://huggingface.co/herimor/voxtream3" rel="noopener noreferrer" target="_blank">https://huggingface.co/herimor/voxtream3</a> are available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它同时解决多语言覆盖与流式延迟两头的问题：文本侧用分解式 IPA 词表（157 个根音素、3 个重音、1 个长度、17 个声调、16 个次级发音标记，共 210 个嵌入向量）覆盖 80 种语言 99.9% 以上的音素 token，音频侧把 Mimi 的 32 个码本从 31 步自回归压到 4 步（三步 AR + 一步 K=1024 的高斯混合直接预测剩余 28 个码本的连续潜变量），用 103.3k 小时训练出 0.47B 参数模型；数字是 FLEURS 72 种语言里 66 种 CER ≤5%、71 种 &lt;10%，RTX 3090 上 11 倍实时、首包延迟 20 ms，8-bit 版本在 M4 单核上也有 4 倍实时。</p>
+<hr>
+<h3 id="paper-7">7. AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11004" rel="noopener noreferrer" target="_blank">2612.11004</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, full-duplex, audio-visual-dialogue, turn-taking, benchmark, behavior-preservation, Gaoling School of Artificial Intelligence | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yijing Chen; Shaojie Zhang; Kaipeng Huang; Wenhui Tan; Ruoceng Zhang; Xin Cheng; Kaisi Guan; Pei Fu; Jian Luan; Ruihua Song</p>
+<p><strong>Affiliation</strong>: Gaoling School of Artificial Intelligence, Renmin University of China; MiLM Plus, Xiaomi Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把全双工交互拆成三条正交维度——助手状态（说话/静默）、线索模态（音频/视觉）、期望行为（改变/保持），构成 2×2×2 分类下的九个任务、845 段约 90 秒的音视频片段，并给每个任务配指标、再把「改变分」与「保持分」用调和平均合成总分；评测 13 个现有实时音视频交互系统后，最佳总体交互分只有 51.8，且 13 个系统在说话态下的视觉线索调和均值只有 14.2，而音频线索是 66.3，静默态则是 16.4 对 55.1。</p>
+<hr>
+<h3 id="paper-8">8. Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.08475" rel="noopener noreferrer" target="_blank">2612.08475</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, tts-post-training, grpo, dpo, zero-mos, serving-engine, PatientDesk AI | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 60</p>
+<p><strong>Authors</strong>: Sezgin Saygili; Emre Kaplaner; Oncel Ozgul; Fikri San Koktas</p>
+<p><strong>Affiliation</strong>: PatientDesk AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spero-1 is an open-weight English text-to-speech system released under Apache-2.0 with its full serving stack. It pairs Qwen3-TTS-12Hz-1.7B-Base with 38.5M-parameter rank-32 LoRA adapters and 2,048-d speaker tags for two US English voices, spero-f1 and spero-m1, synthesizing 24 kHz speech at 12.5 Hz across 16 codebooks. Before training, a pre-registered validation showed that a five-judge reference-free MOS panel went 1 of 13 against human Elo on same-voice commercial upgrades and tracked voice identity rather than acoustic quality. We therefore trained and selected Spero-1 without any learned MOS predictor. Starting from a zero-training WiSE-FT anchor (alpha = 0.50) that breaks the supervised fade-versus-identity Pareto wall, we post-trained spero-f1 with anchored DPO (5 steps) and spero-m1 with online Dr. GRPO (60 steps) in 6.65 H100-hours using strictly physical and dual-ASR rewards. On 112 held-out prompts (single pass, before best-of-6), hard defects drop 35.3% and 46.7%, Whisper WER drops 32.5% and 36.4%, long-passage fade drops 38.8% and 23.8%, and yes/no question rise reaches +2.23 and +4.37 semitones. At inference time, a lossless BF16 Triton engine collapses 640 CUDA graphs to 2, running 6-stream heterogeneous sampling with an in-batch text normalizer, batched parallel defect gating, zero-MOS physical prosody reranking, and Theil-Sen gain riding at 2.85-3.74x real time on RTX PRO 6000 Blackwell and 152 ms streaming TTFA (91.7x RT at 104 ms p50 across 36 MPS workers on 6xH200). On Design Arena Audio Realism (December 4, 2026), Spero v1 ranks #1 among TTS models at 1,437 Elo (32 below human speech; snapshot caveats in Section 11). We also report negative results on continued pretraining, four direction routes, and a detector flagging 20.05% of Emilia-YODAS English (25/25 blind precision).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它是 speech_rl 里少见的一条由负面结论驱动的路线：先做预注册验证，发现五评委无参考 MOS 面板在同音色商业升级阶梯上只对上人类 Elo 的 1/13（预注册过线要求 11/13），于是彻底把学习式 MOS 从评测、奖励与推理选择中剔除，改用纯物理量与双 ASR 奖励做后训练——spero-f1 用锚定 DPO 走 5 步、spero-m1 用在线 Dr. GRPO 走 60 步，共 6.65 H100 小时；在 112 条留出提示的单次生成上，硬缺陷分别降 35.3% 与 46.7%，Whisper WER 降 32.5% 与 36.4%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-08">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

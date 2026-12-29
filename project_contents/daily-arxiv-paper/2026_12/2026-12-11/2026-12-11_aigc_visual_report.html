@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-11 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-11">← Daily arXiv Digest</a><span>/</span><span>2026-12-11</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-11 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. RobotDLSS: Sim-to-Real Rendering from Reference Images</a>
+<a href="#paper-2">2. Rig Attention: Training-Free Multi-Camera Video Generation</a>
+<a href="#paper-3">3. RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing</a>
+<a href="#paper-4">4. Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion</a>
+<a href="#paper-5">5. Decoupling Preconditioning from Prioritization: Covariance-Aligned Flow Matching for Representation Autoencoders</a>
+<a href="#paper-6">6. Algebraic Velocity Fields: Structured Neural Parameterizations for Flow Matching</a>
+<a href="#paper-7">7. HalluciText: Mitigating Text Hallucinations in Diffusion-Based Image Restoration</a>
+<a href="#paper-8">8. ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns</a>
+<a href="#paper-9">9. Code as Pixels: Language Model Programs for Better Image Diffusion</a>
+<a href="#paper-10">10. HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation</a>
+<a href="#paper-11">11. DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</a>
+<a href="#paper-12">12. Hybrid3D-RL: Hybrid-Space Reinforcement Learning for High-Fidelity 3D Generation</a>
+<a href="#paper-13">13. Revisiting the Necessity of Serial Rubric Evaluation for Generative Video Reward Models</a>
+<a href="#paper-14">14. Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward</a>
+<a href="#paper-15">15. Unlocking Compositional Visual Generation via Reinforcement Learning</a></details></aside><article><h3 id="paper-1">1. RobotDLSS: Sim-to-Real Rendering from Reference Images</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14021" rel="noopener noreferrer" target="_blank">2612.14021</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sim-to-real, one-step-diffusion, reference-grounded, robot-data, Allen Institute for AI | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Xinyu Zhang; Tobias Jülg; Naman Shah; Max Argus; Jason Lee; Winson Han; Sumeet Batra; Rohun Tripathi; Jiafei Duan; Dieter Fox</p>
+<p><strong>Affiliation</strong>: Allen Institute for AI; University of Technology Nuremberg; Stanford University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two robotics applications: (i) RobotDLSS generates realistic training data. We train diffusion policy, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> and MolmoBot entirely on simulated data. They generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation. (ii) RobotDLSS enables accurate evaluation of real robot policies in simulation, outperforming hand-tuned visual matching in SIMPLER. Code and models: <a href="https://allenai.github.io/RobotDLSS" rel="noopener noreferrer" target="_blank">https://allenai.github.io/RobotDLSS</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 sim-to-real 重述为「参考图条件下的渲染」，从而无需像素对齐的真实配对数据即可训练；单张 H100 上以 14.5 FPS 完成 448×256 逐帧渲染，静态相机下 PSNR 达 22.03 dB，而最佳基线只有 19.93 dB。</p>
+<hr>
+<h3 id="paper-2">2. Rig Attention: Training-Free Multi-Camera Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14551" rel="noopener noreferrer" target="_blank">2612.14551</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, multi-camera, training-free, rope-reassignment, cross-view-consistency, Hebrew University of Jerusalem | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Or Greenberg; Michael Green; Eran Kishon; Dan Levi; Dani Lischinski</p>
+<p><strong>Affiliation</strong>: Hebrew University of Jerusalem; GM AI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-video diffusion models have no notion of a multi-camera rig: separate runs from one prompt yield unrelated scenes. Training-free methods trade cross-view consistency for per-view quality: panorama methods join the views at low per-view quality under one global condition, while overlap-editing methods align only the pixels that cameras share. Shared attention across cameras, the standard training-free alternative, fails on RoPE-based video transformers: every camera uses the same positions, so a neighbour lands on top of the attending camera&#39;s frame and the views copy one another. We introduce Rig Attention (RigAttn), a training-free mechanism that makes the camera calibration an input to generation. Each camera runs its own copy of the frozen model, and its self-attention also reads the tokens of neighbouring cameras, with their RoPE positions reassigned to where their rays fall in its own frame and continued past its borders. Each view thus remains a full-resolution video with its own prompt or condition, yet the views form one scene, even when the cameras share no pixels. On such a rig, RigAttn is the only method that joins the views while staying close to the backbone&#39;s per-view quality, and it ranks first overall, both on the metrics and in a user study. On nuScenes, it has the lowest cross-view error (MEt3R 0.306) of the tested automotive generators, all trained on that dataset, with competitive fidelity. Finally, we demonstrate that the mechanism also transfers to text-to-image and text-to-audio models. Code, videos and demos are on the project page.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把相机标定直接变成生成的输入条件：每个相机跑一份冻结模型副本，其自注意力额外读取邻居相机的 token，并把邻居的 RoPE 位置重排到其射线在本格内的落点；在 6 个互不重叠的 60° 相机 rig 上，跨视角误差 MEt3R 降到 0.306，优于所有在 nuScenes 上训练的专用生成器（0.398–0.488）。</p>
+<hr>
+<h3 id="paper-3">3. RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15158" rel="noopener noreferrer" target="_blank">2612.15158</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, long-video-generation, training-free, rope-rephasing, kv-cache, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Taiquan Chen; Chunshi Wang; Yawei Luo</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video diffusion enables continuous generation with a fixed-size key-value (KV) cache, yet long rollouts still suffer from identity drift and quality degradation. Recent sink-based approaches retain opening frames as persistent anchors and remap their temporal positions within a sliding window. However, retaining these frames does not ensure that they are used. At the far end of the window they are attended far less than the frames near the current chunk, and moving them closer affects each temporal Rotary Position Embedding (RoPE) band differently. We introduce RePhase Forcing, a training-free framework for selective temporal rephasing. For a given cache layout, it automatically selects bands for rephasing from frame-wise attention responses, within a range set by the temporal scale of the cache. During denoising, it shifts the encoded sink positions closer to current queries only within these selected bands, strengthening long-range anchoring while preserving relative inter-frame spacing. Requiring no parameter updates or additional KV-cache budget, RePhase Forcing improves subject consistency across minute-long and multi-minute generation while maintaining competitive motion dynamics, and achieves the highest VBench-Long Total score among training-free methods on Self Forcing. Applied without modification to Causal Forcing and LongLive, it brings consistent gains on both. Project page: <a href="https://ubinaroy.tech/RePhase-Forcing/" rel="noopener noreferrer" target="_blank">https://ubinaroy.tech/RePhase-Forcing/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 指出「保留开头帧」并不等于「用上开头帧」：sink 在窗口远端被关注得少，移动它又会扰动各时间 RoPE 频带。方法按帧注意力响应自动挑选要重相位的频带，只在这些频带内把 sink 位置拉近当前查询。在 Self Forcing 上 128 个 MovieGen prompt、60 秒设定下 VBench-Long Total 达 79.84，高于最强基线 Deep Forcing 的 78.34。</p>
+<hr>
+<h3 id="paper-4">4. Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16349" rel="noopener noreferrer" target="_blank">2612.16349</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sparse-attention, video-diffusion, template-reconstruction, inference-speedup, Massachusetts Institute of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jusen Du; Yuyang Zhao; Yu Cheng; Song Han; Han Cai</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology; NVIDIA; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster than FlashAttention and 1.7<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster end to end. Code is available at <a href="https://github.com/JusenD/FrameAttention" rel="noopener noreferrer" target="_blank">https://github.com/JusenD/FrameAttention</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把注意力拆成「每个区域拿到多少权重」与「区域内怎么分布」两层，离线标定每个 head 的空间模板后，只对约 10% 的块做精确注意力、其余按注意力质量加权重建。在 Wan2.1-1.3B 上端到端生成 81 帧 480p 视频仅需 56.7 秒，比稠密注意力快 1.74 倍、比 FlashAttention-2 快 5.3 倍。</p>
+<hr>
+<h3 id="paper-5">5. Decoupling Preconditioning from Prioritization: Covariance-Aligned Flow Matching for Representation Autoencoders</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14441" rel="noopener noreferrer" target="_blank">2612.14441</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, representation-autoencoder, flow-matching, latent-whitening, imagenet, Tohoku University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yifei Zhu; Mingyi Shi; Yangyang Cai; Miao Cheng; Taku Komura; Yoshifumi Kitamura</p>
+<p><strong>Affiliation</strong>: Tohoku University; University of Hong Kong; Motus AI, Tencent IEG</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Representation autoencoders (RAEs) expose diffusion models to semantically rich but strongly anisotropic latents. We show that the linear shaping transforms applied to such latents act twice: they set the coordinate preconditioning the network trains under, and they set the metric that prioritizes its prediction errors. Every constant positive-definite metric preserves the population-optimal velocity field; finite models learn its metric-weighted projection, at rates set by learnability times metric weight. This yields a feature-priority criterion: weight the directions that are learnable, still wrong, and valuable after decoding. A coordinate-metric factorial on a DINOv2 RAE pipeline confirms the account--restoring only the metric inside ZCA coordinates recovers 93% of the whitening FID gap--and decoder-band probes locate decoded value almost entirely in the covariance head. These measurements motivate the latent covariance as a zero-parameter instance of the criterion--covariance-aligned flow matching (CovAlign)--which on ImageNet 256x256 with DiT-B reduces FID-50k from 42.53 to 20.22 without guidance and from 17.15 to 9.73 under per-model guidance tuning, and reaches the equal-MSE 400k quality within the first quarter of the budget.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 指出潜空间的线性整形变换同时决定「坐标预条件」和「误差加权度量」两件事，有限模型学到的是度量加权投影，因此应按可学性加权方向。据此用潜空间协方差作零参数准则做流匹配：在 ImageNet 256×256 上用 DiT-B 把 FID-50k 从 42.53 降到 20.22（无引导）、从 17.15 降到 9.73（最优引导），且 100k 步检查点已超过等 MSE 训练 400k 步的终点。</p>
+<hr>
+<h3 id="paper-6">6. Algebraic Velocity Fields: Structured Neural Parameterizations for Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17207" rel="noopener noreferrer" target="_blank">2612.17207</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, flow-matching, structured-prediction, lean-formalization, speech-denoising, Indian Institute of Technology Kanpur | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 112</p>
+<p><strong>Authors</strong>: Adhiraj Banerjee</p>
+<p><strong>Affiliation</strong>: Indian Institute of Technology Kanpur</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce \emph{Algebraic Velocity Fields} (AVF), structured neural predictors that replace direct velocity prediction with explicit additive and multiplicative interactions in flow matching. We develop learned and gated affine residuals (LearnedAffine, GatedAffine), observation- and state-mediated affine predictors (ObsAffine, StateAffine, DualAffine), and an endpoint-safe path-derived predictor (PathAffine). AVF retains the probability path and aggregate regression objective while exposing velocity allocation and numerical integration. We derive sharp conditional-risk and transport bounds, learning-geometry identities and allocation-dependent solver guarantees. The mathematical results underlying all eight principal claims are machine-checked in Lean~4, with 323 audited theorem declarations and no nonstandard axioms. Analytical screening and 798 trained configurations, with three seeds per recipe, establish their utility in generative transport, nine controlled corruption mechanisms, natural-image restoration and speech denoising. LearnedAffine reduces field MSE by 21.8--33.6% across four generative laws and improves image PSNR in all 54 matched four-NFE comparisons. DualAffine improves conditional field accuracy in 25/27 comparisons. In a Gaussian witness, geometry-aligned AVF achieves lower field MSE than both unrestricted and contrast-certified direct predictors. In speech denoising, DualAffine and O-terminal improve SI-SDR, PESQ, STOI, DNSMOS OVRL and WER over the matched direct predictor in all six dataset--seed comparisons at four Euler NFE. PathAffine improves exponential integration in controlled restoration. These results motivate structured velocity prediction as a design principle for flow matching.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把流匹配里的直接速度回归换成显式加性与乘性交互的结构化预测器，并给出条件风险与传输界；支撑全部八条主结论的数学结果在 Lean 4 中机器验证，含 323 条定理声明且无非标准公理。798 个训练配置（每配方三个随机种子）下 LearnedAffine 在四种生成律上把场 MSE 降低 21.8–33.6%，并在全部 54 组四 NFE 对比中提升图像 PSNR。</p>
+<hr>
+<h3 id="paper-7">7. HalluciText: Mitigating Text Hallucinations in Diffusion-Based Image Restoration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12446" rel="noopener noreferrer" target="_blank">2612.12446</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, text-restoration, ocr-confidence, training-free, classifier-free-guidance, AIC-Toronto | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zhiming Hu; Angela Ye; Ran Zhang; Tristan Ty Aumentado-Armstrong; Samrudhdhi B. Rangrej; Faraz Ali; Dong Huo; Konstantinos Derpanis; Alex Levinshtein; Iqbal Mohomed</p>
+<p><strong>Affiliation</strong>: AIC-Toronto, Samsung Electronics; University of Toronto; Vector Institute; York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based image restoration models produce visually compelling results but systematically hallucinate text, generating characters that appear sharp and legible yet are factually incorrect. As text fidelity emerges as a key requirement for real-world image restoration, this failure mode poses a fundamental barrier to wide deployments of diffusion-based models: a model that replaces degraded-but-faithful text with sharp-but-wrong text misleads users and erodes trust. Recent text-aware models mitigate this by feeding text extracted from intermediate outputs or low-resolution (LR) images into the prompt, but they provide no mechanism to detect or correct the hallucinations that still commonly arise. In this work, we present a systematic study on how to improve text restoration during denoising, demonstrating that standard global conditioning alone is inadequate and that optical character recognition (OCR) confidence scores reliably predict word-level correctness. Grounded in these findings, we propose HalluciText, a training-free framework consisting of two complementary interventions: (i) Confidence-Weighted Classifier-Free Guidance (CW-CFG), which concentrates guidance energy on text regions weighted by OCR confidence to improve text recall; and (ii) VLM-Guided Test-Time Guidance (V-TTG), which leverages a vision-language model (VLM) to identify hallucinated regions and corrects them towards a faithful reference, improving text precision. Both operate solely on the noise prediction or latent representation, making them agnostic to the diffusion backbone and text spotting model. We demonstrate the effectiveness of HalluciText on state-of-the-art (SOTA) text-aware models, achieving up to 4.42 points of improvement in end-to-end text recognition F1 on several datasets without degrading image quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 系统研究扩散式图像复原里的文字幻觉：OCR 置信度可可靠预测词级正确性，全局条件不足。据此提出免训练的两件套——按 OCR 置信度加权引导的 CW-CFG，以及由 VLM 定位幻觉区域并纠正的 V-TTG。在 Real-Text 上把 UniT 的 OCR-F1 从 53.74 提到 57.11，把 TeReDiff 从 48.30 提到 52.72（+4.42）。</p>
+<hr>
+<h3 id="paper-8">8. ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16323" rel="noopener noreferrer" target="_blank">2612.16323</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, multi-turn-editing, few-step-editor, lora, constant-memory, University at Albany | <strong>Categories</strong>: cs.CV, cs.GR, cs.LG, cs.MM | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Chia-Ming Lee; Ming-Ching Chang; Xin Li; Yu-Lun Liu; Chih-Chung Hsu</p>
+<p><strong>Affiliation</strong>: University at Albany, SUNY; National Yang Ming Chiao Tung University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step rectified-flow editors face a sharp stability-plasticity dilemma in multi-turn editing: chaining edits under pixel-space re-encoding compounds reconstruction and guidance drift until scenes collapse, whereas pinning every turn to the source preserves backgrounds only by reverting deletions and stalling global edits. We separate these failures into operator-level error accumulation and a state-level transport conflict, and introduce ForceEdit to address each independently. At the operator level, Debiased Self-Forcing (DSF) subtracts uniform teacher bias over unedited tokens on pixel-space self-rollouts, training a mergeable rank-16 LoRA in &lt;1.5 GPU-hours without paired targets. At the state level, Progressive Anchor Blending (PAB) replaces growing caches with one constant-memory anchor that steers unedited flow trajectories, commits verified local edits via a guarded mask, and resets on global shifts. Across 11 open-weight editors (four families), ForceEdit outperforms filtering, rollout-tuned, KV-cached, and sparse-token baselines at flat cost, scaling preserve-heavy and consecutive active editing to 1,000 turns, composing orthogonally with sparse acceleration, and transferring zero-shot to 3D video editing (Wan2.2-5B, LTX-2.5 22B) through 100 active turns.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把多轮编辑的崩坏拆成算子级误差累积与状态级运输冲突两部分分别处理：DSF 在像素空间自滚动上减去教师偏置，训出可合并的 rank-16 LoRA（不到 1.5 GPU 小时、无需成对目标）；PAB 用单张常量内存锚点替代不断增长的 KV 缓存。在 11 个开源编辑器、4 个架构家族上把保真编辑与连续主动编辑都推到 1,000 轮。</p>
+<hr>
+<h3 id="paper-9">9. Code as Pixels: Language Model Programs for Better Image Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17346" rel="noopener noreferrer" target="_blank">2612.17346</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, training-free, program-synthesis, layout-control, test-time-scaling, USC Physical Superintelligence Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Hongyang Du; Yunfei Xie; Cheng Wan; Xiaoyan Cong; Shihang Gui; Shitian Zhao; Vitor Guizilini; Chen Wei; Junjie Ye; Yue Wang</p>
+<p><strong>Affiliation</strong>: USC Physical Superintelligence Lab; Brown University; Rice University; Cornell University; Toyota Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Traditional computer graphics separates building a scene&#39;s layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把精确控制搬回像素空间：中间步解码出干净潜变量估计交给编码智能体用 Python 直接改像素，再重编码并只对被改区域去噪。免训练即可把 Qwen-Image 的七基准均值从 69.9 提到 79.9（超过 Nano-Banana-Pro 的 76.4）；在 20 模型 GEditBench v2 竞技场上把冻结的 MiniMax-H3-Image 推到 1109.6 Elo，测试时扩展再加 24.5 Elo 达 1134.1。</p>
+<hr>
+<h3 id="paper-10">10. HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11499" rel="noopener noreferrer" target="_blank">2612.11499</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, multi-agent, blender-python, grpo, image-to-3d, National University of Singapore | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Hanlin Chen; Chung-Ching Lin; Yuyang Zhao; Dongyue Lu; Zhengyuan Yang; Xiaofei Wang; Kevin Lin; Zhendong Wang; Yu Yang; Lijuan Wang</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image-to-3D scene generation must recover both object geometry and plausible spatial relations. A common diffusion-based pipeline, exemplified by SAM 3D, generates each object separately and assembles the results. This preserves local details, but the lack of strong scene-level constraints often causes floating objects, interpenetrations, missing contacts, or implausible relative scales. Inspired by human designers who plan a layout before placing assets, we introduce HoloCode, a code-centric multi-agent framework. Given a single image and 2D localization cues, a vision-language model (VLM)-based Arranger Agent predicts executable Blender Python layout code with object identities and 3D transforms. A Modeler Agent binds each object to geometry through asset retrieval or image-to-3D object generation, and a Refiner Agent renders the scene and edits the code from visual feedback. The code representation exposes object names, positions, rotations, and scales, making generated scenes editable and interpretable. We train the code-generating agents using Blender Python datasets built from SAGE and 3D-FRONT, then further optimize them with GRPO rewards for executability and spatial alignment. Experiments in in-domain and cross-domain settings show that HoloCode improves scene-level plausibility while preserving object fidelity. Project page is available at <a href="https://holocode3d.github.io/" rel="noopener noreferrer" target="_blank">https://holocode3d.github.io/</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 先像人类设计师那样用代码规划布局再摆资产：VLM 的 Arranger Agent 输出可执行 Blender Python 布局代码，Modeler Agent 绑定几何、Refiner Agent 依视觉反馈改码，并用 GRPO 奖励优化可执行性与空间对齐。3D 布局上 SAGE 取得 0.490 mIoU、3D-FRONT 取得 0.733 mIoU（Acc@0.50 达 84.03%），优于逐物体生成基线。</p>
+<hr>
+<h3 id="paper-11">11. DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12225" rel="noopener noreferrer" target="_blank">2612.12225</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, on-device, hybrid-attention, reward-feedback-learning, step-distillation, ByteDance | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Haoxiang Rao; Kailai Feng; Yuxiang Wei; Bo Chen; Yang Pan; Wei Zhou; Chun Liu; Xiaoming Li; Fang Zhao; Caifeng Shan; Jagmohan Chauhan; Yuan Gao</p>
+<p><strong>Affiliation</strong>: ByteDance; Nanjing University; University College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity. A lightweight module further downsamples VAE latents to reduce per-step computation, yielding an overall spatial downsampling factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">32\times</annotation></semantics></math></span> relative to the input image. For training, we first adopt progressive omni pretraining followed by supervised fine-tuning to establish complementary generation and editing capabilities. Task-specific post-training then refines a generation expert through on-policy distillation (OPD) from a strong server-side teacher and an editing expert through reinforcement learning. Their complementary capabilities are consolidated into a unified compact model through task-routed multi-teacher OPD. Finally, a two-stage step-distillation pipeline enables four-step, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024 \times 1024</annotation></semantics></math></span> image generation and editing in under 3 seconds on an iPhone 17 Pro. Experiments show that DreamLite2 outperforms existing on-device models, delivering high-quality, versatile image generation and editing under mobile resource constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 在手机上同时做生成与编辑：0.39B 混合 DiT（线性加全注意力）叠一个轻量模块下采样 VAE 潜变量，整体相对输入下采样 32×；编辑分支用冻结 EditReward 做奖励反馈学习（阈值 2.5），再经任务路由多教师 OPD 合并成单模型，最后两级步数蒸馏让 4 步 1024×1024 的生成与编辑在 iPhone 17 Pro 上不到 3 秒完成。</p>
+<hr>
+<h3 id="paper-12">12. Hybrid3D-RL: Hybrid-Space Reinforcement Learning for High-Fidelity 3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12430" rel="noopener noreferrer" target="_blank">2612.12430</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, 3d-generation, latent-reward-model, preference-optimization, voxset, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jiaye Fu; Youtian Lin; Shuang Wu; Jiachen Qian; Siwei Ma; Feihu Zhang; Jiaqi Zhang; Yao Yao</p>
+<p><strong>Affiliation</strong>: Peking University; Envision AI; Nanjing University; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement-learning post-training has become a standard approach for improving image and video generation, yet its extension to high-fidelity 3D generation remains challenging. Reward signals computed only from rendered images cannot fully characterize geometric quality, while direct supervision with explicit 3D metrics is ill-posed for single-image generation because unobserved regions have no uniquely determined geometry. We introduce Hybrid3D-RL, a hybrid-space post-training framework for VoxSet-based 3D generation. Its first component, the Implicit Latent Reward Model (I-LRM), reuses the geometric prior of a pre-trained generator to assess mesh quality directly from latent representations. We train this model without human annotation using preference pairs constructed through multi-granularity VAE re-encoding. Its second component, HRPO (Hybrid-space Ranking Preference Optimization), separates online rollout from reward evaluation in a modular training pipeline. HRPO combines an explicit appearance reward measured from a camera-corrected rendering with the implicit latent reward, and optimizes stochastic flow trajectories using relative advantages and reference-policy regularization. Experiments demonstrate reliable latent quality discrimination and consistent improvements in image-to-3D generation across quantitative and qualitative evaluations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 针对 3D 生成只有渲染图奖励、无法刻画几何质量这一点，把显式图像空间奖励与隐式潜空间奖励合起来做后训练：I-LRM 复用预训练生成器的几何先验、直接从潜表示判网格质量，在 1,000 对留出偏好对上成对排序准确率 88.12%；HRPO 用混合奖励优化流轨迹后，Uni3D、OpenShape、ULIP-2 三项对齐指标全面超过 TRELLIS.2 等基线。</p>
+<hr>
+<h3 id="paper-13">13. Revisiting the Necessity of Serial Rubric Evaluation for Generative Video Reward Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12565" rel="noopener noreferrer" target="_blank">2612.12565</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, video-reward-model, rubric-parallelism, grpo, serving-throughput, Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yuan-Ming Li; Xinyu Li; Yu-Ming Tang; Zehan Wang; Bowen Ping; Wei-Jin Huang; Kun-Yu Lin; Wei-Shi Zheng</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University; DeepCybo; Zhejiang University; Xi&#39;an Jiaotong University; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rather than proposing a new method, this paper revisits a basic design choice in generative video reward modeling: must multiple {evaluation rubrics} be reasoned about and scored serially within a single autoregressive chain? In human evaluation, annotators draw on shared visual evidence in the video while scoring each rubric independently, rather than conditioning one rubric&#39;s score on another&#39;s. Using a controlled testbed, we probe serial dependence via order permutations, single-score edits in the model&#39;s own rollouts, and matched structured-CoT fixed- versus all-order training. We find that reordering rubrics alters predictions; editing an earlier score shifts later judgments under free decoding; and even training across all rubric orders fails to remove. These findings motivate sharing perceptual evidence and parameters while isolating generated reasoning histories. We operationalize this principle through Parallel Rubric Reasoning as VideoPRR, which gives each rubric an isolated branch atop one shared model, trained via rubric-isolated SFT and joint group-relative policy optimization, and served with shared visual encoding and prefix KV reuse. Extensive experiments show that VideoPRR outperforms its serial baseline, surpasses all open-weight video reward models on in-domain and out-of-domain benchmarks, and delivers higher serving throughput. Code and model will be available at <a href="https://github.com/Lyman-Smoker/VideoPRR" rel="noopener noreferrer" target="_blank">https://github.com/Lyman-Smoker/VideoPRR</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 用受控实验证明生成式视频奖励模型不必串行地推演多个 rubric：只改 rubric 顺序就会改分（500 个测试视频中 86.2% 至少一个 rubric 漂移），改掉前一个分数会带偏后一个（答案级 V→P 干预 Δ=+2.13，把视觉答案置 1 会让物理正确率从 42.4 掉到 20.2）。VideoPRR 用共享视觉编码加隔离推理分支实现，吞吐从 1.711 提到 2.915 videos/s。</p>
+<hr>
+<h3 id="paper-14">14. Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14244" rel="noopener noreferrer" target="_blank">2612.14244</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, test-time-scaling, reward-guided-search, noise-memory, detail-sensitive-reward, South China University of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Yining Huang; Jinglin Liang; Chao Yin; Shuangping Huang</p>
+<p><strong>Affiliation</strong>: South China University of Technology; Zhuzhou CRRC Times Electric Co., Ltd.; Pazhou Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recently, test-time scaling (TTS) has emerged as a promising paradigm for enhancing pretrained diffusion models at inference time. However, diffusion TTS methods face two key limitations. First, existing methods often rely on standard Gaussian sampling, which uses the same prompt-agnostic proposal for all inputs. Since high-reward noises are sparse and prompt-dependent, such a proposal inefficiently covers promising regions under a limited inference budget. Second, the reward feedback used by existing methods is often dominated by global visual factors, reducing its sensitivity to fine-grained image details. To address these limitations, we propose Memory-Induced Scaling with Detail-Sensitive Feedback (MIDS), a diffusion TTS framework with two core innovations: Retrieval-Augmented Noise Proposal (RANP) and Detail-Sensitive Reward Evaluation (DSRE). RANP builds a prompt-conditioned Gaussian mixture model (GMM) from retrieved historical noises to improve the efficiency of high-reward noise search, while DSRE emphasizes detail-sensitive regions for more reliable candidate evaluation. Experiments on GenEval and T2I-CompBench with FLUX-1.dev and Stable Diffusion v3 show that MIDS consistently outperforms strong diffusion TTS baselines under matched inference budgets, improving GenEval over vanilla sampling by 17.2%/22.0% and over the strongest TTS baseline by 6.0%/5.5% on FLUX/SDv3 respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 指出扩散测试时扩展的两处浪费：标准高斯提案对所有 prompt 都一样，而奖励又常被全局观感主导、对细节不敏感。MIDS 用 4,200 条 T2I-CompBench 训练 prompt 离线建噪声记忆，检索高奖励噪声构成 prompt 条件高斯混合提案，再以细节敏感奖励打分。GenEval 上 FLUX 从 0.7206 提到 0.7638、SDv3 从 0.7126 提到 0.7519，并能用约 25% 推理预算追平 Feynman-Kac。</p>
+<hr>
+<h3 id="paper-15">15. Unlocking Compositional Visual Generation via Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16496" rel="noopener noreferrer" target="_blank">2612.16496</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, online-rl, compositional-generation, mllm-reward, prompt-corpus, Georgia Tech | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 59</p>
+<p><strong>Authors</strong>: Jialuo Li; Chieh-Yun Chen; Jiannan Huang; Min Shi; Fengzhe Zhou; Humphrey Shi</p>
+<p><strong>Affiliation</strong>: Georgia Tech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 把 T2I 的在线 RL 后训练补成完整配方：评测套件、奖励、语料、采样四件事一起做。关键结论是零样本概率加权打分 ProbScore 优于偏好训练奖励——在 FLUX.2-Klein-Base-4B 上用 DiffusionNFT 微调 500 步后，T2I-CompBench 从 77.07 升到 82.11、T2I-CoReBench 从 77.21 升到 85.42，而 HPSv3 反而把 T2I-CompBench 压到 75.60 出现 reward hacking。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-11">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

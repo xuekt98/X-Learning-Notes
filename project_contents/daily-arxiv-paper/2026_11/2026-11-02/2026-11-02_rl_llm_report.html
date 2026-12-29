@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-02 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-02">← Daily arXiv Digest</a><span>/</span><span>2026-11-02</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-02 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Steering Vectors as a Training Signal in LLM Post-Training</a>
+<a href="#paper-2">2. Reliability-Weighted Direct Preference Optimization: Penalized Weights for Robust Preference Learning</a>
+<a href="#paper-3">3. CRoS: Causality Reward on Scrambled CoTs Improves Accuracy and Reasoning Faithfulness</a>
+<a href="#paper-4">4. bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix</a>
+<a href="#paper-5">5. CoFiBreak: A Coarse-to-Fine Diversity Reward for Effective Multi-Turn Jailbreak</a>
+<a href="#paper-6">6. MUON-RT Reusing the Teacher's Trajectory for Momentum-Free Muon for LLM Self-Distillation</a>
+<a href="#paper-7">7. What Should LLMs Forget: Reinforcement Unlearning of Knowledge Associations</a>
+<a href="#paper-8">8. DecisionRank: On-Policy Distillation for Decision-Model Rerankers</a>
+<a href="#paper-9">9. On the Origin and Evolution of Training-Inference Mismatch in LLM Reinforcement Learning</a>
+<a href="#paper-10">10. Self-Improvement with Auxiliary Rewards: Learning from Verified Traces and Evaluating Transfer</a></details></aside><article><h3 id="paper-1">1. Steering Vectors as a Training Signal in LLM Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40998" rel="noopener noreferrer" target="_blank">2610.40998</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, steering-vector, GRPO, RLVR, advantage-repair, distillation, advantage-shaping, Arizona State | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Tiejin Chen; Maunil Vyas; Huaiyuan Yao; Hua Wei</p>
+<p><strong>Affiliation</strong>: Arizona State University; Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Steering vectors (SVs) are residual-stream directions that shift the behavior of LLMs when added to hidden states at inference time. While prior work has mainly used SVs as post-hoc controls, we ask whether the same directions can also guide parameter updates during post-training. We study this question across supervised learning, including SFT and distillation, and reinforcement learning with verifiable rewards (RLVR). Our framework considers two intervention regimes: a hidden-state hook during teacher-forced supervised training, and an advantage-repair mechanism on wrong rollouts in GRPO. For each regime, we analyze three design axes, which are the steering direction, its placement, and the operation used to combine it with training. In supervised settings, SV injection improves over plain SFT and distillation, with gains scaling with the off-policy gap and reaching up to a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">12\%</annotation></semantics></math></span> improvement when distilling from thinking-mode teachers. These gains hold across three random seeds. In RL settings, applying a correctness-contrast direction as advantage repair on wrong rollouts, including otherwise zero-gradient all-wrong groups, recovers a learning signal that transfers to held-out math benchmarks and acts as a composable auxiliary signal that adds to existing zero-variance remedies such as entropy-aware advantage shaping. We further identify three failure boundaries. In detail, code generation can break the direction, cross-family layer transfer can break the placement, and inference-time application on an SV-trained checkpoint can break the intervention regime. Together, these results establish steering vectors as a conditional but effective training signal for LLM post-training. Our code is available here.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 steering vector 从推理期开关改造成训练期信号：监督侧做隐状态注入，RL 侧对错误 rollout 做优势修复。</p>
+<hr>
+<h3 id="paper-2">2. Reliability-Weighted Direct Preference Optimization: Penalized Weights for Robust Preference Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41588" rel="noopener noreferrer" target="_blank">2610.41588</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, preference-optimization, noisy-preference, label-flips, estimation-theory, minimax-penalty, Kennesaw State | <strong>Categories</strong>: cs.LG, stat.ME, stat.ML | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Bin Luo; Param Venkat Vivek Kesireddy; Anil Vallepu</p>
+<p><strong>Affiliation</strong>: Kennesaw State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Direct Preference Optimization (DPO) treats every reported comparison as correct, yet preference data contain reversed, tied or otherwise noisy comparisons. RW-DPO gives each comparison an unknown reliability weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">w_i\in[0,1]</annotation></semantics></math></span> that enters the likelihood linearly -- DPO is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≡</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w\equiv1</annotation></semantics></math></span>, a reversed comparison <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_i=0</annotation></semantics></math></span> -- and estimates the weights jointly with the policy under a minimax-concave penalty on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-\log w_i</annotation></semantics></math></span>. The penalty keeps every comparison the model agrees with at exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_i=1</annotation></semantics></math></span> and acts only on those it contradicts, through closed-form weight updates at negligible cost over DPO. We prove that recovering all flipped comparisons from a single annotation per comparison requires margins of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math></span>. Furthermore, in a linear-index model, starting from an initial fit pointing in the correct direction, our estimator jointly consistently recovers the preference direction and weights, as well as identifies the flipped comparisons above this margin scale, even when a fixed fraction of comparisons is flipped. In simulations RW-DPO has the lowest average estimation error among DPO, noise-rate corrections and recent robust methods, with far more precise flags than recent label-correction methods. In DPO fine-tuning of a language model with 10-30% flipped labels, its win rate does not fall as the flip rate grows and exceeds that of DPO trained on clean labels, matching the strongest recent method with corrections concentrated on the flipped labels.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 给每条偏好对一个可学习的可靠度权重，让模型自己把被翻转的标注标出来，而不是先把噪声率当成已知常数。</p>
+<hr>
+<h3 id="paper-3">3. CRoS: Causality Reward on Scrambled CoTs Improves Accuracy and Reasoning Faithfulness</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42054" rel="noopener noreferrer" target="_blank">2610.42054</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, RLVR, causality-metric, chain-of-thought, reasoning-faithfulness, reward-design, UNC Chapel Hill | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Xiao Yu; Justin Chih-Yao Chen; Zaid Khan; Hyunji Lee; Mohit Bansal</p>
+<p><strong>Affiliation</strong>: UNC Chapel Hill</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) has become the standard method for training language models to reason. However, RLVR typically relies solely on outcome correctness, which does not guarantee that the CoT causally contributes to the final answer. Without this connection, outcome rewards may fail to reinforce high-quality reasoning. Existing causality metrics assess CoT causality by perturbing the CoT, such as deleting reasoning steps or injecting errors, and measuring changes in the final answer. However, these perturbations inevitably alter information in each step. Consequently, high causality scores may reflect sensitivity to information changes introduced by perturbation rather than true causality. Such confounding effects further induce undesirable reasoning behaviors when these metrics are used as training rewards, including generating less informative CoTs and reducing exploration and self-correction. To address this problem, we propose CRoS (Causality Reward on Scrambled CoTs), a novel CoT causality metric that perturbs the order of reasoning steps without altering content, thereby preserving information within each step. On Reasoning Gym with Gemma-3-4B, CRoS outperforms existing causality and outcome rewards in out-of-domain accuracy, CoT quality, and CoT faithfulness. Specifically, CRoS achieves 46.8% accuracy on five unseen logic and games datasets, outperforming the strongest baseline (43.8%). It also achieves better CoT quality, consistently outperforming baselines in CoT-Pass@K from K=1 to 128, averaging 43.4% vs. 41.4%. For CoT faithfulness, CRoS achieves a hint acknowledgment score of 34.0% vs. 20.2%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 只打乱 CoT 的步骤顺序而不改内容，用这种扰动测因果性，避免把信息量变化误判成因果性。</p>
+<hr>
+<h3 id="paper-4">4. bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41073" rel="noopener noreferrer" target="_blank">2610.41073</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, GRPO, low-precision, training-inference-mismatch, optimizer-export, reproducibility, Stanford | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Andrew Gao; William Gao</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) post-training of language models keeps fp32 master weights in the optimizer and serves rollouts from a bf16 copy produced by round-to-nearest conversion. At the learning rates in common use, most per-step updates are smaller than half a bf16 spacing and the conversion discards them: on Qwen3-1.7B only 0.4-0.5% of served weights change per step, and the policy that generates the training data lags the optimizer by 50-150 steps. Existing mismatch corrections cannot see this lag because they compare two copies downstream of the same rounding. We propose Fair Cast: export the master with an unbiased rounding rule (stochastic rounding or error feedback) and compute the training loss on the served copy. The change is one line at the export call, adds no hyperparameters and costs 22-38 ms per export of 1.7B parameters. Across 25 matched seed-pairs on Qwen3-0.6B to 4B with AdamW and Muon, Fair Cast is ahead on 18, tied on 6 and behind on 1, with a mean gain of 6.1 points; on zebra puzzles it reaches 0.57 +/- 0.16 over four runs where round-to-nearest collapses to 0.33 +/- 0.10. It also makes the saved fp32 checkpoint agree with the served model, and it exposes the implicit lag of round-to-nearest as a regularizer that can be restored explicitly when a task needs it.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 指出 bf16 舍入会悄悄丢掉绝大部分 RL 策略更新，并用一行无偏导出把被丢掉的梯度信号找回来。</p>
+<hr>
+<h3 id="paper-5">5. CoFiBreak: A Coarse-to-Fine Diversity Reward for Effective Multi-Turn Jailbreak</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40926" rel="noopener noreferrer" target="_blank">2610.40926</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, GRPO, red-teaming, diversity-reward, jailbreak, inference-cost, Simon Fraser | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jialin Song; Xiaodong Liu; Weiwei Yang; Mingqian Feng; Chengquan Guo; Qiyao Ma; Carolyn Buractaon; Anson Ho; Wuyang Chen; Christopher White</p>
+<p><strong>Affiliation</strong>: Simon Fraser University; Microsoft Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automated red teaming trains an attacker large language model (LLM) to elicit harmful responses from a victim LLM, but reinforcement learning can collapse attackers onto a narrow set of prompts when attack success is the only reward. Such a collapse of attack diversity can bias safety evaluation toward repeatedly testing near-duplicate attack patterns rather than the underlying harmful intents. Existing methods often trade off attack success or inference cost for greater content or strategy diversity. We propose CoFiBreak, a coarse-to-fine diversity reward for Group Relative Policy Optimization (GRPO) that improves attack diversity while preserving strong attack effectiveness and low inference cost. The coarse reward broadens which strategies the attacker uses by encouraging strategies underrepresented within each GRPO group, while the fine reward broadens how those strategies are realized by discouraging reuse of the same personas, framings, and output formats after harmful-intent information is removed from prompt embeddings. Diversity rewards apply only to attacks that already exceed an effectiveness threshold, so diversity cannot be gained through ineffective attacks. Since both rewards are computed only during training, CoFiBreak also retains inference efficiency. Trained with Llama3.1-8B-Instruct as the victim, CoFiBreak discovers 1.6-2.0x as many distinct successful fine-grained strategies as the strongest baseline across frontier victims on HarmBench. It reaches 98.8% ASR@10 (attack success rate with 10 generations per intent) on AdvBench with the highest diversity score among all compared methods, which is 2.1x that of the strongest-attacking baseline. The resulting attacks transfer to unseen frontier LLMs, reaching 71.0% ASR@10 on AdvBench with the unseen victim Claude-Opus-4.6. The code will be released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把攻击多样性做成分粗细两层的 GRPO 奖励，让自动红队在保持攻击成功率的同时不再塌到单一提示词模式。</p>
+<hr>
+<h3 id="paper-6">6. MUON-RT Reusing the Teacher&#39;s Trajectory for Momentum-Free Muon for LLM Self-Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41104" rel="noopener noreferrer" target="_blank">2610.41104</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, optimizer, Muon, self-distillation, policy-optimization, memory-efficiency, Amazon | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG, stat.ML | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Aryan Das; Vinay Kumar Verma; Aakansha Mishra</p>
+<p><strong>Affiliation</strong>: Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Self-distillation methods for large language models with an exponential moving average (EMA) teacher already retain a history of student updates. Muon nevertheless stores a separate momentum buffer, increasing persistent training memory. We propose Muon with Reused Teacher (Muon-RT), which reuses the teacher-student displacement to eliminate momentum buffers for hidden weight matrices. We show that this displacement encodes an exponentially weighted history of applied updates and smooths temporally uncorrelated noise under a local model. Muon-RT removes its radial component, normalizes it spectrally, and mixes it with the current gradient after Newton-Schulz (NS) orthogonalization. Under explicit regularity and alignment assumptions, we establish linear contraction of an expected objective-gap bound toward a residual error level. With Self-Distillation Fine-Tuning (SDFT) on Qwen2.5-7B-Instruct, Muon-RT improves average accuracy over AdamW by 2.6 points with 42% less persistent memory, and over momentum Muon by 5.4 points with 27% less persistent memory. With Self-Distillation Policy Optimization (SDPO) on Olmo-3-7B-Instruct, it improves average accuracy over AdamW by 2.0 points.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 复用 EMA 教师与学生的位移来替代 Muon 的动量缓冲，把动量历史从额外显存里彻底省掉。</p>
+<hr>
+<h3 id="paper-7">7. What Should LLMs Forget: Reinforcement Unlearning of Knowledge Associations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41616" rel="noopener noreferrer" target="_blank">2610.41616</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, unlearning, reward-design, token-level-reward, policy-optimization, knowledge-association, Tsinghua | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Wutong Xu; Yun Qu; Haiyan Feng; Qi Wang; Xiangyang Ji</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) acquire extensive factual knowledge during pre-training, which may include sensitive, private, or copyrighted information, motivating the development of unlearning methods that selectively remove specific knowledge while preserving general capabilities. However, existing approaches typically optimize entire responses without explicitly identifying the knowledge to be forgotten, resulting in coarse and uncontrolled forgetting. To address this, we revisit the forgetting target of LLM unlearning and introduce Knowledge Association (KA), which characterizes the association between a query context and its target knowledge and is instantiated by the corresponding conditional predictive distribution, as the fundamental target of forgetting. Based on KA, we propose Knowledge Association Reinforcement Unlearning (KARU), a unified reinforcement learning framework that suppresses forgotten knowledge associations while preserving retained ones. Specifically, KARU derives complementary mechanisms from the KA-based formulation: token-level reward construction for finer-grained forgetting supervision, distribution-level regularization for precise knowledge suppression, and proximity-aware retain sampling to mitigate collateral degradation. Experiments across diverse LLMs on representative benchmarks demonstrate that KARU consistently improves forgetting effectiveness over existing baselines while maintaining comparable retention performance and general utility.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把「忘记什么」定义成查询与知识之间的关联分布，让遗忘从压制整段回答变成对齐一个可度量的条件分布。</p>
+<hr>
+<h3 id="paper-8">8. DecisionRank: On-Policy Distillation for Decision-Model Rerankers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42128" rel="noopener noreferrer" target="_blank">2610.42128</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, reranking, on-policy-distillation, retrieval, teacher-feedback, latency, Meta | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yanran Wu; Dian Yu; Chongyang Bai; Jieyi Zhang; Rui Liu; Tianyi Chen; Shike Mei; Hang Cui; Frank Shyu; Sandeep Pandey; Luke Simon; Chunwei Liu</p>
+<p><strong>Affiliation</strong>: Meta; Purdue University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Decision models target structured tasks by directly predicting choices or scores, avoiding autoregressive decoding latency. However, transferring a generative LLM&#39;s ranking knowledge to a decision model remains challenging: the teacher expresses preferences through a ranked list of document ID sequences, while the student determines the ranking using scores from the first-token position. To bridge this gap, we introduce DecisionRank, a decision model trained through item-space on-policy distillation (OPD). Item-space OPD constructs the student&#39;s rollout by sorting its document scores into a ranked sequence. A generative teacher takes the resulting ranking list as inputs and provides conditional feedback to directly supervise those scores. Combined with offline ranking supervision, DecisionRank achieves state-of-the-art performance on both general and reasoning-intensive retrieval benchmarks such as TREC DL, BEIR, and BRIGHT. Across four benchmarks, item-space OPD consistently outperforms alternative training objectives. Even at 1.7B parameters, DecisionRank surpasses its 27B generative teacher on TREC DL19--23. At 8B, it outperforms its generative listwise counterpart while running <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24.5</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">24.5\times</annotation></semantics></math></span> faster on TREC DL and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16.7</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">16.7\times</annotation></semantics></math></span> faster on BRIGHT.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把生成式教师的排序知识搬到只看首 token 打分的重排器上，用 item 空间自策略蒸馏同时拿到效果与延迟。</p>
+<hr>
+<h3 id="paper-9">9. On the Origin and Evolution of Training-Inference Mismatch in LLM Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40945" rel="noopener noreferrer" target="_blank">2610.40945</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, training-inference-mismatch, off-policy-correction, importance-weighting, sampler-resync, numerics, George Washington | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Yu Li; Yufa Zhou; Tian Lan</p>
+<p><strong>Affiliation</strong>: George Washington University; Duke University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy reinforcement learning for large language models assumes that training responses are sampled from the current policy. In practice, an inference engine samples the responses and a separate trainer computes the gradients, and the \textbf{training-inference mismatch} between the two makes the training data off-policy. The mismatch has two sources, the numerics of the engine and the stale weights of asynchronous sampling, and a correction that stabilizes training under one source can fail under the other. \textit{We ask which property of a mismatch source decides the correction it needs.} Evaluating the trainer at the sampler&#39;s weights splits each sampled-token error exactly into a \textit{numerical discrepancy} of the engine and a \textit{policy lag} of the trainer, and we follow both through training. The numerical discrepancy stays approximately constant, so it biases the updates by a nearly fixed amount, and centering the score at each prefix removes its leading bias. The policy lag is produced by the trainer&#39;s own updates: the bias it leaves enters the next update, which enlarges the next lag and closes a feedback loop. Importance weighting cuts this loop only while the lag ratio stays concentrated, and on Qwen3-1.7B it fails at the step where the effective sample size of the ratio falls below one half. From this account we derive the \textbf{discrepancy-lag correction} (DLC), which centers the numerical discrepancy, clips the lag ratio against the sampler&#39;s weights and resynchronizes the sampler when this effective sample size falls below one half. Under a stale sampler, DLC keeps the KL divergence from on-policy training within twice the KL between two independent on-policy trainings on Qwen3-0.6B and Qwen3-1.7B, and its resynchronization prevents collapses that the per-token corrections leave and that a KL measured on the sampler&#39;s prefixes does not detect.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把训练—推理不一致拆成引擎数值误差与训练器策略滞后两条来源，并按各自性质给出不同的修正。</p>
+<hr>
+<h3 id="paper-10">10. Self-Improvement with Auxiliary Rewards: Learning from Verified Traces and Evaluating Transfer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41296" rel="noopener noreferrer" target="_blank">2610.41296</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, LLM-post-training, RLVR, auxiliary-reward, test-time-RL, self-improvement, confidence, Georgia | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Minju Gwak; Alan Ritter</p>
+<p><strong>Affiliation</strong>: Georgia Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Answer-level rewards cannot distinguish reasoning traces with equally correct outcomes. We study whether auxiliary trajectory preferences improve small-language-model self-improvement and transfer under limited supervision. We compare confidence-based (SC) and entropy-based metrics (UID-Conj.), which combines global entropy variation and local smoothness, through online reward augmentation and offline training on correct responses. Online experiments adapt Qwen3-1.7B on 30 AIME problems without reference answers; offline experiments use historical AIME problems. UID-Conj. improves the online macro-average across the adaptation benchmark and three transfer benchmarks by 2.08 percentage points over unmodified TTRL. The strongest evidence comes from offline weighted SFT: UID-Conj. exceeds uniform weighting on the same response pool by 1.93 points, with a paired prompt-bootstrap 95% CI of [0.44, 3.44]. Benefits are task-dependent: SC rewards judged trace quality and instruction following, while UID-Conj. rewards yield stronger training outcomes in several settings. We find that auxiliary preferences can expose learning value among equally correct traces not captured during inference time, motivating their evaluation through downstream gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用置信度与熵两类轨迹指标给「同样答对」的推理链排序，让有限监督下的自改进多出一层可用信号。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-02">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

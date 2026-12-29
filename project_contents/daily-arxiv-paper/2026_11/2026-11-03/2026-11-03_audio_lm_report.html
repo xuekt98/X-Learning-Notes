@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. InteractionBench: Measuring Timing, Task Accuracy, Whisper and Volume, and Grounding in Real-Time Voice Systems</a>
+<a href="#paper-2">2. Voice-Native LLMs Hear Frustration but Do Not Listen to It</a>
+<a href="#paper-3">3. GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data</a>
+<a href="#paper-4">4. Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People's Daily Lives</a>
+<a href="#paper-5">5. How Much Prosody Does Your ASR Encoder Already Know</a>
+<a href="#paper-6">6. R$^2$-Omni: Reducing Structural and Precision Redundancy in Omni-LLMs for Long-Form Generation</a>
+<a href="#paper-7">7. Sequence-to-Sequence Refinement for EEND-VC Diarization with a Shared Encoder</a>
+<a href="#paper-8">8. SPATEX: Array-Flexible Multichannel-to-Multichannel Target Speech Extraction using Direction Clue</a>
+<a href="#paper-9">9. Maswao: An automatically collected, prepared, and benchmarked dataset for the South African Sign language</a>
+<a href="#paper-10">10. Inner-Speech Decoding from EEG Across Three Corpora Under a Fixed Architecture and Protocol</a></details></aside><article><h3 id="paper-1">1. InteractionBench: Measuring Timing, Task Accuracy, Whisper and Volume, and Grounding in Real-Time Voice Systems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02430" rel="noopener noreferrer" target="_blank">2611.02430</a> | <strong>Score</strong>: 9.5 (relevance 9.5 x 0.7 + quality 9.5 x 0.3) | <strong>Tags</strong>: audio-lm, full-duplex, voice-agent, benchmark, turn-taking, groundedness, AveraLabs | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Richard Yucheng He; Chen Xu; Yihang Liu; Tairan Chen; Baodong Cao</p>
+<p><strong>Affiliation</strong>: AveraLabs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most benchmarks for real-time voice systems focus on one aspect, such as turn-taking, instruction following, paralinguistic control, or conversational memory, each with its own data and set of systems. We present InteractionBench, a benchmark and evaluation harness that measures four dimensions on the same systems from the same recorded user audio: conversational timing, spoken-task accuracy, whisper and volume, and groundedness in conversations of more than twenty turns. The benchmark contains 221 items per system in thirteen scenarios. Before any system runs, we fix the expected floor-control actions for spoken tasks by rule and take the expected answers from scripted dialogues. We score whispering from the audio signal. We evaluate GPT-Live, GPT-Realtime, Gemini Live, Moshi, PersonaPlex, Freeze-Omni, and a turn-based cascade in 1,519 graded runs. Among the six full-duplex systems, timing and spoken-task accuracy are rank-correlated (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.83</mn></mrow><annotation encoding="application/x-tex">ρ= 0.83</annotation></semantics></math></span>), while the cascade has the highest spoken-task score (38/50) and the second-lowest timing score. No system corrects a user&#39;s grammar within the required window. Only Gemini Live whispers on most requests (8/10). Hosted systems pass 67-88% of groundedness probes, compared with 14-35% for open full-duplex models. Timing is measured where the client hears each system, so the timing of hosted systems includes network delay: for GPT-Live, whose server reports its own clock, removing a delay of about 1.5 s lowers its timing score from 86% to 56%. We also document where the protocol differs across systems, including the text instructions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把时序、口语任务准确率、耳语与音量、20 轮以上长对话的 groundedness 四个维度放在同一批录音、同一套评分器上同时测，是目前少见的全双工系统横向对比。13 个场景、每系统 221 项、1519 次评分运行覆盖 6 个全双工模型加 1 个级联系统，时序分与口语任务分 rank 相关 ρ=0.83，说明这两件事其实是同一个能力。更扎眼的是 GPT-Live 去掉约 1.5 秒网络延迟后时序分从 86% 掉到 56%，说明托管系统的榜单名次有相当一部分是网络在贡献。</p>
+<hr>
+<h3 id="paper-2">2. Voice-Native LLMs Hear Frustration but Do Not Listen to It</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02893" rel="noopener noreferrer" target="_blank">2611.02893</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-lm, paralinguistics, affect-detection, voice-native-llm, linear-probe, robustness, New York University Abu Dhabi | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Hanjun Luo; Yuhan Lu; Hanan Salam</p>
+<p><strong>Affiliation</strong>: New York University Abu Dhabi</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Users convey frustration in what they say and in how they say it, and voice-native models, which hear speech instead of an ASR transcript, can register both. Existing evaluations read unchanged performance as robustness without checking perception. Following Brunswik&#39;s lens model, we measure on identical audio whether frustration is expressed, perceived, and utilized. We cross frustrated wording with frustrated voice in a within-item 2x2 design over 353 tasks and release the 1,412 clips as VoxAffect. Across 8 models, outputs look robust, with no detectable vocal effect on accuracy for 7. With neutral wording, all 8 label the frustrated voice frustrated in at most 3.1% of clips, although 7 of them detect acted anger in 73-100% of clips and human listeners classify the voice correctly in 65.3% of judgments. Yet linear probes decode the frustrated voice from the audio encoders of the 2 open-weight models, with paired accuracy 0.67 and 0.69, and in proprietary models too the voice raises perceived frustration once the words agree. The models thus hear the frustrated voice but do not listen to it, whereas their invariance to frustrated wording, perceived in 40-75% of clips, is genuine robustness. Our work is openly accessible at <a href="https://github.com/Astarojth/hear-not-listen" rel="noopener noreferrer" target="_blank">https://github.com/Astarojth/hear-not-listen</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 353 个任务、1412 条 clip 的 2x2 被试内设计（措辞不满 x 声音不满）把模型是否听出不满从回答是否变好里剥出来，这是语音大模型评测里很少有人认真做的一步。结果非常反直觉：8 个模型里有 7 个对声音不满毫无反应，只有当措辞也不满时模型才把它翻译成感知到的挫败；而线性探针能从两个开源模型的音频编码器里以 0.67/0.69 的配对准确率解出不满声音。也就是说特征在，模型不用。</p>
+<hr>
+<h3 id="paper-3">3. GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02476" rel="noopener noreferrer" target="_blank">2611.02476</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-lm, arabic-asr, weak-supervision, dialect-variation, speech-corpus, asr, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Junzhe Liu; Yujie Tu; Yifan Yang; Peng Wang; Haoran Wang; Guodong Lin; Leyan Liao; Chengquan Zhang; Zhifu Gao; Xiangang Li; Qinyuan Cheng; Xipeng Qiu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Shanghai Innovation Institute; University of Chinese Academy of Sciences; The Chinese University of Hong Kong, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dialectal Arabic speech recognition remains constrained by the scarcity of dialect-resolved transcribed speech despite the abundance of web audio. We introduce GigaSpeech 3, a corpus of 39,000 hours and 10 million weakly transcribed speech segments covering Algerian, Egyptian, Iraqi, Saudi, and Syrian Arabic. Starting from 60 hours of manual transcription per dialect, we train labeling models using speech-recognition-biased self-supervised learning and apply them to dialect-matched web audio. Data selection and four rounds of noisy-student refinement for Saudi and Syrian Arabic yield the final corpus. We validate its utility through dialect-specific and multi-dialect speech recognition training and cross-domain evaluation. On GigaSpeechBench, the final dialect-specific models outperform their labeling models across all five dialects and achieve a macro-average word error rate of 23.86%, a 16.6% relative reduction from the strongest third-party system covering all five dialects, while outperforming the best third-party result on three dialects. A multi-dialect model using self-predicted dialect identities achieves a macro-average word error rate of 25.51% while also supporting Modern Standard Arabic. Across eight conditions from three external corpora, a GigaSpeech 3-trained Zipformer achieves the lowest word error rate among six evaluated models in every condition, while adapting the Qwen3 speech recognizer on GigaSpeech 3 improves performance across all eight conditions. We release the corpus and recipes as a foundation for dialect-aware Arabic speech processing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 方言是阿拉伯语 ASR 真正卡住的地方，而手标注的方言语音稀缺。作者从每方言 60 小时人工转写起步，用 ASR 偏置的自监督学习训标注模型，再对配对的网络音频打标，配合数据筛选与四轮 noisy-student 精化，得到 39000 小时、1000 万条弱标注片段的语料。成色也扎实：方言专属模型 macro WER 23.86%，相对覆盖全部五个方言的最好第三方系统下降 16.6%。</p>
+<hr>
+<h3 id="paper-4">4. Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People&#39;s Daily Lives</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02835" rel="noopener noreferrer" target="_blank">2611.02835</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, omni-modal, benchmark, proactive-assistance, response-latency, real-life, Hong Kong Polytechnic University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Mengze Hong; Ziwei Shang; Di Liang; Zijian Li; Liang Zhu; Hongyu Shan; Robin Zhou; Minlong Peng; Zhiqiang Kou; Jia Wang; Di Jiang; Chen Jason Zhang</p>
+<p><strong>Affiliation</strong>: Hong Kong Polytechnic University; Today AI; Fudan University; Beijing University of Posts and Telecommunications</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-time omnimodal assistants are expected to support people in everyday life, but audiovisual understanding alone does not establish whether they can provide timely and appropriate help. We introduce Omni-Life, a benchmark grounded in real-world user needs, deployment scenarios, and device-dependent observations. It combines controlled video synthesis for hazardous situations and edge cases with annotated real-world videos under a shared temporal protocol. The benchmark contains 400 videos: 290 requiring assistance, with 555 required intervention events, and 110 requiring silence throughout to test whether models can withhold unnecessary responses when no assistance is needed. We evaluate twelve configurations featuring mainstream real-time omnimodal models, jointly assessing event coverage, response content, timing, and unwanted output. At most 4.48% of videos requiring assistance are handled completely correctly. To examine practical deployment strategies, we study task reminders and response-latency tolerance. Reminders can improve recall by 17.12 percentage points but add approximately 4.6 unwanted responses per minute of reference silence. Increasing latency tolerance by 10s improves recall by at most 5.95 percentage points. These results show that existing models remain insufficient to deliver reliable assistance in real-life applications, calling for tailored model optimization in instruction following, timely proactive intervention, and withholding responses when assistance is not needed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 这是第一个把日常生活里到底要不要说话当成评测目标的全模态实时助手基准：400 个视频里 110 个要求全程沉默，其余 290 个含 555 个必须介入的事件。结果毫不留情，完全处理正确的视频最多只有 4.48%。而工程侧的结论更有用：任务提醒能把召回提高 17.12 个百分点，但每分钟参考静音要多出约 4.6 次多余响应。</p>
+<hr>
+<h3 id="paper-5">5. How Much Prosody Does Your ASR Encoder Already Know</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02602" rel="noopener noreferrer" target="_blank">2611.02602</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, end-of-turn, prosody, turn-taking, encoder-analysis, asr, Uniphore | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Rini Sharon; Kadri Hacioglu; Andreas Stolcke</p>
+<p><strong>Affiliation</strong>: Uniphore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-of-turn (EoT) detection decides in real-time whether a speaker has finished. Traditional detectors rely on hand-built prosodic features (pitch, speaking rate, pauses), while modern detectors run on a neural ASR encoder that has processed the same audio. Because the encoder reads the signal those features are computed from, it may already hold much of the information they were meant to supply. We test this three ways, reading a streaming Zipformer encoder at four depths from raw input to the final layer. First, we measure how much prosody helps over the encoder alone. Second, we test whether prosody can be recovered from the encoder. Third, we ask whether any single feature still helps given the encoder. The three tests agree; prosody adds a large gain on raw audio, but that gain collapses once the signal passes through even the first encoder layer. The same pattern holds for two open-source encoders, wav2vec2 and Whisper, both of which are offline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这篇把一个被默认了几十年的工程惯例做了实证拆解：手工韵律特征到底还给端点检测带来了什么？在流式 Zipformer 编码器上逐层测下来，答案是几乎没有，原始滤波器组上韵律能加 Δbits=+0.053，经过一层编码器就掉到 +0.021，最终层去掉说话人捷径后的真实增量只有 ΔAUC=+0.0015。对正在维护 EoT 前端的团队，这直接关系到要不要继续付特征抽取、延迟和按说话人调参的成本。</p>
+<hr>
+<h3 id="paper-6">6. R<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-Omni: Reducing Structural and Precision Redundancy in Omni-LLMs for Long-Form Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03247" rel="noopener noreferrer" target="_blank">2611.03247</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, kv-cache, token-pruning, quantization, omni-llm, inference-efficiency, InfRec Cardinal AI Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Bolong Feng; Pengfei Zhou; Zhenglin Wan; Wei Wang; Wangbo Zhao</p>
+<p><strong>Affiliation</strong>: InfRec Cardinal AI Lab; Shanghai Jiao Tong University; National University of Singapore; The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni-modal large language models (Omni-LLMs) typically process large numbers of multimodal tokens from audio-visual inputs, incurring substantial computational costs and a large memory footprint for the key-value (KV) cache. Aggressive token pruning can alleviate this problem while maintaining competitive performance on multiple-choice tasks, which require only a single option as output. However, we observe substantial quality degradation when generating long-form, open-ended responses. We attribute this gap to query-guided selection, which can retain sufficient evidence for answer selection while discarding details needed for comprehensive generation. This motivates reducing overlapping information across tokens, termed structural redundancy, while preserving diverse content. However, the retained representations may still contain precision redundancy due to unnecessarily high numerical precision in their cached values. To address these two levels of redundancy in token representations, we introduce a training-free framework named R<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-Omni. First, Structure-Aware Token Consolidation (STC) consolidates redundant representations using spatiotemporal similarity in video and local continuity in audio. Then, Semantic-Sensitivity Guided Precision Allocation (SSPA) allocates value precision to the retained representations according to the estimated reduction in attention-output error under quantized keys, with query attention and audio-visual alignment providing a semantic prior. Extensive experiments on long-form generation benchmarks demonstrate an average 5.0<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> reduction in the memory footprint while preserving 97.98% of baseline generation quality and achieving a 1.48<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> end-to-end speedup, highlighting the benefits of jointly reducing structural and precision redundancy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 多模态大模型的 KV cache 显存开销在长视频长音频输入下是硬约束，但现有 token 剪枝大多是在多选题上评的，一旦让模型写长回答质量就崩。作者用结构冗余与精度冗余两级拆解给出解法：结构感知 token 合并加语义敏感度驱动的精度分配，全程 training-free，平均显存降 5.0 倍、保留 97.98% 生成质量、端到端加速 1.48 倍。这对要部署长上下文音视频模型的团队是直接可用的省显存手段。</p>
+<hr>
+<h3 id="paper-7">7. Sequence-to-Sequence Refinement for EEND-VC Diarization with a Shared Encoder</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02709" rel="noopener noreferrer" target="_blank">2611.02709</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, diarization, self-supervised-features, speaker-confusion, chime-8, real-time-factor, University of Science and Technology of | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Ruoyu Wang; Jun Du; Weixin Zhu; Yannan Wang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Ethereal Audio Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end neural diarization with vector clustering (EEND-VC) separates local segmentation from global speaker assignment, leaving speaker confusion (SC) despite strong segmentation. We propose shared-encoder sequence-to-sequence (S2S) refinement, which reuses DiariZen&#39;s self-supervised learning (SSL) representations for speaker-conditioned decoding and prior-constrained assignment. We study frozen-feature refinement with WavLM and structurally pruned w2v-BERT 2.0, and extend the latter to joint training of local segmentation and refinement heads. The heads learn separate layer mixtures while their losses update one acoustic encoder. Across eight domains, frozen-feature refinement reduces macro diarization error rate (DER) from 12.95% to 12.40% with WavLM and from 12.35% to 12.08% with w2v-BERT 2.0, with relative SC reductions of 17.4% and 14.6%. It adds approximately 15% to system real-time factor. The joint system further lowers macro DER to 11.90%, improving seven of eight domains over non-joint refinement. Error decomposition separates SC-driven refinement gains from detection-driven joint-system gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 端到端神经分离加向量聚类（EEND-VC）把切分和全局说话人指派分开做，分得再好也会留下说话人混淆。这篇不重训前端，而是把 DiariZen 的自监督表征接到序列到序列精修头上，用说话人条件解码和先验约束指派去打混淆：WavLM 冻结特征下宏平均 DER 从 12.95% 降到 12.40%，说话人混淆相对下降 17.4%，代价只是约 15% 的实时率上升；联合训练后宏平均 DER 到 11.90%。</p>
+<hr>
+<h3 id="paper-8">8. SPATEX: Array-Flexible Multichannel-to-Multichannel Target Speech Extraction using Direction Clue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03119" rel="noopener noreferrer" target="_blank">2611.03119</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, target-speech-extraction, multichannel, array-flexibility, doa, si-snri, Shanghai Jiao Tong University | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Wen Wen; Changda Chen; Yu Xi; Haoyu Li; Qiang Zhou; Guanyu Chen; Xiaoyu Gu; Bohan Li; Shuai Wang; Kai Yu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Waseda University; Nanjing University; AISpeech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multichannel-to-multichannel target speech extraction (MIMO TSE) aims to recover the target speech signal at each microphone while preserving interchannel spatial information. However, existing MIMO TSE systems generally assume a fixed microphone configuration, limiting their applicability to recording devices with varying microphone configurations. In this work, we propose SPATEX, the first array-flexible MIMO TSE framework that reconstructs microphone-wise target speech signals across microphone counts and array geometries. Given microphone coordinates and a target direction-of-arrival (DOA), SPATEX combines geometry-aware channel exchange and shared temporal attention to jointly reconstruct microphone-wise target signals while maintaining permutation equivariance. Experiments show that SPATEX outperforms array-flexible single-output baselines under most test conditions and consistently improves extraction quality and spatial fidelity over fixed-array MIMO baselines. Ablation studies further validate the benefits of temporal coordination and spatial supervision, while additional evaluations demonstrate robustness to target DOA errors. Our code and dataset are available at <a href="https://github.com/Wenanzhi/SPATEX" rel="noopener noreferrer" target="_blank">https://github.com/Wenanzhi/SPATEX</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 现有 MIMO 目标语音提取都假设麦克风阵列配置固定，换设备就得重训。作者用几何感知的通道交换加共享时序注意力，让同一个网络在不同麦克风数与阵列几何下重建每个通道的目标语音，同时保持置换等变性：在未见阵列上最高拿到 15.98 dB SI-SNRi，相对固定阵列 MIMO 基线最多提升 3.06 dB。对做会议设备、耳机阵列这类硬件形态多变的团队，这是直接可用的架构。</p>
+<hr>
+<h3 id="paper-9">9. Maswao: An automatically collected, prepared, and benchmarked dataset for the South African Sign language</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02903" rel="noopener noreferrer" target="_blank">2611.02903</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, sign-language, weak-alignment, dataset-construction, sign-to-text, low-resource, University of Pretoria | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Thapelo Sindane; Unarine Netshifhefhe; Vukosi Marivate; Abiodun Modupe; Herkulaas Combrink; Ketro Sithole</p>
+<p><strong>Affiliation</strong>: University of Pretoria</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advancements in sign language processing can be attributed to developments in both large-scale dataset collection and algorithmic complexity in areas such as pose estimation techniques, signal processing through Transformer models, and model optimization. However, only a handful of sign languages, such as the American, British, and German, from over 200 globally recognized sign languages, reap the benefits of such advancements, while the rest lag behind. In this study, we aim to address this technological disparity by proposing a framework for the automatic collection and preparation of sign language datasets, with very minimal human-labour intervention, using the South African Sign Language (SASL) as a testbed. Specifically, we automatically collect SASL video content using public resources such as news broadcasts. Additionally, we convert their accompanying audio streams into text using available Automatic Speech Recognition (ASR) tools. Furthermore, we crop the sign language area in the videos and use gradient descent to locate valleys of non-motion to determine end-of-sentence points within long videos to create our weakly sentence-aligned parallel corpora -- the Maswao (Signs) dataset. Finally, we benchmark the weakly aligned dataset on the task of Sign-to-text Translation using Recurrent Neural Networks and Transformer models to compare their individual intricacies. Our results show that Transformer models proposed in the literature outperform recurrent baselines, with the best-performing Transformer achieving BLEU-1 to BLEU-4 scores of 13.78, 5.21, 2.52, and 1.54, respectively, as well as ChrF = 18.09 and ROUGE-L = 10.51. These results indicate that the task remains promising and warrants further investigations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 先说清补位这件事：本批次音频与语音语言模型与双工语音助手这条线的硬供给不足 10 篇，手语-文本翻译属于同族的相邻方向，是为凑满前 10 而补进来的，它并不是严格意义上的语音 LM 论文。仍然值得看的原因是它把 200 多种手语里长期被忽略的南非手语，用新闻广播做全自动采集与弱对齐，产出首个 SASL 弱对齐平行语料（2944 个句对），并给出首个基准，把语料建设成本压到了接近人工的程度。  [wild-card=yes] 该论文是手语-文本翻译数据集与对齐方法，属于语音-语言理解方向但不是语音语言模型本身，补位计入。</p>
+<hr>
+<h3 id="paper-10">10. Inner-Speech Decoding from EEG Across Three Corpora Under a Fixed Architecture and Protocol</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02180" rel="noopener noreferrer" target="_blank">2611.02180</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, eeg, inner-speech, bci, cross-dataset, reproducibility, American International | <strong>Categories</strong>: cs.AI, cs.LG, eess.SP | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Md Wahiduzzaman Suva; Md Imtiaj Alam Sajin; Esm E Moula Chowdhury Abha; Susham Moula Choudhury Akash; Md Tauhidul Islam; Abhijit Bhowmik; Md Manirul Islam; Debajyoti Karmaker</p>
+<p><strong>Affiliation</strong>: American International University-Bangladesh; N.I. Lobachevsky National Research Nizhny Novgorod State University; RMIT University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inner-speech decoding from electroencephalography could support non-invasive communication for people with severe motor impairment, but comparison across studies is hindered by dataset- and protocol-specific evaluation. We present a controlled cross-dataset study using one preprocessing pipeline, one within-subject five-fold cross-validation protocol, and a compact dual-attention Transformer (VC-DATNet; approximately 131,000 parameters) across three public corpora: Thinking Out Loud (10 participants), BISpeech (4), and SyncSpeech (3). VC-DATNet achieved per-participant sensor/source hybrid accuracies of 39.48% on the four-class Thinking Out Loud task, 20.60% on the eight-word BISpeech task, and 25.53% on the eight-word SyncSpeech task, for which we report the first decoding result. Sensor-space and cortical source-space representations were complementary, with each performing better for different participants; this pattern replicated across all three corpora and nine architectures. Moreover, ten decoders spanning convolutional, recurrent, temporal-convolutional, hybrid Transformer, and pretrained foundation-model families converged within a narrow accuracy range on every dataset. These findings indicate that representation choice should be individualized and suggest that performance on these public corpora is constrained more by signal quality and dataset scale than by model capacity. The released pipeline provides a reproducible benchmark for future inner-speech decoding studies</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 同样是补位：本批次音频与语音语言模型与双工语音助手这条线的硬供给不足 10 篇，EEG 内言语解码属于同一族的相邻方向被拿来补位，严格说它不是语音 LM 论文。它仍值得看的地方在方法学：固定一套预处理和被试内五折协议、只用一个 13.1 万参数的解码器横跨三个公开语料做对比，而十种不同族系的解码器收敛到同一狭窄准确率区间，这是对内言语解码到底卡在哪给出的一个相当硬的答案。  [wild-card=yes] 该论文是脑电内言语解码，属于神经信号到文本的语音理解前端，不是语音语言模型，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

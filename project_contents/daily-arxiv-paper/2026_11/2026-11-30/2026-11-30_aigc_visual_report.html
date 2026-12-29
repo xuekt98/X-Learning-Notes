@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-30 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-30">← Daily arXiv Digest</a><span>/</span><span>2026-11-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-30 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</a>
+<a href="#paper-2">2. CoSMo: A Compact Spectral Space of Body Motion in Video</a>
+<a href="#paper-3">3. VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians</a>
+<a href="#paper-4">4. VivaWorld: Long-Horizon Video World Model With Compositional 3D Priors</a>
+<a href="#paper-5">5. L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion</a>
+<a href="#paper-6">6. MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</a>
+<a href="#paper-7">7. GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</a>
+<a href="#paper-8">8. DiT2MoE: Learnable Non-Exclusive MoEfication for Diffusion Transformers</a>
+<a href="#paper-9">9. ArtTet: Watertight Part Meshes of Articulated Objects from Rigid-Body Rules and Partitioned Marching Tetrahedra</a>
+<a href="#paper-10">10. DeltaRAE: Derivative Tokenization for Long Video Generation</a>
+<a href="#paper-11">11. Recovering What Matters, Transferring Only What Is Reliable: Toward Precise Reference-Based Super-Resolution</a>
+<a href="#paper-12">12. UltraEdit: Text-Guided Editing with Adaptive Coupling</a>
+<a href="#paper-13">13. StyleID++: Position-Decoupled and Structure-Coherent Style Retrieval across Diffusion Architectures</a>
+<a href="#paper-14">14. LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing</a>
+<a href="#paper-15">15. SIA: Selective Image Analogy</a>
+<a href="#paper-16">16. Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning</a>
+<a href="#paper-17">17. RefMix: Expanding Endpoint Proposals for Diversity-Preserving Reward Fine-Tuning</a>
+<a href="#paper-18">18. WorldInteract: Controllable Streaming Video Generation for Multi-Material Interactions</a></details></aside><article><h3 id="paper-1">1. SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.37711" rel="noopener noreferrer" target="_blank">2611.37711</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, audio-video-generation, linear-attention, few-step-distillation, single-gpu-inference, NVIDIA | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Junsong Chen; Shuchen Xue; Yitong Li; Jincheng Yu; Haopeng Li; Haozhe Liu; Jingyu Xin; Daquan Zhou; Ping Luo; Song Han; Enze Xie</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce SANA-Video 2.5, a 16B model that generates 5-15 s 768p videos with synchronised sound in seconds on a single GPU. Linear attention keeps a fixed-size state at any length, suiting long-horizon generation. SANA-Video 2.5 scales the hybrid linear-attention backbone of SANA-Video 2.0 to 16B parameters and 15 s clips with sound. Core designs include: (1) Parallel audio stream: a 2B audio stream exchanges information with every layer of a 14B hybrid video model through time-aligned cross-attention. (2) Staged pre-training: audio is bootstrapped beside the frozen, LoRA-adapted video weights, then all 16B parameters train jointly. (3) Cross-latent few-step distillation: 4- and 8-step students learn from the stronger 33B MiniMax-H3 in its own latent space, and a Gauss-Newton pullback through a learned adapter raises the realised cosine of the teacher&#39;s update from 0.33 to 0.88. On one GB200, the 4-step student generates a 5 s 768p clip with audio in 2.9 s, about 45x faster than the 50-step teacher and 6-7x faster than few-step H3 models, yet scores higher than both on HPSv3. The 8-step student generates a 15 s clip in 14.7 s, faster than 8-step LTX-2.5 distilled (20.8 s), and in 9.0 s with Sol-Engine, MXFP8 and a tiny VAE decoder. Fine-tuned with read-only reference banks, the model further generates video and sound from multiple reference images, clips and sounds, following H3, with each asset bound to a subject in the prompt.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 16B 混合线性注意力音视频模型：4 步学生在单张 GB200 上 2.9 秒生成 5 秒 768p 带声音频，比 50 步教师快约 45 倍，HPSv3 还反超教师与少步 H3。</p>
+<hr>
+<h3 id="paper-2">2. CoSMo: A Compact Spectral Space of Body Motion in Video</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33296" rel="noopener noreferrer" target="_blank">2611.33296</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, motion-code, dct-basis, motion-transfer, video-generation, Simon Fraser University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Maham Tanveer; Hao Zhang</p>
+<p><strong>Affiliation</strong>: Simon Fraser University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce CoSMo, a compact spectral space of body motion in video, in which each motion is a single code that can be compared and edited without training, transferred to a new subject, interpolated, composed, scaled in intensity and detail, or sampled anew. Our encoder expresses how a clip&#39;s DINOv2 features change over time in a fixed temporal basis, the discrete cosine transform (DCT), and compresses this change into 384 numbers. Because each frequency band is the same cosine pattern in every code, codes are aligned in time, ordered from coarse to fine, and can be blended or added without matching frames. What stays constant over a clip cancels, and keeping fewer frequencies leaves less of the performer and scene. The encoder is trained on real videos and on synthetic motions of several characters, and lightweight adapters let a frozen image-to-video model render any code with any subject. On unseen videos, our code ranks the same motion on other bodies higher than DisMo, a per-frame representation, while its nearest neighbors show the same performer about 40% less often with a seven times more compact code. In generation, without per-motion training, CoSMo transfers motion more faithfully than FlexiAct and a text-prompt baseline, at least as faithfully as DisMo on automatic metrics and clearly better between humanoid bodies, and its blends keep much more of both source motions than DisMo&#39;s. Users rank CoSMo first nearly twice as often as DisMo for motion transfer (59% vs. 30%), place it top-two 94% of the time, and prefer it in 76% of the interpolation comparisons.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 用固定 DCT 时域基把 DINOv2 特征变化压成 384 个数，代码体积是逐帧表示的约 1/7，用户研究中运动迁移首选率 59%，远高于 DisMo 的 30%。</p>
+<hr>
+<h3 id="paper-3">3. VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33374" rel="noopener noreferrer" target="_blank">2611.33374</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, dynamic-gaussian-splatting, motion-robust, storage-compression, 4d-reconstruction, Purdue University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Shihang Wei; Yichi Zhang; Fengqing Zhu</p>
+<p><strong>Affiliation</strong>: Purdue University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent dynamic Gaussian splatting methods encode temporal change, either as smooth functions of time or as constrained updates between frames. We observe that their reconstruction quality degrades significantly under fast motion. In challenging dance sequences, their PSNR drops by 1.1-4.0 dB on high-motion frames compared to low-motion frames. To overcome this limitation, we propose VersionGS, a method that directly encodes per-frame Gaussian states and uses motion estimation only to guide reconstruction. Within each group of frames, unchanged Gaussians keep their current versions in a shared dictionary, while modified Gaussians are appended as new versions. To maximize version reuse, we introduce selective sequential construction, which refines the Gaussians selected by optical flow, photograph differences or rendering errors and leaves the others unchanged. The dictionary is then pruned, fine-tuned with simulated quantization and encoded as images. Adjusting the pruning ratio trades off storage and quality without rebuilding the dictionary. On the fast dance sequences of DanceNet3D, VersionGS improves foreground PSNR by 2.7 dB over the best baseline, and its PSNR decreases by less than 0.3 dB on the highest-motion frames. On N3DV and Technicolor, it requires 6.0x and 5.7x less storage than TAD-GS, the strongest baseline overall, while achieving even higher PSNR. Finally, playback is fast and requires no motion model or neural network, only a 3DGS rasterizer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 直接存每帧高斯状态、把运动估计只当引导，DanceNet3D 快速舞蹈前景 PSNR 25.90 dB，比最强基线高 2.7 dB，N3DV/Technicolor 存储还分别少 6.0 倍与 5.7 倍。</p>
+<hr>
+<h3 id="paper-4">4. VivaWorld: Long-Horizon Video World Model With Compositional 3D Priors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33591" rel="noopener noreferrer" target="_blank">2611.33591</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, long-video-generation, camera-control, 3d-priors, plucker-rays, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Ying Jiang; Donglai Xiang; Anita Hu; Masha Shugrina</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon video generation is key to interactive world modeling, physical intelligence, and spatial reasoning, yet maintaining geometric consistency and accurate camera control remains challenging without 3D grounding. We introduce \textbf{VivaWorld}, a framework for generating geometry- and view-consistent long videos from an image. We first construct a compositional hybrid 3D representation that combines reconstructed point clouds, which preserve observed scene geometry and appearance, with generated textured meshes, which provide complete object geometry across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>360</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">360^\circ</annotation></semantics></math></span> novel views. We also introduce a connected-region filter removing inconsistent floating components for robust cross-view reconstruction and propose a hybrid camera embedding that combines global and object-anchored Plücker rays to capture both scene-level camera motion and camera-object relationships, and inject it together with the visual guidance into a video generation model via a control adapter. Extensive experiments show VivaWorld achieves state-of-the-art visual quality and camera control, while supporting controllable novel-view synthesis, long-horizon scene exploration, and physical AI. Project page is available at: <a href="https://research.nvidia.com/labs/sil/projects/vivaworld/" rel="noopener noreferrer" target="_blank">https://research.nvidia.com/labs/sil/projects/vivaworld/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 点云加生成纹理网格的混合 3D 表示，配全局与物体锚定 Plücker 射线，长视频相机控制分 79.51，远超次优 Lyra2 的 65.09，长视频 PSNR 也以 13.92 领先。</p>
+<hr>
+<h3 id="paper-5">5. L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35112" rel="noopener noreferrer" target="_blank">2611.35112</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, few-step-distillation, pixel-space, latent-supervision, image-generation, Adobe | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Zongze Wu; Nicholas Kolkin; Xianbang Wang; Ruiming Cao; Eli Shechtman</p>
+<p><strong>Affiliation</strong>: Adobe; MIT</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step diffusion models enable efficient image generation, but their quality depends on distribution matching. On ImageNet-256, we find that pixel-space DMD supervision for few-step pixel generators converges more slowly and yields a higher best FID than latent-space supervision. We therefore introduce Latent-to-Pixel Distribution Matching Distillation (L2P-DMD), which uses a latent teacher and online latent critic to supervise a pixel student through a frozen encoder. L2P-DMD improves one-step FID by 24% and converges about 2x faster than pixel matching. At 1024 x 1024, FLUX.2 9B supervision improves a four-step AsymFLUX pixel student over pixel matching on HPSv3 and DPG-Bench. Finally, L2P-DMD transfers FLUX.3 supervision across VAEs and architectures to a 0.39B four-step DreamLite pixel U-Net, reaching 14.77 HPSv3 and 85.07 DPG-Bench, with absolute gains of 4.51 and 0.47 over the official four-step latent DreamLite Mobile.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 潜空间教师加在线潜空间评论家经冻结编码器回传给像素学生，ImageNet-256 一步 FID 从 9.43 降到 7.15，收敛快约 2 倍，跨架构迁移到 0.39B DreamLite 后 HPSv3 达 14.77。</p>
+<hr>
+<h3 id="paper-6">6. MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36484" rel="noopener noreferrer" target="_blank">2611.36484</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, low-poly-mesh, face-budget, agent-native, 3d-generation, Alaya Lab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yonghao Yu; Ruihan Yu; Sho Kuno; Muyao Niu; Yu-Ju Tsai; Zheng-Hui Huang; Fengbo Lan; Guixu Lin; Runyi Li; Chuanhao Li; Ming-Hsuan Yang; Kaipeng Zhang</p>
+<p><strong>Affiliation</strong>: Alaya Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agents that build 3D worlds need assets they can inspect, edit and reuse through code, yet dense generators such as TRELLIS.2 and Pixal3D produce hundreds of thousands to millions of triangles from one image. We present MeshAxiom, an agent-native 3D foundation stack for building programmable worlds from explicit low-polygon meshes. Its geometry backend, MeshAxiom-Base, generates vertices and triangles from a single image and a target face count. We train it on 600,000 real-world Unreal Engine (UE) assets, each with fewer than 20,000 faces. On a development set of 500 objects, MeshAxiom-Base at 2K, 4K and 8K requested faces obtains lower Chamfer, Hausdorff and edge distances and higher ULIP similarity than TRELLIS, TRELLIS.2 and Pixal3D after their official simplification to 8K faces. Requests of 2K, 4K and 8K faces yield 1,978, 4,188 and 8,837 faces on average. At a budget of 4K faces, generation takes a median of 6.7 s on one NVIDIA H200 GPU. In our export, rigging and assembly tests, the agent used 2% to 32% fewer language model tokens and took 7% to 76% less time with low-polygon inputs than with dense inputs. The agent checks geometry, makes bounded repairs to mesh files and calls external tools to refine materials. It records accepted assets for reuse in assembly and scene programs. In a pilot of skill-level recursive self-improvement (RSI) with fixed model weights, a workflow learned from episode traces used fewer tokens and took less time per successful asset than the original workflow under the same quality checks. We use the stack to build 123 assets, 19 assemblies and 12 animated scenes. The asset library, inference code and model weights are publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 从单张图按面数预算直接生成显式低模，2K/4K/8K 请求平均落 1978/4188/8837 面，4K 预算在单张 H200 上中位耗时 6.7 秒，代理导出与装配少用 2%–32% 的 token。</p>
+<hr>
+<h3 id="paper-7">7. GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36699" rel="noopener noreferrer" target="_blank">2611.36699</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, audio-visual-dataset, data-curation, video-to-audio, joint-captioning, University of Texas at Dallas | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Saksham Singh Kushwaha; Preet Mukeshkumar Sojitra; Ahnaf Adib; Weiguo Pian; Harsh Singh; Zijun Cui; Jia Li; Sarthak Kumar Maharana; Lujing Xie; Shijian Deng; Kai Wang; Latifur Khan</p>
+<p><strong>Affiliation</strong>: The University of Texas at Dallas; ELLIS Institute Finland; Aalto University; Stony Brook University; University of Toronto</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in audio-visual generation have demonstrated impressive capabilities, yet large-scale, high-quality training data with reliable audio-visual correspondence remains scarce and largely inaccessible. We introduce GenAV-1.5M, an in-the-wild dataset of 1.54 million audio-visual clips spanning 182 sound-source categories, with rich joint captions. Curating such data at scale is challenging, as audible events may lack visible sources, while speech and music can obscure meaningful audio-visual correspondence. To address these challenges, we develop a scalable, cost-effective pipeline combining zero-shot unimodal filtering, selective audio suppression, and joint audio-visual correspondence verification using open-source models. We evaluate GenAV-1.5M across video-to-audio, audio-to-video, and joint audio-visual generation. Models trained on our dataset achieve substantial improvements in generation quality, reducing Fr&#39;echet Audio Distance from 13.85 to 7.88 for video-to-audio generation and Fr&#39;echet Video Distance from 251.08 to 50.11 and 114.10 to 70.52 for audio-to-video and joint generation, respectively, relative to established baselines on GenAV-Test. Additional evaluations demonstrate strong performance on external benchmarks, while scaling studies and human assessments further validate the dataset&#39;s usefulness. We will release GenAV-1.5M and our curation pipeline to advance research in audio-visual generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 154 万条野外音视频片段、182 个声源类别，零样本单模过滤加选择性语音音乐抑制与音视对应校验的三段流水线，让 V2A 的 FAD 从 13.85 降到 7.88。</p>
+<hr>
+<h3 id="paper-8">8. DiT2MoE: Learnable Non-Exclusive MoEfication for Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.38039" rel="noopener noreferrer" target="_blank">2611.38039</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, moe-fication, prompt-only-distillation, sparse-ffn, inference-efficiency, Tsinghua University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Weiyu Huang; Ziteng Wang; Jun Zhu; Jianfei Chen</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers achieve impressive generation quality, but their high inference costs limit efficient deployment. MoEfication offers a promising approach to reducing per-step computation by converting pretrained dense FFNs into sparse mixture-of-experts (MoE) layers. However, existing MoEfication methods often impose restrictive expert assignments and rely on reconstruction-oriented distillation, limiting architectural flexibility and slowing generation-quality recovery. To address these limitations, we propose DiT2MoE, a two-stage prompt-only distillation framework for MoEfication of diffusion transformers. Stage 1 jointly learns non-exclusive expert assignments and content-based routing, while introducing lightweight timestep modulation to adjust the contributions of selected experts. This process uses velocity reconstruction with frozen FFN weights to provide a faithful sparse initialization. Building on this initialization, Stage 2 accelerates generation-quality recovery through distribution matching and perceptual supervision on student-generated trajectories. On Qwen-Image-2512 with a 4-step Lightning sampler, DiT2MoE retains 94.9%--99.8% of the dense model&#39;s scores across GenEval, DPG-Bench, CLIP, and ImageReward, while activating only 37.5% of the converted FFN weights per token with approximately 400 A800 GPU-hours of training. We further demonstrate end-to-end inference speedups in realistic deployment settings with an optimized expert kernel.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 两阶段纯提示蒸馏把稠密 FFN 转成可学习的非独占 MoE，Qwen-Image-2512 上每 token 只激活 37.5% 的 FFN 权重，仍保住稠密模型 94.9%–99.8% 的分数，训练约 400 A800 卡时。</p>
+<hr>
+<h3 id="paper-9">9. ArtTet: Watertight Part Meshes of Articulated Objects from Rigid-Body Rules and Partitioned Marching Tetrahedra</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33382" rel="noopener noreferrer" target="_blank">2611.33382</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, articulated-reconstruction, watertight-mesh, part-segmentation, joint-estimation, University of California San Diego | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Sylvia Yuan; Dan Wang; Ravi Ramamoorthi; Xinrui Cui</p>
+<p><strong>Affiliation</strong>: University of California San Diego; University of Arizona; University of North Texas</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present ArtTet, a method that reconstructs an articulated object from multi-view observations of two articulation states and outputs one watertight mesh per rigid part together with the joints that move them. Mesh splatting gives explicit triangles, but it treats the object as one scene. It extracts a single global surface and cannot keep the triangles of different parts apart; the mesh it exports is layered, self-intersecting, and full of holes. ArtTet follows a divide-and-conquer strategy instead. We first divide the object into rigid parts with dynamic- and geometric-constrained articulation and ownership inference. A multibody registration of the two states recovers the parts and their screw joints. Rigid-body rules on attachment, contact, and swept motion then correct joint types and part labels without any part annotation. We then divide space into part cells with an articulated tetrahedral partition, and conquer each cell with its own differentiable signed distance field on a shared tetrahedral grid. In these partitioned marching tetrahedra the fields are mutually exclusive by construction, so the extracted part meshes are closed and never overlap. All part meshes are optimized jointly from the images of both states through the recovered joints. On Articulate-100, ArtTet gives the most accurate axis directions, part motions, and part geometry over all objects among methods that use no part masks, and its part meshes have virtually no open boundary edges. We also show reconstructions of real captures from the SplArt dataset.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 带关节的四面体划分让每个部件网格天然封闭且互不重叠，Articulate-100 上轴向误差 7.78 度、部件运动 2.26 度每米、移动件 Chamfer 65.14 mm，均为不用部件掩码方法中的最优。</p>
+<hr>
+<h3 id="paper-10">10. DeltaRAE: Derivative Tokenization for Long Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33886" rel="noopener noreferrer" target="_blank">2611.33886</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-tokenizer, causal-rae, derivative-tokenization, long-video, Google | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Mingzhuo Yu; Shengcao Cao; Chengzhi Mao; Yong Cheng; Di Jiang; Lijun Yu</p>
+<p><strong>Affiliation</strong>: Google; Google DeepMind; Rutgers University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent video generators are trained on clips of a few seconds, and much of this limit lies in their tokenizers, which spend as many tokens on a static frame as on a moving one and need future frames that do not exist during generation. We introduce DeltaRAE, a causal representation autoencoder for video. Its derivative tokenization encodes periodic anchor frames in full and all remaining frames with a few tokens each, and its causal encoder and decoder read a frozen pretrained image encoder. On UCF-101 and Kinetics-600, a standard diffusion transformer trained on DeltaRAE latents is competitive with state-of-the-art video tokenizers. DeltaRAE halves the tokenizer GFLOPs on 16-frame clips relative to keeping the same number of patch tokens for every frame, and it represents a minute of video with 18.8x fewer tokens. The tokenizer trains end to end on one-minute videos, and in video prediction a generator on its latents produces a full minute of video. The same generator collapses within 15 seconds in most videos when the tokenizer has the same token budget but no pretrained encoder.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 周期锚帧给全量 token、其余帧只给少量差分 token，一分钟视频只要 19584 个 token，是稠密逐帧 368640 个的 1/18.8，16 帧片段的 tokenizer GFLOPs 从 5999 降到 3015。</p>
+<hr>
+<h3 id="paper-11">11. Recovering What Matters, Transferring Only What Is Reliable: Toward Precise Reference-Based Super-Resolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33455" rel="noopener noreferrer" target="_blank">2611.33455</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, reference-based-sr, attention-gating, content-fidelity, text-code-recovery, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Sihan Ji; Wenxin Chen; Yue Shi; Jiezhang Cao</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; University of Michigan; Shanghai Artificial Intelligence Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reference-based super-resolution (RefSR) aims to recover missing details from high-quality references. However, existing methods face two fundamental challenges. First, perceptual plausibility does not guarantee content fidelity. Existing methods often produce visually convincing details without faithfully recovering reference-specific information, such as text, codes, and identity cues. Second, faithful reference reading does not guarantee reliable information transfer. Increasing reference utilization also exposes the restoration process to misleading content, as global semantic relevance does not necessarily imply local correspondence consistency. To address these challenges, we propose PreciseRef, a reference-aware generative framework for faithful and reliable RefSR. At its core, Asymmetric Twin-Attention (ATA) allows target and reference images to participate in a unified attention space while the reference keeps its own shape. By letting their image tokens interact directly through joint attention, ATA facilitates fine-grained reference information retrieval without explicit image alignment. To ensure reliable information transfer, we introduce Dual-Scale Reference Gating (DRG), which combines Semantic Relevance Gating (SRG) to filter globally irrelevant reference context and Bidirectional Consistency Gating (BCG) to suppress unreliable local correspondences. Furthermore, we establish VeriRef, a benchmark evaluating exact reference-dependent content recovery and robustness to mismatched references. Extensive experiments show that our method achieves 85.6% character accuracy and 76.3% exact code decoding, compared with 17.4% and 0% for existing methods, while effectively suppressing erroneous reference transfer. It also achieves state-of-the-art perceptual quality on CUFED5 and WR-SR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 非对称双注意力让目标与参考进入同一注意力空间，再由双尺度参考门控滤掉不可靠对应，VeriRef 上字符准确率 85.6%、条码精确解码 76.3%，现有方法只有 17.4% 与 0%。</p>
+<hr>
+<h3 id="paper-12">12. UltraEdit: Text-Guided Editing with Adaptive Coupling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35262" rel="noopener noreferrer" target="_blank">2611.35262</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, text-guided-editing, training-free, inversion-free, flow-editing, Northeastern University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Xinru Jiang; Armand Comas; Lei Lu; Yizhou Zhao; Xi Xiao; Chenrui Ma; Xiaomeng Yang; Xiao Wang; Octavia Camps; Lin Zhao</p>
+<p><strong>Affiliation</strong>: Northeastern University; Google; Amazon; Carnegie Mellon University; University of Alabama at Birmingham</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Making substantial structural changes while preserving subject identity and surrounding content remains challenging in text-guided editing. We analyze this trade-off through two aspects of flow-based editing: the editing start time, and the source reference path with its associated target update. Through theoretical analysis and controlled experiments, we examine how these choices affect structural editing and source preservation, and how their effects differ across regions. These findings motivate UltraEdit, a training-free, inversion-free editor combining spatially adaptive coupling with source anchoring. Inside an attention-selected region, we initialize the source and target inputs as pure noise and use an SDE reference path with a matching posterior update. Outside, we start later and use fresh reference noise with Euler updates. On SPRITE, our benchmark of 491 mostly structural edits, UltraEdit achieves 78.0% edit success, compared with 50.1% for FlowEdit. It also achieves 53.05% video editing accuracy on FiVE-Bench, exceeding the results reported by the benchmark for other editors. Beyond images and video, we present that the same update rule enables audio, speech, and 3D editing without retraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 免训练、免反演的流式编辑：编辑区内外用不同起噪时刻与参考路径耦合，SPRITE 上 491 条结构性编辑成功率达 78.0%，FlowEdit 只有 50.1%。</p>
+<hr>
+<h3 id="paper-13">13. StyleID++: Position-Decoupled and Structure-Coherent Style Retrieval across Diffusion Architectures</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33323" rel="noopener noreferrer" target="_blank">2611.33323</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, training-free-style, position-leakage, attention-injection, diffusion-architectures, University of Tsukuba | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Chun Xie; Itaru Kitahara</p>
+<p><strong>Affiliation</strong>: University of Tsukuba</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Attention injection offers a remarkably simple route to training-free style transfer: content queries retrieve style keys and values inside a pretrained diffusion model. We show that this operation also creates an overlooked failure mode. Position signals that are useful within one image become a spurious shared coordinate system across two spatially unrelated images, causing content tokens to favor style tokens at similar coordinates. This cross-image positional leakage appears in both convolutional U-Nets and diffusion transformers (DiTs), despite their different position mechanisms. Removing the positional shortcut exposes a second problem: unconstrained global retrieval lets related content tokens select incompatible style regions, producing fragmented appearance. We present StyleID++, a training-free framework that addresses the two problems jointly. Position-Decoupled Retrieval reduces coordinate-dependent matching through circular padding in U-Nets and injection-only RoPE removal in DiTs, while preserving native position modeling elsewhere. Affinity-Coherent Refinement then regularizes style assignments with the content self-attention graph, encouraging structurally related tokens to retrieve compatible style evidence. We quantify the leakage with a coordinate--centroid correlation and a permutation test on the style reference. The permutation error can be driven to zero in both backbones, which identifies the position mechanism as the carrier of the leakage, and StyleID++ obtains the best ArtFID of all methods we compare.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 定位并量化了跨图位置泄漏：SDXL 基线坐标-质心相关 0.7987、置换误差 0.5059，去掉位置捷径并加亲和一致性正则后 ArtFID 降到 20.894，为对比方法最优。</p>
+<hr>
+<h3 id="paper-14">14. LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33885" rel="noopener noreferrer" target="_blank">2611.33885</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, multi-round-editing, 3d-box-memory, layout-control, appearance-recall, University of California San Diego | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yankuan Chi; Xin Lin; Baihan Yang; Yuheng Liu; Jason Li; Truong Nguyen</p>
+<p><strong>Affiliation</strong>: University of California San Diego; University of California Irvine; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D layout-controlled image editing gives users explicit control over object placement and camera viewpoint. In a sequence of edits, however, the latest image can lose the appearance of an object when it is occluded or leaves view. The target layout specifies where the object should reappear, while its appearance must be recovered from earlier observations. We introduce LayoutRecall, a multi-round editor that stores and reuses appearance in the local coordinate systems of 3D boxes. Box-Surface Latent Memory retains image latents on box faces and retrieves them along rays in the target view. Geometry-Aligned Memory Conditioning supplies the retrieved tokens to a FLUX.2 editor using target-view positions, shared box-local embeddings, and object-wise attention. A correspondence loss encourages the editor to attend to matching observations during denoising. We also introduce LayoutLoop, a multi-round 3D layout-controlled image editing benchmark with calibrated layouts and designed revisits. We conduct extensive experiments on LayoutLoop and real-scene data to verify the ability of our method. The project page is at <a href="https://ykchizs.github.io/layoutrecall.github.io/" rel="noopener noreferrer" target="_blank">https://ykchizs.github.io/layoutrecall.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 把图像 latent 存进 3D 盒表面并按物体局部坐标检索，多轮编辑里相机回访时 PSNR 23.75、物体自身相似度 0.733，次优的 FreqEdit 只有 15.14 与 0.596。</p>
+<hr>
+<h3 id="paper-15">15. SIA: Selective Image Analogy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33894" rel="noopener noreferrer" target="_blank">2611.33894</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, selective-analogy, token-gated-lora, concept-suppression, example-based-editing, Simon Fraser University | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Amirhossein Alimohammadi; Kian Izadpanah; Bardiya Kariminia; Yiorgos Chrysanthou; Ali Mahdavi-Amiri</p>
+<p><strong>Affiliation</strong>: Simon Fraser University; University of Cyprus; CYENS Centre of Excellence; Shahid Beheshti University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image analogy transfers a demonstrated transformation from a before/after pair (A, A&#39;) to a new query image B. Existing methods assume all changes in (A, A&#39;) should be fully transferred, limiting flexibility when users want only a subset of the demonstrated edits. We introduce Selective Image Analogy (SIA), a new setting where a single demonstration pair encodes multiple edits, and the user selects at inference time which edits to apply to B. To support this, we curate a multi-edit analogy dataset with full-edit and partial-edit targets. We then train a model that first learns to transfer the complete demonstrated transformation, and then gains selective control through a mask-aligned suppression mechanism: a token-gated LoRA that restricts adapter updates to suppressed edit tokens during denoising, paired with a concept suppression vector that weakens the selected tokens in the text embeddings before denoising. Together, these components allow SIA to suppress unwanted edits that remain visible in A&#39;, while preserving the user-selected ones, all without requiring a new demonstration pair for each edit combination. We perform extensive quantitative and qualitative evaluations along with user studies to demonstrate the efficacy of our approach.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 同一对示例含多个编辑时按需选择迁移：自建多编辑类比数据集含 1606 个训练样本、238 种编辑设置与 239 个测试用例，保留编辑准确率 8.01，基线最好只有 7.24。</p>
+<hr>
+<h3 id="paper-16">16. Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.36916" rel="noopener noreferrer" target="_blank">2611.36916</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reinforcement-learning, physical-consistency, coupled-optimization, grpo, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yanzhe Hu; Xiang Li; Yuzheng Zhang; Qiuyue Li; Zhijie Deng</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Huazhong University of Science and Technology; East China Normal University; The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image-to-video models can produce visually realistic videos, which, yet, often violate the physical constraints of motion and interactions. This is harmful for the downstream embodied prediction and planning. Recent remedies focus on reasoning-based prompt refinement or post-training of the video generator, which are, arguably, sub-optimal. This paper proposes to jointly optimizing the reasoning and generation parts of the image-to-video models to exhaustively infer physical dynamics and realize them in the generated videos. The resultant CoDance framework accomplish the joint optimization in a unified reinforcement learning procedure, dubbed CoDanceRL. Concretely, CoDanceRL couples the updates of a vision-language reasoner and a flow-based video generator through shared physical feedback, combining Coupled Policy Optimization, Physics-Aware Feedback, and Hierarchical Reward Normalization. As a result, CoDance achieves an IQ-Score of 48.3 on Physics-IQ Verified. On RBench, it achieves an average embodied video generation score of 67.9. For closed-loop action planning with the video model frozen, CoDance achieves an average success rate of 41.5% across two WorldArena tasks. CoDance outperforms all compared models across these evaluations, demonstrating improved physical consistency and the utility for downstream action planning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 用共享物理反馈把视觉语言推理器与流式视频生成器一起做耦合强化学习：Physics-IQ Verified 得分 48.3（基座 Cosmos3-Nano 34.8），冻结视频模型后闭环规划成功率 41.5%（基座 14.0%）。</p>
+<hr>
+<h3 id="paper-17">17. RefMix: Expanding Endpoint Proposals for Diversity-Preserving Reward Fine-Tuning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33957" rel="noopener noreferrer" target="_blank">2611.33957</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reward-fine-tuning, diversity-preservation, online-forward-matching, endpoint-proposal, KAIST | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Jaemin Kim; Christian Simon; Dongseok Shim; Wei-Yao Wang; Qiyu Wu; Masato Ishii; Shusuke Takahashi; Jong Chul Ye; Yuki Mitsufuji</p>
+<p><strong>Affiliation</strong>: KAIST; Sony Group Corporation</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Online forward matching aligns flow-based generative models by repeatedly generating, rewarding, and fitting model-produced endpoints. However, this behavior creates an on-policy feedback loop: as high-reward modes become increasingly favored, alternative modes become less likely to appear in subsequent training pools, progressively reducing visual diversity. We introduce RefMix, a reference-assisted endpoint proposal strategy that addresses this limitation by injecting alternative candidates into the training pool while retaining the original task reward and forward matching objective. In particular, RefMix uses a reference model during early high-noise steps to expose alternative visual modes, followed by the current reward-tuned model for endpoint completion. Across state-of-the-art online forward matching methods, RefMix consistently improves visual diversity while preserving task reward performance. Controlled inference experiments further demonstrate that training-time endpoint exposure is critical to improve reward--diversity trade-offs, beyond the impact of reference-assisted inference. By rethinking how training endpoints are proposed, RefMix achieves up to 44% higher diversity over forward matching baselines at comparable reward levels.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 在线前向匹配会把高奖励模式越收越窄，RefMix 在早期高噪声步用参考模型注入替代端点：同等奖励下多样性比 NFT 基线最高高 44.2%，GenEval 上 RAM 多样性涨 71% 而奖励从 0.822 升到 0.837。</p>
+<hr>
+<h3 id="paper-18">18. WorldInteract: Controllable Streaming Video Generation for Multi-Material Interactions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34730" rel="noopener noreferrer" target="_blank">2611.34730</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, material-aware-rl, streaming-generation, verifiable-reward, multi-material, University of British Columbia | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Ahmed Hatem; Caoliwen Wang; Robert Hoang; Siyuan Chen; Spencer Szabados; Zike Wu; Xiyang Tan; Shenyifan Lu; Rafael Bischof; Bernd Bickel; Renjie Liao; Peter Yichen Chen</p>
+<p><strong>Affiliation</strong>: University of British Columbia; Georgia Institute of Technology; ETH Zurich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video world models aim to create interactive physical worlds that capture how diverse materials move and interact. Yet material-dependent dynamics remain underexplored in controllable video generation, limiting reliable control in scenes with different materials. We present WorldInteract, a streaming video generation framework that decomposes cross-material interaction into material-dependent behavior generation and contact response computation. External pushes and contact impulses are expressed through a shared velocity-increment interface, allowing material behaviors learned from interaction-free videos to be reused in interacting scenes. A physics controller predicts contacts and computes velocity increments from estimated masses and restitution coefficients, while a causal generator executes these increments using learned material behaviors. This separation enables cross-material interaction without supervised contact videos spanning diverse material pairings and contact configurations. We train the generator on 30k simulated interaction-free videos spanning 22 material classes and introduce Material-Aware RL, using verifiable physical rewards to refine material behavior and control execution. WorldInteract substantially outperforms state-of-the-art methods on Physics-IQ and delivers more reliable push control on real-world images.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 把材料行为与接触响应拆开、用可验证物理奖励做 Material-Aware RL：Physics-IQ 验证协议 63.0（次优 Goal Force 48.0），真实图像推力成功率 90%、方向误差 5.2 度。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能学习总纲 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --quiet: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(1080px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .bar, header, footer { display: flex; align-items: center; justify-content: space-between; }
+    .bar, footer { padding: 17px 0; font-size: 14px; color: var(--quiet); }
+    .bar { border-bottom: 1px solid var(--rule); }
+    header { gap: 20px; padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.5 Georgia, serif;
+      letter-spacing: .16em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); line-height: 1.35; }
+    h1 { margin: 10px 0; font-size: clamp(32px, 4.1vw, 48px); letter-spacing: .04em; }
+    header p { margin: 0; color: var(--quiet); font-size: 15px; }
+    header svg { width: 30%; max-width: 304px; flex: none; }
+    .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 6%; padding-top: 32px; }
+    nav { position: sticky; top: 20px; align-self: start; }
+    nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 10px 0;
+      color: var(--quiet);
+      font-size: 15px;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav a:hover, nav a[aria-current] { color: var(--accent); }
+    nav a[aria-current] { font-weight: 600; }
+    nav span, h2 span { font-family: Georgia, serif; color: var(--accent); }
+    nav span { font-size: 14px; }
+    section, li { scroll-margin-top: 18px; }
+    section + section { margin-top: 38px; }
+    h2 { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 25px; }
+    h2 span { display: inline-block; width: 46px; font-size: 22px; }
+    ol { list-style: none; padding: 0; margin: 0; }
+    li {
+      display: grid;
+      counter-increment: list-item;
+      grid-template-columns: 46px 37% minmax(0, 1fr);
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    li::before { content: counter(list-item, decimal-leading-zero); font: italic 20px Georgia, serif; color: var(--accent); }
+    li:target { background: #e4f0ff; }
+    h3 { font-size: 19px; padding-right: 12px; }
+    h3 small { display: block; margin-top: 3px; font: 14px/1.4 Georgia, serif; color: var(--quiet); }
+    li p { margin: 0; font-size: 15px; }
+    li a { display: block; width: fit-content; margin-top: 4px; font-size: 14px; font-weight: 600; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 900px) {
+      .layout { display: block; padding-top: 12px; }
+      nav { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; margin-bottom: 30px; }
+      nav a { gap: 8px; }
+    }
+    @media (max-width: 680px) {
+      header { display: block; position: relative; padding: 22px 0; }
+      header svg { position: absolute; right: 0; top: 16px; width: 24%; }
+      h1 { font-size: clamp(24px, 7.4vw, 34px); }
+      .label { font-size: 10px; gap: 7px; letter-spacing: .11em; }
+      .label::before { width: 18px; }
+      header p, nav a { font-size: 14px; }
+      nav { grid-template-columns: 1fr 1fr; gap: 0 12px; }
+      h2 { font-size: 22px; }
+      h2 span { width: 36px; font-size: 19px; }
+      li { grid-template-columns: 36px 1fr; align-items: baseline; }
+      li p { grid-column: 2; margin-top: 6px; font-size: 14px; }
+      h3 { font-size: 18px; padding: 0; }
+    }
+    @media (max-width: 360px) {
+      nav a { font-size: 13px; gap: 5px; }
+      header svg { width: 20%; top: 29px; }
+    }
+    @media print {
+      .layout { display: block; }
+      nav, .bar, footer { display: none; }
+      h2 { break-after: avoid; }
+      li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <div class="bar"><a href="../index.html">← 学习笔记</a><span>6 个板块 · 22 个模块</span></div>
+    <header>
+      <div>
+        <div class="label" lang="en">AI LEARNING ROADMAP</div>
+        <h1>人工智能学习总纲</h1>
+        <p>先打好数学和深度学习基础，再按兴趣选修各个方向。<br>系统与科研实践贯穿全程。</p>
+      </div>
+      <svg viewBox="0 0 310 150" aria-hidden="true" fill="none" stroke="#204f83" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="151" cy="69" r="57" fill="#d9eaff" stroke="none"/>
+        <path d="M19 121 89 50 125 83 150 59 192 102 236 72 291 122Z" fill="#a9cef7"/>
+        <path d="M89 50 80 85 120 91Z" fill="#6fa4e1"/>
+        <path d="M91 119 207 25 283 123Z" fill="#77a9e3"/>
+        <path d="M203 28 192 64 215 91 181 119H91Z" fill="#eef7ff"/>
+        <path d="M158 65 207 25 237 64 214 55 204 67 190 54 174 65 177 55Z" fill="#fff"/>
+        <path d="M207 25V4l32 5-32 8" fill="#246bc1"/>
+        <path d="M9 125Q60 79 138 97T232 100Q259 94 301 125Z" fill="#dcecff"/>
+        <path d="M23 125Q86 100 134 115T268 109M8 125H302M45 132H99M112 132H234M242 132H265" stroke-width="1"/>
+        <path d="M67 125C53 97 172 113 145 94S190 89 185 73L194 62" stroke="#145bb5" stroke-dasharray="4 5" stroke-width="2.5"/>
+        <g fill="#fff" stroke="#145bb5" stroke-width="2.5">
+          <circle cx="67" cy="125" r="4"/><circle cx="145" cy="94" r="4"/><circle cx="185" cy="73" r="4"/>
+        </g>
+        <path d="M15 63H54M36 56H67M104 34H132M121 28H141M251 45H284M265 39H297" stroke="#6999d0"/>
+      </svg>
+    </header>
+    <div class="layout">
+      <nav aria-label="总纲导航">
+        <a href="#foundations"><span>A</span>基础知识</a>
+        <a href="#methods"><span>B</span>核心模型与方法</a>
+        <a href="#modalities"><span>C</span>视觉、音频与语言</a>
+        <a href="#spatial"><span>D</span>三维视觉与重建</a>
+        <a href="#multimodal"><span>E</span>多模态与世界模型</a>
+        <a href="#practice"><span>F</span>系统与科研实践</a>
+      </nav>
+      <div>
+        <section id="foundations">
+          <h2><span>A</span>基础知识</h2>
+          <ol start="1">
+            <li id="mathematics">
+              <h3>数学基础<small lang="en">Mathematical Foundations</small></h3>
+              <p>线性代数、微积分、概率统计、优化、信息论、数值计算与最优传输<a href="./mathematical_foundations/index.html">进入数学基础目录 →</a></p>
+            </li>
+            <li id="computer-science">
+              <h3>计算机科学与编程<small lang="en">Computer Science &amp; Programming</small></h3>
+              <p>数据结构与算法、计算机组成、操作系统、网络、Python、C++ 与 Git</p>
+            </li>
+            <li id="machine-learning">
+              <h3>机器学习<small lang="en">Machine Learning</small></h3>
+              <p>回归与分类、树模型、聚类与降维、贝叶斯推断、泛化与评估</p>
+            </li>
+            <li id="deep-learning">
+              <h3>深度学习<small lang="en">Deep Learning</small></h3>
+              <p>反向传播、优化与正则化、卷积网络、序列模型、Transformer 与 PyTorch</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="methods">
+          <h2><span>B</span>核心模型与方法</h2>
+          <ol start="5">
+            <li id="representation">
+              <h3>表征学习<small lang="en">Representation Learning</small></h3>
+              <p>自监督学习、对比学习、掩码建模、知识蒸馏与离散表征</p>
+            </li>
+            <li id="generative">
+              <h3>深度生成模型<small lang="en">Deep Generative Models</small></h3>
+              <p>变分推断、自回归、VAE、GAN、归一化流、扩散模型与流匹配<a href="../deep_generative_models/index.html">阅读现有 8 章笔记 →</a></p>
+            </li>
+            <li id="reinforcement">
+              <h3>强化学习<small lang="en">Reinforcement Learning</small></h3>
+              <p>马尔可夫决策过程、价值估计、策略梯度、PPO 与基于奖励的后训练</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="modalities">
+          <h2><span>C</span>视觉、音频与语言</h2>
+          <ol start="8">
+            <li id="vision">
+              <h3>计算机视觉<small lang="en">Computer Vision</small></h3>
+              <p>图像形成、采样与滤波、特征匹配、图像分类、目标检测与分割</p>
+            </li>
+            <li id="images">
+              <h3>图像生成与编辑<small lang="en">Image Generation &amp; Editing</small></h3>
+              <p>图像编码、潜空间扩散、DiT、条件控制、图像编辑与质量评估</p>
+            </li>
+            <li id="video">
+              <h3>视频理解与生成<small lang="en">Video Understanding &amp; Generation</small></h3>
+              <p>运动估计、目标跟踪、时空建模、视频压缩、长视频理解与生成一致性</p>
+            </li>
+            <li id="audio">
+              <h3>音频与语音<small lang="en">Audio &amp; Speech</small></h3>
+              <p>数字信号处理、时频分析、神经音频编解码、语音识别与合成、全双工对话</p>
+            </li>
+            <li id="llm">
+              <h3>大语言模型<small lang="en">Large Language Models</small></h3>
+              <p>分词、预训练、指令微调、偏好优化、推理与工具使用</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="spatial">
+          <h2><span>D</span>三维视觉与重建</h2>
+          <ol start="13">
+            <li id="graphics">
+              <h3>计算机图形学<small lang="en">Computer Graphics</small></h3>
+              <p>坐标变换、光栅化、光线追踪、材质与光照、体渲染与可微渲染</p>
+            </li>
+            <li id="geometry">
+              <h3>三维视觉与多视图几何<small lang="en">3D Vision &amp; Multi-View Geometry</small></h3>
+              <p>相机标定、位姿估计、对极几何、三角测量与光束法平差</p>
+            </li>
+            <li id="reconstruction">
+              <h3>三维重建<small lang="en">3D Reconstruction</small></h3>
+              <p>从运动恢复结构（SfM）、多视图立体（MVS）、点云配准、NeRF 与 3D 高斯泼溅</p>
+            </li>
+            <li id="generation-3d">
+              <h3>三维生成<small lang="en">3D Generation</small></h3>
+              <p>三维表示、多视图一致性、从文本或图像生成三维物体与场景</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="multimodal">
+          <h2><span>E</span>多模态与世界模型</h2>
+          <ol start="17">
+            <li id="alignment">
+              <h3>多模态学习<small lang="en">Multimodal Learning</small></h3>
+              <p>跨模态对齐、信息融合、图文检索、音视频同步与时空定位</p>
+            </li>
+            <li id="mllm">
+              <h3>多模态大语言模型<small lang="en">Multimodal Large Language Models</small></h3>
+              <p>视觉与语音接入、跨模态推理、统一理解与生成、幻觉评测</p>
+            </li>
+            <li id="world-models">
+              <h3>世界模型与空间智能<small lang="en">World Models &amp; Spatial Intelligence</small></h3>
+              <p>空间关系、动态场景表示、动作条件预测、环境模拟与规划</p>
+            </li>
+            <li id="embodied">
+              <h3>具身智能<small lang="en">Embodied AI</small></h3>
+              <p>机器人感知、模仿学习、视觉语言动作模型、仿真与控制</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="practice">
+          <h2><span>F</span>系统与科研实践</h2>
+          <ol start="21">
+            <li id="systems">
+              <h3>AI 系统与工程<small lang="en">AI Systems</small></h3>
+              <p>GPU 架构、CUDA、混合精度、分布式训练、显存优化与推理部署</p>
+            </li>
+            <li id="research">
+              <h3>科研方法与实验设计<small lang="en">Research Methods</small></h3>
+              <p>文献检索、论文精读、基线复现、消融实验、误差分析与学术写作<a href="../daily-arxiv-paper/index.html">浏览论文日报 →</a></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+    <footer><a href="../index.html">← 学习笔记</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+  <script>
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    function highlight() {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const selected = links.findIndex(link => link.hash === location.hash);
+      const current = atEnd && selected >= 0 && sections[selected].getBoundingClientRect().top >= 0
+        ? selected : atEnd ? sections.length - 1
+        : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= 48));
+      for (const [i, link] of links.entries()) {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('scroll', highlight, {passive: true});
+    addEventListener('hashchange', highlight);
+    addEventListener('resize', highlight);
+    highlight();
+  </script>
+</body>
+</html>

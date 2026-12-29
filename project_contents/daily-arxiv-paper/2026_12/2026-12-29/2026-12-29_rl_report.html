@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-29">← Daily arXiv Digest</a><span>/</span><span>2026-12-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-29 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>21</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 21 篇</summary><a href="#paper-1">1. Tarot: Optimizing RL Post-Training with Predictive Filter and Group-Utility-Aware Scheduler</a>
+<a href="#paper-2">2. STaR-VL: Capability-Aligned Reinforcement Learning for Visual-Temporal Memory</a>
+<a href="#paper-3">3. Rubrics as Selectors: Quality-Aware Trajectory Downsampling for Reinforcement Learning with Verifiable Rewards</a>
+<a href="#paper-4">4. ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus</a>
+<a href="#paper-5">5. DualCon-VG: Test-Time Reinforcement Learning for Visual Grounding via Dual Consistency</a>
+<a href="#paper-6">6. Stepwise Lagrangian Policy Optimization with Safety Constraints</a>
+<a href="#paper-7">7. Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference</a>
+<a href="#paper-8">8. CodePlot-CoT-R1: Reinforced Mathematical Visual Reasoning By Thinking with Code-Driven Images</a>
+<a href="#paper-9">9. FrameRA: Frame-Anchored Low-Rank Adaptation for RLVR</a>
+<a href="#paper-10">10. Rethinking Rubric-Based Reinforcement Learning through Process Supervision</a>
+<a href="#paper-11">11. Real-Time Computer Use Agents with Asymmetric Self-Play</a>
+<a href="#paper-12">12. SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning</a>
+<a href="#paper-13">13. RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning</a>
+<a href="#paper-14">14. Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation</a>
+<a href="#paper-15">15. Feasibility Before Optimality: Feasibility-Aligned Policy Optimization for End-to-End LLM-Based Combinatorial Optimization</a>
+<a href="#paper-16">16. Reinforcing Multi-Dimensional Summarization via Global-to-Local Advantage Redistribution for Fine-Grained Credit Assignment</a>
+<a href="#paper-17">17. MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training</a>
+<a href="#paper-18">18. Trajectory-Consistent Diffusion Policies for Offline Reinforcement Learning</a>
+<a href="#paper-19">19. Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a>
+<a href="#paper-20">20. PHI-DQN: Progressive-Horizon In-Context Fitted Q-Iteration for Deep Q-Network</a>
+<a href="#paper-21">21. CAPO: Real-World Reinforcement Learning for VLA via Corrective Adjoint Policy Optimization</a></details></aside><article><h3 id="paper-1">1. Tarot: Optimizing RL Post-Training with Predictive Filter and Group-Utility-Aware Scheduler</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41639" rel="noopener noreferrer" target="_blank">2612.41639</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-architecture, dataset, tarot, optimizing, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.LG, cs.AI, cs.DC | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Gangmuk Lim; Aneesh Durg; Brighten Godfrey; Christopher J. Rossbach; Aashaka Shah; Roshan Dathathri</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign; University of Texas at Austin; Microsoft; Microsoft Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large Language Models (LLMs) are post-trained with Reinforcement Learning (RL) to improve their performance on specific tasks. In group-based RL methods, rollout generates multiple trajectories per prompt, forming a group; during training, the model learns from differences in the rewards among trajectories in the same group. Prior systems reduce the time to complete a trajectory or a group, but groups where all trajectories succeed or all fail teach the model nothing. Post-training systems discard such groups after rollout, yet generating them costs as much as generating any other group. We present Tarot, a set of plugins to the rollout system that reduce wasted rollout work and improve post-training goodput. Tarot uses the initial trajectories of a group to predict whether the group is useful to the trainer and discards groups that are unlikely to be useful. The predictor is based on simple decision trees that are learned during rollout, so it adapts to both the current model and the dataset. Furthermore, Tarot prioritizes groups based on their arrival order and predicted usefulness, and schedules each trajectory with its group&#39;s priority. On up to 16 NVIDIA H100 GPUs, Tarot improves the end-to-end post-training time for the same training steps by 1.21x on average across four workloads compared to the state-of-the-art, while preserving accuracy. For Qwen3-8B on 8 H100 GPUs with the Terminal-Bench dataset, Tarot reaches the same accuracy level 1.52x faster, reducing the time to reach it from 29.6 hours to 19.5 hours.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 提出 RL 后训练系统 Tarot，用预测过滤与组效用感知调度减少全对/全错组的无效计算，加速分组强化学习训练。</p>
+<hr>
+<h3 id="paper-2">2. STaR-VL: Capability-Aligned Reinforcement Learning for Visual-Temporal Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44164" rel="noopener noreferrer" target="_blank">2612.44164</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-context, llm-reasoning, vlm-architecture, reasoning, vlm, University of New South Wales, Australia | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Chih-Ting Liao; Zhikai Pan; Qinglong Zheng; Xin Cao</p>
+<p><strong>Affiliation</strong>: University of New South Wales, Australia; University of Illinois at Urbana-Champaign, United States</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models can recognize objects in individual images yet struggle to tell which objects have appeared or disappeared since an earlier observation. We introduce STaR-VL, a three-stage approach to visual-temporal memory that keeps the vision-language backbone frozen. Using low-rank adaptation (LoRA), we train separate adapters for single-frame perception, recurrent memory updates from symbolic observations, and reasoning over image sequences. Each stage combines supervised fine-tuning with reinforcement learning using a reward tailored to that stage. On SpaMEM, a benchmark of changing indoor scenes, STaR-VL outperforms joint rank-48 LoRA on all 13 backbones tested (2B-32B) when both methods train on the same houses. On Qwen2.5-VL-3B, the visual-history score (V-score) rises from 40.80 to 47.60. Detecting object additions and removals accounts for most of this gain, and the advantage on both tasks persists on two additional sets of held-out houses. At 32B, STaR-VL gains 7.4 points over joint LoRA with visual histories and 4.7 with symbolic histories. Beyond SpaMEM, the 3B and 7B models improve over their unadapted backbones on three of four benchmarks, with gains of 12.9 and 13.1 points on VSI-Bench, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 提出三阶段能力对齐强化学习方法 STaR-VL，以独立 LoRA 适配器学习单帧感知、符号记忆更新与序列推理，提升视觉时序记忆。</p>
+<hr>
+<h3 id="paper-3">3. Rubrics as Selectors: Quality-Aware Trajectory Downsampling for Reinforcement Learning with Verifiable Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44752" rel="noopener noreferrer" target="_blank">2612.44752</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, reasoning, rlvr, reward-model, School of Software and Microelectronics, Peking University, Beijing, China | <strong>Categories</strong>: cs.LG, cs.CL | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Jiaye Feng; Jie Huang; Yuankun Liu; Tong Mo; Weiping Li</p>
+<p><strong>Affiliation</strong>: School of Software and Microelectronics, Peking University, Beijing, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning with Verifiable Rewards (RLVR) trains policies from automatically checked outcomes, yet answer correctness does not guarantee a sound solution process. Rigorous trajectories and those containing invalid intermediate steps, missing justification, or unnecessary detours can receive the same positive reward despite differing in training utility. This mismatch motivates selecting better trajectories for policy updates while preserving binary verification. We introduce Rubrics as Selectors (RaS), an online trajectory downsampling framework that uses a strong external LLM judge and an explicit, domain-adaptable rubric to rank verifier-correct rollouts by process quality. RaS retains higher-scoring correct trajectories and matched incorrect trajectories to form a half-size update set. Rubric scores guide selection only, while binary verifier rewards remain unchanged. Across two base models and mathematical-reasoning and code-generation tasks, RaS generally outperforms full-update RLVR, maximum-variance downsampling, and random or low-rubric selection in domain while remaining competitive out of domain. By retaining all rollouts but using quality-aware downsampling to halve trajectories for actor optimization, RaS improves both performance and end-to-end training efficiency across models and tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 提出在线轨迹降采样框架 RaS，用强外部 LLM 评分细则按训练效用筛选 RLVR 轨迹，同时保留二元可验证奖励。</p>
+<hr>
+<h3 id="paper-4">4. ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45062" rel="noopener noreferrer" target="_blank">2612.45062</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, distillation, reasoning, grpo, policy-optimization, Peking University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Guanyu Wang; Xu Chu</p>
+<p><strong>Affiliation</strong>: Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recursive self-improvement (RSI) methods based on iterative weight updates typically construct training signals from the previous generation&#39;s problem-solving experience and rely primarily on reinforcement learning (RL) to update the language model&#39;s weights. During RL, however, gradient interference across problems causes the model to forget some solutions as it learns others. Performance plateaus when forgetting offsets the gains from learning new solutions. We introduce ReAscent, an RSI method that uses distillation to reduce forgetting during subsequent RL. In each round, we initialize the student with the weights of the original model. Through on-policy distillation (OPD), the student inherits its predecessor&#39;s strategies and closely matches its performance while returning to a learning state in which the acquisition rate exceeds the forgetting rate. The student then explores new solutions independently using Group Relative Policy Optimization (GRPO) and becomes the teacher for the next round. Experiments on mathematical reasoning, code generation, and question answering show that ReAscent surpasses the performance plateau of a single RL run and yields further gains over multiple rounds without additional training data or a larger model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 提出递归自我改进方法 ReAscent，在后续强化学习中引入蒸馏以减轻跨问题梯度干扰造成的遗忘与性能平台。</p>
+<hr>
+<h3 id="paper-5">5. DualCon-VG: Test-Time Reinforcement Learning for Visual Grounding via Dual Consistency</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44342" rel="noopener noreferrer" target="_blank">2612.44342</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-efficiency, llm-reasoning, vlm-architecture, vlm-understanding, gui-agent, Beihang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jinyang Du; Guoqing Li; Hongkun Dou; Hongjue Li; Yue Deng</p>
+<p><strong>Affiliation</strong>: Beihang University; Zhongguancun Academy</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual grounding requires models to localize image regions according to language instructions and is a fundamental capability of vision-language models (VLMs). While supervised fine-tuning and reinforcement learning have advanced this capability, they still rely on additional annotations to adapt VLMs to new scenarios. Test-time reinforcement learning (TTRL) offers a label-free alternative, yet extending it to visual grounding remains challenging because continuous coordinate outputs are incompatible with standard consensus-based methods, and spatial agreement alone does not guarantee semantic alignment with the instruction. To address these challenges, we propose DualCon-VG, a TTRL framework that leverages the reciprocal tasks of visual grounding and visual referring to evaluate dual consistency for reliable pseudo-label selection. From the visual grounding perspective, we introduce a Spatial Consistency Score measuring each candidate&#39;s agreement with spatial consensus. From the visual referring perspective, we design a Semantic Consistency Score measuring how strongly each candidate region supports the instruction via visual information gain. DualCon-VG combines the two scores to select a pseudo-label from the sampled candidates, which then provides localization rewards for policy optimization. Experiments on general visual grounding (GVG) and Graphical User Interface (GUI) grounding benchmarks show that DualCon-VG delivers consistent improvements across both domains. In particular, it achieves steady gains on GVG using only 256 unlabeled samples, including a 4.0% accuracy improvement on GroundingSuite. On GUI grounding, it surpasses the base model by 6.68% on ScreenSpot-v2. These results demonstrate the potential of TTRL for visual grounding, establishing DualCon-VG as a data-efficient, label-free adaptation framework.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出测试时强化学习方法 DualCon-VG，通过空间与语义双重一致性奖励，在无额外标注下提升视觉语言模型定位能力。</p>
+<hr>
+<h3 id="paper-6">6. Stepwise Lagrangian Policy Optimization with Safety Constraints</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44479" rel="noopener noreferrer" target="_blank">2612.44479</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, safety, policy-optimization, stepwise, lagrangian, University of Piraeus | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: George Papadopoulos; Vaios Konstantopoulos; Piyabhum Chaysri; Theodore Tranos; Isel Grau; Konstantinos Blekas; George Vouros</p>
+<p><strong>Affiliation</strong>: University of Piraeus; University of Ioannina; Eindhoven University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>To address the major challenges regarding agents&#39; safe behavior, safe Reinforcement Learning (RL) algorithms take a data-driven approach, following the known exploration-exploitation paradigm. This allows agents to learn and adapt effectively without prior knowledge of dynamics. This work aims to leverage the ability of model-free RL methods via primal-dual methods to find safe and optimal policies. In doing so, it formalizes a stepwise Lagrangian method with a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">λ</annotation></semantics></math></span> multiplier function optimized at every time step across trajectories. This offers a way to adhere to trajectory-level constraints while optimizing per step: In doing so, the trajectory-level constraints are translated to stepwise local constraints, reallocating risk at any step, in continuous and large state-action spaces, without being conservative. Based on the proposed formulation, we present a stepwise policy optimization method instantiated with local policy search and Trust-Region algorithms. For Trust-Region methods, we show the lower bound on policy improvement, and we provide a worst-case constraint violation bound. The proposed algorithms are evaluated in challenging CMDPs, showing their effectiveness in comparison to state-of-the-art algorithms.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 提出逐步拉格朗日策略优化方法，逐时间步优化拉格朗日乘子，在轨迹级安全约束下求解近优策略。</p>
+<hr>
+<h3 id="paper-7">7. Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45136" rel="noopener noreferrer" target="_blank">2612.45136</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, aigc-image, llm-reasoning, vlm-architecture, reasoning, vlm, reward-model, Meta Superintelligence Labs | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Tianyi Xiong; Chenxi Liu; Chunyuan Deng; Jinfa Huang; Kaiyu Zhang; Xiaofang Wang; Ramani Duraiswami; Xiaoyu Sun; Shuyan Dong</p>
+<p><strong>Affiliation</strong>: Meta Superintelligence Labs; University of Maryland, College Park; Rice University; University of Rochester</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model&#39;s reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 提出以可视化代码为接口构造多模态偏好数据的方法 Code2Pref，通过可执行视觉检查生成针对特定失败模式的偏好监督，用于视觉生成奖励模型。</p>
+<hr>
+<h3 id="paper-8">8. CodePlot-CoT-R1: Reinforced Mathematical Visual Reasoning By Thinking with Code-Driven Images</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45386" rel="noopener noreferrer" target="_blank">2612.45386</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-reasoning, reasoning, policy-optimization, benchmark, dataset | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Chengqi Duan; Kaiyue Sun; Rongyao Fang; Ke Wang; Zhekai Chen; Ruichuan An; Yueman Feng; Hongsheng Li; Yi Ma; Manyuan Zhang; Xihui Liu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mathematical reasoning often requires visual constructions, such as auxiliary lines or function plots. Text-only reasoning cannot directly inspect these constructions, while generating images in pixel space offers limited control over geometric relationships. We present CodePlot-CoT-R1, a framework that interleaves mathematical reasoning with executable plotting code. The model observes each rendered figure before continuing its derivation. We construct Math-VR, a bilingual dataset and benchmark with 89,075 distinct problems, and develop MatplotCode to convert diagrams into plotting scripts for supervised fine-tuning. Supervised models tend to reproduce the plotting habits of their training examples, even when a diagram is unnecessary. To encourage exploration without compromising code reliability, we introduce Decoupled Group Relative Policy Optimization. It assigns separate gradient weights and regularization strengths to reasoning and code, and uses figure quality to guide code generation alongside mathematical correctness. On Math-VR, overall answer accuracy rises from 22.1% for the supervised model to 26.3% for CodePlot-CoT-R1. On the text-only subset, CodePlot-CoT-R1 outperforms the base model by 25.8 percentage points. It also improves accuracy on MathVision-mini and GSM8K while plotting less often.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出代码驱动图像的交错数学视觉推理框架 CodePlot-CoT-R1，让模型观察可执行绘图代码渲染结果，并构建 Math-VR 数据集与基准。</p>
+<hr>
+<h3 id="paper-9">9. FrameRA: Frame-Anchored Low-Rank Adaptation for RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41670" rel="noopener noreferrer" target="_blank">2612.41670</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, reasoning, rlvr, framera, frame, Rutgers University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Meijia Chen; Hao Li; Rui Zhang; Zichen Yuan; Donghan Li; Yufan Zou; Zijun Tian; Hongshan Lin; Weizhi Du; Tianyu Shi; Jiangbo Yu; Alaa Khamis</p>
+<p><strong>Affiliation</strong>: Rutgers University; The Ohio State University; University of Michigan; McGill University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) improves reasoning through small, directional updates. Existing rotation-based adapters normalize their low-rank factors before rotation, allowing the gains to drift in the model&#39;s input coordinates. We propose FrameRA (Frame-Anchored Low-Rank Adaptation), which normalizes the effective low-rank projection after rotation to anchor the constraint in the input frame. The rotation remains trainable, and the residual&#39;s gradient guides its updates. Together, these operations let the adapter learn task-specific directions while keeping the projection&#39;s per-channel gains fixed. Experiments on five models from 1.5B to 8B show that FrameRA achieves the best average scores on both mathematical and code RLVR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 提出帧锚定低秩适配器 FrameRA，在旋转后归一化有效低秩投影以稳定输入坐标约束，改善 RLVR 微调中的方向漂移。</p>
+<hr>
+<h3 id="paper-10">10. Rethinking Rubric-Based Reinforcement Learning through Process Supervision</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41847" rel="noopener noreferrer" target="_blank">2612.41847</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-reasoning, reward-model, benchmark, The Pennsylvania State University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Ke Fang; Jiale Zhao; Lu Cheng</p>
+<p><strong>Affiliation</strong>: The Pennsylvania State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with rubric-based rewards is widely used to post-train large language models (LLMs) on tasks without verifiable answers. However, outcome-level rewards can encourage reward hacking, leading to unnecessarily long and heavily structured responses even when rubrics contain few formatting criteria. We propose a process-level rubric reward that segments responses, matches segments to query-specific step rubrics, and evaluates them alongside an overall response rubric. Experiments with Qwen3-4B show that rubric content primarily determines accuracy, while reward granularity controls response length. Our approach reduces response length by 38% and 56% across two backbones on an open-ended benchmark, without statistically significant changes in accuracy or degradation on closed-form benchmarks. These findings demonstrate that process-level rewards can mitigate response inflation while preserving task performance. Code is available at <a href="https://anonymous.4open.science/r/process-rubric-rewards" rel="noopener noreferrer" target="_blank">https://anonymous.4open.science/r/process-rubric-rewards</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出过程级评分细则奖励，将回复分段匹配查询特定步骤细则并联合整体评分，缓解评分细则强化学习中的奖励黑客与冗长结构化输出。</p>
+<hr>
+<h3 id="paper-11">11. Real-Time Computer Use Agents with Asymmetric Self-Play</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41976" rel="noopener noreferrer" target="_blank">2612.41976</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-agent, vlm-agent, real-time, gui-agent, agent, Massachusetts Institute of Technology | <strong>Categories</strong>: cs.AI, cs.CL, cs.MM | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Rongjie Huang; Ao Qu; Kaichen Zhou; Paul Pu Liang</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 提出非对称执行器-监督者智能体 SpeedCUA，由 4B 执行器快速操作 GUI、27B 监督者规划纠错，并用非对称自博弈训练实现实时计算机使用。</p>
+<hr>
+<h3 id="paper-12">12. SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42596" rel="noopener noreferrer" target="_blank">2612.42596</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-agent, agent, policy-optimization, dataset, evaluation, Biren Technology | <strong>Categories</strong>: cs.LG, cs.DC | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yuanqing Liu; Liucheng Duan</p>
+<p><strong>Affiliation</strong>: Biren Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models have achieved remarkable progress in CUDA and Triton GPU kernel generation. Extending this capability to specialized programming environments requires backend-specific training data and execution validation. We present SUPACODER, a GPU kernel generation agent trained with hardware execution feedback for the T-Mode programming model of BIRENSUPA. To facilitate model training and evaluation, we build a dataset of 4000 standardized T-Mode kernel tasks derived from production-grade Biren GPU acceleration libraries. Each task includes an independent reference implementation, a compilation and execution evaluator, and mutation tests to validate the evaluator&#39;s ability to filter invalid implementations. Built upon the Qwen3.8-27B model, we first apply supervised fine-tuning to teach the model the SUPA programming paradigm, followed by execution-feedback reinforcement learning using Group Relative Policy Optimization to yield SUPACODER. Evaluated on 160 test tasks, SUPACODER increases the compilation pass rate from 20.63% to 74.38% and the correctness rate from 5.00% to 46.25% relative to the base model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 为壁仞 GPU 的 T-Mode 编程模型提出执行反馈强化学习内核智能体 SUPACODER，并构建 4000 个标准化内核任务数据集用于训练评测。</p>
+<hr>
+<h3 id="paper-13">13. RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42666" rel="noopener noreferrer" target="_blank">2612.42666</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-efficiency, distillation, agent, calibration, grpo, Hangzhou Dianzi University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Junjie Guan; Jichao Wang; Lingfang Zeng; Haibing Yin; Xiaofeng Huang; Chenyang Wang; Changyuan Li; Fei Yang; Wen Cheng</p>
+<p><strong>Affiliation</strong>: Hangzhou Dianzi University; Zhejiang Lab; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic reinforcement learning (RL) trains language models through multi-turn interactions, yet sparse trajectory-level rewards offer little guidance on which decisions contributed to the outcome. On-policy self-distillation (OPSD) provides denser feedback by rescoring student actions under privileged context such as task skills. However, teacher preference alone does not establish whether an action advanced the task. We propose Retrospectively Informed Credit Attribution (RICA), which learns from past outcomes when to trust local teacher-student signals and uses them to assign credit across turns and tokens. RetroBank fits a compact sequence model to recent successful and failed trajectories. Given a completed trajectory and its outcome, forward-backward smoothing estimates turn-level credit. CreditLens then measures each decision token&#39;s influence on that same credit estimate through exact local posterior reweighting. The resulting weights scale policy advantages while preserving their sign, requiring no intermediate labels or extra rollouts. Evaluated on ALFWorld, WebShop, and SearchQA across Qwen3-4B and Qwen3-8B, RICA improves over GRPO and strong self-distillation baselines, reaching 79.7% ALFWorld success (+11.5 points over GRPO) and 88.2 WebShop Score at 8B, with 4B ablations showing gains from outcome calibration, terminal conditioning, and token weighting. Code is available at <a href="https://github.com/fantasyjjay/RICA-OPSD" rel="noopener noreferrer" target="_blank">https://github.com/fantasyjjay/RICA-OPSD</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 提出回溯信息信用分配方法 RICA，利用过去结果学习何时信任局部教师-学生信号，并在多轮交互与 token 级分配智能体 RL 信用。</p>
+<hr>
+<h3 id="paper-14">14. Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43233" rel="noopener noreferrer" target="_blank">2612.43233</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, aigc-image, grpo, reward-model, image-generation, benchmark, evaluation, School of Computer Science, Wuhan University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Jianqun Zhou; Zhehan You; Zhenhao Wang; Jinhui Zhao; Wei Deng; Xian Hu; Daiguo Zhou; Yu Wu</p>
+<p><strong>Affiliation</strong>: School of Computer Science, Wuhan University; Xiaomi Corporation; School of Computer Science and Technology, Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image models generate multiple candidates per prompt, and reward models are used to select among or rank them. Although benchmarks with human preferences over multiple images exist, reward model evaluation still centers largely on pairwise accuracy. Whether this metric adequately reflects a model&#39;s ability to recover human rankings over entire candidate sets remains underexplored. We introduce Rank-Bench, a benchmark that recasts reward-model evaluation as tie-aware ranking over candidate sets, comprising 902 rankings over 6,236 images across 11 diagnostic dimensions. Rank-Bench reveals that comparable pairwise accuracy does not imply comparable set-level ranking agreement. We propose MarginRM, a relative-margin reward model trained to predict criterion-level signed ordinal margins and explanations under prompt-specific rubrics. At inference, it scores each candidate relative to a shared anchor under a common rubric, yielding a ranking over the full candidate set. Under all-pairs evaluation on Rank-Bench, MarginRM achieves 61.07% stable accuracy and a Kendall&#39;s <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">τ_b</annotation></semantics></math></span> of 0.519, compared with 54.47% and 0.487 for the strongest baseline. Single-anchor inference yields a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">τ_b</annotation></semantics></math></span> of 0.485 using only 27.93% of the all-pairs comparison budget. As the reward for GRPO post-training of FLUX.1-dev, it improves GenEval from 63.72 to 72.61 and T2I-CompBench from 49.22 to 54.38, while producing rankings through shared-anchor comparisons without exhaustive pairwise evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 提出 Rank-Bench 基准与相对间隔奖励，将文生图奖励模型评估转为候选集排序，并改进多候选图像生成的选择与排序。</p>
+<hr>
+<h3 id="paper-15">15. Feasibility Before Optimality: Feasibility-Aligned Policy Optimization for End-to-End LLM-Based Combinatorial Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43545" rel="noopener noreferrer" target="_blank">2612.43545</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-architecture, grpo, reward-model, policy-optimization, School of Computer Science and Engineering, Sun Yat-sen University, P.R. China | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zikang Yu; Jinbiao Chen; Jiahai Wang; Jianpeng Zhou</p>
+<p><strong>Affiliation</strong>: School of Computer Science and Engineering, Sun Yat-sen University, P.R. China; Department of Industrial Systems Engineering and Management, National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In combinatorial optimization (CO), constraints determine whether a solution is valid, while the objective evaluates quality among valid solutions. Recent work applies Group Relative Policy Optimization (GRPO) to fine-tune large language models (LLMs) to directly generate CO solutions. GRPO derives advantages from rewards normalized within each sampled group, and these advantages largely determine whether sampled solutions are reinforced or suppressed during policy optimization. However, combining feasibility and objective quality into a single reward and normalizing it jointly over feasible and infeasible samples can produce misaligned updates: feasible solutions may receive negative advantages, whereas infeasible ones may receive positive advantages. We propose Feasibility-Aligned Policy Optimization (FAPO), which separates feasible and infeasible samples into two advantage channels. FAPO assigns positive advantages to feasible solutions and negative advantages to infeasible ones, with objective quality and constraint-violation severity controlling their respective magnitudes. For groups with no feasible samples, FAPO further introduces feasible target augmentation, which repairs parseable infeasible outputs into evaluator-verified feasible targets and weights their training losses by structural overlap with the source outputs. Experiments on five NP-hard CO problems using a 7B-parameter LLM show that FAPO improves greedy-decoding feasibility over a matched GRPO baseline on all problems and attains 100% empirical feasibility on all five evaluated test sets under Best-of-8 decoding, while maintaining competitive objective quality. Code is available at <a href="https://github.com/yuzikang0/FAPO" rel="noopener noreferrer" target="_blank">https://github.com/yuzikang0/FAPO</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 提出可行性对齐策略优化，将可行性与目标质量解耦奖励，缓解 GRPO 联合归一化在约束组合优化中放大不可行样本优势的问题。</p>
+<hr>
+<h3 id="paper-16">16. Reinforcing Multi-Dimensional Summarization via Global-to-Local Advantage Redistribution for Fine-Grained Credit Assignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43805" rel="noopener noreferrer" target="_blank">2612.43805</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, grpo, reward-model, credit-assignment, policy-optimization, dataset, Beihang University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Weixiao Zhou; Xianfu Cheng; Zhoujun Li; Feifei Zhai</p>
+<p><strong>Affiliation</strong>: Beihang University; Beijing Language and Culture University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text summarization aims to condense a source input into a brief summary whose quality is inherently multi-dimensional. Although modern large language models can produce fluent and coherent summaries, they still struggle to satisfy the requirements of completeness, conciseness, and faithfulness simultaneously. Reinforcement learning offers a way to optimize multi-dimensional summarization by turning feedback on these quality aspects into a reward signal. However, existing approaches (e.g., GRPO) typically use this feedback only at the summary level, without distinguishing the contributions of different parts of a summary. Several efforts mitigate this limitation through fine-grained credit assignment but require training an auxiliary critic or process reward model. In this study, we introduce SumPO, a global-to-local policy optimization method for multi-dimensional summarization. SumPO uses a bidirectional fact-checking framework to construct a global reward for completeness, conciseness, and faithfulness and then reuses the structured fact-level judgments to compute each sentence&#39;s exact Shapley contribution. Based on these contributions, SumPO redistributes the native GRPO advantage across summary sentences to achieve fine-grained credit assignment. This attribution requires no additional evaluator calls or auxiliary process reward or value models. We evaluate SumPO on four document and dialogue summarization datasets using Qwen3.5-4B and -9B. Experiments show that SumPO achieves better multi-dimensional summarization performance than GRPO in all eight model-dataset settings. We also find that redistribution strength affects summary quality. Partial redistribution yields relatively balanced gains in completeness and conciseness, whereas full redistribution further improves conciseness, often at the expense of completeness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出全局到局部优势重分配方法，将多维摘要反馈细化为片段级信用分配，改进强化学习训练多维摘要的质量。</p>
+<hr>
+<h3 id="paper-17">17. MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44208" rel="noopener noreferrer" target="_blank">2612.44208</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-agent, llm-context, llm-efficiency, distillation, agent, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Shengtao Zhang; Jiaqian Wang; Ruiwen Zhou; Haokai Zhang; Zimeng Chen; Junwei Liao; Wenjun Xiong; Haoting Shi; Albert Meng; Bingning Wang; Weinan Zhang; Jun Wang; Ying Wen; Muning Wen</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Xidian University; National University of Singapore; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training-free recursive self-improvement methods reuse external memory to improve performance, but remain bounded by the capabilities of the frozen model. Instead, agentic post-training updates model weights, typically through rejection-sampling fine-tuning or online reinforcement learning, yet its exploration remains unguided, and online updates are costly and often unstable. At the intersection of these two paradigms, recursive agentic post-training combines experience-guided exploration with iterative weight updates, but existing methods often rely on external experts, distill trajectories indiscriminately, and incur heavy training costs. To address these limitations, we propose MemDist, a Memory-guided Self-Distillation framework that internalizes the agent&#39;s own experience into its weights autonomously, selectively, and efficiently. In Discovery, the frozen parent model accumulates a memory bank and then serves as a memory-assisted teacher with retrieved memories. In Selection, we only retain advantage trajectories, i.e., teacher trajectories on tasks where the teacher outperforms the parent. In Distillation, retrieved memories are removed from these trajectories, and a memory-free student is trained on them via offline supervised fine-tuning and replaces the parent only if it passes validation. Theoretically, we show that the selection step favors higher returns among valid teacher trajectories and clarify when a memory-free student can surpass its memory-assisted teacher in the distillation step. MemDist consistently outperforms the strongest baseline by 7.9-9.9 percentage points in average test success rate on ALFWorld, WebShop, ScienceWorld, and AutomationBench with three Qwen3.5 models (9B, 27B, and 35B-A3B). Across the four benchmarks, it uses 50-74% fewer total GPU-hours than GRPO and 61-76% fewer than SEED, with larger aggregate savings at 27B than at 9B.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 提出记忆引导的自蒸馏递归智能体后训练框架 MemDist，用历史经验指导探索并稳定迭代权重更新，减少对外部专家与无差别蒸馏的依赖。</p>
+<hr>
+<h3 id="paper-18">18. Trajectory-Consistent Diffusion Policies for Offline Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44457" rel="noopener noreferrer" target="_blank">2612.44457</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, distillation, reward-model, offline-rl, diffusion-policy, diffusion, Zhejiang University | <strong>Categories</strong>: cs.LG, cs.AI, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yichao Fu; Shangde Gao; Zhuoling Li; Wen Wang; Shangqi Gao; Ke Liu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Lancaster University; University of Cambridge</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion policies have emerged as a powerful policy class for offline reinforcement learning (RL) due to their ability to model complex, multimodal action distributions through iterative denoising. However, in offline RL, expressivity alone is not enough. Generated actions are supposed to remain within value-reliable regions of the action space to avoid extrapolation error. We find that standard diffusion policies often produce unstable denoising trajectories whose intermediate and final action candidates drift toward weakly supported regions, making critic-guided action selection unreliable and degrading teacher quality for one-step distillation. This issue is particularly pronounced on mixed-quality offline datasets, where suboptimal behaviors amplify trajectory instability. To address this problem, we propose Trajectory Consistency Rectification (TCR), a framework designed to promote denoising stability during both training and inference. At inference time, TCR aggregates locally consistent, high-value action candidates across denoising steps to suppress critic-unreliable outliers. During training, it adaptively reweights denoising steps to improve trajectory-level coherence. We show that this stabilization provides a more reliable teacher for one-step flow-matching distillation. Extensive experiments on D4RL and OGBench show that TCR consistently improves over diffusion-policy baselines, with significant gains in sparse-reward domains like AntMaze and Adroit. Moreover, one-step policies distilled from TCR achieve competitive performance among efficient single-step methods. These results suggest that enhancing the temporal consistency of denoising trajectories is a key ingredient for robust diffusion policy in offline reinforcement learning. Code is available at: <a href="https://github.com/yichaofu/TCR-Diffusion" rel="noopener noreferrer" target="_blank">https://github.com/yichaofu/TCR-Diffusion</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出轨迹一致扩散策略，约束离线强化学习去噪轨迹停留在值可靠区域，减少外推误差并提升动作选择与策略学习稳定性。</p>
+<hr>
+<h3 id="paper-19">19. Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45238" rel="noopener noreferrer" target="_blank">2612.45238</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-architecture, grpo, reward-model, diffusion, autoregressive, Sun Yat-sen University | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Yijia Fan; Jing Yang; Mingyu Liu; Kaitong Cai; Jian Wang; Keze Wang; Jusheng Zhang</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University; Snap Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Large Language Models (dLLMs) have emerged as a promising non-autoregressive paradigm for text generation, offering parallel decoding and bidirectional context modeling. However, aligning dLLMs with reinforcement learning (RL) remains a significant challenge, as the marginal likelihood of sequences in masked diffusion is typically intractable, rendering standard policy gradient methods unstable or computationally prohibitive. In this work, we propose Diffusion-Gibbs Alignment (DGA), a novel variational framework that reformulates RL for dLLMs as a distribution matching problem. DGA bypasses the explicit computation of sequence log-probabilities by leveraging a learned energy function to model the relative quality of samples. The optimization is decoupled into two stages: (1) contrastive energy ranking to capture global reward structures, and (2) weighted diffusion alignment to update the policy using energy-informed weights. Empirically, DGA achieves the highest empty-cell accuracy on Sudoku and the best Pass@1 among the evaluated dLLM RL methods on Countdown, GSM8K, MATH500 (256 tokens) and MBPP. DGA also achieves shorter wall-clock training time than Diffu-GRPO and d-TreeRPO under the evaluated hardware configurations while using direct sampling at inference. DGA offers a novel variational perspective for dLLM alignment. Our code is available at <a href="https://github.com/waltstephen/DGA" rel="noopener noreferrer" target="_blank">https://github.com/waltstephen/DGA</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 提出 Diffusion-Gibbs Alignment 变分框架，将扩散语言模型的强化学习对齐转化为分布匹配，规避难处理的边际似然问题。</p>
+<hr>
+<h3 id="paper-20">20. PHI-DQN: Progressive-Horizon In-Context Fitted Q-Iteration for Deep Q-Network</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42764" rel="noopener noreferrer" target="_blank">2612.42764</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, llm-architecture, reward-model, dqn, KAIST | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Junghun Lee; Minseo Kim; Yujeong Han</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deep Q-Networks (DQN) can be sample-inefficient during early training, while TabPFN-based in-context fitted Q-iteration (FQI) faces limitations in extending its reward horizon. We propose PHI-DQN, a teacher-student framework that integrates in-context FQI into DQN training. PHI-DQN progressively extends the teacher&#39;s effective reward horizon through warm starts and employs value clipping and large-margin loss to mitigate estimation errors. An adaptive gate further reduces reliance on unreliable teacher guidance. Experiments demonstrate improved learning performance over DQN and ICR-RL on CartPole and Acrobot, while adaptive guidance mitigates performance degradation on LunarLander.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 提出渐进时域上下文拟合 Q 迭代的师生框架 PHI-DQN，以热启动、价值裁剪与自适应门控提升 DQN 的样本效率。</p>
+<hr>
+<h3 id="paper-21">21. CAPO: Real-World Reinforcement Learning for VLA via Corrective Adjoint Policy Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44465" rel="noopener noreferrer" target="_blank">2612.44465</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: RL, VLA, embodied-ai, vlm, manipulation, Institute of Trustworthy Embodied AI, Fudan University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Guojin Zhong; Weiyao Zhang; Xingyao Lin; Tianyi Lu; Shengqi Xu; Ziyi Ye; Zuxuan Wu; Yu-Gang Jiang</p>
+<p><strong>Affiliation</strong>: Institute of Trustworthy Embodied AI, Fudan University; Shanghai Key Laboratory of Multimodal Embodied AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human-in-the-Loop Reinforcement Learning (HiL-RL) offers a practical route for adapting Vision-Language-Action (VLA) models through real-world interaction guided by human interventions. Yet effectively leveraging these interventions remains challenging, their corrective signals must first support informative value learning and then be translated into effective updates of the VLA&#39;s multi-step flow policy. To address these challenges, we propose Corrective Adjoint Policy Optimization (CAPO), a real-world RL framework that couples Corrective Value Learning (CVL) with Adjoint-based Policy Optimization (APO). Specifically, CVL exploits human corrections both to learn action values from their observed outcomes and to provide comparative supervision against rejected policy proposals. Guided by the learned critic, APO propagates action-value gradients along the VLA&#39;s native flow trajectories and converts them into local policy updates, while preserving the original deployment sampler. Across six real-world manipulation tasks, CAPO achieves the highest mean autonomous success of 93.3% and the lowest intervention rate among the evaluated methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 提出面向真实世界 VLA 的纠正伴随策略优化框架 CAPO，耦合纠正价值学习与伴随策略优化，有效利用人类干预信号更新多步流策略。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

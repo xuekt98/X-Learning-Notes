@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-20 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-20">← Daily arXiv Digest</a><span>/</span><span>2026-10-20</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-20 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SEAM: Spectral Embedding Alignment and Merging for Low-Resource TTS</a>
+<a href="#paper-2">2. MuLaCover: Flexible Cover Song Generation via Symbolic Tonal Control</a>
+<a href="#paper-3">3. Label Authority in Speech Emotion Recognition: Intended and Perceived Ground Truth in Emozionalmente</a>
+<a href="#paper-4">4. Structural Context from Audio and Lyric Evidence for Music Structure Analysis Using the New SheetSage-MSA Dataset</a>
+<a href="#paper-5">5. Manifold-Constrained Residual Adaptation with Frame-Adaptive Layer Aggregation for Speaker Verification</a>
+<a href="#paper-6">6. MS-Bench: A Condition-Stratified Multi-Speaker ASR Benchmark</a>
+<a href="#paper-7">7. Applicability and Generalization of Audio Fingerprinting Methods to Speech</a>
+<a href="#paper-8">8. Expert L2 English Speech Evaluation on a Gaming PC: Accuracy, Fluency, and Prosody with XLS-R, XEUS, and PhoneticXeus</a>
+<a href="#paper-9">9. Multilingual Voicemail and Answering Machine Detection via Pretrained Audio Embeddings and Gradient Boosting Machines</a>
+<a href="#paper-10">10. PronCFT: Pronunciation Contextual Fine-Tuning for Contextual Biasing of Out-of-Vocabulary Words in LLM-Based ASR</a></details></aside><article><h3 id="paper-1">1. SEAM: Spectral Embedding Alignment and Merging for Low-Resource TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26252" rel="noopener noreferrer" target="_blank">2610.26252</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Walaa Othman, Baher Mohammad, Stamatios Lefkimmiatis, Ammar Ali</p>
+<p><strong>Affiliation</strong>: ITMO University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Expanding the vocabulary of conditional text-to-speech (TTS) models typically requires extensive fine-tuning with paired audio, creating a major bottleneck for low-resource and cross-lingual adaptation. To address this, we introduce SEAM, a zero-audio initialization method that constructs embeddings for unseen tokens from known subtokens. Unlike standard pooling strategies that ignore sequential structure, SEAM applies a spectral filter to preserve temporal phonetic order and uses closed-form ridge regression to align the new embeddings with the pretrained conditioning manifold. Across three languages and two TTS architectures, SEAM approaches or matches baseline performance using up to four times less training data, reducing sample complexity by 75% compared to random initialization and mean pooling. Our approach provides a lightweight, reproducible, and theoretically grounded solution for vocabulary expansion in low-resource speech synthesis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批唯一一篇真正的 TTS 训练方法工作。</p>
+<hr>
+<h3 id="paper-2">2. MuLaCover: Flexible Cover Song Generation via Symbolic Tonal Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26684" rel="noopener noreferrer" target="_blank">2610.26684</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Lynn Yi, Zihan Xiong, Junjie Cao, Xiaolong Weng, Yingzhe Ma, Gus Xia, Jinliang Liu, Yuxin Xie, Xianwei Zhuang, Yuguo Yin, Qiao Jin, Gongxi Zhu</p>
+<p><strong>Affiliation</strong>: Qin Yue♮ | ×Peking University | ♭♭The Chinese University of Hong Kong | ♮Nanjing University of the Arts</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A cover song re-renders an existing piece, most commonly by preserving its tonal content -- melody and chord progression -- while reshaping other musical attributes. This suggests a natural formulation for generative cover synthesis with pretrained music language models: explicitly control tonal content, while specifying lyrics and style through text. Existing approaches condition on frame-level features, tightly coupling generation to the reference&#39;s timing and structure, and limiting flexibility such as tempo variation, structural rearrangement, or partial conditioning. To this end, we present MuLaCover, a cover generation model that conditions a pretrained text-to-song foundation model on an editable symbolic lead sheet. Our design enables alignment-free control: generated outputs preserve the tonal signature of the source without frame-level alignment, allowing flexible timing, structure, and segment-level generation. We further introduce a training curriculum with partially mismatched audio-symbolic pairs, improving diversity and robustness. We evaluate MuLaCover with objective metrics, standard subjective ratings, and in-depth expert interviews that provide fine-grained diagnostic insights. Experiments show that MuLaCover achieves state-of-the-art performance among open-source systems and is competitive with leading commercial models such as Suno-v5.5. Audio samples and code are available at our project page: <a href="https://mulalabs.ai/mulacover/" rel="noopener noreferrer" target="_blank">https://mulalabs.ai/mulacover/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「保留调性、重塑其他」是一个精确的任务分解。</p>
+<hr>
+<h3 id="paper-3">3. Label Authority in Speech Emotion Recognition: Intended and Perceived Ground Truth in Emozionalmente</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26446" rel="noopener noreferrer" target="_blank">2610.26446</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Marco Giordano, Stefano Giacomelli, Claudia Rinaldi, Fabio Graziosi</p>
+<p><strong>Affiliation</strong>: (DISIM), University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Ground truth in Speech Emotion Recognition (SER) is often presented as a single categorical fact, yet an acted emotion and the emotion heard by listeners describe different aspects of the same recording. We examine this distinction in Emozionalmente, an acted Italian corpus that provides both an elicited production label and five listener judgements for every clip. Using frozen XLS-R, HuBERT, and WavLM representations with matched probes, we compare three label authorities: the expressed condition, the listeners&#39; hard plurality, and their complete vote distribution. The results tell a consistent story. Recovering the expressed condition is easier than predicting a tie-broken listener plurality, but that gap compares two different questions rather than revealing a general loss of SER ability. As listener agreement weakens, the plurality becomes an increasingly brittle hard target. Training on the full vote distribution does not substantially change which class wins the model&#39;s hard decision, but it produces probability assignments that more closely follow the alternatives selected by listeners, especially for ambiguous clips. No authority therefore replaces the others. Expressed labels describe how speech was produced, pluralities provide an operational single-class decision, and vote distributions preserve perceptual uncertainty. For human-facing Internet of Sounds applications, evaluations should state which authority is being predicted, retain its aggregation rule and agreement information, and use distributional scores when disagreement is part of the target.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「表演的意图 vs 听到的感知」是情感标注中一个真实存在但极少被建模的区分。</p>
+<hr>
+<h3 id="paper-4">4. Structural Context from Audio and Lyric Evidence for Music Structure Analysis Using the New SheetSage-MSA Dataset</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26253" rel="noopener noreferrer" target="_blank">2610.26253</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hongbing Li, Yaolong Ju</p>
+<p><strong>Affiliation</strong>: Queen Mary University of London, London, UK | Great Bay University, Dongguan, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music structure analysis (MSA) aims to identify functional labels and their boundaries in music. Despite recent progress, three challenges remain. First, fine-grained annotations for MSA are scarce. Second, existing systems often share one encoder between boundary detection and functional labeling despite their different information requirements. Third, most end-to-end systems are audio-only and ignore structural cues from lyrics. To address these issues, we construct SheetSage-MSA, an MSA dataset derived from SheetSage, containing 13,880 cleaned excerpt annotations from 9,010 songs and approximately 82.5 hours of annotated audio. We further propose SCALE (Structural Context from Audio and Lyric Evidence), which uses separate task-specific audio pathways to model local transitions and long-range structural context, and incorporates timestamped lyrics and lyrical recurrence to refine chorus predictions. On the HarmonixSet benchmark, SCALE outperforms the existing state-of-the-art SongFormer by 3.5 and 4.2 percentage points in HR.5F and HR3F, respectively, while improving ACC by 0.9 points. An interactive demo page containing the source code is also available at <a href="https://multimodal-music-research-lab.github.io/SCALE/" rel="noopener noreferrer" target="_blank">https://multimodal-music-research-lab.github.io/SCALE/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「共享编码器」被点名——与本批 embodied 线的 PrismWAM（状态表示纠缠）是同一类问题。</p>
+<hr>
+<h3 id="paper-5">5. Manifold-Constrained Residual Adaptation with Frame-Adaptive Layer Aggregation for Speaker Verification</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25892" rel="noopener noreferrer" target="_blank">2610.25892</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zezhong Jin, Xiaoyu Wang, Zhe Li, Chong-Xin Gan, Siqing Qin, Man-Wai Mak, Kong Aik Lee</p>
+<p><strong>Affiliation</strong>: Hong Kong Polytechnic University under Project P0049192. | X. Wang is with Baidu Inc. Z. Li is with the Department of Electri-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large self-supervised speech models provide powerful representations for speaker verification, but full fine-tuning is expensive. Most conventional adapters insert small trainable modules to modify the output of each layer, while keeping the original residual connections unchanged. Building on our preliminary study of manifold-constrained Hyper-Connections in speaker encoders, we explore parameter-efficient adaptation of both residual paths and feature selection across layers. We first propose a Manifold-Constrained Residual Adapter (MCRA), which splits the hidden dimensions of each Transformer residual state into N groups and uses a small Sinkhorn-normalized matrix to exchange information among them. A learnable gate controls the balance between the original and mixed residual paths. The gate adds only one scalar parameter at each residual connection and initially favors the original path, allowing gradual adaptation. We further propose Frame-Adaptive Layer Aggregation (FALA), an attention-based aggregation method that uses a single learned query shared across all utterances to compute layer weights separately for each speech frame. Because the layer representations depend on the input, the resulting weights vary across both utterances and frames, unlike the fixed weights of a conventional layer-weighted sum. Compared with a frozen WavLM baseline using a fixed layer-weighted sum, our method achieves relative EER reductions of 22.4% on VoxCeleb1-O and 2.9% on CN-Celeb, with trainable adaptation parameters equivalent to only 0.0009% and 0.0016% of the WavLM-Large parameters, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「保持原有残差连接不变」被指出为适配器的设计盲点。</p>
+<hr>
+<h3 id="paper-6">6. MS-Bench: A Condition-Stratified Multi-Speaker ASR Benchmark</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25824" rel="noopener noreferrer" target="_blank">2610.25824</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Chunjiang He, Zheng Zi, Bingshen Mu, Yurun Li, Jingyi Wang, Zhonghua Fu, Lei Xie</p>
+<p><strong>Affiliation</strong>: ASLP Lab, Northwestern Polytechnical University | 1Demo page: <a href="https://aslp-lab.github.io/MS-Bench/" rel="noopener noreferrer" target="_blank">https://aslp-lab.github.io/MS-Bench/</a></p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-speaker automatic speech recognition (MSASR) has advanced rapidly with end-to-end speech large language models. However, existing benchmarks cover limited ranges of specific multi-speaker conditions and scenarios, making it difficult to reveal system limitations under diverse conditions and scenarios. We introduce MS-Bench\footnote{\href{<a href="https://aslp-lab.github.io/MS-Bench/}{Demo" rel="noopener noreferrer" target="_blank">https://aslp-lab.github.io/MS-Bench/}{Demo</a> page: <a href="https://aslp-lab.github.io/MS-Bench/}}" rel="noopener noreferrer" target="_blank">https://aslp-lab.github.io/MS-Bench/}}</a>, a condition-stratified benchmark for fine-grained MSASR evaluation. MS-Bench integrates both public and internal benchmarks and characterizes each recording along five dimensions: speaker number, overlap ratio, speaker similarity, speaker turn interval, and acoustic quality. We stratify these dimensions into condition ranges and construct MS-Bench with broad coverage of conditions, scenarios, languages, and recording devices. Evaluating representative commercial, open-source, and cascaded systems, we find that overlap affects both lexical recognition and speaker attribution, while other factors exhibit more task-specific effects on recognition, attribution, or temporal prediction. These results demonstrate that aggregate metrics alone obscure important MSASR failure modes and highlight the value of condition-stratified evaluation. MS-Bench aims to reveal condition-specific limitations of current MSASR systems and guide future improvements.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「按条件分层」是本批多篇基准论文的共同做法。</p>
+<hr>
+<h3 id="paper-7">7. Applicability and Generalization of Audio Fingerprinting Methods to Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26112" rel="noopener noreferrer" target="_blank">2610.26112</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.MM, cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Kemal Altwlkany, Elmedin Selmanovic, Sead Delalić, Emanuel Lacic</p>
+<p><strong>Affiliation</strong>: 2Faculty of Science, University of Sarajevo | The pioneering work done at Philips [1] and Shazam [2] ex-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio fingerprinting methods identify audio based on its content, even when the content has been possibly corrupted. Despite their applicability and usage in the speech domain, research and advancements in audio fingerprinting traditionally focus on music and are almost exclusively evaluated on music. We provide insights into speech-oriented audio fingerprinting by benchmarking the best performing audio fingerprinting models on speech data while taking into consideration the effects of noise, reverberation, temporal changes, pitch modifications, and lossy compression. Our findings indicate that audio fingerprinting methods based on self-supervised learning outperform classical approaches on speech data, while the performance of these models on speech is inferior compared to the performance that they achieve on music. Results also include an analysis of false positives, showing that fingerprinting methods are more likely to match with an audio of the same speaker rather than an audio of the same text, when mismatches occur.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「在音乐上充分研究、在语音上未经评估」是一个领域间的评测迁移缺口。</p>
+<hr>
+<h3 id="paper-8">8. Expert L2 English Speech Evaluation on a Gaming PC: Accuracy, Fluency, and Prosody with XLS-R, XEUS, and PhoneticXeus</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26406" rel="noopener noreferrer" target="_blank">2610.26406</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Richard Rose</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>oollim is a locally executable system for evaluating L2 English pronunciation accuracy, fluency, and prosody on a consumer computer. The system combines pretrained XLS-R, XEUS, and PhoneticXeus representations with reference-text features and ridge regressions trained on SpeechOcean762, the Korean Learners&#39; L2 Speech Corpus (English), J-AESOP, and their combinations. On 305 independently held-out recordings assessed by three expert raters, several ridge configurations substantially outperform archived Azure API scores obtained in January 2026 in both Spearman correlation and quadratic weighted kappa across all three constructs. These results support expert speech evaluation on consumer hardware using pretrained representations and construct-specific regressions, without neural-model fine-tuning or calibration on the private evaluation data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「本地可运行的评测」降低了发音评估的门槛。</p>
+<hr>
+<h3 id="paper-9">9. Multilingual Voicemail and Answering Machine Detection via Pretrained Audio Embeddings and Gradient Boosting Machines</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26100" rel="noopener noreferrer" target="_blank">2610.26100</a> | <strong>Score</strong>: 5.6 (relevance 5 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Kemal Altwlkany, Muamer Paric</p>
+<p><strong>Affiliation</strong>: 2Faculty of Science, University of Sarajevo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Answering machine detection (AMD) is a fundamental task in telephony that classifies whether an answered call is picked up by a human or a voicemail (machine). Despite its widespread use across cloud communication platforms, existing approaches rely on proprietary systems with undisclosed architectures, or require computationally expensive models that cannot operate in real time. We propose a lightweight AMD system that combines pretrained audio embeddings with gradient boosting machines, trained to prioritize the correct detection of human-answered calls. We evaluate seven models across two datasets: three models that we propose, a proprietary industry model, two prior academic approaches, and a large language model baseline that relies on automatic speech recognition. Furthermore, we release OpenAMD, the first publicly available AMD dataset comprising of more than 500 recordings in 7 languages. Our best model achieves the highest precision across both datasets while maintaining low inference latency. We assess the robustness of models to additive noise and packet loss, and perform tests of statistical significance to discover per-language and per-gender model performance. Finally, we evaluate our model on an out-of-domain task of detecting robocalls, where it achieves 94.34% recall without any additional training, which is comparable to the industry standard.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「广泛部署但依赖未公开的专有系统」是复现性问题的典型。</p>
+<hr>
+<h3 id="paper-10">10. PronCFT: Pronunciation Contextual Fine-Tuning for Contextual Biasing of Out-of-Vocabulary Words in LLM-Based ASR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25766" rel="noopener noreferrer" target="_blank">2610.25766</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yifan Xu, Kaixun Huang, Mengzhe Geng, Mingyu Cui, Shen Huang, Shidong Shang, Xunying Liu</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong, Hong Kong SAR, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM-based ASR systems often replace rare and out-of-vocabulary (OOV) words with familiar words that sound similar. Two factors contribute to this error: the model has not learned how an unseen word&#39;s sound maps to its spelling, and it may favor a familiar word over the one spoken, a failure we call prior suppression. Providing candidate pronunciations alone may not help: the model can treat a phoneme annotation as a marker that raises a candidate&#39;s output probability without checking its pronunciation against the speech. We propose PronCFT, which uses fixed phoneme sequences and trains the model to transcribe speech into phonemes, match them to context candidates, and output the matched spelling. During training, we alter candidate spellings while keeping their pronunciations unchanged, discouraging the model from choosing a familiar spelling without checking how the candidate sounds. A curriculum then gradually removes intermediate outputs to reduce decoding latency and prevent phoneme transcription errors from affecting the final text. The model&#39;s retained ability to use pronunciation cues suggests that this ability can be internalized. On an OOV test set filtered from open-source benchmarks, the final model, PronCFT-C, significantly improves recall from 59.89% to 83.57% (+23.68 pp). Wrong-phoneme and spelling-interference tests indicate that the gain depends on phoneme content rather than the presence of an annotation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「两个因素」被明确区分，说明这是表示问题与偏置问题两回事。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-20">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-21 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-21">← Daily arXiv Digest</a><span>/</span><span>2026-10-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-21 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Attractive Faces Skew Text-to-Image Reward Models and Leaderboards</a>
+<a href="#paper-2">2. LoCA: Local Credit Assignment for Reinforcement Learning of Autoregressive Flow-Matching TTS</a>
+<a href="#paper-3">3. Judging the Justification: Decision Certificate Supervision for Generative Reward Models</a>
+<a href="#paper-4">4. HealBench: A Fine-Grained Benchmark for Evaluating Psychological Comfort in Text-to-Image Generation</a>
+<a href="#paper-5">5. Near-Duplicate Image Selection Transfers Preferences in Vision-Language Models</a>
+<a href="#paper-6">6. Value-Rich, Differently Organized: Measuring Value Expression and Organization in AI-Generated Debates</a>
+<a href="#paper-7">7. Testing Associative Creativity in Humans and Multimodal LLMs with Difficult-to-Name Visual Stimuli</a>
+<a href="#paper-8">8. EASformer: Environment-Action-State Alignment for Industrial Generative Ranking</a>
+<a href="#paper-9">9. VisualEvolve: A Skill Self-Evolution Framework for Visual Reasoning</a>
+<a href="#paper-10">10. PI-MLLM: Psychophysics-Inspired Multimodal Large Language Model for Oddly Satisfying Video Emotion Analysis</a></details></aside><article><h3 id="paper-1">1. Attractive Faces Skew Text-to-Image Reward Models and Leaderboards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28195" rel="noopener noreferrer" target="_blank">2610.28195</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: reward-model-gen, reward-model, evaluation | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Harvey Mannering, Zhiwu Huang, Adam Prügel-Bennett</p>
+<p><strong>Affiliation</strong>: University of Southampton</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human preference is now central to the evaluation, guidance, finetuning, and ranking of text-to-image models. However, the susceptibility of human preferences to bias in image generation remains underexplored. We identify a key observation: for human faces, perceived attractiveness overrides image quality in preference judgments, even when comparing real photographs of identical fidelity. In a controlled user study, annotators rank more attractive faces as higher quality, even when unattractive real faces are compared with attractive AI-generated ones. We examine the downstream consequences of this bias. Firstly, simulating Elo rankings from user study data shows attractiveness can invert a leaderboard&#39;s ranking, elevating synthetic attractive faces over real, unattractive ones. Secondly, the same bias reappears in the human preference models. Editing 40 annotated facial attributes in isolation, we find that attractiveness is the strongest correlate of score for four of five human preference models (PickScore, MPS, HPSv2.1, HPSv3), and the strongest predictor of score in regression analysis. We further show that preference aligned generation shifts faces toward younger, more feminine faces, and can override explicit prompts for unattractive faces, thereby limiting user control. Finally, we explore mitigation strategies, both for data collection and post training on human preference models. These findings highlight the need for preference models that disentangle image quality from human cognitive bias, enabling more reliable evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把一个一直被默认忽略的混淆变量（颜值）摆到了台面上：偏好模型的分数里有相当一部分不是「质量」。</p>
+<hr>
+<h3 id="paper-2">2. LoCA: Local Credit Assignment for Reinforcement Learning of Autoregressive Flow-Matching TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28035" rel="noopener noreferrer" target="_blank">2610.28035</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, rl-for-flow, TTS | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Jie Liu, Junyu Zhou, Junhao Zhong, WeiSen Tang, Rukai Cai, Haoyue Zhan, Ruiqi Xing, Ling Long</p>
+<p><strong>Affiliation</strong>: Lingguang Zhaxian Technology, Shanghai, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning can improve text-to-speech synthesis through feedback on generated speech. However, sentence-level rewards do not identify local errors, while signed regression updates can lead to excessive fitting or repulsion of sampled outputs. We propose LoCA (Local Credit Assignment) for autoregressive flow-matching text-to-speech. LoCA uses ASR-based text alignment to locate content errors in generated speech and redistribute sentence-level advantages across acoustic frames. To improve training stability, we introduce reference-relative positive and negative thresholds that limit continued fitting and repulsion. Experiments on VoxCPM2 show that LoCA reduces sample-weighted content error on a multilingual CV3 evaluation subset by 20.5% and 14.3% relative to the pretrained backbone and GROW, respectively, while improving speaker similarity. LoCA also improves content accuracy on the Seed-TTS-Eval hard subset. Ablation results support the contributions of local credit and threshold-based regression control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它解决的是音频生成 RL 里最实际的痛点——奖励太粗导致无法定位，且给出了量化的改进幅度。</p>
+<hr>
+<h3 id="paper-3">3. Judging the Justification: Decision Certificate Supervision for Generative Reward Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27528" rel="noopener noreferrer" target="_blank">2610.27528</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: reward-model-gen, rationale, preference | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Guiquan Sun, Bing Bai, Martin Renqiang Min, Dongjin Song</p>
+<p><strong>Affiliation</strong>: School of Computing, University of Connecticut; well-supported justification of its verdict?</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative reward models (GenRMs) generate natural language rationales to justify preference judgments, yet a correct verdict does not guarantee a sound justification. Existing approaches often rely on reference explanations to supervise rationales, but obtaining such references can be costly and does not necessarily establish whether generated rationales support the resulting verdict. To address these limitations, we propose DeCert, a framework that evaluates the validity and verdict consistency of generated rationales without requiring reference explanations. Crucially, DeCert translates these assessments into preference supervision that accounts for both verdict correctness and justification quality. In particular, when multiple sampled judgments share the same correct verdict, differences in certificate quality enable DeCert to construct rationale preference pairs that distinguish stronger from weaker justifications. Extensive empirical studies across two model families and multiple in- and out-of-distribution benchmarks demonstrate that DeCert consistently outperforms strong generative judge baselines while improving rationale quality. Moreover, DeCert effectively mitigates positional bias, improving position-consistent accuracy by up to 14.8 points. These results highlight the importance of supervising not only which verdict is correct, but also how that verdict is justified.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它给出了在<strong>没有参考答案</strong>的情况下构造偏好监督的办法：利用同判定不同理由的质量差异。</p>
+<hr>
+<h3 id="paper-4">4. HealBench: A Fine-Grained Benchmark for Evaluating Psychological Comfort in Text-to-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27516" rel="noopener noreferrer" target="_blank">2610.27516</a> | <strong>Score</strong>: 7.25 (relevance 7 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, T2I-benchmark, human-preference | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Junjie Xu, Yuzhe Yang, Rui Yang, Luwei Xiao, Wenxin Wu, Xingjiao Wu, Liang He</p>
+<p><strong>Affiliation</strong>: East China Normal University; Johns Hopkins University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite advances in photorealism, semantic fidelity, and aesthetics, text-to-image generation and image editing remain understudied in a human-centered dimension: whether their outputs feel psychologically comforting. Grounded in cognitive evaluation theory, we define psychological comfort as an affective response shaped by viewers&#39; appraisal of restorative and emotionally supportive visual cues. We introduce HealBench, a fine-grained benchmark of 30,000 high-quality image-text pairs spanning 19 categories and 92 subcategories, selected from 100,000 candidates through a human- and expert-in-the-loop pipeline combining vision-language model matching, human preference models, expert filtering, and exemplar-guided augmentation. We also construct HealBench-Eval, a feature-clustered evaluation set of 1,095 instances. Using HealBench-Eval, we conduct objective and subjective evaluations of 14 representative image generation models and prompt-rewriting strategies. Results reveal a gap between conventional visual quality and perceived comfort: strong semantic alignment and aesthetics do not guarantee emotionally restorative images. Reinforcement learning experiments further show that HealScorer can serve as a reward signal for assessing and improving the emotional and restorative quality of generated images. These findings establish psychological comfort as a distinct dimension of human-centered image generation and position HealBench as a foundation for affect-aware generative models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: Wild-card：它不是 RL 工作，而是把「生成模型该不该追求心理舒适」变成一个可测量的目标——但作者自己也说，答案可能是否定的。</p>
+<hr>
+<h3 id="paper-5">5. Near-Duplicate Image Selection Transfers Preferences in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27943" rel="noopener noreferrer" target="_blank">2610.27943</a> | <strong>Score</strong>: 7.05 (relevance 6.5 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: reward-model-gen, subliminal-learning, data-curation | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Jaeyoung Kim, Eunseok Kim, Dongsuk Jang, Seunghyun Kim</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Subliminal learning is the phenomenon in which a model transmits its preferences to another model through data that do not explicitly express them. As models increasingly curate training data for other models, we ask whether this transfer can arise from choosing among near-duplicate images while keeping the source photographs and human-written captions fixed. For each photograph, a curator selects one of eight near-duplicate variants by caption likelihood, without target-specific prompts. Students trained on target-preferring curators&#39; selections show higher mean target-versus-alternatives log-likelihood ratios in an image-free readout than students trained on neutral selections. Under a prespecified decision rule, this directional shift appears for an owl target in LLaVA-1.5, Qwen2.5-VL, Qwen3-VL, and Gemma 4, with curators and students initialized from the same base checkpoint, and target rotations move it toward camels, oak trees, and a political figure. The owl target-selected student also scores above all count-matched random-reselection students in three models and above 55 of 60 in LLaVA-1.5, and Qwen3-VL shows the shift again on a new source bank with newly trained curators. Its size depends on dataset size, learning rate, and training budget; greedy choices among the eight options move toward the target by 10.4 percentage points in Qwen3-VL and 0.5-1.3 points elsewhere. First-generation students also pass the owl preference to a second generation through captions without explicit owl mentions in LLaVA-1.5 and Qwen3-VL. Thus even a deduplication-style choice among near-identical copies can shift students&#39; target-relative readouts with source photographs and captions fixed; the tested linear probes classify the selecting arm with accuracies up to 59.7% (chance 50%).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: Wild-card：不是 RL 工作，但它指出了偏好数据构造中一条完全隐形的污染通道。</p>
+<hr>
+<h3 id="paper-6">6. Value-Rich, Differently Organized: Measuring Value Expression and Organization in AI-Generated Debates</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28604" rel="noopener noreferrer" target="_blank">2610.28604</a> | <strong>Score</strong>: 6.45 (relevance 6 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, evaluation, structure | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Maoyuan Li, Haoyuan Li, Zhongsheng Wang, Jiamou Liu</p>
+<p><strong>Affiliation</strong>: Wuhan College of Communication; its three layers: value representation, value-based</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current evaluation of LLM-generated debate largely focuses on argumentative quality, leaving the value structure of generated arguments underexamined. We introduce a diagnostic metric framework for comparing how values are expressed and organized in human-reference and AI-generated debates. The framework separates value expression, the range of recognizable values a debate invokes, from value organization, how those values are distributed and sustained across turns. Grounded in Schwartz&#39;s Basic-10 value theory, it represents debates as multi-level value distributions over argumentative units, utterances, stances, and full debates, enabling metrics for value coverage, alignment, diffusion, and cross-turn dynamics. Across multiple generation systems, AI-generated debates are broadly value-expressive, often activating as many or more value dimensions than matched human references, but they organize these values differently. Their utterances are more locally value-diffuse, and source-blind judges distinguish value clarity from value focus. These findings show that debate evaluation should consider not only value presence, but also value organization. Code and supplementary materials are available at <a href="https://github.com/Maoyuan-li/Value-Expression-and-Organization" rel="noopener noreferrer" target="_blank">https://github.com/Maoyuan-li/Value-Expression-and-Organization</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: Wild-card：与生成内容模型无关，但它的「表达 vs 组织」分离是一把通用的评测手术刀。</p>
+<hr>
+<h3 id="paper-7">7. Testing Associative Creativity in Humans and Multimodal LLMs with Difficult-to-Name Visual Stimuli</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27894" rel="noopener noreferrer" target="_blank">2610.27894</a> | <strong>Score</strong>: 6.45 (relevance 6 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, evaluation, creativity | <strong>Categories</strong>: cs.CL, cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Manar Ali, Lisa Gottschalk, Simeon Junker, Lisa Hudalla, Alon Fishman, Joana Cholin, Stefan Kopp, Hendrik Buschmeier, Sina Zarrieß</p>
+<p><strong>Affiliation</strong>: Bielefeld University, Bielefeld, Germany; such as KTH Tangrams (Shore et al., 2018), Kilo-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We investigate associative creativity in descriptions of abstract visual stimuli by humans and multimodal large language models (MLLMs). While conceptual association is central to human communication, it remains unclear how humans and models adapt when visual stimuli become increasingly difficult to map onto familiar semantic concepts. We evaluate several state-of-the-art MLLMs and human participants along two dimensions of creativity, originality and effectiveness, using two datasets with controlled manipulations of difficulty. SilCC varies naming difficulty through progressively more complex combinations of abstract shapes, and PixCC varies difficulty through increasing levels of random visual noise. Results show that humans produce more diverse associative descriptions than MLLMs, including greater semantic distance, higher entropy, and more novel expressions relative to reference lexica. As difficulty increases, effectiveness declines in SilCC, and humans increasingly shift from holistic associations to descriptions of low-level visual properties in PixCC.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: Wild-card：与 RL 无关，但它给出的「人类在高难度下切换策略而模型不切换」是一个可直接指导生成模型评测设计的观察。</p>
+<hr>
+<h3 id="paper-8">8. EASformer: Environment-Action-State Alignment for Industrial Generative Ranking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27691" rel="noopener noreferrer" target="_blank">2610.27691</a> | <strong>Score</strong>: 6.45 (relevance 6 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, ranking, representation | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Bohao Li, Dinglun Cao, Pengcheng Huang, Yingda Tang, Zhiting Zhao, Yi Cao, Jilei Fu, Miao Yan, Tianying Liu, Heng Chang et al.</p>
+<p><strong>Affiliation</strong>: Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern industrial ranking systems increasingly adopt generative recommendation (GR) paradigms, in which user behavior sequences and non-sequential (NS) features are tokenized and jointly modeled by Transformer-style backbones. This unified formulation provides a scalable interface for modeling long histories and heterogeneous features. However, sequence and NS representations often carry asymmetric semantics: historical representations may combine environment context with observed-action semantics, whereas candidate-side NS representations contain no observed action but incorporate richer supplementary context, such as user-item interaction features and recent behavior lists. Direct interaction between such representations can make query-key dot products compare different semantic objects, limiting meaningful cross-token interaction. To fill this gap, we propose EASformer, an Environment-Action-State disentangled architecture for industrial app ranking. EASformer constructs an explicitly aligned context environment space shared by historical and non-sequence tokens, while disentangling user actions from historical token and candidate-specific context form non-sequence tokens. Based on this aligned space, EASformer enables complementary historical action retrieval and state-conditioned action prediction. Furthermore, the disentangled design supports a Cloze-style self-supervised objective by masking historical actions and reusing the candidate prediction pathway. On an offline benchmark from a real-world industrial app marketplace, EASformer achieves an AUC of 0.89411, yielding a 0.88% relative improvement over the deployed baseline. Online A/B tests further support this advantage, with relative eCPM lifts of 1.26% and 3.94% across two real-world ranking scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: Wild-card：与生成/RL 无关，但它给出的「语义不对齐导致点积无意义」是一个可迁移到多模态生成的表示层教训。</p>
+<hr>
+<h3 id="paper-9">9. VisualEvolve: A Skill Self-Evolution Framework for Visual Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28386" rel="noopener noreferrer" target="_blank">2610.28386</a> | <strong>Score</strong>: 6.8 (relevance 6.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, self-evolution, visual-tools | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Jiawei Wang, Yucun Li, Xueqi Li, Shenghao Wang, Xinquan Gong, Dan Zhang, Zheqi Lv, Yuquan Le, Shaozu Yuan, An Zhang et al.</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Hunan University; Shenzhen University; Cornell University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual tool use enables vision-language models (VLMs) to acquire task-relevant evidence, but its effectiveness can be limited by predefined visual operations and the tool-use strategies learned during training. Representing these operations and strategies as reusable external skills allows them to be refined through self-evolution without updating model parameters. However, skill refinement can introduce performance regressions. Meanwhile, inspecting accumulated task execution trajectories together with skill evolution history may lead to evolution evidence overload. To address these challenges, we propose VisualEvolve, a self-evolving framework that evolves executable visual operations and tool-use strategies for VLMs through a Select--Execute--Evolve--Evaluate cycle. Skill-Library Snapshot Selection uses performance on a fixed validation set disjoint from execution tasks to select an effective historical snapshot for subsequent evolution, limiting the propagation of performance regressions. Progressive Evidence Access (PEA) guides capability-gap diagnosis through a coarse-to-fine hierarchy comprising the Skill-Performance Report, Evolution Log, Trajectory Summaries, and relevant raw trajectory segments. Across four VLM backbones and six evaluation sets from three benchmarks, VisualEvolve improves over the Initial Skill Library in 23 of 24 settings, with a maximum gain of 15.1 percentage points on VisualProbe Hard using Qwen3.5-Plus. Ablation studies support the contributions of Snapshot Selection and PEA, while further experiments show that skills can be improved using experience from different data settings and directly reused across backbones. Moreover, VisualEvolve enables effective skill self-evolution with over an order of magnitude fewer task-solving trajectories than estimated for representative RL-based methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: Wild-card：不是生成内容模型的 RL，但它是「自改进」这条线在视觉侧的对应物，与 rl_llm 里的 self-improvement 审计工作可对照读。</p>
+<hr>
+<h3 id="paper-10">10. PI-MLLM: Psychophysics-Inspired Multimodal Large Language Model for Oddly Satisfying Video Emotion Analysis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28264" rel="noopener noreferrer" target="_blank">2610.28264</a> | <strong>Score</strong>: 6.45 (relevance 6 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: reward-model-gen, audio-visual, dataset | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yuheng Zhang, Jie Zhang, Yuecong Min, Yunwei Zhao, Meichen Liu, Qiankun Li, Shiguang Shan</p>
+<p><strong>Affiliation</strong>: Institute of Computing Technology, Chinese Academy of Sciences; Nanyang Technological University; Imperial College London; the-art methods validating its superior performance</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Oddly Satisfying Videos (OSVs) can evoke strong viewer responses through repetitive motion, visual tactility, and ASMR-like sounds despite containing few explicit semantic emotion cues. This makes OSVs a challenging setting for Video Emotion Analysis (VEA), since most existing methods focus on semantic video content and under-model the physical sensory dynamics that shape viewer responses. To support Oddly Satisfying Video Emotion Analysis (OSVEA), we construct the Oddly Satisfying Video Dataset (OSVD), comprising 12,000 annotated 5-second clips. Each clip provides viewer-emotion labels under video-only, audio-only, and audio-visual conditions, together with explanations grounded in visual and acoustic sensory evidence. Building on OSVD, we propose PI-MLLM, a psychophysics-inspired multimodal large language model that integrates Modality-Specific Dynamics Alignment (MSDA) and Coalition-Based Audio-Visual Attribution (CAVA). MSDA uses auxiliary prediction objectives to align modality representations with visual motion and acoustic energy-onset dynamics. CAVA evaluates emotion scores across modality coalitions and applies Shapley attribution to identify the dominant modality and determine whether visual and auditory evidence is synergistic or conflicting. Experiments show that PI-MLLM improves both viewer-side emotion prediction and sensory-grounded explanation quality, suggesting the value of physical sensory cues to video emotion analysis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: Wild-card：不是生成工作，但它是本批唯一同时标注「纯音频」与「纯视频」情绪条件的资源，恰好补上 AIGC 音频最缺的那块证据。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

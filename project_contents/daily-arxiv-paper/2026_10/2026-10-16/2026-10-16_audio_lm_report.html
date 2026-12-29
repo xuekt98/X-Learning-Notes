@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-16 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-16">← Daily arXiv Digest</a><span>/</span><span>2026-10-16</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-16 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. VoxTurn: Answering Several Turn-Taking Questions in One Pass with One Model</a>
+<a href="#paper-2">2. Full-Duplex Interaction with Speech, Expressions and Gestures</a>
+<a href="#paper-3">3. CoSTA: Compressed Speech Token Adaptation for Efficient Spoken Dialogue Models</a>
+<a href="#paper-4">4. Qwen-Audio-Jev: A Unified Interface for Audio Decisions</a>
+<a href="#paper-5">5. Hy-Memory-30B-A3B: Attributed Reinforcement Learning for Long-Term Memory Writing</a>
+<a href="#paper-6">6. MemCut: Every Secret Leaves a Trail in the Long-Term Memory of LLM Agents</a>
+<a href="#paper-7">7. From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models</a>
+<a href="#paper-8">8. Compression Does Not End at Selection: Post-Selection Positional Geometry for Sparse KV Caches</a>
+<a href="#paper-9">9. Co2In: a Bi-level Memory Incremental Learning Framework with Knowledge Encoding, Consolidation, and Integration</a>
+<a href="#paper-10">10. Federated Art Chase: Privacy Leakage and Data Poisoning in Federated Fine-Tuning</a></details></aside><article><h3 id="paper-1">1. VoxTurn: Answering Several Turn-Taking Questions in One Pass with One Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21150" rel="noopener noreferrer" target="_blank">2610.21150</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yang Xiao</p>
+<p><strong>Affiliation</strong>: The University of Melbourne</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A cascaded voice agent must decide, throughout each silence of its user, whether the user has finished their turn: answering too early cuts the user off, answering too late makes the agent slow. It often needs related decisions too: will the user soon go on, is speech during its own turn an interruption or a backchannel, is a sound speech at all. With open detectors, each extra decision costs another model or another call, and on the 14-language eot-bench they cut users off in more than a quarter of mid-turn pauses. Because they are trained on segmented utterances, this mismatch is the largest single source of error. We present VoxTurn, a 0.8B speech LLM that casts these decisions as multiple-choice questions, scores the hidden state of each option, and answers any set of them in one forward pass with a block-isolating attention mask, exactly as if asked one at a time. Trained on real conversational pauses with labels derived from their timing, and re-queried while a silence lasts, VoxTurn reaches 11.5% false cut-offs in English at a 300 ms latency budget, comparable to two commercial detectors, and a 14-language mean of 19.9%, the lowest among open models, at 8.3 ms per decision. In Pipecat and LiveKit it cuts off 17% and 9% of turns, and it ranks fifth of 24 in TurnBench end-of-turn detection without any TurnBench training data. The model, code and framework plugins are released.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批相关性最高的一篇：它把话轮决策从多个独立检测器合并为<strong>一次通过回答多个问题</strong>，正面回应了昨天 MultiPartyTurnBench 提出的「易混淆非事件」难题。</p>
+<hr>
+<h3 id="paper-2">2. Full-Duplex Interaction with Speech, Expressions and Gestures</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21452" rel="noopener noreferrer" target="_blank">2610.21452</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.AI, cs.CV, cs.SD, eess.AS | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Siyin Wang, Wenyi Yu, Terumi Chiba, Xianzhao Chen, Xiaohai Tian, Jun Zhang, Lu Lu, Chao Zhang</p>
+<p><strong>Affiliation</strong>: 1Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human face-to-face conversation requires coordinating speech, gestures and expressions across both speaking and listening. We present ELLSA 2, an end-to-end full-duplex dialogue model that jointly optimizes speech interaction and streaming gesture-expression generation. An autoregressive, chunk-wise synthesizer combines pretrained acoustic features with distinct listening and speaking hidden states from the dialogue backbone and speech synthesizer, enabling continuous non-verbal generation even when the model is verbally silent. To translate dialogue understanding into vivid semantic gestures, we introduce contextual semantic calls and template guidance, separating whether to invoke an available semantic gesture from how to realize it. We also establish a curated data and evaluation pipeline for dialog-aware co-speech gesture generation and investigate reference-based multimodal large language models (MLLMs) as automatic judges. Experiments show that ELLSA 2 remains highly competitive with open-source full-duplex speech interaction models and outperforms cascaded baselines across dialog-aware gesture and expression metrics. Semantic template guidance further significantly improves semantic gesture quality. Strong system-level correlations with human judgments support these reference-based scores as useful preliminary metrics for full-duplex and semantic gesture assessment. Together, these results advance dialogue modeling from spoken responses toward coordinated multimodal interaction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把「说话」与「倾听」两侧同时建模，是全双工定义的最严格形式。</p>
+<hr>
+<h3 id="paper-3">3. CoSTA: Compressed Speech Token Adaptation for Efficient Spoken Dialogue Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21143" rel="noopener noreferrer" target="_blank">2610.21143</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice | <strong>Categories</strong>: cs.AI, cs.CL, cs.SD | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Yingzhuo Deng, Chong Li, Bingxin Liu, Yi Shu, Tianyu Peng, Can Xie, Siyao Song, Shuo Ren, Jiajun Zhang</p>
+<p><strong>Affiliation</strong>: 1Institute of Automation, Chinese Academy of Sciences | 2School of Artificial Intelligence, University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spoken Dialogue Models (SDMs) typically share a speech-token space for generation and synthesis, leading to long autoregressive sequences and costly inference. Lower-rate speech tokenizers shorten sequences but may introduce compression-quality trade-offs and costly replacement without breaking this coupling. To address this limitation, we propose CoSTA, a compatibility-preserving post-hoc framework that decouples generation and synthesis token spaces while retaining the original speech tokenizer and decoder. CoSTA extends the generation token space with compressed representations via mean-initialized vocabulary extension, pronunciation adaptation, and dialogue adaptation, followed by deterministic expansion back to the original speech-token space before synthesis. On bilingual speech-dialogue benchmarks, CoSTA achieves approximately <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.7</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.7\times</annotation></semantics></math></span> expanded speech-token generation speed, lower full-response latency, and higher throughput while preserving response quality. Analyses show more sustained interaction under limited budgets and a practical trade-off among compression, decoding efficiency, and quality. Further experiments demonstrate cross-architecture transfer and complementarity to low-rate tokenization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「共享 token 空间导致长序列」是语音 LM 推理成本的结构性来源，而非实现细节。</p>
+<hr>
+<h3 id="paper-4">4. Qwen-Audio-Jev: A Unified Interface for Audio Decisions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21614" rel="noopener noreferrer" target="_blank">2610.21614</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Ying Fang, Zhifu Gao, Qing Gu, Jiajun He, Kangqi Jing, Xiangang Li, Yu Pu, Wupeng Wang</p>
+<p><strong>Affiliation</strong>: Token Foundry, Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio language models (LALMs) have made substantial progress in audio understanding. However, in high-throughput applications requiring frequent selection, judgment, and scoring, autoregressive text generation introduces additional computational overhead and response latency. To address this limitation, we introduce Qwen-Audio-Jev by augmenting Qwen-Audio-3.1-ASR-Flash-Next with a dedicated Jev decision head. The model unifies selection, binary judgment, and scoring through three decision primitives: CHOICE, NOUL, and SCORE. Given audio, a natural-language question, and an explicit answer specification, it directly produces a task-conditioned probability distribution or a numerical score through typed decision readouts. Evaluation across 18 labeled configurations covers all three primitives: for CHOICE, Qwen-Audio-Jev achieves accuracies of 78.70% on MMAU-mini and 84.06% on MMSU; for NOUL, it achieves an equal error rate of 6.50% on the VoxCeleb1-O speaker verification benchmark; and for SCORE, the model achieves a normalized mean absolute error of 0.1062 on NISQA overall quality assessment, with Pearson and Spearman correlations of 0.8210 and 0.8074, respectively. Compared with the original Qwen-Audio-3.1-ASR-Flash-Next, Qwen-Audio-Jev achieves an approximately 20x inference speedup. It demonstrates its potential for efficient, high-throughput audio decision-making in applications such as large-scale audio screening, speaker verification, and automated quality assessment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「AR 生成在高吞吐选择任务上不划算」与本批 RL 的 Jev 类工作同构。</p>
+<hr>
+<h3 id="paper-5">5. Hy-Memory-30B-A3B: Attributed Reinforcement Learning for Long-Term Memory Writing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22196" rel="noopener noreferrer" target="_blank">2610.22196</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM, rlhf | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Tianxiang Fei, Jiazheng Kang, Mao Zheng, Xingyan He, Xiang Yu</p>
+<p><strong>Affiliation</strong>: Tencent Hunyuan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>External-memory systems extend language-model applications beyond a context window, but their quality depends critically on the model executing the write path: deciding what to retain, how precisely to represent it, and how new evidence should update persistent state. Existing frameworks typically place a general-purpose large language model behind framework-specific prompts. This raises serving cost, and a writer specialized for one protocol does not transfer directly to another; a unified model that can operate across established memory frameworks remains largely unexplored. We present Hy-Memory-30B-A3B, a compact long-term-memory writer trained across Mem0, MemOS, and Hy-Memory. Memory On-Policy Distillation teaches framework-specific write protocols on student-generated states; Memory RL then optimizes downstream answerability using dense per-chunk probes, attributed cross-chunk rewards, over-storage controls, and chunk-level GRPO. Carrying policy-written banks across windows keeps training aligned with deployment. On fixed 20% benchmark subsamples, Hy-Memory-30B-A3B ranks first on all four evaluated harnesses, including held-out EverMemOS, with a 55.49% macro average versus 54.62% for Claude Opus 5.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「记忆写入」明确识别为需要专门优化的路径，是 10-09 Gated Memory 那条线的强化版。</p>
+<hr>
+<h3 id="paper-6">6. MemCut: Every Secret Leaves a Trail in the Long-Term Memory of LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21405" rel="noopener noreferrer" target="_blank">2610.21405</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Cheng Zhang, Xuanning Cao, Zhicheng Zheng, Hui Xiong</p>
+<p><strong>Affiliation</strong>: 1The Hong Kong University of Science and Technology (Guangzhou) | 3The Hong Kong University of Science and Technology | requested forgetting. Its 456 hand-designed se-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-term memory has become a crucial component of large language model (LLM) agents, with most research focusing on retrieving relevant information accurately and efficiently. However, a dependable memory system must also forget sensitive user data upon request. To evaluate this capability, we introduce MemCut, a systematic benchmark for user-requested forgetting. Its 456 hand-designed secrets in long-horizon conversations have fully annotated evidence trails to test recovery after deletion, including from messages that never state the secrets directly. We propose two recovery metrics. Native recovery measures reader success through the system&#39;s retrieval, whereas residual recovery measures the same reader&#39;s success when directly given surviving objects traced to annotated disclosures or evidence. We establish three reference deletion baselines to test how far existing retrievers and write models support forgetting across five memory designs and four LLMs. Disclosure removal reduces native recovery far more than residual recovery. LLM-guided deletion of ten additional turns from twenty retrieval candidates leaves 39-76% residual recovery. Subset sweeps (144 facts, three systems, two models) show that widening the pool at a fixed budget reduces residual recovery more than deleting all original candidates. These sweeps identify candidate coverage as a bottleneck in the reference baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「能记住」不等于「能忘掉」，后者此前几乎没有被评估。</p>
+<hr>
+<h3 id="paper-7">7. From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21165" rel="noopener noreferrer" target="_blank">2610.21165</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Chaogui Gou</p>
+<p><strong>Affiliation</strong>: tokens (Google, 2026; OpenAI, 2026; Xu et al., 2026a), long-document understanding, codebase analysis,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-context capability has become essential for large language models (LLMs) to handle complex tasks, yet continuously expanding the context window does not remove the computational, storage, and information-selection pressures incurred at inference time. Existing work on prompt compression, KV-cache management, efficient serving, retrieval augmentation, and agent memory is usually discussed in isolation, leaving the flow of information between storage and computation insufficiently understood. This survey reframes long-context compression as a memory-management problem for allocating inference-time resources. We distinguish compute-active memory, which directly participates in model computation, from compute-inactive memory, which lies outside the computation path but can be stored, retrieved, updated, or forgotten, and we characterize offloaded KV caches, persistent prefix caches, and precomputed KV states as intermediate states on the activation path. On this basis, we formulate writing, offloading, recall, retrieval-and-injection, materialization, eviction, consolidation, and forgetting as state transitions within an information lifecycle, and introduce a budgeted cost model that places these operations in a single cost account. The resulting framework unifies short-term context compression, long-term memory management, and the transitions between them, and shows that the central challenge is not merely reducing information volume but deciding which information should participate in costly inference, when, and in what form. We further summarize evaluation dimensions, benchmark gaps, and open challenges, and argue that future research should move from static, pointwise compression toward dynamic, governable, lifecycle-aware memory management.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「扩窗口不消除推理期压力」是一个被广泛默认但很少被正面陈述的判断。</p>
+<hr>
+<h3 id="paper-8">8. Compression Does Not End at Selection: Post-Selection Positional Geometry for Sparse KV Caches</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21126" rel="noopener noreferrer" target="_blank">2610.21126</a> | <strong>Score</strong>: 6.6 (relevance 6 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Wanyang Hong, Zhaoning Zhang</p>
+<p><strong>Affiliation</strong>: National Key Laboratory of Parallel and Distributed Computing | College of Computer Science and Technology | National University of Defense Technology, Changsha, China.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse KV compression reduces long-context inference costs by retaining selected historical states, yet these states typically keep their coordinates from the full history. Under Rotary Position Embedding (RoPE), gaps left by evicted tokens continue to affect query-key matching, potentially limiting the use of retained evidence. We study post-selection positional geometry on a fixed selector-produced cache, examining how positional organization affects the use of retained information and which coordinate and continuation rules improve answer quality. To reorganize this geometry, we propose RoPERelay, which assigns compact, order-preserving RoPE coordinates, relocates cached key phases through inverse rotation and re-rotation, and synchronizes the current query and subsequent generation. It reuses existing K/V without renewed selection, historical re-prefill, or additional cache budget. Across 36 comparisons spanning two models, six sparse selectors, and three long-term memory tasks, RoPERelay improves answer quality in 32 cases. For Llama-3.1-8B-Instruct with BM25 on LongMemEval-S, accuracy increases from 23.6% to 35.4%. Measured complete-request time overhead is approximately 1%-3% in the evaluated configurations. These findings establish positional organization as a distinct optimization dimension for sparse KV caches after content selection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「保留的 token 带着它们被驱逐前的坐标」是一个实现细节却会实质限制检索质量。</p>
+<hr>
+<h3 id="paper-9">9. Co2In: a Bi-level Memory Incremental Learning Framework with Knowledge Encoding, Consolidation, and Integration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21804" rel="noopener noreferrer" target="_blank">2610.21804</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Wenju Sun, Qingyong Li, Boyang Li, Wen Wang, Siyu Zhang, Yi Wei, Yangliao Geng</p>
+<p><strong>Affiliation</strong>: are with Key Laboratory of Big Data &amp; Artificial Intelligence in | Transportation (Ministry of Education), Beijing Jiaotong University,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Incremental learning (IL) aims to continually acquire new knowledge (plasticity) while retaining previously learned information (stability). However, striking a balance between plasticity and stability remains a significant challenge for intelligent systems. The human brain achieves exceptional balance, owing to various memory units that collaboratively encode and store information. Inspired by human memory mechanisms, this paper introduces an IL framework with knowledge enCoding, Consolidation, and Integration (Co2In). Co2In is designed as a bi-level memory architecture: a working memory for adaptive knowledge acquisition and a long-term memory dedicated to the persistent retention of information. The two memory modules work cooperatively during IL. The working memory first learns from new data to encode knowledge into parameters. Subsequently, Co2In performs a consolidation process to identify underlying patterns in the learned parameters and re-express them into a compact knowledge representation. Next, the knowledge representation and the identified patterns are transformed into separate network layers and integrated into the long-term memory. These designs empower Co2In to accumulate knowledge with high plasticity and stability. We evaluate Co2In on CIFAR-10, CIFAR-100, and Tiny-ImageNet under exemplar-free Class-IL and Task-IL settings. Experimental results show that Co2In achieves state-of-the-art performance with efficient memory consumption.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「可塑性—稳定性」张力在语言模型上比在参数上更难，因为写入的是数据而非权重。</p>
+<hr>
+<h3 id="paper-10">10. Federated Art Chase: Privacy Leakage and Data Poisoning in Federated Fine-Tuning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21547" rel="noopener noreferrer" target="_blank">2610.21547</a> | <strong>Score</strong>: 5.6 (relevance 5 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CR, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Vasileios Perifanis, Nikolaos Pavlidis</p>
+<p><strong>Affiliation</strong>: <a href="https://github.com/Indigma-Innovations/fl-summer-school" rel="noopener noreferrer" target="_blank">https://github.com/Indigma-Innovations/fl-summer-school</a> and run on Google Colab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Federated learning (FL) is increasingly used to adapt a pretrained, centrally fine-tuned model to data that remain on user devices, beyond training a model from scratch. In this report, prepared for the 4th Federated Machine Learning International Summer School, we study the privacy and integrity of this approach with a reproducible pipeline. An ImageNet-pretrained MobileNetV4-Conv-Small model is fine-tuned centrally on ten Quick, Draw! classes (97.50% test accuracy) and then adapted with head-only FedAvg over ten non-IID clients, which raises client training accuracy from 90.34% to 91.49% while preserving global accuracy. We evaluate four adversarial scenarios. First, from a single one-step client update, an honest-but-curious server recovers the complete private label set, but its reconstructions follow class prototypes rather than the private drawings (mean SSIM 0.130). Second, from a one-round FedAvg aggregate, label-count recovery falls from 87.5% with one client to 75.0% with five and ten clients, below the 80.0% of an uninformed uniform guess. Third, under FedAvg, a backdoor injected by 30%, 50%, and 100% of the clients reaches an attack success rate (ASR) of 21.9%, 31.3%, and 54.7% at a cost of at most 0.8 percentage points of clean accuracy, whereas label flipping is effective only when most of the source-class data are relabeled. Fourth, FLTrust with a root set retained from centralized fine-tuning lowers the backdoor ASR to 1.8% and 4.0% at 30% and 50% malicious clients and the label-flipping ASR from 12.6% to 0.8% without measurable clean-accuracy loss, but provides no protection when every client is malicious. The report closes with a live session in which participants draw, fine-tune, and poison the model through Indigma&#39;s FedMaestro orchestrator. Code and executed notebooks, runnable on Google Colab, are at <a href="https://github.com/Indigma-Innovations/fl-summer-school" rel="noopener noreferrer" target="_blank">https://github.com/Indigma-Innovations/fl-summer-school</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「联邦微调集中微调过的模型」这个用法与常规 FL 不同，其泄露面也不同。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-16">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

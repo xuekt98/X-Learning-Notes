@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-04 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-04">← Daily arXiv Digest</a><span>/</span><span>2026-12-04</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-04 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>14</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 14 篇</summary><a href="#paper-1">1. Harnessing Intact Semantic Representation for Discrete Visual Generation</a>
+<a href="#paper-2">2. The Montage Risk: Probing Emergent Semantic Harms in Text-to-Video Generation</a>
+<a href="#paper-3">3. Complete3D: Unified 3D Scene Reconstruction and Completion</a>
+<a href="#paper-4">4. What Survives the Noise? Latent Diagnostics and Target-Aware Noising</a>
+<a href="#paper-5">5. BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</a>
+<a href="#paper-6">6. What to Cache for Consistent Autoregressive Video Generation</a>
+<a href="#paper-7">7. Rethinking the Final Update: Recovering Quality in Few-Step Diffusion with Distilled Students</a>
+<a href="#paper-8">8. RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine</a>
+<a href="#paper-9">9. AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</a>
+<a href="#paper-10">10. CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning</a>
+<a href="#paper-11">11. Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence</a>
+<a href="#paper-12">12. Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards</a>
+<a href="#paper-13">13. Reward Fine-tuning of One-step Generators via Backward Drifting</a>
+<a href="#paper-14">14. Counterfactual First-Success Injection for Text-to-Image Diffusion RL</a></details></aside><article><h3 id="paper-1">1. Harnessing Intact Semantic Representation for Discrete Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03282" rel="noopener noreferrer" target="_blank">2612.03282</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, discrete-diffusion, semantic-guidance, self-conditioning, image-generation, masked-diffusion, State Key Laboratory of Human-Machine | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yueming Pan; Xiaolong Sun; Tianci Bi; Yongjian Zhang; Jingwen Fu; Ruoyu Feng; Shuyuan Tu; He Zhang; Chang Liu; Nanning Zheng</p>
+<p><strong>Affiliation</strong>: State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, Institute of Artificial Intelligence and Robotics, Xi&#39;an Jiaotong University; Zhongguancun Academy; Independent; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Discrete diffusion for visual generation offers a promising path toward unified multimodal modeling through its compatibility with language models and efficient parallel sampling. However, its image generation quality still lags behind continuous diffusion models. Recent advances in continuous diffusion have leveraged semantic priors from pretrained visual encoders to improve generation quality, yet their potential remains underexploited in discrete diffusion. In this paper, we propose Intact Semantic Representation-Guided Discrete Diffusion (IRD), a framework that jointly generates semantic representations and reconstruction-oriented image latents, leveraging high-level semantic guidance while preserving low-level image details. We observe that vanilla joint modeling can predict meaningful semantic information even at early denoising stages, yet progressive unmasking in discrete diffusion retains only a subset of predicted tokens, preventing complete semantic information from being carried forward and hindering generation quality. To overcome the limitation of incomplete propagation, we introduce a dedicated self-conditioning mechanism, which reuses previous-step uncommitted predictions to provide intact semantic guidance throughout the denoising process. Experiments on class-conditional ImageNet 256x256 demonstrate that IRD achieves a state-of-the-art FID of 1.17 among discrete diffusion methods, delivering generation quality comparable to leading continuous diffusion models. Code will be publicly available at <a href="https://github.com/yuemingPAN/IRD" rel="noopener noreferrer" target="_blank">https://github.com/yuemingPAN/IRD</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 离散扩散在 ImageNet 256x256 类条件生成上取得 FID 1.17，是该类方法最优；其关键在于自条件机制复用上一步未提交的语义 token，让语义预测完整传到去噪后半程，而不是靠增加步数。</p>
+<hr>
+<h3 id="paper-2">2. The Montage Risk: Probing Emergent Semantic Harms in Text-to-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03512" rel="noopener noreferrer" target="_blank">2612.03512</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, text-to-video, safety-evaluation, semantic-risk, video-llm, risk-detection, School of Information Management | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Wenzhe Xu; Yunqi Xue; Zefeng Chen; Zhijiang Li; Jindong Gu</p>
+<p><strong>Affiliation</strong>: School of Information Management, Wuhan University; Torr Vision Group, University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>With the widespread dissemination of high-quality AI-generated videos on social media platforms, their potential safety risks have drawn increasing attention. However, the narrative mechanisms through which implicit harmful semantics emerge from temporal relationships in T2V generation remain insufficiently characterized. Inspired by the cinematographic theory of &quot;Montage&quot;, we define a novel safety risk termed &quot;Montage Risk&quot;. This phenomenon occurs when locally benign or neutral video segments are concatenated to induce or amplify globally harmful semantics through temporal correlation. Specifically, we systematize this risk into three narrative patterns: Semantic Anchoring, State Mutation, and Spatiotemporal Interleaving. Extensive experiments across six mainstream T2V models reveal that these patterns produce a substantial volume of disturbing content. For Veo3-fast alone, 84.9% of generated videos are rated as harmful on Montage Risk-inspired prompts, while both text and frame detectors trigger alarm rates below 6%. More alarmingly, current Video Large Language Models (Video LLMs) exhibit significant shortcomings in identifying such risks, achieving at most only 60.93% accuracy. To further address the challenge, we propose Transition-aware Semantic Bias Detection (TSBD), a lightweight, embedding-based screening method that identifies potential risks by quantifying harmful semantic shifts and narrative inconsistencies. TSBD achieves 77.36% detection accuracy, demonstrating the potential of temporal semantic relationships for lightweight risk screening.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 在六个主流 T2V 模型上系统化「蒙太奇风险」：Veo3-fast 有 84.9% 的生成视频在对应提示下被判为有害，而文本与帧级检测器的触发率都低于 6%，说明逐帧过滤根本拦不住时序拼接涌现的全局有害语义。</p>
+<hr>
+<h3 id="paper-3">3. Complete3D: Unified 3D Scene Reconstruction and Completion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03578" rel="noopener noreferrer" target="_blank">2612.03578</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 3d-scene-completion, scene-reconstruction, point-cloud, embodied-ai, simulation-ready, University of Illinois at Urbana-Champaign | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Zirui Wang; Weikai Huang; Jieyu Zhang; Xiang Li; James M. Rehg; Zhongzheng Ren</p>
+<p><strong>Affiliation</strong>: University of Illinois at Urbana-Champaign; University of Washington; University of North Carolina at Chapel Hill</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robot simulation and embodied AI require complete, faithful 3D environments, yet occlusions and limited viewpoint coverage leave real-world captures incomplete. Reconstruction methods recover observed surfaces but offer limited completion, while completion methods risk altering observed geometry. We present Complete3D, a unified framework for reconstruction and completion from captured or image-predicted point clouds, with optional posed images and layout guidance. Complete3D combines three innovations. First, it integrates spatially aligned multimodal evidence to distinguish observed surfaces, observed free space, and unknown regions. Second, decoded-space preservation objectives constrain structure, geometry, and appearance generation in observation-supported regions while allowing learned priors to complete unknown space, without additional inference-time optimization. Third, privileged teacher-student adaptation uses predictions from richer observations to train on sparse real captures without treating incomplete scans as complete ground truth. Using image-predicted point clouds, Complete3D reduces observed-region Chamfer distance relative to GenRecon by 22.6% on ScanNet++ and 44.4% on Replica, while increasing unobserved-region recall by 7.1 and 7.2 percentage points, respectively. By enabling point-goal navigation in completed scenes, Complete3D turns incomplete captures into functional simulation environments for embodied AI.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把重建与补全统一到一个生成式框架：在 ScanNet++ 与 Replica 上观测区 Chamfer 距离相对 GenRecon 分别降低 22.6% 与 44.4%，未观测区召回率提升 7.1 与 7.2 个百分点，且无需推理期优化。</p>
+<hr>
+<h3 id="paper-4">4. What Survives the Noise? Latent Diagnostics and Target-Aware Noising</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03758" rel="noopener noreferrer" target="_blank">2612.03758</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, vae, latent-diffusion, tokenizer, semantic-alignment, noise-robustness, Kandinsky Lab | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: David Chikovani; Kirill Malakhov; Ilya Vasiliev; Valeria Kobenko; Denis Parkhomenko</p>
+<p><strong>Affiliation</strong>: Kandinsky Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning a variational autoencoder (VAE) for latent diffusion requires balancing faithful reconstruction with representations that are easy to generate. We analyze how latent spatial structure, spectral power, and semantic robustness relate to generation quality. The strongest tokenizers in our study share characteristic correlation and spectral profiles, and revisiting REPA-E shows that retaining noisy semantic alignment while removing its full generative branch improves downstream quality. These insights motivate TAN-VAE (Target-Aware Noising), which assigns stronger corruption to semantic alignment and milder corruption to detail preservation. The two targets thus impose different robustness requirements on a shared latent representation. Assigning cleaner inputs to the detail branch improves reconstruction while retaining noise robustness; allocation controls show gains in prompt following and FD-CLIP over shared-noise and semantic-only training. At 100K generator training steps under DiffusionBench, TAN-VAE outperforms 11 public VAE baselines on GenEval2 (62.35 AM) and both CLIP and DINOv2 Fréchet distances. It also ranks first or second on all reconstruction metrics across two evaluation datasets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 对 VAE 潜空间做诊断后提出目标感知加噪 TAN-VAE：在 100K 生成器训练步数下胜过 11 个公开 VAE 基线，GenEval2 达到 62.35 AM，并在 CLIP 与 DINOv2 两种 Fréchet 距离上同时占优。</p>
+<hr>
+<h3 id="paper-5">5. BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04855" rel="noopener noreferrer" target="_blank">2612.04855</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, text-to-3d, image-to-3d, multi-view-3d, 3d-asset-generation, open-dataset, University of Washington | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Weikai Huang; An Yan; Luyu Yang; Jieyu Zhang; Ziqi Ma; Sijun Li; Jared Darlington; Hongqiao Chen; Bohao Chen; Chenhao Zheng; Letian Zhang; Silvio Savarese</p>
+<p><strong>Affiliation</strong>: University of Washington; Caltech; UNC-Chapel Hill; Salesforce AI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation quality. We introduce BLIP-3D, a unified model for text-to-3D, image-to-3D, and multi-view-to-3D generation. BLIP-3D conditions a shared native 3D generator on complementary vision-language and dense visual representations. To train it, we release two datasets: BLIP3D-Real, 646K real assets sampled from Sketchfab and Software Heritage that we filter, clean, and annotate with multi-granularity captions and per-part material descriptions, and BLIP3D-Synthetic, 482K new synthetic assets for concepts that real collections lack. Beyond unifying these tasks, we systematically investigate the representations, architectures, and data needed for unified 3D generation. Our analysis reveals that dense visual features are essential for geometric fidelity, while vision-language representations improve material generation and compositional understanding. Surprisingly, text and images largely share the same generative computations, but fusing the stages of 3D generation offers little benefit over a cascaded architecture. Across three tasks, BLIP-3D outperforms strong open baselines: in image-to-3D it improves geometry and all seven material metrics, and annotators prefer it in 60% of comparisons, against 22% for the next model; in text-to-3D it is closest to the reference objects, preferred in 67% of comparisons, and binds attributes to the right parts in 90% of compositional prompts, against 58% for TRELLIS-text; and with four unposed views it raises opposite-side similarity from .804 to .858. We release weights, data, benchmark, and code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 发布 BLIP3D-Real 646K 与 BLIP3D-Synthetic 482K 两套数据并统一文本、单图与多视图生成：图像转 3D 的人工偏好 60%（次优仅 22%），文本转 3D 的属性绑定正确率 90%，多视图相反面相似度从 .804 升到 .858。</p>
+<hr>
+<h3 id="paper-6">6. What to Cache for Consistent Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04959" rel="noopener noreferrer" target="_blank">2612.04959</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, kv-cache, autoregressive-video, long-horizon, visual-consistency, streaming, Philo AI | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Yishan Huang; Xiaoxi Liang; Haonan An; Jiasheng Zhang; Renlong Chen</p>
+<p><strong>Affiliation</strong>: Philo AI; University of Hong Kong; City University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In autoregressive video generation, the historical key-value (KV) cache is crucial for long-term visual consistency, yet GPU memory and real-time constraints require it to remain bounded. Between the initial sink and recent window lies middle KV, which spans most of the history during long rollouts yet remains poorly understood, and is typically discarded or selected using online attention or similarity. Through extensive empirical analysis across diverse video generation backbones, we establish that retaining middle KV causally improves long-range consistency and reveal two key findings. (1) Attention to middle KV is broadly distributed rather than concentrated on specific historical frames or prompt-transition boundaries. (2) Middle KV serves as a continuous visual reference whose cached errors also propagate to later frames, so selecting history by similarity to the latest generated state risks reinforcing accumulated visual drift. Based on these findings, we propose SedimentKV, a training-free, content-agnostic KV-cache policy. SedimentKV maintains a bounded KV cache online during unknown-length video rollouts, preserving broad coverage of middle history while favoring earlier visual references with less accumulated drift. Extensive image-to-video and text-to-video evaluations up to 240 seconds across diverse backbones show that SedimentKV consistently improves long-horizon visual consistency while preserving visual quality, motion smoothness, and instruction following.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把自回归视频的 KV 缓存拆成 sink、middle、recent 三段后实测：middle KV 的注意力是弥散分布而非集中在个别帧，在 240 秒、128 条提示的 MovieGenBench 子集上主体一致性 97.27、主体跨片段相似度 80.83，均高于对比方法。</p>
+<hr>
+<h3 id="paper-7">7. Rethinking the Final Update: Recovering Quality in Few-Step Diffusion with Distilled Students</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05142" rel="noopener noreferrer" target="_blank">2612.05142</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, few-step-diffusion, distillation, sampler, hpsv2, human-preference, Nanyang Technological University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Jing Wang; Dehui Lin; Chen Liu; Jovin Ng; Chee Keong Kwoh; Zhuoyi Lin</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Agency for Science, Technology and Research (A*STAR)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In few-step text-to-image diffusion, DDIM, DPM-Solver++ and flow-matching Euler end with an update that returns the denoiser&#39;s posterior-mean estimate, averaging out the detail the last noisy latent leaves undecided. Keeping the preceding trajectory fixed and replacing only this update by the ODE solution from the same latent closes 14-48% of the four-step HPSv2.1 gap to a long run on SD1.5, SDXL, SD3 and FLUX.1-dev, yet removes only 2-8% of the squared distance to the long run&#39;s image: the last update mainly decides how well the image is rendered. A distilled student approximates this solution in one evaluation. Our Student Finish (S-Finish) keeps the teacher&#39;s first N-1 updates and computes the last with the model&#39;s public distilled student, without training or added network evaluations. Blind human raters preferred S-Finish over the teacher&#39;s own last update on held-out prompts in 85% and 87% of non-tie judgements on SD1.5 (Hyper-SD, LCM) and in 64% on SD3, and it raises HPSv2.1 by 0.008-0.038 on all four models. At equal cost, the student alone scores higher on learned preference, but on SD1.5 S-Finish stays closer to real photographs: on held-out COCO prompts, seven evaluations with the Hyper-SD finish reach the KID of the 50-evaluation teacher.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 只替换少步采样的最后一次更新：在 SD1.5、SDXL、SD3、FLUX.1-dev 上可弥合 14-48% 的四步 HPSv2.1 差距，却只消掉 2-8% 的潜变量平方距离，说明最后一步主要决定成像渲染而非画面内容。</p>
+<hr>
+<h3 id="paper-8">8. RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05501" rel="noopener noreferrer" target="_blank">2612.05501</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, radar-generation, driving-simulator, video-diffusion, sensor-fusion, adverse-weather, Technion | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Merav Keidar; Tzofi Klinghoffer; Tomer Borreda; Or Litany</p>
+<p><strong>Affiliation</strong>: Technion; MIT; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar generators derive radar from camera or LiDAR data, so a radar scenario can be specified only through that sensor. In poor visibility, the camera carries too little of the scene to specify a safety-critical event such as a truck braking 50 m ahead, and so does the radar derived from it. We present RadGB, to our knowledge the first generative model of joint camera and radar sequences. The user describes a scene with any combination of 3D object boxes over time, ego trajectory, text, and camera frames, and RadGB generates both sensors from it, keeping the radar tied to the scene even when the camera sees little. Building on a pretrained video diffusion model, we find, strikingly, that video pretraining transfers to radar, which the model never saw, halving the Doppler error compared with random initialization. On MAN TruckScenes, a camera-radar detector trained on real data keeps 70% of its real-data mAP on our scenes in poor visibility, versus 29% on scenes from a cascade of existing video and camera-to-radar generators retrained with the same inputs. On nuScenes, with a different vehicle and radar, a camera-radar detector keeps 84% on our scenes, versus 52%. Added to limited real data, our scenes improve fusion detection by 3.6 mAP, and editing the scene description changes both sensors. Together, these results make it practical to train and test radar perception across scenarios and visibilities, specified directly rather than through a camera.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 首个相机与雷达联合生成的驾驶视频模型：在 MAN TruckScenes 差能见度下真实数据训练的检测器仍保留 70% 的真实 mAP，级联基线只剩 29%；换到 nuScenes 是 84% 对 52%，且视频预训练可把多普勒误差减半。</p>
+<hr>
+<h3 id="paper-9">9. AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05524" rel="noopener noreferrer" target="_blank">2612.05524</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-distillation, flow-matching, data-free, curvature-head, video-generation, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Yuchao Gu; Guian Fang; Yiren Song; Junyi Wu; Lan Chen; Jingyu Xin; Yuxin Jiang; Guanqi Zhan; Liming Lu; Junyu Chen; Wenhang Ge; Qi Mao</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student&#39;s output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把轨迹监督与分布监督同时施加在同一条 on-policy 学生轨迹的中间状态上，single-stage 的 DTR 在 5.6B 到 33B 的文生图、文生视频与全模态模型上都取得最好的免数据蒸馏结果，OneIG-EN 上 4 步 42.51 逼近教师 32 步的 43.73。</p>
+<hr>
+<h3 id="paper-10">10. CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40817" rel="noopener noreferrer" target="_blank">2611.40817</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, agentic-reinforcement-learning, code-representation, visual-reconstruction, grpo, multi-turn, XPeng | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Qize Yu; Hanzhen Zhang; Yue Chen; Jiarui Lu; Tianxing Chen; Siqiao Huang; Wenxuan Song; Minghua He; Yuran Wang; Junbo Niu; Zhengyu Jia; Zhihui Shang</p>
+<p><strong>Affiliation</strong>: XPeng Inc.; Peking University; The University of Hong Kong; Chinese Academy of Sciences; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing images and videos as executable programs makes appearance, geometry, and temporal dynamics explicit, yielding compositional representations that LLMs can directly inspect, reason over, and edit. Existing vision-to-code methods largely emphasize single-pass generation or inference-time refinement, leaving a gap between using visual feedback and learning from it. We introduce CodingDINO, a unified agentic reinforcement learning (RL) framework for learning internal visual representations through code-based reconstruction. Inspired by DINO, our approach uses observation-to-render consistency as a general learning principle across 2D and 3D images and videos. A unified harness executes and renders SVG, HTML, ThreeJS, Blender, and animation programs, returning visual renders alongside execution diagnostics. Starting from supervised fine-tuning on verified teacher trajectories, multi-turn RL trains the agent to write, render, inspect, and revise code in this harness. Each trajectory is rewarded by execution validity and visual consistency with the target, measured using frozen DINO features and relative depth. Across six image-to-code and video-to-code benchmarks, CodingDINO rivals frontier LLMs such as Opus 5.5 and GPT-6 Astra, ranking first on 10 of 12 headline metrics and in the top three on 10. With no rendering feedback at all, its single-pass variant CodingDINO-Single retains 85.4% of this quality on average. These results position code-based reconstruction as a route to learning reusable internal visual representations, extending DINO&#39;s representational ambition to language models that reason and act through code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把视觉输入重写成可执行程序（SVG、HTML、ThreeJS、Blender、动画）并用多轮 RL，以执行有效性与冻结 DINO 特征加相对深度的一致性为奖励，六个图像与视频转代码基准上 12 项主指标拿下 10 项第一，与 Opus 5.5、GPT-6 Astra 同档。</p>
+<hr>
+<h3 id="paper-11">11. Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.01730" rel="noopener noreferrer" target="_blank">2612.01730</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, embodied-ai, multi-view-editing, vlm-reward, grpo, robot-policy, Xiaomi Robotics | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Xinghang Li; Jiahang Cao; Jun Guo; Jingen Qu; Jiaxi Song; Hang Lai; Qiwei Li; Long Qian; Yingbo Tang; Hongyu Yan; Xiaoshen Han; Xi Chen</p>
+<p><strong>Affiliation</strong>: Xiaomi Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual diversity is essential for learning robot policies from limited demonstrations, but language-controlled editing must preserve fine details and consistency across robot cameras. We present Xiaomi-Robotics-U1, a 34B-parameter autoregressive model for embodied multi-view editing. To our knowledge, U1 is the first general embodied editor to support shape-preserving transfer, replacement, addition, removal, and spatial movement through a single interface that takes multi-view images and an instruction and returns edited multi-view images. This extends style transfer conditioned on intermediate representations to a broader range of scene edits. We train U1 jointly on editing, state-conditioned multi-view scene generation from robot proprioception and scene descriptions, and general image synthesis. This teaches the model robot arm configurations and cross-camera geometry. We then refine editing control with VLM-rewarded GRPO and self-distillation. On a 336-case benchmark scored by Gemini 4 Argon, U1 achieves the highest scores for instruction following (6.75/10) and multi-view consistency (6.54/10) among nine general editors, including Nano Banana 2.1 and GPT-Image-2.5-Sunburst. Co-training XR-1 policies on edited observations without downstream filtering raises out-of-distribution success from 4.4% to 16.3% across 12 simulated generalization tasks in RoboDojo and from 11.1% to 82.2% across five real-robot tasks, with 1-8 hours of demonstrations per real-robot task. The augmented policies also follow instructions more reliably under visual shifts, selecting target objects while ignoring distractors. Code and checkpoints are available at <a href="https://robotics.xiaomi.com/xiaomi-robotics-u1.html" rel="noopener noreferrer" target="_blank">https://robotics.xiaomi.com/xiaomi-robotics-u1.html</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 34B 自回归模型用 VLM 奖励的 GRPO 加自蒸馏精修多视图编辑控制：在 336 例基准上指令遵循 6.75/10、多视图一致性 6.54/10 均为九个通用编辑器最高，编辑观测回灌策略后真机 OOD 成功率从 11.1% 提到 82.2%。</p>
+<hr>
+<h3 id="paper-12">12. Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.02434" rel="noopener noreferrer" target="_blank">2612.02434</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, code-based-generation, reward-design, grpo, llm-judge, post-training, Australian National University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Nicole Wang; Zhanhao Liang; Xingjian Leng; Liang Zheng</p>
+<p><strong>Affiliation</strong>: Australian National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent improvements in the coding ability of language models have made code an emerging paradigm for image generation: the model writes a program, and a renderer turns it into an image. We benchmark frontier and open-weight LLMs on code-based image generation (CIG) and ask two further questions: 1) can open-source LLMs learn this capability from stronger models through post-training, and 2) does having a program enable a better reward for training? To answer them, we post-train open-source LLMs in two stages: distillation with supervised fine-tuning from a mixture of stronger teachers, then reinforcement learning with GRPO. We compare rewards that differ only by what the judge is shown: the image, the program, or both. We find that 1) after post-training, our model, Pictor-27B, matches or beats its teacher mix on GenEval2 and PRISM-Bench. 2) The program does enable a better reward: the model trained with the judge shown both image and program gains 18.0 GenEval2 GM points over its base model, against 15.5 for the program alone and 14.3 for the image alone. People also prefer its images to those of the image-only model. We analyse why. The image alone does not show what a shape is meant to be, and the program alone does not show whether it is visible in the render. Shown both, the judge can verify the intent of the program against the rendered image. Code, data and models are available at <a href="https://codeimagegen.github.io" rel="noopener noreferrer" target="_blank">https://codeimagegen.github.io</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 系统比较只看图、只看代码、图与代码同看三种奖励输入：图加代码组合让 GenEval2 GM 相对基线提升 18.0 分，高于只看代码的 15.5 与只看图的 14.3，两阶段后训练出的 Pictor-27B 在 GenEval2 上超过其教师混合。</p>
+<hr>
+<h3 id="paper-13">13. Reward Fine-tuning of One-step Generators via Backward Drifting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03760" rel="noopener noreferrer" target="_blank">2612.03760</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reward-fine-tuning, one-step-generator, wasserstein-gradient-flow, optimal-transport, stable-optimization, Sungkyunkwan University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jiwoo Yoon; Hyunsoo Song; Hoseong Hwang; Jaehoon Hahm; Kyumin Choi; Minjung Gim; Jaewoong Choi</p>
+<p><strong>Affiliation</strong>: Sungkyunkwan University; National Institute for Mathematical Sciences; University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward fine-tuning of one-step generators remains challenging, since existing alignment methods typically rely on tractable likelihoods or multi-step sampling trajectories, neither of which is available in one-step generators. To overcome this, recent works adopt drifting frameworks, which can be understood as a forward Euler discretization of a Wasserstein gradient flow (WGF) toward the target distribution. However, the forward Euler scheme is sensitive to the regularity of the energy, guaranteeing enegy decrease only for smooth energies with sufficiently small step sizes. In this work, we propose Backward Drifting, a stable post-training method for one-step generators based on the backward Euler discretization of the WGF, i.e., the JKO scheme. The backward scheme decreases the energy at every step for any step size and requires no smoothness of the energy. By formulating each JKO step as an unbalanced optimal transport problem, we derive a regression objective that requires neither adversarial training nor reward gradients. On 2D synthetic data, Backward Drifting converges stably across step sizes even when the forward method diverges. Across various image scales and rewards, Backward Drifting performs competitively with existing reward-gradient-free methods. In particular, it achieves state-of-the-art performance on SANA-Sprint with GenEval as the target reward.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把奖励微调从 WGF 的前向 Euler 改成后向 Euler 即 JKO 格式，每一步在任意步长下都保证能量下降：SANA-Sprint 1.6B 上以 GenEval 为目标奖励时总分从 0.73 提到 0.86，位置项 0.54 到 0.86，超过 RWTD 的 0.80。</p>
+<hr>
+<h3 id="paper-14">14. Counterfactual First-Success Injection for Text-to-Image Diffusion RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.05897" rel="noopener noreferrer" target="_blank">2612.05897</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, group-relative-rl, text-to-image, reward-hacking, counterfactual-guidance, exploration, Yonsei University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Hayeon Jeong; Jong-Seok Lee; Cho-Jui Hsieh</p>
+<p><strong>Affiliation</strong>: Yonsei University; University of California, Los Angeles</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Group-relative reinforcement learning (RL) has been widely used to post-train text-to-image models. These methods sample multiple images for one prompt and learn from differences in their rewards. For text-image alignment, the reward often comes from a vision-language model (VLM) judge that checks each requirement of the prompt. However, when no image satisfies a requirement, that requirement provides no learning signal, and the model rarely produces a first satisfying image on its own. We observe that the model itself can satisfy many such requirements when it samples with guidance whose negative prompt is a counterfactual partner that differs from the prompt only in the failed requirement. We therefore propose Counterfactual First-Success Injection (CoFI). When no image satisfies a requirement, CoFI generates additional images using the partner as the negative prompt and injects only those that satisfy the requirement into the group. CoFI trains on these images with DiffusionNFT, replaying them when the same failure recurs and giving full credit to images that satisfy every requirement. From the prompt alone and without guidance, the trained model satisfies held-out requirements of this kind on 43.9% of images, compared with 39.8% for DiffusionNFT. Its images also satisfy more of the prompt&#39;s requirements, with similar image quality. It outscores DiffusionNFT on GenEval, DPG-Bench and Arena-T2I Hard, whose prompts it never trained on.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 指出组相对 RL 中的零成功组要求在整个训练中始终没有信号：用反事实伙伴做负提示引导采样并把首个成功样本注入组内后，模型在留出要求上满足率 43.9%（DiffusionNFT 39.8%），全部要求平均满足率 77.3% 对 74.9%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-04">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

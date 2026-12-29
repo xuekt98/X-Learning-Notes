@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-15 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-15">← Daily arXiv Digest</a><span>/</span><span>2026-10-15</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-15 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue</a>
+<a href="#paper-2">2. What Does LALM Post-training Learn? Rethinking Audio Understanding and Reasoning Capabilities</a>
+<a href="#paper-3">3. Speaking Longer Than Learned: Training-Free Long-Form Generation for Full-Stream Text-to-Speech</a>
+<a href="#paper-4">4. EarlyCommit: Calibrated Word-by-Word Commitment for Robots Acting Before You Finish Speaking</a>
+<a href="#paper-5">5. Digital Self-Interference Cancellation for In-Band Full-Duplex Systems Based on Transformer Neural Operators</a>
+<a href="#paper-6">6. SEA-HELM Audio: Evaluating Multilingual ASR-LLM Pipeline Performance Across SEA-HELM Subsets</a>
+<a href="#paper-7">7. Anuvani-LID: Robust and Calibrated Spoken Language Identification for Indian Languages</a>
+<a href="#paper-8">8. Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop</a>
+<a href="#paper-9">9. CSWBench: Evaluating Context-Sensitive Code-Switching in Creative Writing</a>
+<a href="#paper-10">10. Anuvani-Diarization: Zero Shot Speaker Diarization and Annotation Conventions Across 22 Languages</a></details></aside><article><h3 id="paper-1">1. MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20172" rel="noopener noreferrer" target="_blank">2610.20172</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.AI, cs.CL, cs.SD | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Puneet Mathur, Dinesh Manocha</p>
+<p><strong>Affiliation</strong>: University of Maryland College Park, USA | respond prematurely or unnecessarily abandon its | Gemini-3.8-Live (Google, 2026) yields almost in-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex speech systems must decide when to enter, hold, or relinquish the conversational floor, even as multiple speakers overlap or backchannel without taking it. Existing evaluations study dyadic turn-taking or end-to-end agent behavior, but lack a unified, controlled evaluation of genuine floor transitions against confusable non-events in multi-party settings. We introduce MultiPartyTurnBench (MPTB), a benchmark of 240 synthetically generated, channel-separated conversations spanning two to five speakers and six interaction types. MPTB evaluates two complementary tasks: End-of-Turn (EOT) detection distinguishes genuine turn completion from temporary holds, while Interruption (INT) detection distinguishes successful floor takeovers from non-floor-taking speech. Exact event-conditioned annotations enable causal evaluation using false-positive-constrained recall and signed latency. Across acoustic, semantic, and turn-projection baselines, we find a stark asymmetry: learned systems achieve 82.5-92.6% EOT recall at 4.3-11.8% false-positive rates, while INT detection suffers from missed takeovers or excessive false activations. This asymmetry extends to five full-duplex agents which achieve 86.1-95.8% balanced accuracy on turn entry, yet perform near chance (46.9-54.7%) on selective interruption handling. Gemini-3.8-Live yields to 97.7% of backchannels, whereas MiniCPM-o-4.5 yields to only 1.4% of genuine interruptions. These findings establish selective floor control as a distinct, unresolved challenge for reliable multi-party voice interaction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 这条线是我在本项目日报里追踪最久的音频议题，本篇把它推进到多方场景，并明确提出了「易混淆非事件」这一关键设计。</p>
+<hr>
+<h3 id="paper-2">2. What Does LALM Post-training Learn? Rethinking Audio Understanding and Reasoning Capabilities</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19476" rel="noopener noreferrer" target="_blank">2610.19476</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.MM, cs.SD, eess.AS | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Hua-Hsuan Chen, Xuanjun Chen, Wei-Chung Lu, Chih-Kai Yang, Yu-Xiang Lin, Sung-Feng Huang, Haibin Wu, Hung-yi Lee</p>
+<p><strong>Affiliation</strong>: National Taiwan University1 | NTU AI-Core4</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Post-training often improves the performance of large audio-language models on audio understanding and reasoning benchmarks. However, these improvements may reflect adaptation to specific question formats, such as multiple-choice questions, rather than genuine advances in audio understanding and reasoning capabilities. To investigate what LALMs actually learn from post-training, we conduct controlled experiments that disentangle improvements in audio understanding from adaptation to specific question formats. Across different models and post-training methods, we find that much of the reported improvement persists even without informative audio, but largely disappears when the question format changes. These findings suggest that post-training often teaches models to exploit task-specific textual cues and answer patterns rather than developing generalizable audio understanding and reasoning capabilities.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 本批审计主题最尖锐的一例：它质疑的正是「后训练提升了基准分数」这个我们默认成立的结论。</p>
+<hr>
+<h3 id="paper-3">3. Speaking Longer Than Learned: Training-Free Long-Form Generation for Full-Stream Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19553" rel="noopener noreferrer" target="_blank">2610.19553</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jeseung Lim, Jiseong Woo, Heeseung Kim</p>
+<p><strong>Affiliation</strong>: 1Department of Physics, University of Seoul, Seoul, Republic of Korea | 2Department of AI, University of Seoul, Seoul, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent full-stream text-to-speech (TTS) models enable low-latency personalized synthesis as input text arrives. However, sustaining generation beyond the lengths seen during training without additional training remains largely unexplored. We systematically analyze VoXtream2, which extends generation by periodically discarding past context while retaining the acoustic prompt. We find that this strategy does not prevent degradation: pronunciation accuracy deteriorates near the end of the training range due to the range of positions in which the model operates rather than the loss of past context, while speaker similarity gradually declines throughout generation. Based on these findings, we propose two training-free modifications that reduce the attention window and strengthen attention to the acoustic prompt. Experiments show that these modifications preserve pronunciation accuracy and speaker similarity throughout long-form generation while retaining the naturalness of the original model. Ablations further show complementary effects of the two modifications.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「丢弃上下文以延长生成」是一个反直觉但实用的流式推理策略。</p>
+<hr>
+<h3 id="paper-4">4. EarlyCommit: Calibrated Word-by-Word Commitment for Robots Acting Before You Finish Speaking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20531" rel="noopener noreferrer" target="_blank">2610.20531</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: duplex-voice, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Muhammad Haris Khan</p>
+<p><strong>Affiliation</strong>: MUHAMMAD HARIS KHAN, University of Copenhagen, Denmark</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human listeners can often identify the intended object several words before an instruction ends. Robots, however, are typically designed to wait until the speaker has finished before deciding how to act. We present EarlyCommit, an open-source tool that lets a robot commit to the intended object while the instruction is being spoken. After every recognized word, a fine-tuned text encoder scores each object in the scene. The robot acts when the calibrated probability of the best object reaches a threshold tau set by the user, so 1 - tau is the accepted risk of choosing the wrong object. Otherwise, it waits or asks. The tool includes a streaming speech front end, a scene and instruction generator with exact word-by-word ground truth, and scripts to train, calibrate, and evaluate. On instructions containing words never seen in training, EarlyCommit commits correctly 1.6 to 2 times as often as keyword matching, is right at least 92 percent of the time when it commits at tau = 0.9, and needs 31 to 35 ms per word on consumer GPUs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「不等说完就行动」把交互延迟从感知层面挪到决策层面，是一个具体的交互设计问题。</p>
+<hr>
+<h3 id="paper-5">5. Digital Self-Interference Cancellation for In-Band Full-Duplex Systems Based on Transformer Neural Operators</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19490" rel="noopener noreferrer" target="_blank">2610.19490</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.IT, cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Zhijie Su, Shiquan Zhang, Qiaolin He</p>
+<p><strong>Affiliation</strong>: aDepartment of Mathematics, Sichuan University, Chengdu 610065, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Digital-domain self-interference cancellation is essential in in-band full-duplex radios after passive suppression and analog cancellation. It is particularly challenging when the desired signal is strong relative to the residual self-interference. In this regime, conventional iterative digital cancellers update their coefficients from desired-signal-contaminated received samples and may suffer substantial performance degradation. This paper reformulates digital-domain self-interference cancellation as an operator-learning problem. The proposed framework learns the temporal evolution of the residual self-interference channel from historical observations and uses the learned operator together with the known local transmit signal to reconstruct the current residual self-interference. A Transformer neural operator is used to realize this framework. The resulting method is trained in a desired-signal-free setting and then applied in the presence of a desired signal. A continuity-based analysis characterizes the sensitivity of the learned operator to the resulting input perturbation. Numerical experiments in static and time-varying channels, including time-varying SIR conditions, demonstrate stable cancellation performance over a wide range of interference levels. At 30 dB SIR, the proposed method improves the cancellation performance by 5--15 dB over the considered conventional methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这是本批唯一的真双工论文，但属通信域而非语音域——仍值得对照，因为「自干扰」的物理问题与语音助手的回声消除同源。</p>
+<hr>
+<h3 id="paper-6">6. SEA-HELM Audio: Evaluating Multilingual ASR-LLM Pipeline Performance Across SEA-HELM Subsets</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19869" rel="noopener noreferrer" target="_blank">2610.19869</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 4</p>
+<p><strong>Authors</strong>: Yixian Tan, Aulia Adila, Jonathan Heng, Kunat Pipatanakul, Donghang Wu, Anocha Sutaveephamochanon</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce SEA-HELM Audio, a Southeast Asian (SEA) multilingual evaluation framework that extends the text-based SEA-HELM benchmark to assess performance degradation in cascaded automatic speech recognition and large language model (ASR-LLM) pipelines. Using synthesized speech, we compare speech-input and text-input performance across five languages (Chinese, English, Malay, Indonesian, and Tamil) on multiple-choice reasoning and instruction-following tasks. We evaluate open-weight and commercial ASR-LLM systems using identical verifiers and quantify the speech gap as the difference between text and speech accuracy. Results show substantial degradation, with accuracy drops of 9.00 to 18.50 percentage points for multiple-choice reasoning and 20.00 to 42.86 points for instruction following. Tamil exhibits the largest degradation, exceeding 40 percentage points. Our findings highlight the limitations of text-only benchmarks in predicting voice-agent reliability and demonstrate the value of SEA-HELM Audio for evaluating multilingual voice-agent systems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「语音输入 vs 文本输入」的对照设计能干净地隔离级联流水线的损失。</p>
+<hr>
+<h3 id="paper-7">7. Anuvani-LID: Robust and Calibrated Spoken Language Identification for Indian Languages</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20263" rel="noopener noreferrer" target="_blank">2610.20263</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Stephen Fernandes, Narayan Choudhary</p>
+<p><strong>Affiliation</strong>: Central Institute of Indian Languages | Mind, 2026; OpenAI, 2024). Dedicated LID mod-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Every multilingual speech pipeline begins with a language decision, an error there propagates silently through recognition, translation and routing. In India it spans 22 scheduled languages across four language families, heard over short, noisy, narrowband and code-mixed audio. Foundational speech models increasingly present language identification (LID) as an inherent latent, generalized capability. Autoregressive decoders in speech models emit a special language ID token, and modern LLMs with audio capabilities can name the language when prompted. We test this assumption on identical clips and find that whisper and similar speech models has tokens for only 15 of the 23 languages, on one second inputs Gemini 3.5 Flash reaches 0.52 macro-F1 and GPT-audio 0.14. We present Anuvani LID, a dedicated 115M parameter LID conformer model trained on 54,643 hours of Indian speech spanning 22 Indian languages and Indian accented English. Along with designed and controlled studies on 102 condition benchmark with speaker and corpus held out tests. Across 37 conditions, it reaches 0.914 mean macro-F1, 5.2 points above Gemini 3.5 Flash and ahead of 14 other systems. It is 24 points ahead of Gemini at one second, scores 0.897 on all 23 languages where no other system exceeds 0.713, and is calibrated to an ECE of 0.008. Reliable Indian LID still requires a robust, dedicated and calibrated model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「错误静默传播」是这个问题的本质——LID 错了，下游全错且无告警。</p>
+<hr>
+<h3 id="paper-8">8. Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.19644" rel="noopener noreferrer" target="_blank">2610.19644</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM, rl-algorithm | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Bin Zheng, Zheng Chen</p>
+<p><strong>Affiliation</strong>: University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Typed decision models need an interface that can use additional reasoning while retaining candidate outputs. We train a shared candidate-answer reader on a frozen Qwen3.5-4B backbone to unify direct decisions with on-demand, interruptible reasoning. The reader returns distributions from empty and partial reasoning prefixes. A benefit gate starts reasoning, a natural-state trigger requests explicit reads, and an entropy rule accepts acquired answers and cancels generation. Measurements distinguish answer-query work, generated output, and pipeline time. Across 768 questions from ProofWriter, LogiQA 2.0, and ARC-Challenge, accuracy rises from 70.96% for direct reading to 84.38%. Relative to 512-token terminal reading, accuracy improves by 7.29 percentage points with 2.25% more mean output work. Relative to 1,024-token terminal reading, pipeline time falls by 46.30% with an accuracy difference of -1.17 points. Exact-prefix controls isolate the saving from interruption, while read-scheduling controls distinguish reduced observation work from shorter response time.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「可中断推理」在语音场景有直接对应——用户打断时推理必须能停下。</p>
+<hr>
+<h3 id="paper-9">9. CSWBench: Evaluating Context-Sensitive Code-Switching in Creative Writing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20272" rel="noopener noreferrer" target="_blank">2610.20272</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Zewen Jiang, Yahan Li, Chenlu Guo, Diana Inkpen, Yuan Wu, Yi Chang</p>
+<p><strong>Affiliation</strong>: 1School of Artificial Intelligence, Jilin University, China | 2College of Software, Jilin University, China | 3Xingchen AGI Lab, China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd., China | 4Bilibili Inc., China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) have demonstrated multilingual capabilities across diverse language generation and understanding tasks. Yet effective code-switching requires more than multilingual proficiency: models must decide when, where, and why to switch languages in ways that fit the surrounding context. This context-sensitive ability remains insufficiently evaluated. We introduce CSWBench, a benchmark for evaluating context-sensitive code-switching in creative writing through two complementary settings: Focused Narrative and Extended Narrative. We further propose CSWEval, a theory-informed framework with two complementary levels: event-level evaluation of Licensing, Contextual Appropriateness, and Functional Gain, and whole-text evaluation of task-specific quality---overall literary and narrative quality in Focused Narrative and quality emphasizing multilingual organization in Extended Narrative. Evaluating twelve LLMs, we find that models exhibit meaningful but uneven code-switching competence across narrative contexts. Model differences are particularly pronounced in multilingual literary integration, while multilingual-focused dimensions show stronger difficulty effects overall than the general narrative dimensions; narratively salient switches are associated with stronger contextual and functional realization; and event-level CS quality is moderately associated with whole-text performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「何时何地为何切换」把代码切换从语言能力问题变成语用问题。</p>
+<hr>
+<h3 id="paper-10">10. Anuvani-Diarization: Zero Shot Speaker Diarization and Annotation Conventions Across 22 Languages</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.20327" rel="noopener noreferrer" target="_blank">2610.20327</a> | <strong>Score</strong>: 5.6 (relevance 5 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Stephen Fernandes, Narayan Choudhary</p>
+<p><strong>Affiliation</strong>: Central Institute of Indian Languages | 1.60 lower than NVIDIA Nemotron 3</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>India&#39;s 22 scheduled languages are spoken by over a billion people in conversations that mix languages, often within one turn, overlap freely, and take place over telephones, in meetings, and in media. Knowing who spoke when, the task of speaker diarization, is essential to speech applications for such conversation: voice agents conversing with several people at once, speaker attributed transcription of meetings and calls, contact center analytics, and media monitoring. We present a systematic study of speaker diarization across all 22 languages on IndicDiarBench and introduce Anuvani-Diarization, which adapts a self-supervised end-to-end segmentation model to Indian conversation with uncertainty aware silver supervision. Evaluated zero shot alongside nine recent diarization systems, it reaches a duration weighted diarization error rate (DER) of 16.78% on all 1,164 recordings, the lowest of all systems we ran and second only to the best published result (16.0%), and leads the three strongest rivals in 14 of 22 languages. It matches its parent on six international benchmarks. We also show that the benchmark&#39;s utterance level annotation convention is a hidden variable worth 1.9 to 4.1 DER points, depending on the system, and that a convention learned from other Indian transcriptions does not transfer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「一个话轮内混合语言」这个条件对说话人日志是一个特殊挑战。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-15">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

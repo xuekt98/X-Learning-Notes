@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-22 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-22">← Daily arXiv Digest</a><span>/</span><span>2026-10-22</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-22 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. AdvFidelity: Unifying Preference Alignment and Few-Step Image Generation within Reinforcement Learning</a>
+<a href="#paper-2">2. T-DIG: Text-Conditioned Diversity for Image Generation</a>
+<a href="#paper-3">3. CineEvolve: An Agentic Self-Evolution Framework for Cinematic Multi-Shot Video Generation</a>
+<a href="#paper-4">4. DualHeads: Reward-tilted few-step diffusion made simple</a>
+<a href="#paper-5">5. When Do Gaussian Priors Fail? A Latent Geometry Investigation of RL Fine-Tuning</a>
+<a href="#paper-6">6. Agentic Music Post-Production</a>
+<a href="#paper-7">7. HorizonComposer: Spatiotemporally Consistent Driving Video Editing with Enriched Traffic Semantics</a>
+<a href="#paper-8">8. How Do DiTs Denoise? An Aggregator-Predictor View of Attention and MLPs</a>
+<a href="#paper-9">9. GRAFT: Restoring the Missing Sampling Interface in Continuous Diffusion Language Models</a>
+<a href="#paper-10">10. JUICE: Unified Multimodal Modeling in Pretrained Representation Spaces</a></details></aside><article><h3 id="paper-1">1. AdvFidelity: Unifying Preference Alignment and Few-Step Image Generation within Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29380" rel="noopener noreferrer" target="_blank">2610.29380</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, few-step, adversarial-reward | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Sicong Kang, Fangao Zeng, Yuhan Li, Hao Zhou, Mengfei Xu, Wenxiang Shang, Wei Li, Bingbing Ni et al.</p>
+<p><strong>Affiliation</strong>: Taobao &amp; Tmall group of Alibaba / Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Practical image generation requires both human preference alignment and few-step efficiency, yet combining reinforcement learning (RL) with distillation is often multi-stage and may erode RL gains We observe that few-step RL progressively improves structural coherence, even with specialized rewards, but leaves low-level artifacts that these rewards may fail to penalize. To address this gap, we propose AdvFidelity, which integrates artifact-sensitive fidelity supervision into RL through an online adversarial reward. This enables joint reward alignment and high-fidelity few-step generation within a single RL stage, without distribution matching distillation (DMD) or other explicit distillation objectives. We train a discriminator to rank high-quality references (positives) above content-matched reconstructions (negatives) produced by the current generator. Reconstructing moderately noised references largely preserves style and scene layout while exposing low-level degradations. This encourages the discriminator to assess artifacts rather than content differences. With negatives reconstructed online, alternating updates adapt fidelity supervision to the generator&#39;s evolving failure modes. References can come from existing target-domain data or full-step model samples. Built on LeapAlign, AdvFidelity backpropagates gradients from both rewards through the few-step sampling trajectories used at inference. Across two model backbones and three task settings, AdvFidelity matches full-step LeapAlign in alignment, task performance, and overall generation quality and remains highly competitive with other evaluated full-step RL methods, using only 4 or 8 steps without CFG.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它诊断出「少步 RL」的一个具体盲区：结构变好了，<strong>低层伪影还在</strong>，因为奖励模型不惩罚它们——并用在线对抗奖励补上。</p>
+<hr>
+<h3 id="paper-2">2. T-DIG: Text-Conditioned Diversity for Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29003" rel="noopener noreferrer" target="_blank">2610.29003</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, text-to-image, diversity, open-weight | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Simran Khanuja, Rohit Gandikota, Gaurav Parmar, Graham Neubig</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University, Northeastern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image (T2I) platforms typically return several images per prompt so users can explore different visual interpretations and choose one that matches their intent. However, T2I models are usually optimized for single-image quality which comes at a cost of multi-image diversity, limiting this exploration. Diversity is also contextual: one user wants variations in background, while another wants them in artistic style, and the same user may later want variations in clothing. The generated images should differ along whatever axis the user cares about. In this paper, we introduce T-DIG, a text-conditioned diversity framework for image generation and editing. T-DIG is an iterative framework comprising multiple modules that lets users type prompts, inspect default generations, request variations using natural language, and continue refining outputs until they&#39;re satisfied. At its core, T-DIG uses an LLM policy that produces K axis-conditioned prompts or edit instructions for a frozen generator or editor. We train this policy with GRPO using a text-conditioned diversity reward and alignment penalties. Because the image generator remains frozen, T-DIG applies to open-weight, distilled, and proprietary models. We also release the first dataset for text-conditioned prompt diversity in image generation, with the training and validation splits built from human-written axes and a test set drawn from real user interactions with T-DIG. T-DIG far exceeds baselines in improving text-conditioned diversity, while preserving base-prompt alignment across a variety of metrics and human judgements. We show that user-directed diversity exploration can be added to a wide range of image generation models, open and closed, without the need to access their weights. Website: <a href="https://image-study.org/t-dig/" rel="noopener noreferrer" target="_blank">https://image-study.org/t-dig/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把 T2I 平台的一个真实产品需求——「同一 prompt 出多张图，要能按用户指定的方向变化」——做成了带 GRPO 训练的策略，而且<strong>不碰生成器权重</strong>。</p>
+<hr>
+<h3 id="paper-3">3. CineEvolve: An Agentic Self-Evolution Framework for Cinematic Multi-Shot Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29590" rel="noopener noreferrer" target="_blank">2610.29590</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, video-generation, multi-shot, agentic-RL | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jingzhe Zhang, Peixuan Zhang, Genying Li, Bing Ma, Shuchen Weng, Si Li, Boxin Shi</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence, Beijing University of Posts and Telecommunications / State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University / National Engineering Research Center of Visual Technology, School of Computer Science, Peking University / Beijing Academy of Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cinematic multi-shot video generation requires both narrative planning and iterative refinement. Existing methods either lack narrative reasoning or rely on feed-forward workflows without policy updates. In this paper, we propose CineEvolve, an agentic self-evolution framework for cinematic multi-shot video generation that unifies a Director and a Critic within a single vision-language policy. Emulating real-world filmmaking that couples iterative direction with critical feedback, we train CineEvolve via alternating reinforcement learning, where the Director surfaces flaws to sharpen the Critic, and the updated Critic guides the Director&#39;s targeted revisions. To stabilize co-evolution, we introduce Evolutionary GRPO (E-GRPO), leveraging historical anchoring and revision safeguarding to mitigate advantage inflation. Additionally, we contribute CineTraj, a 40K cinematic trajectory dataset spanning creation, critique, and revision. Extensive experiments demonstrate that CineEvolve outperforms existing approaches. Our code will be available at <a href="https://github.com/JingZhe-8/CineEvolve" rel="noopener noreferrer" target="_blank">https://github.com/JingZhe-8/CineEvolve</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它把「导演—批评」的循环形式化为<strong>两个角色的协同进化 RL</strong>，并用 Evolutionary GRPO 解决优势膨胀这个稳定性问题。</p>
+<hr>
+<h3 id="paper-4">4. DualHeads: Reward-tilted few-step diffusion made simple</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28858" rel="noopener noreferrer" target="_blank">2610.28858</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, few-step, training-free | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yuanzhi Zhu, Eleftherios Tsonis, Simo Alami Chehboune, Xi Wang, Stéphane Lathuilière, Vicky Kalogeiton</p>
+<p><strong>Affiliation</strong>: LIX, ´Ecole Polytechnique, CNRS, IPP / Inria at Univ. Grenoble Alpes, CNRS, LJK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distilled diffusion models generate high-quality images in a few sampling steps, but aligning them with task requirements and human preferences is difficult. Methods developed for multi-step diffusion models rely on differentiable rewards, or on score fields and stochastic trajectories that distilled generators may lack. We ask whether a few-step generator can be adapted using only external reward evaluations and reference samples, and show that two binary classifiers suffice. Our method, DualHeads, implements them as lightweight heads on a frozen diffusion backbone. The reward head learns which samples of the same prompt score higher, the reference head separates reference images from generated ones, and the generator maximizes a weighted sum of their logits. When the heads are optimal, this objective is KL-regularized maximization of the learned reward, and the ratio of head weights sets the regularization strength. Empirically, with both rule-based and model-based rewards, a few-step DualHeads generator reaches task rewards close to those of 40-step reinforcement learning methods while preserving image quality, at no extra inference cost. We hope that this simple and elegant dual-head formulation will help advance few-step reward-tilted generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它问了一个很尖锐的问题：少步扩散生成器<strong>没有可微奖励、也没有分数场</strong>，那还能不能对齐？答案是：两个二分类头就够了。</p>
+<hr>
+<h3 id="paper-5">5. When Do Gaussian Priors Fail? A Latent Geometry Investigation of RL Fine-Tuning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28849" rel="noopener noreferrer" target="_blank">2610.28849</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, latent-diffusion, geometry, theory | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Wang Ru</p>
+<p><strong>Affiliation</strong>: Tsinghua University / Corresponding author:; ORCiD 0000-0002-2362-3214.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent diffusion models almost universally place a Gaussian prior on the VAE latent space. For base generation this default is unproblematic; under reinforcement-learning fine-tuning, however, it carries a structural limitation. The standard VAE&#39;s KL term does not merely ignore mode structure - it actively taxes separation and tightness. When data are multimodal, the ELBO optimum compresses distinct modes into an overlapping latent. RL fine-tuning amplifies this overlap: the score network is under-resolved on the saddle region between modes, dynamic-to-variational amplification rises sharply, and the collapse boundary beta_c is pushed far above its variational scale. On the real alanine-dipeptide Boltzmann distribution, a Gaussian-prior VAE collapses at beta_c = 0.224 while a mode-tracked Gaussian-mixture prior collapses at 0.00316, a 71x gap from the same pipeline. We trace this gap to a single geometric mediator, d_min/(2 sigma_0), and verify the causal chain through controlled interventions: moving geometry at fixed prior, and switching prior at matched geometry (full mediation; prior-label coefficient 0.995x, 95% CI [0.79, 1.25]). A three-source decomposition localises the amplification to the learned policy (zero ODE-solver contribution, bounded anchor mismatch); the coverage plateau is an unconditional benefit of mode-separating priors that no amount of RL capacity recovers. The remedy is conditional: a non-Gaussian prior is necessary precisely when the latent geometry would fall into overlap and the task is coverage-sensitive. A machine-checked theory skeleton supports the KL pricing structure - a divergent compactness tax under a Gaussian prior versus a finite assignment fee under a mixture - and the position-versus-plateau distinction delimits what is finite-resource from what requires changing the prior.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它用一个 71 倍的崩溃边界差值说明了一件被完全忽略的事：<strong>VAE 的高斯先验不是无害的默认值，在 RL 微调下它会主动「征税」模式分离</strong>。</p>
+<hr>
+<h3 id="paper-6">6. Agentic Music Post-Production</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29093" rel="noopener noreferrer" target="_blank">2610.29093</a> | <strong>Score</strong>: 7.6 (relevance 7.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, music, preference-optimization | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Jaywon Koo, Junghyun Koo, Marco A. Martinez-Ramirez, Wei-Hsiang Liao, Seungheon Doh, Qiyu Wu, Vicente Ordonez, Yuki Mitsufuji</p>
+<p><strong>Affiliation</strong>: Rice University, Sony</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce MixAgent, an agentic pipeline for music post-production that follows the workflow of audio engineers to build interpretable and editable mixing plans guided by a reference song. A grouping agent first routes related input tracks, such as drum recordings, into subgroups. A planning agent then uses retrieved examples to choose and order audio effects, such as volume control and reverb, for tracks, subgroups, and the full mix. To refine the mix, a detector identifies what needs correction, and a critic proposes numerical parameter adjustments from tracks to the full mix. In our experiments, prompting recent multimodal models to listen and revise often worsens the mix, making reliable correction a central challenge. We therefore build MixCritic, a dataset of 45,657 repair critiques derived from parameters fitted to professional mixes, and train the critic with supervised fine-tuning followed by preference optimization on rendered audio outcomes. On MedleyDB, learned refinement reduces error by 19% relative to the initial mix, with preference optimization reducing it by 8.4% over supervised training alone. Retrieved examples further improve effects selection, and a human listening test shows that MixAgent gets higher quality ratings than mixes produced by Qwen3-Omni, Gemini 3.8 Flash and GPT-4o-audio.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它给出了一个很实用的负面结果：<strong>让多模态模型「听着改」通常会把混音改坏</strong>——所以真正需要优化的是判据，而不是让模型自己品评。</p>
+<hr>
+<h3 id="paper-7">7. HorizonComposer: Spatiotemporally Consistent Driving Video Editing with Enriched Traffic Semantics</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28829" rel="noopener noreferrer" target="_blank">2610.28829</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, video-editing, driving | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Mauricio Soroco, Yuqiu Liu, Zaid Tasneem, Francesco Pittaluga, Abhishek Aich, Wuyang Chen, Manmohan Chandraker, Ziyu Jiang</p>
+<p><strong>Affiliation</strong>: Simon Fraser University, NEC Labs America</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-guided video generative models offer a scalable solution for stress-testing autonomous driving systems by simulating diverse environmental conditions. However, driving scenes operate within a dense Operational Design Domain (ODD) governed by strict traffic semantics. When applied to global driving-condition edits, general-purpose instruction-guided video editors frequently corrupt these semantics, leading to structural hallucinations and ``temporal shock.&#39;&#39; This work distills and protects traffic semantics during video editing at three levels. First, we construct a hybrid dataset by combining temporally aligned real-world videos with synthetic edits, balancing foundational scene structure with unambiguous appearance signals. Second, during training, we adapt advantage conditioning from offline reinforcement learning to align the model using dense rewards. We extract dense, pixel-level rewards from the hybrid data to serve as a localized signal and actively steer generation toward structurally reliable pixels. Finally, our model mitigates temporal shock by introducing thinking frames, a transition mechanism that seamlessly reconciles static image conditioning with dynamic video context. Extensive experiments demonstrate that our method prevents the corruption of multi-actor dynamics, establishing state-of-the-art spatiotemporal consistency, yielding consistent user preference (39% relative improvement in content preservation and 12% in temporal consistency), and achieving a significant 5% gain in downstream road line segmentation and 7% gain in downstream multi-object detection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把「视频编辑时保不住交通语义」当作<strong>奖励设计问题</strong>来解：从混合数据里抽像素级稠密奖励，替代通用的人类偏好信号。</p>
+<hr>
+<h3 id="paper-8">8. How Do DiTs Denoise? An Aggregator-Predictor View of Attention and MLPs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29854" rel="noopener noreferrer" target="_blank">2610.29854</a> | <strong>Score</strong>: 6.9 (relevance 6.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, DiT, interpretability, theory | <strong>Categories</strong>: cs.CV, stat.ML | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Gyeonghun Kang, William Xingxu Chen, Xiang Cheng</p>
+<p><strong>Affiliation</strong>: Duke University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>How do diffusion transformers (DiTs) represent image content and learn rules for reusing it to generalize? We develop an aggregator--predictor view of DiTs as input-adaptive local denoisers, in which context aggregation and patch prediction provide functional roles for interpreting attention and MLPs. We first establish that, for Gaussian Markov random field (GMRF) priors, the global Bayes denoiser can be approximated using only a subset of context patches, with error decaying exponentially in context radius. We further show that patchwise linear denoisers, often invoked to explain diffusion generalization, recover the empirical local denoiser with sufficiently informative aggregation. Within this view, AdaLN-modulated attention naturally parameterizes an input- and noise-dependent aggregator, while the MLP admits a learned key--value representation for tokenwise patch prediction. Our experiments support this view. DiTs trained on real images exhibit noise-dependent denoising contexts resembling those in the analytic GMRF setting, while attention mass exhibits a qualitatively corresponding broadening pattern. In a controlled CelebA64 study, shared-memory patch predictors used in place of DiT MLPs achieve competitive denoising and generative performance. Finally, cross-dataset component transplantation reveals compatibility patterns consistent with the proposed roles of QK in spatial weighting, VO in feature transport, and MLPs in patch prediction. Together, these results provide a component-level account of DiT denoising and motivate architecture-specific fine-tuning and controlled intervention.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: [wild-card] 它给 DiT 提供了一套组件级的功能解释：注意力是<strong>聚合器</strong>，MLP 是<strong>预测器</strong>——并用受控的跨数据集组件移植验证了这个分工。</p>
+<hr>
+<h3 id="paper-9">9. GRAFT: Restoring the Missing Sampling Interface in Continuous Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29136" rel="noopener noreferrer" target="_blank">2610.29136</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, diffusion-LM, sampling, decoding | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Haoning Yang, Lili Pan</p>
+<p><strong>Affiliation</strong>: University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous diffusion language models generate a whole sequence in parallel, never drawing a single word at any intermediate step; only the final step turns embeddings into text. Models such as ELF now report autoregressive-level quality at a fraction of the sampling steps of discrete-token diffusion models, and this design principle -- no step-wise discretization -- is what their own ablations credit for the gain. We show that this same principle carries a hidden cost: a collapse of the lexical long tail. Measured against held-out human text, ELF&#39;s output matches the human rate on common words almost exactly, yet its rarest words appear at only 0.30x the human rate, a gap that does not close from 105M to 652M parameters and that no sampler setting these models expose can reach. A same-size GPT-2, in contrast, spans zero to above the human rate by its decoding rule alone. We trace the difference to what continuous diffusion models lack: with no step that ever draws a discrete word, every step is instead driven by an average over the candidates still in play, and averaging a rare candidate together with the common word competing for its slot lands on the common word. An autoregressive model avoids this because its decoding rule samples one candidate rather than averaging over all of them. We propose GRAFT, a training-free method that grafts this missing choice back onto a frozen model: while the model is still undecided, GRAFT commits the rare words the average would otherwise discard, then regenerates the sequence from scratch with those commitments held in place. Across three ELF scales and on LangFlow, an independent continuous dLLM, GRAFT restores the rare-word share of generated text from 0.42-0.77x the human rate to 0.82-1.10x, a relative gain of 34-109%, and moves the entire word-frequency profile closer to human on every model tested, by 2.7x on ELF-B and 12x on LangFlow.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: [wild-card] 它给连续扩散语言模型指出一个结构性的代价：<strong>整序列并行解码没有「选中某一个」这一步</strong>，于是罕见词被平均掉了。</p>
+<hr>
+<h3 id="paper-10">10. JUICE: Unified Multimodal Modeling in Pretrained Representation Spaces</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28801" rel="noopener noreferrer" target="_blank">2610.28801</a> | <strong>Score</strong>: 5.9 (relevance 5.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, unified-multimodal, diffusion-head, representation-space | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 69</p>
+<p><strong>Authors</strong>: Jiahan Li, Huangyuan Su, Shengbang Tong, Shusheng Yang, Ruihan Guo, Suozhi Huang, Hexu Zhao, Pratyusha Sharma et al.</p>
+<p><strong>Affiliation</strong>: New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most unified multimodal models treat images and text asymmetrically: a pretrained language model generates text, an attached diffusion head generates images, and outputs that contain both are produced in a fixed order, so the first output cannot adapt to the second. We ask whether both modalities can instead be generated by one process that is trained on them jointly from scratch. Pretrained encoder spaces hold both modalities in one continuous form and carry knowledge learned at scale, and recent work finds them effective as generative targets for vision and language. We therefore model the joint distribution directly in these spaces. We introduce JUICE (Joint Unified multimodal modeling In Continuous Encoder spaces), a single flow matching Transformer over frozen image and text representations, in which each modality has its own noise level. Which modalities are clean and which are generated then decides the task: image generation, captioning, visual question answering, or joint generation. Controlled pretraining runs test each design choice. At equal guidance, generating text as continuous states leaves image generation intact (48.41 GenEval, against 47.86 for a model trained only for text-to-image generation), while captions lose some exact wording. Training on joint and conditional denoising together beats either alone, and semantic encoder spaces beat VAE latents and raw pixels as targets. At 2.1B parameters, with no language model initialization and at 224x224, JUICE reaches up to 0.88 on GenEval and 73.1 on VQAv2. By sampling both modalities from the joint distribution (coupled sampling), it can also draw a route on a map while writing out the matching moves. On mazes with several valid solutions, joint success rises from 54.6% with independent sampling to 93.7%, and no modality has to go first. On visual spatial planning, JUICE solves 99.8% of maps at its training sizes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: [wild-card] 它追问「统一多模态模型」是否必须按固定顺序输出两种模态——并给出一个在<strong>预训练表示空间</strong>里从头联合训练的替代方案。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-22">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

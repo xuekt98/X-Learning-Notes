@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-22 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-22">← Daily arXiv Digest</a><span>/</span><span>2026-10-22</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-22 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. ReAPO: Retry-Aware Policy Optimization for Efficient Exploration in LLM Reasoning</a>
+<a href="#paper-2">2. Flat-RLVR: Sharpness-Aware Reinforcement Learning with Verifiable Rewards for Reasoning Capacity in LLMs</a>
+<a href="#paper-3">3. Uni-Mem: Learning a Long-Horizon Agentic Memory Manager with Unified Online Policy Optimization</a>
+<a href="#paper-4">4. ECHO: Emergent Common-Mode Hidden Offsets Drive Vocabulary Collapse in Preference Optimization</a>
+<a href="#paper-5">5. RubricOpt: Self-Revision of Semantic Rubrics for Preference Optimization</a>
+<a href="#paper-6">6. One Act, Many Masks: Effect-Marginal Policy Optimization for Long-Horizon Agents</a>
+<a href="#paper-7">7. TeachBack: Learning to Teach via Bidirectional Preference Optimization for On-Policy Self-Distillation</a>
+<a href="#paper-8">8. Stochastic Pruning of the DPO Computation Graph: 1.4x Faster Training and Lower Peak Memory</a>
+<a href="#paper-9">9. Generalized CycleGRPO for Fine-Grained Multimodal Understanding and Grounding</a>
+<a href="#paper-10">10. Differentially Private Sparse Reward Estimation with Preference Feedback</a></details></aside><article><h3 id="paper-1">1. ReAPO: Retry-Aware Policy Optimization for Efficient Exploration in LLM Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28770" rel="noopener noreferrer" target="_blank">2610.28770</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, exploration, credit-assignment | <strong>Categories</strong>: cs.AI, cs.LG, stat.ML | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Nghi Dao, Calder Morton-Ferguson, Noah Golowich, Adam Block</p>
+<p><strong>Affiliation</strong>: Columbia University / Yale University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>RLVR improves language-model reasoning, but commonly relies on independent stochastic rollouts for exploration, which can repeatedly sample similar failed strategies. Prior work has seen success with approaches that guide exploration by introducing dependence into the sampling process by including incorrect solutions in the context for subsequent attempts. Still, these methods introduce the additional question of how to assign credit to each attempt. We propose to view the credit assignment through the lens of Stochastic Shortest Paths, a framework in classical reinforcement learning that seeks to minimize the expected cumulative cost to reach a terminal state (in our case, a verified successful response). We show that, under suitable simplifying assumptions, this perspective naturally leads to a simple modification to GRPO, which we call Retry-Aware Policy Optimization (ReAPO). ReAPO allocates additional generation to failed trajectories, allowing successful retries to be reinforced without rewarding preceding failures, and assigns credit in a theoretically principled way to each attempt. Across Qwen3 and OLMo-2 models from 0.6B to 4B and eight mathematical and scientific reasoning benchmarks, ReAPO improves first-attempt performance over GRPO as well as natural recent baseline algorithms, while additional ablations demonstrate the utility of both serial sampling and ReAPO&#39;s credit assignment. On Qwen3-0.6B, ReAPO also outperforms GRPO with twice the group size or twice the training steps, reaching their peak accuracy with 39% and 31% fewer generated tokens, respectively. Taken together, our results suggest that ReAPO is a simple yet effective approach for improving LM reasoning performance through improved exploration and retry-aware credit assignment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把 RLVR 的探索浪费归因到一个具体机制：独立随机 rollout <strong>反复采样相似的失败策略</strong>，并用随机最短路的视角给出带理论依据的信用分配。</p>
+<hr>
+<h3 id="paper-2">2. Flat-RLVR: Sharpness-Aware Reinforcement Learning with Verifiable Rewards for Reasoning Capacity in LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29281" rel="noopener noreferrer" target="_blank">2610.29281</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, sharpness, diversity | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yeonbum Kim, Hyun Kyu Lee, Sung Whan Yoon</p>
+<p><strong>Affiliation</strong>: Ulsan National Institute of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR), particularly through group-relative policy optimization (GRPO), has emerged as a central paradigm for the post-training of large language models (LLMs). While RLVR is highly effective at enhancing the reasoning capabilities of LLMs, it commonly induces \textit{distribution sharpening}, whereby the policy distribution becomes excessively peaked and rare-yet-correct trajectories are progressively suppressed, thus diminishing sample diversity. To this end, we promote flat-reward optima in RLVR to smooth the policy distribution. We theoretically link flat reward RLVR to reduced distribution sharpening, and empirically show improved sample diversity while maintaining single-attempt accuracy. Our method, called \texttt{Flat}-RLVR, searches for flat reward regions via sharpness-aware minimization during LLM post-training, combining this with GRPO variants to achieve better trade-offs between sampling efficiency and reasoning capacity.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它指出 GRPO 有一个被普遍忽视的副作用：<strong>分布锐化</strong>会持续压制罕见但正确的轨迹——并用「平坦最优」在保持单次准确率的同时换回采样多样性。</p>
+<hr>
+<h3 id="paper-3">3. Uni-Mem: Learning a Long-Horizon Agentic Memory Manager with Unified Online Policy Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29671" rel="noopener noreferrer" target="_blank">2610.29671</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, agent-memory, credit-assignment | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Zhiqian Xia, Jielong Tang, Ling-An Zeng, Shixiong Kai, Rong Yao, Hao Kong, Xiao Dong, Wei Wang et al.</p>
+<p><strong>Affiliation</strong>: Southeast University / Sun Yat-sen University / Huawei Technologies, Noah’s Ark Lab / Shandong Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-term agent memory is shifting from predefined workflows toward learnable policies for memory construction and retrieval. Existing learning-based methods either optimize construction alone or combine retrieval-side online reinforcement learning (RL) with offline construction supervision, limiting co-adaptation between the two stages. In this paper, we explore end-to-end online RL for a unified memory manager (Uni-Mem) that learns both capabilities under a shared policy. However, joint optimization with existing RL algorithms such as GRPO faces confounded group comparisons and sparse feedback over long memory-management trajectories. To this end, we propose Stage-Decoupled GRPO, which alternates construction and retrieval optimization while controlling variation from the other stage within each rollout group, yielding stage-specific learning signals. We further introduce Event-Wise Credit Assignment (ECA), which localizes feedback to responsible events and propagates event-level advantages to their constituent operations. Experiments on LoCoMo and LongMemEval show that Uni-Mem outperforms the strongest RL-based memory, demonstrating the effectiveness of jointly learning memory construction and retrieval via Stage-Decoupled GRPO and ECA.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它指出现有记忆学习方法<strong>要么只优化构造、要么只在线优化检索</strong>，导致两阶段无法协同适应——并给出阶段解耦的 GRPO 来处理混淆的组比较。</p>
+<hr>
+<h3 id="paper-4">4. ECHO: Emergent Common-Mode Hidden Offsets Drive Vocabulary Collapse in Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29410" rel="noopener noreferrer" target="_blank">2610.29410</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, representation-collapse, diagnostics | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yun Li, Ehsan Javanmardi, Simon Thompson, Jiachen Gong, Qunli Zhang, Zifan Zeng, Shiming Liu, Peng Wang et al.</p>
+<p><strong>Affiliation</strong>: Graduate School of Information Science and Technology, The University of Tokyo, Tokyo, Japan / TIER IV, Inc., Tokyo, Japan / Huawei</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Preference optimization can improve every ranking metric while building a hidden, shared representation shift that the relative loss barely sees, one that can eventually destroy generation. We trace this failure to the common-mode offset, a shared directional shift in the model&#39;s hidden states that appears across token positions, prompts, and both chosen and rejected responses. Because it moves chosen and rejected representations together, the relative ranking loss barely reacts to its accumulation. As this offset grows, it projects onto the output layer to form a vocabulary well, elevating a single token&#39;s probability until it dominates decoding and causes generation collapse. The isolated offset alone reconstructs the vocabulary well, injecting the learned offset into an untreated base model recreates the collapse where norm-matched random directions do not, and masking this common component from the loss prevents the well in our flagship setting. Under the per-token ranking loss we study, the same collapse appears in 14 of 17 base-model lineages and under full-parameter fine-tuning. Moreover, the offset is not merely an artifact of collapse, since it is already present in textbook DPO and SimPO runs that form no well. Textbook DPO keeps it weakly aligned with any single vocabulary direction even with three times our base budget. Trained from base models for that budget, however, full-parameter SimPO drives it into collapse on both Llama-2 and Llama-3.1, and the same kind of offset grows, without a well, from a public SFT checkpoint under the official SimPO recipe. Across 17 UltraFeedback runs, the better a run ranks held-out responses, the less often two public reward models prefer its samples to the base model&#39;s. These findings expose a blind spot in standard ranking metrics and introduce a representation-level signal that can warn of generation collapse before it occurs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它揭出偏好优化一个被完全忽视的失败模式：模型可以<strong>所有排序指标都在涨</strong>，同时隐状态里已经积累了一个会把生成毁掉的共同位移。</p>
+<hr>
+<h3 id="paper-5">5. RubricOpt: Self-Revision of Semantic Rubrics for Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29491" rel="noopener noreferrer" target="_blank">2610.29491</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, rubric, self-revision | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Wei Chen, Yubing Wu, Shigui Li, Delu Zeng, Jingfeng Liu, Junmei Yang, Zhiheng Zhou, Bo Li et al.</p>
+<p><strong>Affiliation</strong>: South China University of Technology / LinkSprite / University of Waterloo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A model&#39;s failures can reveal gaps in the behavioral criteria guiding its training. We introduce RubricOpt, a framework that lets a policy revise these criteria within preference optimization. The policy diagnoses its own rubric-free outputs, retains requirements already covered by the rubric, and edits clauses that leave recurring failures unaddressed. A shared semantic representation connects task demands, preference-data contrasts, and rubric clauses, while a deterministic gate checks evidence references and fixed semantic anchors. The rubric then guides Direct Preference Optimization (DPO) during training, with preference pairs, labels, and the objective held fixed, and is removed at evaluation. Our analysis relates the local effect on rubric-free success to semantic alignment and a residual beyond the measured factors. Experiments on capability and open-ended generation benchmarks show that rubric conditioning can improve outcomes over ordinary DPO, with gains and regressions varying across models and datasets. A matched continuation isolates the contribution of revision from additional training and finds mixed incremental effects for the tested edit, whose feedback overlaps the evaluation set. RubricOpt thus brings the behavioral specification itself into the policy&#39;s feedback loop.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它把「评分标准」本身放进策略的反馈回路：让模型<strong>修订自己的 rubric</strong>，再用修订后的 rubric 指导 DPO——把「行为规范」从常量变成变量。</p>
+<hr>
+<h3 id="paper-6">6. One Act, Many Masks: Effect-Marginal Policy Optimization for Long-Horizon Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29427" rel="noopener noreferrer" target="_blank">2610.29427</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, credit-assignment, multi-turn | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Shaojin Ma, Ruitao Wang, Pengyi Li, Jie Yang, Liangyu Chen, Gangyi Zhao, Hongyao Tang, Yan Zheng et al.</p>
+<p><strong>Affiliation</strong>: Tianjin University / Fudan University / Renmin University of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in multi-turn reinforcement learning (RL) have substantially improved the performance of LLM agents on complex, long-horizon interactive tasks. However, despite progress in fine-grained credit assignment, policy optimization still applies these learning signals through response-specific probability ratios. Different textual responses can induce the same executable effect, yet credit differences arising from subsequent outcomes remain tied to their individual textual realizations. We identify this mismatch as credit-update misalignment. Our analysis reveals that credit-text pairing directly shapes policy-update directions, even when the policy context and executable effect are held fixed. Motivated by this finding, we propose Effect-Marginal Policy Optimization (EMPO), which aligns policy optimization with execution-level equivalence through an effect-level surrogate that couples updates across alternative textual realizations. EMPO preserves the original credit signals, integrates with both trajectory-level and step-level credit estimators, and requires no additional critics or rollouts. Experiments on ALFWorld, WebShop, and Sokoban show that EMPO outperforms strong baselines in both task performance and learning efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它指出了一个被普遍忽略的错配：<strong>不同的文本响应可以产生同一个可执行效果</strong>，但信用却仍绑在各自的文本实现上。</p>
+<hr>
+<h3 id="paper-7">7. TeachBack: Learning to Teach via Bidirectional Preference Optimization for On-Policy Self-Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29167" rel="noopener noreferrer" target="_blank">2610.29167</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, on-policy-distillation, teacher | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Linfei Ji, Jiayun Li, Haozhao Wang, Siyu Jiang, Zehao Wang, Longtao Xiao, Yu-Jie Yuan, Ruixuan Li</p>
+<p><strong>Affiliation</strong>: Huazhong University of Science and Technology / Tsinghua University / Harbin Institute of Technology / Huawei Technologies Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy self-distillation (OPSD) enables a language model to learn from a Teacher instantiated from the same model but given access to privileged information, such as a reference solution. We find that access to sufficient privileged information allows the Teacher to generate highly accurate trajectories; however, accuracy alone does not guarantee that these trajectories are suitable for Student learning. Direct access to a complete solution may encourage shortened, reference-conditioned derivations that omit the exploration, verification, and self-correction required to solve problems without privileged information. We introduce TeachBack, a bidirectional preference-learning framework for on-policy self-distillation that learns not only from the Teacher but also how the Teacher should teach. TeachBack shapes the Teacher&#39;s generation behavior by controlling the length of the reference-reasoning suffix injected into the prompt and by varying the prompt style. While maintaining comparable Teacher accuracy, it encourages the Teacher to explore and re-solve problems, thereby reducing its reliance on the reference solution. At each rollout refresh, the shared policy generates both a privileged Teacher trajectory and a problem-only Student trajectory. A pairwise preference objective uses privileged Teacher trajectories to improve Student learning, while the reversed preference uses the Student&#39;s behavior to shape future Teacher supervision under the privileged condition. Experiments on mathematical and logical reasoning tasks show that TeachBack consistently improves Student performance over existing OPSD methods and related baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它指出 on-policy 自蒸馏里的一个反直觉事实：教师<strong>准确</strong>不等于教师<strong>适合教</strong>——完整答案反而会让学生学会「跳过探索」。</p>
+<hr>
+<h3 id="paper-8">8. Stochastic Pruning of the DPO Computation Graph: 1.4x Faster Training and Lower Peak Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29538" rel="noopener noreferrer" target="_blank">2610.29538</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, systems, efficiency | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yubing Wu, Wei Chen, Junmei Yang, Delu Zeng, Tiewen Pan</p>
+<p><strong>Affiliation</strong>: South China University of Technology, Shenzhen Technology University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Direct preference optimization (DPO) incurs training costs in output scoring, sequence execution, and backpropagation, so reducing supervision alone does not necessarily save computation. We introduce a unified framework for stochastic pruning of the DPO computation graph that independently samples response positions for scoring, response prefixes for execution, and preference branches for backpropagation. By making these selections before the corresponding operations, the framework omits computation at each stage of a training step. Our analysis characterizes the objective changes induced by position and sequence pruning and uses inverse-probability weighting to obtain a conditionally unbiased single-branch gradient estimator for the sampled objective. Controlled measurements show that position and sequence pruning primarily reduce peak memory, with most output-memory savings attributable to an implementation that retains full response supervision. Branch pruning yields a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.426</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.426\times</annotation></semantics></math></span> step-time speedup over a concatenated DPO baseline and reduces training time by about 30% relative to stock DPO across two model families, with slightly lower mean accuracy and benchmark-dependent changes in open-ended scores. These findings relate the resource benefits of stochastic graph pruning to the computation omitted and the resulting changes in the training objective.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它纠正了一个常见误解：<strong>减少监督量并不等于省计算</strong>——DPO 的开销分布在打分、执行与反向传播三处，监督裁剪省不到关键的那块。</p>
+<hr>
+<h3 id="paper-9">9. Generalized CycleGRPO for Fine-Grained Multimodal Understanding and Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29552" rel="noopener noreferrer" target="_blank">2610.29552</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, multimodal, grounding | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Xin Zhang, Haochen Wang, Beibei Lin, Zhaoxiang Zhang, Robby T. Tan, Jason Li, Dacheng Tao</p>
+<p><strong>Affiliation</strong>: NUS, UCAS, NTU</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fine-grained multimodal intelligence requires models to both understand a designated region and localize it from language. Existing methods learn these directions with separate objectives and task-specific annotations. We present Generalized CycleGRPO, the first unified reinforcement learning framework coupling region understanding and localization across spatial, temporal, and spatio-temporal domains. Given a region, a multimodal large language model generates candidate descriptions and then localizes each description to reconstruct the input region. Reconstruction overlap provides a verifiable reward for captioning, while individual localization rewards improve the inverse mapping. A common region-space formulation extends this cycle from image masks and boxes to video intervals and timestamped spatial evidence, without reference captions or an external language-model judge during reinforcement learning. In videos, the cycle encourages descriptions that distinguish a target event from similar recurrences. We introduce DOVE (Distinctive Occurrence-level Video-caption Evaluation), a human-verified contrastive benchmark for this temporal distinctiveness. CycleGRPO improves SAMTok&#39;s overall gIoU from 57.5% to 68.2% on GroundingSuite and average gIoU from 71.2% to 78.7% on GRES. For temporal tasks, it achieves 51.9% tIoU on Charades and 33.3% Temporal Evidence Coverage on DOVE, compared with 45.6% and 14.8% for the Qwen3-VL initialization. These results establish region-text cycle consistency as a general self-evaluation principle for multimodal understanding and localization. Models, code, and DOVE are available at <a href="https://devinxzhang.github.io/Generalized-CycleGRPO-Page/" rel="noopener noreferrer" target="_blank">https://devinxzhang.github.io/Generalized-CycleGRPO-Page/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它用一个<strong>自验证</strong>的循环取代了外部标注与外部裁判：让模型描述一个区域、再把描述定位回该区域，重叠度就是奖励。</p>
+<hr>
+<h3 id="paper-10">10. Differentially Private Sparse Reward Estimation with Preference Feedback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30099" rel="noopener noreferrer" target="_blank">2610.30099</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rlhf, rl-llm-posttrain, differential-privacy, theory | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Meng Ding, Mingxi Lei, Jie Zhang, Jinyan Liu, Di Wang</p>
+<p><strong>Affiliation</strong>: University of Massachusetts Boston / University at Buffalo, SUNY / ETH Zürich / Beijing Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning with Human Feedback (RLHF) has become a central paradigm for aligning Large Language Models with human values. However, the reliance on sensitive preference data necessitates rigorous differential privacy (DP) guarantees to prevent user information leakage. Existing private alignment methods typically assume dense reward parameterizations, resulting in estimation error bounds that scale polynomially with the ambient {model size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>}. Such dependence is prohibitive in modern {overparameterized models} where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> is vast. In this work, we study \emph{Private Sparse RLHF} problem to address this limitation, assuming that human preferences (reward model) are governed by a subset of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo>∗</mo></msup><mo>≪</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">s^* \ll d</annotation></semantics></math></span> relevant features. We provide the first comprehensive theoretical framework for differentially private sparse reward estimation from pairwise preference feedback under the Bradley-Terry-Luce model, and introduce efficient algorithms for both Sample-DP and Label-DP settings. Theoretically, under the squared <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\ell_2</annotation></semantics></math></span> parameter estimation error, we establish upper bounds of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msup><mi>s</mi><mo>∗</mo></msup><mi mathvariant="normal">/</mi><mi>n</mi><mo>+</mo><msup><msup><mi>s</mi><mo>∗</mo></msup><mn>2</mn></msup><mi mathvariant="normal">/</mi><msup><mi>n</mi><mn>2</mn></msup><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{O}(s^*/n + {s^*}^2/n^2\varepsilon^2)</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>ε</mi><mo separator="true">,</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\varepsilon,δ)</annotation></semantics></math></span>-Sample-DP and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msup><mi>s</mi><mo>∗</mo></msup><mi mathvariant="normal">/</mi><mi>n</mi><mo>+</mo><msup><mi>s</mi><mo>∗</mo></msup><mi mathvariant="normal">/</mi><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{O}(s^*/n + s^*/n\varepsilon^2)</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>-Label-DP based on randomized response, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> is the training data size. For the lower bounds, we show that the Sample-DP rate is nearly optimal, and that the guarantee for our Label-DP method cannot be further improved within the randomized-response framework. We also provide a general lower bound for the problem with Label-DP. Empirically, our framework demonstrates superior efficacy over dense baselines across sentiment generation and safety alignment benchmarks, offering a significantly more favorable privacy-utility trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它指出私有对齐的一个<strong>模型规模悖论</strong>：误差界随模型维度多项式增长，在过参数化时代直接不可用——而稀疏假设能把它降下来。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-22">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

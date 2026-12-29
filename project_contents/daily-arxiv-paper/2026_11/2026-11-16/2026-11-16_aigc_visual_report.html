@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-16 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-16">← Daily arXiv Digest</a><span>/</span><span>2026-11-16</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-16 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Learning Anisotropic Prediction Targets for Flow Models</a>
+<a href="#paper-2">2. Speed-Variation Distillation for Generative Modeling</a>
+<a href="#paper-3">3. MacroGS: Macro-Pixel Shared Gaussian Primitives for Arbitrary-Scale Light Field Super-Resolutio</a>
+<a href="#paper-4">4. Finite speed Ornstein-Uhlenbeck-Kac processes and their applications in generative modeling</a>
+<a href="#paper-5">5. Creative Product Design under Brand Image Constraints</a>
+<a href="#paper-6">6. SceneAgent: A Multi-Agent Framework for Portable Game Scene Generation</a>
+<a href="#paper-7">7. Vessel2Brain: Edge-Aware Multi-Scale Flow Matching for 3D Brain Image Generation from Vessel Masks</a>
+<a href="#paper-8">8. Analyzing Learning-Dynamics Across Loss and Prediction Choices for Diffusion Models</a>
+<a href="#paper-9">9. JaRS: Contrast-Free Localization of Memorized Regions in Diffusion Models via Jacobian Row Sums</a>
+<a href="#paper-10">10. InfiHall-Bench: A Benchmark for Hallucination Evaluation in Autoregressive Text-to-Image Generation</a>
+<a href="#paper-11">11. Open-World Scene Deocclusion</a>
+<a href="#paper-12">12. HarmonyText: Harmonious Scene Text Editing via Reverse-to-Refined Pair Synthesis and Region-Decoupled Frequency Learning</a>
+<a href="#paper-13">13. RecurIR: Learning When and How to Revise Restoration Policies via Recursive Self-Improvement</a>
+<a href="#paper-14">14. Real-Time Diffusion Relighting as a Neural Sensor: Closing the Low-Light Domain Gap for Robotic Perception</a>
+<a href="#paper-15">15. Rethinking Visual Reasoning in Text-to-Image Reward Modeling</a></details></aside><article><h3 id="paper-1">1. Learning Anisotropic Prediction Targets for Flow Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17767" rel="noopener noreferrer" target="_blank">2611.17767</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, flow-matching, learned-prediction-target, anisotropic-noise-weights, image-generation, low-precision-inference, Stanford University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Rayhan Zirvi; Hansheng Chen; Gordon Wetzstein; Leonidas Guibas</p>
+<p><strong>Affiliation</strong>: Stanford University; California Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow-based generative models are trained on a hand-chosen prediction target, such as the velocity, the noise, or the clean data. This choice strongly affects training and sample quality. We introduce Anisotropic Flow Models (AnisoFlow), which replaces a fixed prediction target with a fully learnable one. AnisoFlow learns to scale the noise component of the target anisotropically, assigning a separate nonnegative weight to each direction in a jointly learned basis. A closed-form map recovers the velocity from the network&#39;s prediction, leaving the architecture, flow-matching loss, and sampler unchanged. Since recovery is exact, training optimizes the target purely to make it easier for the network to predict. We theoretically analyze the resulting prediction error and predict that the preferred noise weight in each direction scales near-linearly with data variance, in agreement with the weights learned empirically in pixel space. AnisoFlow improves FID from 1.90 to 1.55 over the JiT baseline on ImageNet 256<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>256, by learning only the prediction target, without representation alignment or architectural changes. In pixel-space text-to-image generation, AnisoFlow improves image quality and, through better-conditioned velocity recovery, largely removes patch-seam artifacts under reduced-precision inference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 flow 模型手选的预测目标换成可学习的各向异性正半定算子，只改训练目标、不动架构与采样器，就在 ImageNet 256×256 上把 JiT-H/16 的 FID 从 1.90 降到 1.55（AsymFlow 的冻结二值掩码为 1.76）；像素空间 T2I 侧 HPSv3 7.71→8.03、COCO-10k FID 22.0→20.1，且 INT8/FP8 推理不再出现 patch 接缝。</p>
+<hr>
+<h3 id="paper-2">2. Speed-Variation Distillation for Generative Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17868" rel="noopener noreferrer" target="_blank">2611.17868</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-distillation, variation-reduction, prototype-trajectory, early-termination, speed-variation-tradeoff, VISTEC | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Sukit Seripanitkarn; Phonphrm Thawatdamrongkit; Supasorn Suwajanakorn</p>
+<p><strong>Affiliation</strong>: VISTEC, Thailand</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While diffusion models excel at image generation, their denoising trajectories pass through corrupted intermediate states far from the image manifold. We ask whether generation can instead proceed through recognizable images throughout the entire trajectory. We introduce a generative framework built around a variation-reducing degradation process that contracts diverse images toward a shared prototype while preserving recognizable intermediate states. Because such manifold traversal lacks a simple analytical form, we construct the trajectories using generative-prior-based image morphing. We then distill the reverse process into a diversification operator that transforms the prototype into increasingly varied samples. To resolve the one-to-many ambiguity of the reverse process, we associate each trajectory with its initial noise latent and apply perturbations to improve robustness against accumulated errors. At inference, every step yields a recognizable image, allowing early termination and enabling a controllable speed--variation trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把反向过程蒸馏成一个从共享原型出发的多样化算子：训练用 DiffMorpher 造 50 步（T=50）morphing 轨迹、变化扰动上限 s_max=5、噪声扰动 τ=300（FFHQ/CelebA/LSUN-Bedrooms）与 200（LSUN-Churches），推理每一步都是可识别图像因而可提前终止；在 FFHQ 等 4 个数据集上各生成 10,000 张 256×256 图微调 2 万步（LSUN-Churches 5 万步）即可显式调节速度—多样性折中。</p>
+<hr>
+<h3 id="paper-3">3. MacroGS: Macro-Pixel Shared Gaussian Primitives for Arbitrary-Scale Light Field Super-Resolutio</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17957" rel="noopener noreferrer" target="_blank">2611.17957</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, light-field-super-resolution, gaussian-splatting, arbitrary-scale, multi-view-geometry, Capital Normal University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Zeqiang Wei; Angulia Yang; Min Xu</p>
+<p><strong>Affiliation</strong>: Capital Normal University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Arbitrary-scale light field spatial super-resolution reconstructs high-resolution views at any requested scale from low-resolution multi-view observations. Gaussian primitives enable continuous reconstruction, but generating separate primitive sets for each view redundantly encodes shared scene structure across views and causes the primitive count grow linearly with the number of views. To avoid such redundancy, we propose MacroGS, a feed-forward decoder that jointly predicts a single shared Gaussian set per macro pixel rather than generating separate sets for each view. Disparity-dependent replacement and angle-conditioned appearance allow each set to be reused across all output views, keeping the predicted primitive count independent of the number of views at each requested scale. The decoder iteratively predicts per-primitive disparities, retrieves the corresponding multi-view features, and updates the primitive states. Gaussian splatting and residual refinement then reconstruct the output light field. Despite being learned without geometric supervision, the predicted disparities strongly correlate with underlying scene geometry. Experiments across five benchmarks demonstrate that MacroGS integrates effectively with diverse light field encoders, improving reconstruction quality at fixed scales while achieving leading performance across most evaluated arbitrary-scale settings. The decoder also achieves speedups of approximately <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">10\times</annotation></semantics></math></span> over state-of-the-art implicit light field decoders and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn></mrow><annotation encoding="application/x-tex">10</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">18\times</annotation></semantics></math></span> over the view-wise Gaussian baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 生成侧覆盖广：MacroGS 属于面向 3D/4D 表征的生成式重建工作，每个宏像素只生成 K 个跨视角共享的高斯基元，把基元数从 UVKhw 降到 Khw，在 10 个编码器-尺度设定中 8 个拿到最高平均 PSNR，×4 时相对原上采样器提升 0.34–0.70 dB。</p>
+<hr>
+<h3 id="paper-4">4. Finite speed Ornstein-Uhlenbeck-Kac processes and their applications in generative modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17625" rel="noopener noreferrer" target="_blank">2611.17625</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, ornstein-uhlenbeck-kac, finite-speed-diffusion, legendre-polynomial, flow-matching, cifar-10, Institute of Mathematics | <strong>Categories</strong>: cs.LG, math.AP, math.PR | <strong>Pages</strong>: 48</p>
+<p><strong>Authors</strong>: Richard Duong; Janis Auffenberg; Gabriele Steidl</p>
+<p><strong>Affiliation</strong>: Institute of Mathematics, Technische Universität Berlin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study the Ornstein-Uhlenbeck-Kac (OU-K) process, where instead of a Brownian motion, a finite-speed Kac process defines the driving process. The OU-K process can be analyzed through a rescaled, time-inhomogeneous Kac process, characterized by a switching rate from the Kac part, and a convergence rate from the Ornstein-Uhlenbeck (OU) part. The law of this inhomogeneous Kac process describes the solution of a wave equation, the Euler-Poisson-Darboux (EPD) equation. For Kac switching rates being multiples of the OU convergence rate, we can explicitly derive this EPD solution via the sum of (the derivative of) two Legendre polynomials, restricted between two Dirac points representing the wave fronts. Using the framework of piecewise-deterministic Markov processes (PDMP), we describe the conditional velocity fields of the OU-K process via our polynomial-law-formula. This allows us to apply the OU-K process in a generative flow model. Since the OU-K velocity fields prove to be bounded by the finite Kac speed, the usual time truncations of diffusion models become unnecessary. We demonstrate advantages over diffusion and flow matching models in terms of generation sharpness on singular data sets, while achieving competitive results on CIFAR-10 image generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 用有限速率的 Kac 过程替代布朗运动驱动 OU 过程，解析求出 Euler-Poisson-Darboux 方程的显式解（两个 Legendre 多项式 L_k、L_{k-1}），并证明条件速度场被有限 Kac 速率一致有界、从而不再需要 diffusion 的时间截断；在 d=32 多面体这类奇异数据集上更早变锐，CIFAR-10 FID 3.56 也接近 flow matching 的 3.59 与 OU 的 3.50。</p>
+<hr>
+<h3 id="paper-5">5. Creative Product Design under Brand Image Constraints</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17762" rel="noopener noreferrer" target="_blank">2611.17762</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, brand-constraint, industrial-design, vlm-as-judge, self-enhancement-loop, creative-direction, TOYOTA CENTRAL R&amp;D LABS. | <strong>Categories</strong>: cs.AI, cs.CV, cs.GR | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Takeshi Onishi; Hiroya Makino; Takahiro Yamaguchi; Hiroyuki Sakai</p>
+<p><strong>Affiliation</strong>: TOYOTA CENTRAL R&amp;D LABS., INC.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Industrial design requires creative visual exploration while satisfying constraints that are often product-specific and implicit. Existing text-to-image (T2I) approaches can generate creative designs through concept blending or multi-agent self-enhancement, but they provide limited mechanisms for ensuring that generated designs remain consistent with such constraints. We focus on brand image as a representative design constraint and propose a framework for brand-aware redesign generation. Given a product name, the framework constructs a brand image survey report that summarizes product and market information, derives a creative direction from the report, and integrates this direction into a self-enhancement loop in which generated images are critiqued and prompts are revised. We evaluate the framework on 50 redesign tasks across five product categories, comparing it with Naive T2I, IP-Adapter/IT-Blender, and unconstrained self-enhancement under the same T2I backbone. By a VLM-as-Judge protocol to measure creativity and brand identifiability, the proposed framework achieves a more favorable trade-off between the two objectives, with particularly clear gains in highly constrained categories such as automotive and motorcycle, where the plausible design space is relatively limited compared with that of other product categories. These results suggest that dynamically eliciting and textualizing brand image can guide creative product design generation under brand image constraints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「品牌印象」当作可动态文本化的设计约束：先用 Deep Research 生成品牌调查报告并抽出创作方向，再让 Reviewer 批判生成图、把评语改写成下一轮提示词；在 5 个品类 50 个产品上用 Gemini 2.5 Pro 做 VLM-as-Judge 评创新性与品牌可识别性，最终 Identity Score 0.8、Creativity Score 3.7，在汽车、摩托这类强约束品类上取得尤其明显的增益。</p>
+<hr>
+<h3 id="paper-6">6. SceneAgent: A Multi-Agent Framework for Portable Game Scene Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17821" rel="noopener noreferrer" target="_blank">2611.17821</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, multi-agent, game-scene-generation, skill-library, cross-backend-transfer, Tencent | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Xingyi Li; Jiahao Yang; Yiqin Zhu; Jingwen Ye; Yang Sun; Weidong Zhang</p>
+<p><strong>Affiliation</strong>: Tencent; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Moving a scene generator to a new game engine requires more than exporting its final output: planning, construction tools, and stored experience may also depend on the original backend. We present SceneAgent, a multi-agent framework for reusing the construction process and its experience across backends. A canonical SceneContext maintains the evolving world, while backend adapters isolate coordinate conventions, asset bindings, and export. Structured handoffs let fresh Builder sessions query this persistent state without inheriting the full construction transcript. Across generations, human-approved traces are distilled into asset-ID-free Layout skills and semantic Content skills that can be retrieved and recombined. We introduce GameSceneBench, comprising 69 indoor and outdoor prompts. Under a common asset and evaluation protocol, SceneAgent obtains human tie-adjusted preference scores of 78.2-89.4% against five baselines. Ablations show that reusable skills and the multi-agent protocol primarily improve prompt alignment and scene completeness, with additional runtime. Deployment in a second engine preserves the shared construction protocol and skill library while replacing backend integration components. Together, these results support separating persistent scene state, task-local reasoning, and reusable experience for portable scene construction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 场景生成是本方向的重要落点：SceneAgent 把跨引擎复用的构造过程做成规范状态加可蒸馏技能，在 GameSceneBench 的 69 条提示、1860 次成对判定中胜率 76.9%、平局 12.7%，平局校正偏好 83.3%，对五个基线为 78.2–89.4%。</p>
+<hr>
+<h3 id="paper-7">7. Vessel2Brain: Edge-Aware Multi-Scale Flow Matching for 3D Brain Image Generation from Vessel Masks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17919" rel="noopener noreferrer" target="_blank">2611.17919</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, flow-matching, 3d-brain-mri, conditional-generation, edge-aware-loss, medical-imaging, School of Engineering | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Zhi Chen; Tianyang Zhang; Theodoros N. Arvanitis; Le Zhang</p>
+<p><strong>Affiliation</strong>: School of Engineering, College of Engineering and Physical Sciences, University of Birmingham; Institute of Biomedical Engineering, University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating realistic 3D brain MRI volumes from sparse anatomical priors is a highly ill-posed yet clinically valuable problem, with important applications in data augmentation, simulation, and downstream neuroimaging analysis. In this work, we investigate the challenging task of synthesising full 3D brain MRI volumes conditioned solely on vascular label maps. While vascular structures provide strong anatomical and topological cues, they occupy only a small fraction of the brain volume and offer no direct information about surrounding tissue appearance. To address this challenge, we propose Vessel2Brain, an edge-aware multi-scale conditional flow matching framework that explicitly incorporates vascular structure information into the generative process. Our approach formulates vessel-guided brain image synthesis as a conditional continuous flow, enabling stable training and flexible generation while preserving structural correspondence. A multi-scale flow matching strategy is introduced to jointly model global anatomical coherence and fine-grained local details, with auxiliary velocity predictions providing additional supervision across spatial resolutions. Furthermore, we design an edge-aware objective that emphasises vascular boundaries during training, encouraging anatomically faithful tissue synthesis around vessel structures. We evaluate Vessel2Brain on two public 3D brain MRI datasets with paired vascular annotations. Extensive quantitative and qualitative experiments demonstrate that our method consistently outperforms state-of-the-art generative models in terms of reconstruction accuracy, structural consistency, and distributional realism.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 3D 体数据生成归入本方向：Vessel2Brain 仅以稀疏血管标注为条件生成 3D 脑 MRI，在 128³ 分辨率上以边缘加权流匹配训练，在 CereVessMRA 取得 SSIM 65.36%、PSNR 26.84、NMI 1.145、MAE 2.97%，四项指标均超过 Med-DDPM。</p>
+<hr>
+<h3 id="paper-8">8. Analyzing Learning-Dynamics Across Loss and Prediction Choices for Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17967" rel="noopener noreferrer" target="_blank">2611.17967</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-theory, prediction-parameterization, timestep-reweighting, bottleneck-analysis, POSTECH | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Dongwoo Kim</p>
+<p><strong>Affiliation</strong>: POSTECH</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Denoising generative models predict clean data (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>), noise (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span>), or velocity (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>), while training losses can be measured in any of these spaces. Although the resulting nine combinations are algebraically related, they can yield substantially different denoising accuracy and sample quality. We disentangle the effects of prediction and loss spaces. For a fixed prediction target, we show that changing the loss space is exactly equivalent to timestep reweighting and provide a heuristic analysis of how this reweighting affects generation quality. We then show that a rank-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> linear bottleneck compressing a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>-dimensional noisy input imposes an irreducible squared-error floor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">D-m</annotation></semantics></math></span> on noise and velocity prediction, whereas clean-data prediction can exploit low-dimensional data structure. Combining this bound with prediction-dependent error conversion yields distinct necessary conditions on bottleneck capacity. Experiments with U-Net and JiT across CIFAR-10, Imagenette, and ImageNet-256 support these theoretical predictions. Under compression, prediction choice strongly affects both denoising accuracy and sample quality, with noise-prediction errors closely matching the theoretical lower bound. Our results provide a quantitative understanding of how architectural bottlenecks interact with prediction and loss choices in denoising generative models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 扩散模型的训练动力学直接决定生成质量：该文证明改变损失空间等价于确定性的时间步重加权，并在 U-Net（≈97M 参数）与 JiT-B（≈130M 参数）上验证，CIFAR-10 上换用 ε-损失让 x-预测的 FID 从 11.79 降到 2.20，瓶颈比 0.67 时 ε-预测 MSE 为 5.85 而 x-预测仅 0.048。</p>
+<hr>
+<h3 id="paper-9">9. JaRS: Contrast-Free Localization of Memorized Regions in Diffusion Models via Jacobian Row Sums</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18024" rel="noopener noreferrer" target="_blank">2611.18024</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, memorization-detection, jacobian-analysis, diffusion-privacy, localization-map, Indian Institute of Science | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Saisuchith Mahajan; Aditey Nandan; Rohit Singh; Nishanth Shetty; Chandra Sekhar Seelamantula</p>
+<p><strong>Affiliation</strong>: Indian Institute of Science</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models sometimes memorize and reproduce regions of their training images, raising privacy and copyright concerns. We aim to localize these regions. Existing contrast-based methods use the diagonal of the denoiser Jacobian, which reflects the posterior variance of each pixel. However, a small diagonal entry is ambiguous: it signals either memorization or averaging over many neighboring pixels in smooth or predictable regions. To resolve this ambiguity, these methods subtract a reference map, which requires a second evaluation with a null prompt or an earlier checkpoint. Unconditional models have no null prompt, and earlier checkpoints are unavailable in general. We show that Jacobian row sums (JaRS), unlike the diagonal, separate memorization from local averaging without a reference map. Pairing JaRS with an image-level detection score that uses the same statistic at an early denoising step yields JaRS+. Across Stable Diffusion v1.4 and v2.1, Realistic Vision v5.1, and an unconditional diffusion Transformer (DiT), JaRS+ outperforms contrast-based localization methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 扩散模型的可记忆性审计属于生成侧议题：JaRS 不用 null prompt 或早期 checkpoint 就能定位记忆区域，在 SD v1.4 的 TV 与 TV+N 上分别取得 0.969 与 0.975 mIoU，比最强对比基线高 5.6 与 2.5 个点，在无条件 DiT-B/2 上把 All 设置从 0.666 提到 0.869。</p>
+<hr>
+<h3 id="paper-10">10. InfiHall-Bench: A Benchmark for Hallucination Evaluation in Autoregressive Text-to-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18053" rel="noopener noreferrer" target="_blank">2611.18053</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, hallucination-benchmark, autoregressive-image-generation, confidence-masking, text-to-image, Harbin Institute of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Yuxia Qiao; Xinhao Zhong; Junhao Li; Yi Sun; Jiaxin Hong; Shuoyang Sun; Bin Chen</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hallucination benchmarks for text-to-image generation are predominantly designed around diffusion models, limiting their diagnostic value for visual autoregressive (VAR) models and the development of mitigation methods. We identify two limitations in existing prompt construction paradigms: many prompts are no longer challenging for modern generators, while category-based construction relies on recurring object-attribute-relation templates and rarely tests interactions among multiple visual requirements within a single image. We introduce InfiHall-Bench, a controlled benchmark of 411 prompts constructed by systematically composing five foundational and visually verifiable skills: attribute binding, spatial relation, action relation, part consistency, and scene consistency. Each prompt covers 4.05 annotated skills on average, enabling the evaluation of hallucinations under diverse combinations of visual requirements. Using this benchmark, we find that hallucinations in VAR models exhibit a scale-wise persistence pattern: semantic errors can emerge at different autoregressive scales and are rarely corrected by subsequent fine-scale steps. Motivated by this observation, we propose Confidence-Masked Hallucination Mitigation (CMHM), which estimates the prediction confidence of target visual tokens at each autoregressive scale during teacher-forced fine-tuning. CMHM downweights reliably predicted tokens, allowing optimization to focus on uncertain predictions across scales. Experiments show that InfiHall-Bench distinguishes models that existing compositional benchmarks rate as comparable, while CMHM consistently outperforms uniform LoRA fine-tuning for VAR-based text-to-image generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 自回归文生图的生成质量需要专门评测：InfiHall-Bench 用五类可验证技能系统组合出 411 条提示、平均每条 4.05 项技能，测得 FLUX.1-dev 整体分 67.08、Infinity-8B 65.77 但动作关系只有 64.53，并用 CMHM 把 Infinity-8B 提到 67.49。</p>
+<hr>
+<h3 id="paper-11">11. Open-World Scene Deocclusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17695" rel="noopener noreferrer" target="_blank">2611.17695</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, amodal-completion, deocclusion, training-free, rgba-layer-decomposition, iterative-refinement, Victoria University of Wellington | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: K. M. S. J. Kumarasinghe; Neil A. Dodgson; Fang-Lue Zhang</p>
+<p><strong>Affiliation</strong>: Victoria University of Wellington; University of New South Wales</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recovering the complete appearance of occluded objects from a single image is a fundamental problem for scene understanding and image editing. Real-world scenes are challenging due to clutter, complex spatial occlusions, and diverse object categories. Existing methods often struggle when occlusion involves background surfaces or objects that are not explicitly detected, and fail to resolve the cyclic occlusion dependencies that frequently occur in natural scenes. We introduce a training-free, open-world scene deocclusion framework that recovers the full amodal appearance of detected or user-selected objects from a single RGB image, decomposing the scene into depth-ordered RGBA layers that are geometrically plausible, semantically faithful, and visually consistent with the visible scene. Extensive experiments show that our approach improves scene-level deocclusion, producing coherent and realistic reconstructions in real-world settings. Code will be available on the project page: <a href="https://sashjk.github.io/owsd/" rel="noopener noreferrer" target="_blank">https://sashjk.github.io/owsd/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 免训练地从单张 RGB 图像恢复被遮挡物体的完整外观：先把场景分解成按深度排序的 RGBA 层并解开互遮挡环，再用迭代精修把补全通过率从 12.49% 提到 35.59%（2.85×）；伪遮挡集上 CLIP 28.241、LPIPS 0.230、SSIM 0.895 均优于 OWAAC 的 27.105/0.384/0.726，27 人用户研究的强制选择胜率达 68.0%。</p>
+<hr>
+<h3 id="paper-12">12. HarmonyText: Harmonious Scene Text Editing via Reverse-to-Refined Pair Synthesis and Region-Decoupled Frequency Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17733" rel="noopener noreferrer" target="_blank">2611.17733</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, scene-text-editing, mask-free, wavelet-guidance, pseudo-pair-synthesis, gt-free-evaluation, South China University of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Ziqi Yi; Huiguo He; Guitao Xu; Peirong Zhang; Cheng Da; Xinyao Yu; Zhanpeng Wang; Changqian Yu; Huan Yang; Kun Gai; Lianwen Jin</p>
+<p><strong>Affiliation</strong>: South China University of Technology; Kolors Team, KlingAI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Natural language-guided, mask-free scene text editing aims to modify text in real-world images using only textual instructions, yet remains challenged by unreliable pseudo-GT supervision, over-smoothed text generation, and the absence of GT-free evaluation. Existing methods often rely on imperfect pseudo-targets with background discrepancies, while standard MSE-based velocity regression tends to suppress high-frequency details, leading to blurred text boundaries and weakened local textures. To address these issues, we propose HarmonyText, a mask-free scene text editing framework with region- and frequency-aware supervision. HarmonyText introduces Region-Decoupling Optimization (RDO), which aligns edited text regions with pseudo-targets while anchoring preserved regions to the source image, and Cascaded High-Frequency Texture Guidance (CHFTG), which applies cascaded wavelet-domain constraints to preserve sharp boundaries and fine-grained textures of textual content. We further propose Reverse-to-Refined Pair Synthesis (RePair) to construct STE25K, a high-quality 25K paired dataset, and introduce a GT-free evaluation protocol with Color Distribution Divergence and a Harmony Assessment Model. Extensive experiments show that HarmonyText outperforms existing methods in text editing accuracy, background fidelity, color consistency, and perceptual harmony.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 针对自然语言指令驱动的免掩码场景文字编辑：RePair 反向合成出 25K 对高质量伪配对数据（STE25K），RDO 把编辑区与保留区分开监督，CHFTG 在小波域补高频纹理；在 155 张 HarmonyText-Bench 上 PSNR 28.443 dB、SSIM 0.803，比最强开源基线 FireRed-Image-Edit-v1.1 高 1.65 dB，CDD 0.063 比次优低 19.2%，Harmony Score 2.761 最高。</p>
+<hr>
+<h3 id="paper-13">13. RecurIR: Learning When and How to Revise Restoration Policies via Recursive Self-Improvement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18006" rel="noopener noreferrer" target="_blank">2611.18006</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, agentic-restoration, self-improvement, policy-revision, image-restoration, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Hu Gao; Haoran Zhang; Yulong Chen; Lizhuang Ma</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agent-based image restoration has achieved promising performance by coordinating restoration tools to handle heterogeneous and coupled degradations. However, existing agents often improve their decisions through accumulated successful and failed executions, without explicitly identifying the conditions under which learned restoration strategies remain effective. Consequently, changes in degradation severity, spatial coverage, or interactions may invalidate previous decisions, while providing limited guidance on how these decisions should be revised. In this paper, we propose \textbf{RecurIR}, a recursive self-improvement framework that enables restoration agents to learn when and how to revise their decision rules. Specifically, we introduce a policy-hypothesis discovery mechanism to identify testable, condition-dependent rules through matched tool executions. We then design a rule-falsification-driven task evolution mechanism to generate targeted degradation variations, examine the validity of learned rules, and identify their applicability boundaries. Based on the resulting evidence, we develop a change-conditioned policy revision mechanism that learns how variations in degradation conditions should modify tool selection, execution order, operation strength, and processing regions. We further incorporate independent verification to retain effective revisions and use the resulting feedback to guide subsequent hypothesis discovery and task evolution. Through this recursive process, RecurIR progressively refines its restoration policies as degradation conditions change. Extensive experiments demonstrate the effectiveness of the proposed framework.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 图像编辑轴关注对已有图像的可控修改，复原属同类操作：RecurIR 在全合一设定下平均 PSNR 35.58 dB，比最强模型式基线 Defusion 的 33.58 dB 高 2.00 dB，也高于最低分智能体 MAIR 的 34.96 dB，在真实雨雾基准 RealRain-1k-L 上达 27.83 dB，并把回滚率从 0.35 降到 0.12。</p>
+<hr>
+<h3 id="paper-14">14. Real-Time Diffusion Relighting as a Neural Sensor: Closing the Low-Light Domain Gap for Robotic Perception</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17438" rel="noopener noreferrer" target="_blank">2611.17438</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, diffusion-relighting, low-light-enhancement, event-driven-trigger, robot-perception, real-time, University of Maryland | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Shengjie Xu; Alexander Gao; Anshul Rai; Dae Yeol Lee; Guan-Ming Su; Ming C. Lin</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; Dolby Laboratories</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-light conditions severely degrade robotic perception: object detectors trained on daylight imagery are prone to failure under dark and adverse weather conditions that fall outside of their training distribution. Furthermore, from an efficiency standpoint, existing Low-Light Image Enhancement (LLIE) methods are designed for offline processing and are therefore impractical to integrate into live control loops. To address these issues, we propose to embed a Generative Neural Sensor within the control loop that treats illumination as a generative prior rather than a signal processing problem, enabling task-relevant semantic recovery. We further propose an Real-Time Perceptual Architecture that decouples high-latency semantic recovery from low-latency robotic control. Rather than blocking the control loop, our system runs a large-scale image-to-image diffusion model in a background thread, and is activated only when a drop in detection confidence signals a perceptual uncertainty event, significantly reducing computational overhead. Our method sets a new state-of-the-art performance on the ExDark low-light benchmark with 87.1% mAP, and under adverse weather conditions, significantly boosts detection rates over competing methods. On a navigation task in a closed-loop autonomous driving simulator (CARLA), we achieve a 100% lap completion rate, establishing a simulation-based proof-of-concept for integrating high-latency generative models with standard robotic control autonomy stacks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 把 FLUX.2-klein-4B + LoRA 的图像重光照做成控制回路里的「生成式神经传感器」：只在检测置信度下降时由后台线程异步启动，ExDark 上取得 87.1% mAP；CARLA Thunderhill 5 圈实验中碰撞率从 32.75% 降到 21.44%，事件触发仅激活 0.4% 的帧，GPU 占用从 95.0% 降到 0.4%，控制回路延迟保持 2.0 ms。</p>
+<hr>
+<h3 id="paper-15">15. Rethinking Visual Reasoning in Text-to-Image Reward Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17585" rel="noopener noreferrer" target="_blank">2611.17585</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reward-model, preference-data, visual-reasoning, best-of-n, geneval, Stanford University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Shiye Su; Xiaohan Wang; Ludwig Schmidt; Serena Yeung-Levy</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward models are a core component of modern text-to-image systems, serving as the objective for inference-time selection and RL-based post-training. A key prerequisite is visual understanding: to judge prompt adherence and ground aesthetic preferences, a reward model must bind attributes, resolve relations, and count reliably. We find that widely-used reward models perform poorly on targeted visual reasoning evaluations. Even when starting from strong vision-language backbones, preference fine-tuning erodes these capabilities, and continual-learning baselines fail to mitigate a steep tradeoff between visual reasoning and preference accuracy. We propose a data-centric intervention that injects visual reasoning supervision into preference learning by flipping the pairing axis. To complement conventional human preference data (paired images under a shared prompt), we convert existing visual reasoning datasets into preference pairs that share the same image but differ in prompt, and train on the mixture. This yields a Pareto improvement in both visual understanding and preference prediction. Across inference-time best-of-n selection and RL post-training, the resulting reward model improves text-to-image generation on challenging compositional prompts (GenEval) by an average of 4.0% and 5.5% respectively, outperforming HPSv3 which was trained on 6x more preference pairs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 奖励模型是 T2I 推理期筛选与 RL 后训练的目标，但偏好微调会侵蚀视觉理解；本文翻转配对轴——让偏好对共享同一张图、只改提示词（CrossPairs），与常规人类偏好数据混合训练后两侧同时提升：在 GenEval 上 best-of-n 平均 +4.0%、RL 后训练平均 +5.5%，ImageRewardDB 准确率 66.3%，优于用了 6 倍偏好对（1.3M）的 HPSv3。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-16">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

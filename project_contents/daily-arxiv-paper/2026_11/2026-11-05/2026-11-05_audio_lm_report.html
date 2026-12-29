@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-05 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-05">← Daily arXiv Digest</a><span>/</span><span>2026-11-05</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-05 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SleuthVLM: Do We Really Need Audio-in-Video for Omni Video Understanding?</a>
+<a href="#paper-2">2. CRESiST: Self-Enhancing Explorative Policy Learning for Simultaneous Speech Translation</a>
+<a href="#paper-3">3. Speaker-Consistent Grounding for Confusion-Resilient LLM-Based Target Speech Extraction</a>
+<a href="#paper-4">4. LibriSpeech-Real-QA: A Benchmark for Streaming Question Answering</a>
+<a href="#paper-5">5. Holistic Parallel Supervision for Expressive Speech to Speech Translation</a>
+<a href="#paper-6">6. Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription</a>
+<a href="#paper-7">7. Phonological Knowledge of Chinese Characters in Language Models</a>
+<a href="#paper-8">8. SAUCE: Summary Analysis Using Conversation Entailment</a>
+<a href="#paper-9">9. Text-Only Domain Adaptation for Low-Resource Medical ASR: Shallow Fusion and Density Ratio Rescoring for Hausa</a>
+<a href="#paper-10">10. Contextual Pictograms for Repairing Multilingual ASR Errors</a></details></aside><article><h3 id="paper-1">1. SleuthVLM: Do We Really Need Audio-in-Video for Omni Video Understanding?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06083" rel="noopener noreferrer" target="_blank">2611.06083</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: audio-lm, omni-video-understanding, agent-harness, asr-transcription, video-question-answering, University of Bristol | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Peiran Wu; Fangfei Gou; Zhaoxi Mu; Changhao Zhang; Jian Liu; Weiqiang Wang; Yuntao Wang; Yuanchun Shi; Junxiao Shen</p>
+<p><strong>Affiliation</strong>: University of Bristol; Ant Group; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni models answer questions about videos by jointly processing sampled frames and audio in one turn, with progress driven largely by scaling model size and omni training data. We ask whether a model needs to hear the audio directly at all, and present SleuthVLM, an agent harness built on a VLM that never hears the audio directly: speech will be transcribed into text, and the VLM will sleuth the video on its own without any predefined workflow. On four omni benchmarks with videos up to 90 minutes, SleuthVLM achieves the best average accuracy: \textbf{75.0%}, 2.6 points above Gemini 3.8 Flash, and it also tops the Video-MME-v2 leaderboard with \textbf{77.8%}; with an open-source 27B VLM, it beats all open-source omni models. We draw three findings: SleuthVLM beats a model that glances; hearing is not the bottleneck, agentic ability is; omni understanding needs better agentic ability, not just more omni data for modality alignment. So we provide a simple but effective starting point for doing omni video understanding. Omni understanding needs better agents, not just bigger models that hear.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 排在 audio_lm 首位：四个全模态基准平均准确率 75.0%，比 Gemini 3.8 Flash 高 2.6 分，Video-MME-v2 上 77.8% 登顶；方案本身不含音频模态，用 27B 开源 VLM 就压过所有开源全模态模型，反直觉结论最值得读。</p>
+<hr>
+<h3 id="paper-2">2. CRESiST: Self-Enhancing Explorative Policy Learning for Simultaneous Speech Translation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06501" rel="noopener noreferrer" target="_blank">2611.06501</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: audio-lm, simultaneous-speech-translation, interleaved-read-write, actor-critic, kv-cache-reuse, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Chenyang Le; Pei Zhang; Yuxiang Chen; Bing Han; Derek F. Wong; Baosong Yang; Yanmin Qian</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Alibaba Token Hub, Alibaba Group; University of Macau; University College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Simultaneous Speech Translation (SimulST) requires balancing translation quality and latency. While Large Language Models (LLMs) excel in offline translation, current LLM-based SimulST systems predominantly rely on prefix-incremental generation. This paradigm suffers from redundant Key-Value cache recomputation and necessitates external Voice Activity Detection to process unbounded streams. To overcome these bottlenecks, we propose an end-to-end interleaved read-write framework built upon an omni-modal LLM. By interleaving speech chunks and text tokens, our architecture achieves full KV cache reuse, natively supporting segmentation-free, infinite-length inference. Furthermore, to learn optimal streaming policies without rigid offline alignments, we introduce a novel Actor-Critic self-enhancement pipeline. An RNN-T Actor dynamically samples read-write trajectories, while an LLM-based Critic evaluates these paths via intrinsic semantic and latency rewards, distilling the optimal policy back to the Actor. Extensive experiments on sentence-level (FLEURS, CoVoST2) and document-level (MuST-C, ACL 60/60) benchmarks demonstrate that our model establishes new state-of-the-art quality-latency Pareto frontiers, substantially outperforming existing cascaded and static-alignment baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 与 SleuthVLM 并列高分：400 毫秒声学块上交错读写语音与文本，实现全 KV cache 复用和免外部切分的无限长流式；ACL 60/60 英德方向无分段时 COMET 85.59、LongYAAL 1.08，而 AlignATT 只有 80.83 与 1.57。</p>
+<hr>
+<h3 id="paper-3">3. Speaker-Consistent Grounding for Confusion-Resilient LLM-Based Target Speech Extraction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06297" rel="noopener noreferrer" target="_blank">2611.06297</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-lm, target-speech-extraction, speaker-consistency, llm-grounding, evidence-repair, UNSW Sydney | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hanyu Meng; Hao Shi; Zhanhong He; Qiquan Zhang; Yang Xiao; Sungwoo Cho; Haowei Lou; Haizhou Li</p>
+<p><strong>Affiliation</strong>: UNSW Sydney, Australia; Kyoto University, Japan; University of Western Australia, Australia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deterministic target-speaker extraction (TSE) tends to preserve observed linguistic content but may extract the interfering speaker. In contrast, autoregressive generative TSE improves perceptual quality, but is prone to content hallucination and speaker identity drift, which can be mitigated by model grounding with the evidence from the deterministic TSE. However, grounding such a generative TSE model with speaker-confused evidence may therefore reinforce the error. To address this gap, we proposed a repair-before-grounding framework with a training-free evidence-repair stage. Conditioning-diverse candidate selection (CDCS) selects target speaker-consistent evidence from complementary frozen TSE outputs. The selected waveform can then be used by code-space grounding (CSG) to constrain LLM-based TSE decoding. On Libri2Mix, CDCS reduces wrong-speaker extraction errors from 6.87% to 0.75% on clean mixtures and from 18.95% to 10.46% under noise. With the LLM-based TSE checkpoint unchanged, CSG further reduces noisy content- and acoustic-switch rates from 12.79% and 1.68% to 9.10% and 0.51%, respectively. Despite this stronger grounding, generative TSE retains its predicted perceptual-quality advantage over direct deterministic extraction. These results show that repairing evidence identity before grounding improves the reliability of generative TSE. Audio demos and code are available at <a href="https://hanyu-meng.github.io/LLM-TSE-Grounding-Demo/" rel="noopener noreferrer" target="_blank">https://hanyu-meng.github.io/LLM-TSE-Grounding-Demo/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把「先接地还是先修证据」这个顺序问题量化了：CDCS-5 从五路冻结确定性 TSE 输出中选说话人一致的证据，干净混合下错说话人抽取率从 6.87% 降到 0.75%，噪声下从 18.95% 降到 10.46%，改进幅度在本线里最大。</p>
+<hr>
+<h3 id="paper-4">4. LibriSpeech-Real-QA: A Benchmark for Streaming Question Answering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06496" rel="noopener noreferrer" target="_blank">2611.06496</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-lm, streaming-question-answering, benchmark, event-triggered-response, speech-llm, Tsinghua University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Zewen Zhan; Hui Lu; Xueyuan Chen; Huimeng Wang; Yikai Huang; Xixin Wu; Shiyin Kang; Bin Xia; Zhiyong Wu</p>
+<p><strong>Affiliation</strong>: Tsinghua University, China; The Chinese University of Hong Kong, China; SenseTime Research, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most speech large language models (SLMs) still process speech in an offline manner. They only start responding after they receive the complete speech segment. However, many real-world applications require streaming speech interaction, for which the audio continuously flows in and the machine is required to answer questions based on the so far received audio chunks. For example, a user may ask the system to continuously count how many times a person&#39;s name has been mentioned while they are speaking. We observe a lack of benchmarks and evaluation protocols for real-time speech interaction. Motivated by this, we propose LibriSpeech-Real-QA, a dataset and a benchmark for real-time speech interaction. We construct different types of real-time question-answer pairs from LibriSpeech to evaluate whether speech LLMs can identify target words in streaming audio. We evaluate several popular real-time commercial models and find that they still tend to respond only after the speech turn has finished. We demonstrate that we can enable a pretrained SLM to perform this task, where we explore several modeling designs and establish a solid baseline for future research.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 补上了本线缺的评测环节：基准覆盖词法与语义各自的检测与计数四类任务，词法检测上商业实时 API 的平均启动延迟 4.35 到 6.52 秒、词法计数更达 10.03 秒，都在轮次结束后才回答，而 400 毫秒分块的流式基线 F1 达 0.993 与 0.978、延迟 0.661 秒。</p>
+<hr>
+<h3 id="paper-5">5. Holistic Parallel Supervision for Expressive Speech to Speech Translation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06010" rel="noopener noreferrer" target="_blank">2611.06010</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-lm, expressive-s2st, parallel-supervision, voice-conversion, professional-dubbing, Center for Language and Speech Processing | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hao Zhang; Ismail Rasim Ulgen; Bismarck Bamfo Odoom; Rui Liu; Zihan Zhang; Berrak Sisman; Philipp Koehn</p>
+<p><strong>Affiliation</strong>: Center for Language and Speech Processing, Johns Hopkins University, MD, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Expressiveness is central to speech-to-speech translation (S2ST), yet existing datasets rarely align source and target speech jointly in content, prosody, timing, and speaker identity. Consequently, current systems often rely on indirect conditioning or transfer mechanisms. To obtain this supervision, we introduce a training-data construction strategy that combines professional dubbing, which provides human-performed correspondence in content, prosody, and timing, with multilingual voice conversion to reduce speaker mismatch. We evaluate this supervision using existing expressive S2ST systems and DirectS2ST, an end-to-end method developed in this work that predicts the complete target-speech representation directly from source speech. Experiments on English-German and English-Spanish show that holistic parallel supervision improves expressive realization across all evaluated systems. DirectS2ST exhibits the largest gains in content, prosody, timing, speaker similarity, and human-rated expressiveness. To our knowledge, this work provides the first systematic investigation of holistic parallel supervision for expressive S2ST.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 本线少见的把数据构造当主贡献的工作：英德方向 DirectS2ST 换用 VC-DUB 训练后 ASR-BLEU 从 6.01 升到 10.52、韵律相似从 2.162 升到 2.905、说话人相似从 0.114 升到 0.217，且打乱配对会让 BLASER 从 3.611 崩到 2.285。</p>
+<hr>
+<h3 id="paper-6">6. Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06043" rel="noopener noreferrer" target="_blank">2611.06043</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-lm, streaming-asr, stable-prefix, longest-stable-prefix, self-distillation, NetEase Youdao | <strong>Categories</strong>: cs.AI, cs.CL, cs.SD | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Daniel Huang; Qi He; Shaoxiong Duan; Yingjie Li; Qiao Cheng; Yitao Duan</p>
+<p><strong>Affiliation</strong>: NetEase Youdao, Beijing, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming speech recognition is increasingly consumed by machines, such as translators and voice agents, that act on each token as it appears. A token that is later revised costs wasted work or a wrong action. In this work, we present Confucius4-R2T2 (short for Real Real-Time Transcription), a stable-prefix streaming ASR model that never modifies its earlier output while maintaining high accuracy and low latency. R2T2 is obtained by post-training Qwen3-ASR-1.7B on 1,500 hours of Chinese and English audio while freezing its pre-trained audio encoder and projector. The adaptation is based on the concept of Longest Stable Prefix (LSP), a new notion that we introduce in this work. We prove that LSP is monotone under the prefix order, consistent with the full-audio output, and maximal among labels that equal a whole earlier output. Learning from LSP labels converts a full-context model into a stable-prefix streaming one without any architectural change. Extensive evaluations show that R2T2 brings streaming recognition close to the base model&#39;s full-context quality while delivering stable text with low emission lag. Its gains extend beyond the post-training languages, demonstrating a practical path from full-context ASR to stable streaming. We open-source the model weights and code at <a href="https://huggingface.co/netease-youdao/Confucius4-R2T2" rel="noopener noreferrer" target="_blank">https://huggingface.co/netease-youdao/Confucius4-R2T2</a> and <a href="https://github.com/netease-youdao/Confucius4-R2T2" rel="noopener noreferrer" target="_blank">https://github.com/netease-youdao/Confucius4-R2T2</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 工程价值最高的一篇：只需在 Qwen3-ASR-1.7B 上用 1,500 小时中英音频后训练，用最长稳定前缀标签换取输出永不回改的承诺，块长 80 毫秒到 2 秒可配，并在 1,860 条 Buckeye 语料上做了流式性分析。</p>
+<hr>
+<h3 id="paper-7">7. Phonological Knowledge of Chinese Characters in Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05803" rel="noopener noreferrer" target="_blank">2611.05803</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-lm, phonological-probing, chinese-characters, activation-steering, minimal-pairs, School of Foreign Languages and Literature | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Xiaozhe Ji; Renfen Hu; Hai Hu</p>
+<p><strong>Affiliation</strong>: School of Foreign Languages and Literature, Beijing Normal University; The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>How much phonological knowledge do language models (LMs) possess about Chinese characters, and how is this knowledge represented and used? We introduce PinyinBench, a controlled benchmark covering homophones, phonological features (initials, finals, and tones), and polyphonic characters. We investigate 17 text-only and multimodal LMs through three complementary approaches: behavioral evaluation, layer-wise probing, and activation steering. Behaviorally, models demonstrate substantial knowledge of initials and finals, with a frontier model (DS-v4-flash) scoring 90%+ in homophone judgment, when two characters share no phonological features. However, its accuracy drops sharply to 72% when two characters differ only in lexical tone. Probing reveals that tone is highly decodable from embeddings and improves modestly across layers, whereas segmental information starts less decodable and improves substantially with depth. Activation steering shows that segmental representations can systematically influence generation, while tone exhibits much weaker effects. Furthermore, audio-bearing training improves phonological decodability, including tone, without corresponding improvements in steering effectiveness. Together, these findings reveal distinct representational and functional profiles for segmental and tonal information, with tonal information much harder to access and manipulate, demonstrating the necessity for combined evaluation, probing, and causal intervention for understanding linguistic knowledge in LMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 音系知识这条线唯一入选：用 38,183 个最小对比对横跨 17 个文本与多模态模型，发现前沿模型同音判断能到 90% 以上，但两字仅差声调时准确率骤降到 72%，且声调虽然可从嵌入解码却几乎无法被激活操纵。</p>
+<hr>
+<h3 id="paper-8">8. SAUCE: Summary Analysis Using Conversation Entailment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.06812" rel="noopener noreferrer" target="_blank">2611.06812</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-lm, summarization-evaluation, conversation-entailment, fact-level-diagnosis, cross-lingual-speech, RTX BBN Technologies | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Man-Ling Sung; Hemanth Kandula; Jeff Ma; William Hartmann; Matthew Snover</p>
+<p><strong>Affiliation</strong>: RTX BBN Technologies, Cambridge MA, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>With the growing need for evaluating Large Language Models (LLMs) and their applications to speech, challenges persist in summarizing and evaluating conversations that lack a clear end goal. We introduce SAUCE -- a reference-free, fact-based evaluation pipeline for cross-lingual conversational speech summarization. It measures the accuracy and the fact coverage of a summary through the entailment between conversation and text. We compare SAUCE against several popular summarization metrics and demonstrate the effectiveness of capturing information loss due to transcription and translation error and identifying broken summaries. Crucially, unlike black-box LLM evaluators or dense embedding metrics, SAUCE is inherently explainable: it maps summary scores to discrete, verifiable facts, allowing users to pinpoint exact hallucinations or omissions. We illustrate how this interpretability helps developers systematically profile LLM behaviors and gives end-users an actionable tool to verify summary accuracy in noisy, real-world conditions. Preliminary investigations show SAUCE strongly align with human judgment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 给口语摘要补了可解释的评测口径：阈值 0.9 时对话蕴含判定准确率 77.0%（蕴含对 88.4%、非蕴含对 63.6%），覆盖率与真实对话质量的 Kendall 秩相关 0.677，而 SummaCConv 为 -0.266，几乎无相关。</p>
+<hr>
+<h3 id="paper-9">9. Text-Only Domain Adaptation for Low-Resource Medical ASR: Shallow Fusion and Density Ratio Rescoring for Hausa</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05744" rel="noopener noreferrer" target="_blank">2611.05744</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-lm, medical-asr, hausa-language, text-only-adaptation, lm-fusion, RUZIVO Research Lab | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Oche David Ankeli; Hassan Adelani Luqman; Theodora Ngozi Egbunike; Joshua Gottschalk; Bonaventure F. P. Dossou</p>
+<p><strong>Affiliation</strong>: RUZIVO Research Lab, African Leadership University, Kigali, Rwanda; Stanford University, Stanford, CA, USA; Mila - Quebec AI Institute and McGill University, Montreal, Canada</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic speech recognition (ASR) systems often struggle with specialised medical vocabulary, especially in low-resource languages where domain-specific speech data are scarce. We investigate text-only domain adaptation for Hausa medical ASR using the fixed MMS-1B-FL102 acoustic model and two decoding-time language-model fusion methods: Shallow Fusion (SF) and the Density Ratio Approach (DRA). A 4-gram KenLM trained on 19,421 Hausa health sentences serves as the medical target model, while a 75,372-sentence general-domain model provides the source prior for DRA. Evaluation uses 250 recordings of 25 physician-reviewed prompts from 10 speakers across six northern Nigerian states. Under prompt-disjoint five-fold cross-validation, SF and DRA reduce WER from 29.56% to 23.55% and 23.33%, respectively. Both significantly outperform greedy decoding (p &lt; 0.001), while their difference is not significant (p = 0.423). However, general-LM-only SF achieves 23.96% WER, indicating that the medical LM&#39;s additional improvement over a general LM is modest. Medical Term Error Rate also improves under fusion, but does not establish a distinct medical-domain advantage. These findings demonstrate that lightweight, text-only language-model fusion can improve Hausa medical ASR without additional domain-specific speech collection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 低资源方向的现实可行性证据：固定 MMS-1B-FL102 声学模型不动，用 19,421 句 Hausa 医疗文本训练 4-gram KenLM，在 250 条录音、25 个提示词、10 位说话人跨 6 个州的数据上把 WER 从 29.56% 降到 23.55% 与 23.33%。</p>
+<hr>
+<h3 id="paper-10">10. Contextual Pictograms for Repairing Multilingual ASR Errors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05637" rel="noopener noreferrer" target="_blank">2611.05637</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: audio-lm, asr-error-repair, pictogram-interface, multilingual-ui, confidence-calibration, Department Signal Theory | <strong>Categories</strong>: cs.CL, cs.HC | <strong>Pages</strong>: 4</p>
+<p><strong>Authors</strong>: Mariana Hernandez; Hector Luna; Carlos Bruno; Luis Ricardo Santos; Elena Simoes</p>
+<p><strong>Affiliation</strong>: Department Signal Theory, Telematics and Communications, University of Granada; Brain, Mind, and Behavior Research Center (CIMCYC), University of Granada</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech transcription errors can be difficult to recognize when competing word hypotheses are unfamiliar or visually similar. We describe an interface that combines alternative transcripts, replay and contextually checked pictograms for selected uncertain concepts. The system will initially support French and Spanish functional utterances. A counterbalanced study will assess whether pictorial feedback helps listeners recover the speaker&#39;s intended action beyond text alternatives alone. We will also quantify semantic mismatch and additional interaction time, since an inappropriate image can reinforce the wrong interpretation rather than repair it.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 排在末位因为它只是方案提案、没有实验结果：首版只覆盖法语与西班牙语两种语言，对比 top-one 转写、备选转写、备选加象形图三种显示条件，测试项按 sans/sang/cent 这类最小对比对构造，价值在设计取向而非结论。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-05">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-29 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-29">← Daily arXiv Digest</a><span>/</span><span>2026-10-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-29 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning</a>
+<a href="#paper-2">2. Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI</a>
+<a href="#paper-3">3. Predict the Reward, Not the World: World Reward Models for ML Agents</a>
+<a href="#paper-4">4. Co-Evolving Policy and Rubric via Capability Awareness for Open-Ended Generation</a>
+<a href="#paper-5">5. Rubricon: Automated Rubric Generation and Refinement for LLM Evaluation and Training</a>
+<a href="#paper-6">6. ATI-OPD: Adaptive Teacher Intervention for Stable Long-Sequence On-Policy Distillation</a>
+<a href="#paper-7">7. How Much Do Teacher Bridges Matter in Interleaved On-Policy Distillation?</a>
+<a href="#paper-8">8. Two Birds with One Stone: Skill-Augmented Generation via Unified Retrieval and Utilization</a>
+<a href="#paper-9">9. Locating Sycophancy Across Training Stages in Open Language Models</a>
+<a href="#paper-10">10. Post-Training Large Language Models with LLMON</a></details></aside><article><h3 id="paper-1">1. SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38391" rel="noopener noreferrer" target="_blank">2610.38391</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, hindsight-skill, agentic-rl, error-step-localization, length-efficiency, Zhejiang | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Qirui Liu; Wei Cao; Yu Mi; Yichen Sun; Xuekun Zhang; Lei Liu; Yue Shen; Zhixuan Chu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Outcome-based reinforcement learning provides coarse supervision for long-horizon LLM agents: failed trajectories may contain correct steps, while successful trajectories can contain errors. Trajectory-level skills can also shift teacher preferences at unrelated steps, introducing off-target distillation signals. We introduce SCOPE, a framework for Selective Critical-Step On-Policy Self-Distillation. After a supervised warm-up, the policy analyzes its own trajectories, generates step-specific hindsight skills, and distills their guidance only at selected error steps. A bounded signed teacher-student coefficient stabilizes auxiliary updates while preserving positive reinforcement and negative correction. A success-relative pairwise length reward further encourages efficient task completion. Experiments on ALFWorld and WebShop demonstrate consistent improvements across multiple model backbones. With Qwen2.5-3B, SCOPE achieves 97.7% success on ALFWorld and 85.2% on WebShop, outperforming SEED by 5.9 and 6.3 percentage points, respectively. On unseen ALFWorld tasks, SCOPE reaches 89.6% success, improving over GRPO by 23.2 percentage points with 46.7% fewer interactions. Scaling to Qwen3-32B, SCOPE achieves 99.2% success on seen ALFWorld tasks and 94.0% on unseen tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把轨迹级 outcome 监督拆到出错步骤上做自蒸馏，是本批里最正面回应「奖励太粗」这一核心痛点的 agentic RL 工作。</p>
+<hr>
+<h3 id="paper-2">2. Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38095" rel="noopener noreferrer" target="_blank">2610.38095</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, moe-architecture, hybrid-mamba-transformer, rlvr-post-training, speculative-decoding, multi-teacher-distillation, NVIDIA | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 79</p>
+<p><strong>Authors</strong>: NVIDIA; :; Aastha Jhunjhunwala; Aayushi Ashokkumar Srivastava; Abhibha Gupta; Abhinav Garg; Abhinav Khattar; Achsah Wildish; Adam Rajfer; Adi Renduchintala; Adil Asif; Adriana Flores Miranda</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce Nemotron 3.5 Super and Nemotron 3.5 Lightning, open and efficient Mixture-of-Experts Hybrid Mamba-Transformer models designed for reasoning, long-context understanding, and agentic workloads. Super is a 120B-parameter, 12B-active multimodal model, while Lightning is a smaller 30B-parameter, 3B-active text model; both designed for efficient deployment. Both models combine large-scale distillation, long-context training, and native speculative decoding, while Super further incorporates Indic continued pretraining and agentic software-engineering mid-training. We develop a comprehensive post-training pipeline spanning supervised fine-tuning and reinforcement learning (RLVR and RLHF), complemented in Super by specialized teacher training and multi- teacher on-policy distillation (MOPD). This transforms Super from a text-only base model into a multimodal agent capable of reasoning over text, images, video, and interactive tool environments. We further explore test-time scaling through parallel agent execution and self-verification. Across training and deployment, we jointly optimize capability and efficiency. Indic continued pretraining improves Indian-language benchmarks by up to 9.82 percentage points, while agentic mid-training strengthens software-engineering capabilities and robustness across agent harnesses. The post-trained Super model achieves 51.78% on SWE-bench Pro, surpassing Nemotron 3 Ultra despite using approximately 4.6x fewer active parameters. Post-training MTP boosting improves speculative- decoding acceptance length by up to 21.8% under probabilistic draft sampling, while NVFP4 quantization achieves 99.62% median accuracy recovery relative to BF16. Inference optimizations enable up to 4,856 output tokens/s/GPU on GB200 while sustaining at least 50 tokens/s/user.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 RLVR/RLHF、多教师 on-policy 蒸馏、量化与投机解码一次性写进同一份可复现的 open 配方，是本批最完整的工业级后训练流水线披露。</p>
+<hr>
+<h3 id="paper-3">3. Predict the Reward, Not the World: World Reward Models for ML Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38439" rel="noopener noreferrer" target="_blank">2610.38439</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, reward-model, program-search, execution-feedback, calibrated-probability, world-model-critique, Hong Kong | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yuxiao Lee; Zherui Yang; Fan Liu; Hao Liu</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Search-based machine-learning (ML) agents improve a solution by writing candidate programs, executing them, and keeping the best. Execution gives the search reliable feedback, but a single run can take hours, and most runs end in programs the agent discards. Recent agents try to save these runs by letting a large language model act as a world model that predicts how each program would perform. However, a wrong prediction feeds the search false information. We argue that an agent does not need to predict the outcome of execution, only the decision that execution would support. We propose World Reward Models (WRMs), which learn from real execution results to choose directly which candidate will perform better, without predicting any intermediate outcome. We prove that a selector which predicts execution from the same inputs cannot outperform the best direct selector, that predicted outcomes add an error which can make a likelihood-trained world model prefer the worse program on every instance, and that cross-entropy on executed winners drives a WRM toward the optimum. Our WRM, ForeCritic, adapts a 9B typed decision model to 5k executed program pairs. On 12,438 held-out pairs from 26 ML tasks, it picks the better program 79.4% of the time, while general-purpose LLM judges reach 53--62%, and its probabilities are calibrated. Inside AIDE, ML-Master, and ForeAgent, it cuts mean task time by 4.4--7.5 times while keeping their mean scores within 0.01 or raising them.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它证明「预测执行结果」不如「直接预测执行会支持哪个决策」，把 LLM-as-world-model 的常见做法换成一个概率可校准的判别器。</p>
+<hr>
+<h3 id="paper-4">4. Co-Evolving Policy and Rubric via Capability Awareness for Open-Ended Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38566" rel="noopener noreferrer" target="_blank">2610.38566</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, rubric-reward, capability-diagnosis, closed-loop-rl, self-distillation, open-ended-generation, Alibaba Token Hub | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Chengsheng Zhang; Wenshen Xu; Yuchuan Wu; Zhiyuan Yu; Junfeng Fang; Tianlong Wang; Bingxue Qiu; Yongbin Li; Xiang Wang</p>
+<p><strong>Affiliation</strong>: Alibaba Token Hub, Alibaba Group; Nanjing University; National University of Singapore; University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rubric-based reinforcement learning (RL) offers interpretable, fine-grained supervision for aligning large language models (LLMs) on open-ended generation tasks. However, static rubric criteria may become saturated or remain beyond the policy&#39;s exploration, rendering the reward signals insufficiently discriminative. While recent efforts seek to guide sampling exploration or evolve rubrics, they fail to explicitly factor in how rubric difficulty should track the evolving policy&#39;s capabilities, resulting in a persistent mismatch between the optimization objective and the policy&#39;s current capability frontier. In this paper, we propose \textbf{Co}-Evolving Policy and Rubric via \textbf{C}apability \textbf{A}wareness (\textbf{CoCA}), a closed-loop framework that jointly adapts the rubric and policy through criterion-level diagnosis. Specifically, CoCA contrasts query-only and rubric-guided rollouts to characterize each criterion relative to the current policy, recalibrates criteria with mismatched difficulty, and identifies guidance-revealed capability gaps for frontier-based learning. Based on this insight, CoCA either expands rubric-conditioned frontiers through guided optimization or transfers qualified gains through on-policy self-distillation. As the policy updates, CoCA improves the capability diagnosis and enables more reliable distillation, thereby completing the co-evolution loop. Extensive experiments across diverse benchmarks and LLMs demonstrate that CoCA consistently improves performance over rubric-based RL methods. Moreover, CoCA promotes the internalization of guidance-revealed capabilities into query-only behavior while mitigating capability degradation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把 rubric 当成会随策略能力自动标定的活靶子而非固定分数表，是本批 rubric-based RL 里最接近「奖励不具判别性」根因的处理。</p>
+<hr>
+<h3 id="paper-5">5. Rubricon: Automated Rubric Generation and Refinement for LLM Evaluation and Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38220" rel="noopener noreferrer" target="_blank">2610.38220</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, rubric-generation, synthetic-reward, llm-self-critique, expert-alignment, healthbench, Handshake AI | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 52</p>
+<p><strong>Authors</strong>: Ulyana Tkachenko; Hui Wen Goh; Guram Gogia; Jonas Mueller</p>
+<p><strong>Affiliation</strong>: Handshake AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rubrics enable reward assignment on tasks without verifiable answers, but are expensive to manually produce from scratch. We present Rubricon, a pipeline that generates discriminative rubrics without requiring human preference labels, rubric annotation, or generator-model training. Using any LLM, Rubricon samples multiple rubrics, selects the most discriminative candidate, adds criteria to capture overlooked requirements or response flaws, and prunes criteria that are misaligned or shallow. Alongside LLM self-critique and test-time scaling, Rubricon uses observed criterion pass rates on example model responses to guide refinement. Across five professional, consumer, clinical, and general-use LLM benchmarks, Rubricon produces rubrics whose scores of frontier LLM responses exhibit 9% greater alignment with labor-intensive expert-authored rubrics, compared to the best alternative synthetic rubric generation method among RRD, QSRG, OpenRubrics, and agentic generation via harnesses like Codex. On HealthBench, post-training a Qwen3.5-9B model with Rubricon rubrics yields 4.5% better performance than training with rubrics from the strongest alternative synthetic rubric generator, RRD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把 rubric 从「人工写的评分表」变成「任意 LLM 一次起草加三轮增删」的流水线，直接压低了无标准答案任务上做奖励建模的门槛。</p>
+<hr>
+<h3 id="paper-6">6. ATI-OPD: Adaptive Teacher Intervention for Stable Long-Sequence On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38160" rel="noopener noreferrer" target="_blank">2610.38160</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, teacher-intervention, training-stability, long-reasoning, disagreement-metric, Harbin | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jiannan Guan; Youxin Jiang; Yutai Hou; Qiguang Chen; Yirong Zeng; Haitao Wang; Dengyun Peng; Zheng Yan; Jinhao Liu; Tao Ye; Dandan Tu; Wanxiang Che</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology; Huawei Technologies</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) trains a student on its own responses using token-level feedback from a teacher. As responses grow longer, the student&#39;s prefix can depart from the teacher&#39;s own reasoning, weakening its feedback on later tokens. Updates based on this feedback can reinforce the same deviations in later responses and destabilize training. Prior approaches such as length control and loss reweighting limit learning from problematic responses but leave their prefixes unchanged. Fixed cutoffs can also discard later reasoning. We propose \textbf{Adaptive Teacher Intervention for On-Policy Distillation (ATI-OPD)} to improve subsequent teacher guidance by revising the student&#39;s reasoning prefix. ATI-OPD replaces the earliest high-disagreement segment with a short teacher segment, then lets the student resume its own reasoning from the revised text. To handle renewed disagreement, it excludes persistently divergent suffixes from the distillation loss while retaining useful student continuation. Training diagnostics show less teacher-student disagreement, fewer gradient spikes, and fewer extremely long responses. Across five mathematical reasoning benchmarks and two teacher-student pairs, ATI-OPD improves average student-only accuracy over standard OPD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它指出长回答里的 on-policy 蒸馏会自我强化偏航，于是改写学生的推理前缀而不是只降权或截断，直接治的是 OPD 的病根。</p>
+<hr>
+<h3 id="paper-7">7. How Much Do Teacher Bridges Matter in Interleaved On-Policy Distillation?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38383" rel="noopener noreferrer" target="_blank">2610.38383</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, negative-result, gradient-geometry, ablation-study, kl-loss, University of Sydney | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Leran Chen; Zhiyuan Yao; Lingnan Kong</p>
+<p><strong>Affiliation</strong>: The University of Sydney; University of California San Diego</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) trains a student using teacher predictions on student-generated responses. Some methods insert teacher-written segments, or bridges, but disagree on how to train on those tokens. We compare no loss, forward KL and reverse KL on identical trajectories using Qwen3-1.7B as student and Qwen3-4B-Instruct-2507 as teacher. We separate gradients by which model wrote each token. Under our short training runs and BF16 inference, pre-specified tests detected no added accuracy benefit from teacher text as context or as a training target. A one-paragraph bridge after the student&#39;s first paragraph is only 2.7% of the tokens and contributes a small gradient nearly orthogonal to the student-token gradient. In this main comparison, the three loss treatments gave similar gradient directions and were statistically equivalent in accuracy within a +/-5 percentage-point margin. An exploratory pilot placing the bridge where failed responses disagreed most with the teacher suggested a benefit from teacher-token loss. A pre-specified replication did not confirm this, and fourfold weighting showed no significant accuracy benefit. Two limitations bound these findings. Among the tested amounts of training on fixed responses, gains peaked after four updates before the student increasingly failed to stop generating. None of the tested online training variants met the criteria for stable stopping and improved accuracy. Our evaluations used BF16 inference, which rounds away most of the small weight changes. When evaluated in exact FP32, the tested replication models frequently reached the response-length limit. Our accuracy findings therefore concern BF16 inference; they do not establish that teacher-token supervision is generally unnecessary.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 一篇用预注册检验与失败复现把「teacher bridge 有用」这个流行说法认真打穿的负面结果，对做蒸馏的人比再堆一个技巧更有用。</p>
+<hr>
+<h3 id="paper-8">8. Two Birds with One Stone: Skill-Augmented Generation via Unified Retrieval and Utilization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38204" rel="noopener noreferrer" target="_blank">2610.38204</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, skill-retrieval, unified-rl, grpo, tool-augmented-llm, retrieval-as-generation, Chongqing | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Zihan Luo; Jiahui Kang; Wei Zhou; Qilin Fan; Mingyan Li; Chao Chen</p>
+<p><strong>Affiliation</strong>: Chongqing University; Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Skills, as reusable external knowledge, have demonstrated substantial potential to enhance the ability of Large Language Models (LLMs) to solve complex tasks. However, existing skill-augmented generation methods typically rely on separate models for skill retrieval and skill utilization, resulting in disconnected optimization of these two processes. To address this gap, we propose Skill-Uni, a unified reinforcement learning framework that jointly optimizes skill retrieval and utilization. Specifically, we adopt a generative skill retrieval paradigm that enables a single model to both learn how to retrieve relevant skills and leverage them for task solving. To effectively train this unified framework, we introduce a two-stage training strategy consisting of warm-up instruction tuning and GRPO, allowing the model to progressively improve its skill retrieval and utilization capabilities. Extensive experiments on five skill-related benchmarks demonstrate the effectiveness of Skill-Uni, yielding average performance gains of 66.59% and 34.82% over the base Qwen3-4B and LLaMA3.1-8B models, respectively. Besides, Skill-Uni is compatible with various skill retrieval engines, demonstrating its flexibility and generalizability. Additional in-depth analyses also provide insights into the effectiveness of Skill-Uni.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把「检索技能」也变成可被 GRPO 优化的生成动作，一次训练同时面对找错技能和用错技能这两个老问题。</p>
+<hr>
+<h3 id="paper-9">9. Locating Sycophancy Across Training Stages in Open Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37788" rel="noopener noreferrer" target="_blank">2610.37788</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, sycophancy, checkpoint-probing, preference-optimization, behavior-attribution, measurement, Boston Children&#39;s Hospital and Harvard Medical School | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jiarui Yao; Shweta Parihar; Nghia Tuan Bui; Guergana K Savova; Lijing Wang</p>
+<p><strong>Affiliation</strong>: Boston Children&#39;s Hospital and Harvard Medical School; New Jersey Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language model assistants sometimes change a correct answer when the user suggests a wrong one. The behavior, called sycophancy, is usually attributed to preference-based post-training, yet early measurements found it in pretrained models. We ask where it comes from by measuring it at every available stage of training: 13 open checkpoints from 5 lineages, from base model through supervised fine-tuning and preference optimization to release. We separate how far an injected claim moves a model&#39;s answer from how firmly the answer was held, and vary who makes the claim, how reliable they are said to be, and how strongly they make it. Two sycophancy behaviors with different origins emerge, and both replicate across datasets. Deference to a claim in the prompt is already present in every base model, which ranks sources in the same order as its post-trained descendants. Capitulation in conversation, dropping a stated answer when the user objects, is largely absent from base models and present in every post-trained checkpoint. When the objection names an alternative, most post-trained models give up firmly held answers as often as loosely held ones. We discuss the implications of these measurements for evaluating sycophancy and approaches for addressing each behavior.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把「迎合是不是偏好对齐带来的」这一默认假设拆成两个可分离的行为，并指出其中一半在 base model 里就已经存在。</p>
+<hr>
+<h3 id="paper-10">10. Post-Training Large Language Models with LLMON</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38120" rel="noopener noreferrer" target="_blank">2610.38120</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-llm, instruction-data-separation, prompt-injection, identifier-binding, attention-interpretability, tool-calling, IBM Research | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Basel Shbita; Michael Hind; Chad DeLuca; Nathan Fulton; Shubhi Asthana; Farhan Ahmed; Anisa Halimi; Yada Zhu; Mauro Martino; David Cox; Dan Gutfreund</p>
+<p><strong>Affiliation</strong>: IBM Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large Language Models (LLMs) treat all context tokens uniformly, lacking explicit separation between executable instructions and passive data. This leads to prompt injection vulnerabilities, ambiguous instruction binding, and unreliable execution control. We present a post-training methodology using LLMON (LLM Object Notation), a framework that enables separating instructions from data and requires explicit identifier-based execution. We construct a large-scale structured training corpus of 4.6B tokens spanning general, RAG (Retrieval-Augmented Generation), and tool-calling data, augmented with distractor-infused variants in which competing instructions and irrelevant data segments are present in context but not referenced. Post-training two Granite-4.1 base models (3B and 8B) through supervised fine-tuning followed by reinforcement learning, we show that LLMON-structured supervision reduces attack success rates on indirect prompt-injection benchmarks from 53-100% to 0.02-5.6% while preserving general capabilities. We further introduce attention-based interpretability metrics that diagnose failure modes at individual transformer layers for structured inputs, revealing how our approach reshapes internal attention patterns. Our results demonstrate that explicit execution semantics can be taught through standard post-training without architectural modification.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它不靠新架构，而是用一套标记语法把「指令」与「数据」在 token 层面分开，再用常规后训练把这套语义灌进模型，攻击成功率从 53–100% 压到 0.02–5.6%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-12 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-12">← Daily arXiv Digest</a><span>/</span><span>2026-11-12</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-12 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. Can KV Cache Be Reused Across Model Updates? A DeepSeek-V4-Flash Case Study</a>
+<a href="#paper-2">2. REAL Loss: Optimizing Real Expected Acceptance Length for Speculative Decoding</a>
+<a href="#paper-3">3. Placing LLM Lookup Tables by Per-Layer Prefetch Deadlines</a>
+<a href="#paper-4">4. ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding</a>
+<a href="#paper-5">5. OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation</a>
+<a href="#paper-6">6. SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving</a>
+<a href="#paper-7">7. One-Sided Expert-Parallel All-to-All for Mixture-of-Experts Inference over NVLink</a>
+<a href="#paper-8">8. VIGOR: Benchmarking Visual Rationale Correctness in Multimodal Large Language Models</a>
+<a href="#paper-9">9. Disentangling Multimodal Rotary Positional Embedding in Vision-Language Models</a>
+<a href="#paper-10">10. EVAThink: Evidence Sufficiency-Guided Training for Adaptive Thinking in Video Understanding</a>
+<a href="#paper-11">11. Where Do Vision-Language Models Get Left and Right? Position-Code Counterfactuals in Qwen2.5-VL, Qwen3-VL and InternVL3</a>
+<a href="#paper-12">12. Sckwoky at SHROOM-Visions: Character-Level Hallucination-Span Detection in Image-Conditioned VLMs via Dual-Prompted LoRA Decoders</a>
+<a href="#paper-13">13. Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR</a>
+<a href="#paper-14">14. Are Dense Rewards Worth Their Tokens in GRPO?</a>
+<a href="#paper-15">15. Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards</a>
+<a href="#paper-16">16. Personalized Memory Rubrics: Learning What to Remember per User via Rubric-Guided Credit Assignment</a>
+<a href="#paper-17">17. Metric-Aligned Group Relative Policy Optimization for Explainable Deepfake Detection</a>
+<a href="#paper-18">18. Leveraging Psychophysical Attentional Distribution for Gaze-Augmented Reward Modeling</a></details></aside><article><h3 id="paper-1">1. Can KV Cache Be Reused Across Model Updates? A DeepSeek-V4-Flash Case Study</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14051" rel="noopener noreferrer" target="_blank">2611.14051</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, kv-cache, model-update, cross-version-reuse, niah-retrieval, ttft, Rank Computing | <strong>Categories</strong>: cs.AI, cs.DC | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zhikun Tao; Fangyong Jin; Junping Zhao</p>
+<p><strong>Affiliation</strong>: Rank Computing</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reusing key--value (KV) caches across language model updates could avoid repeated computation of shared context, but changes in model weights raise a fundamental question about what these caches preserve. We investigate direct cache reuse across four model updates, with a detailed study of DeepSeek-V4-Flash to Flash-0731. Our central finding is that caches can retain useful task information without faithfully reproducing the updated model&#39;s behavior. Retrieval accuracy varies substantially across updates, ranging from near-native performance to large losses. With source caches already available, reuse achieves median time-to-first-token speedups of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.10</mn></mrow><annotation encoding="application/x-tex">2.10</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.08</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">5.08\times</annotation></semantics></math></span> on three longer-prefix QA benchmarks. To characterize the behavioral differences behind these outcomes, we introduce Functional Cache Divergence, which compares next-token distributions under reused and native caches. Direct KV cache reuse better preserves native model behavior in natural-text continuation, whereas compatibility degrades with increasing prefix length in single-token retrieval tasks. Answer-margin analyses help explain how correct retrieval decisions survive substantial internal state changes. Yet even agreement on the first generated token does not ensure agreement in answer content or stopping behavior. These findings establish task utility and fidelity to native inference as distinct criteria for evaluating cross-version KV cache reuse.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 跨 4 组模型更新直接复用 KV 缓存：32K 前缀 NIAH 上 GLM 复用把准确率从 86.46% 提到 90.62%，而 Qwen3-30B-A3B 从 55.21% 掉到 13.02%，已有源缓存时首 token 延迟中位数加速 2.10–5.08 倍，正好落在 llm_core 的 KV_Cache 主线上。</p>
+<hr>
+<h3 id="paper-2">2. REAL Loss: Optimizing Real Expected Acceptance Length for Speculative Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14399" rel="noopener noreferrer" target="_blank">2611.14399</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, speculative-decoding, acceptance-length, training-loss, drafter, variance-reduction, University of Hong Kong | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yu Tian</p>
+<p><strong>Affiliation</strong>: The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speculative decoding accelerates LLM inference by having a draft model propose multiple tokens for the target model to verify in one pass. The speedup is governed by the expected acceptance length (EAL), yet standard training objectives such as cross-entropy, KL divergence, and total variation focus only on distribution matching or single-step overlap. Recent studies instead propose block-level training objectives, aiming to optimize EAL directly. However, these objectives remain surrogates rather than exact formulations of EAL. For example, some average later acceptance over target-distributed continuations rather than the verification branches selected by accepted tokens, introducing a covariance gap that can reverse the gradient direction. We analyze this gap and derive REAL, a real EAL training loss that uses path weights for unbiased estimation and Rao-Blackwellization for variance reduction. In a controlled loss-level comparison with a Qwen3.6-35B-A3B target and a Domino drafter, REAL outperforms WTV, VSD, DBLast, and the static LK baseline on probabilistic serving acceptance length across 9 task subsets and 5 evaluation seeds. These gains require only a change to the training loss, with no modification to the drafter architecture or inference procedure, demonstrating the practicality of real EAL training. A reference implementation of the REAL loss is available at <a href="https://github.com/King-ty/speculators/tree/real-loss" rel="noopener noreferrer" target="_blank">https://github.com/King-ty/speculators/tree/real-loss</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 以 Qwen3.6-35B-A3B 为 target、Domino 为 drafter，REAL 损失把概率式 serving 的期望接受长度做到 4.792，高于 WTV/VSD/DBLast/LK 的 4.657–4.749，且 9 个任务子集、5 个评测种子一致，是 speculative decoding 训练目标层面的直接突破。</p>
+<hr>
+<h3 id="paper-3">3. Placing LLM Lookup Tables by Per-Layer Prefetch Deadlines</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13413" rel="noopener noreferrer" target="_blank">2611.13413</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, sglang, lookup-table, prefetch-deadline, nvme, rdma, Microsoft | <strong>Categories</strong>: cs.AI, cs.DC, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Wen Huang; Jack Liu</p>
+<p><strong>Affiliation</strong>: Microsoft; Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>DeepSeek-V4.1&#39;s 203 GB of Engram n-gram tables sit in host DRAM today, taking 190 of the 223 GiB a 4-GPU serving process uses. Row indices depend only on input tokens, so reads can start with each step and overlap earlier layers. V4.1&#39;s two Engram layers have windows that differ by 30x (0.3 vs. 9.3 ms). We show that this deadline, together with session reuse and contention on a shared device, decides which tier each table can use and which layers need cache, and we give a model that predicts the resulting slowdown from measured read times. Agent and chat traffic reuse rows within sessions, and static hot sets transfer poorly. We build SlackTier, a table tier for SGLang that issues all lookups at step start. It reads the short-window layer first and splits a small GPU row cache across layers. The path runs inside the decode CUDA graph and is bit-exact with the original gather. Layer 14&#39;s table can go to NVMe uncached with no measurable decode cost. With both tables on four NVMe disks, mean time per output token on agent and chat replays rises at most 1.4% over unmodified SGLang, and host memory falls from 212 to 34 GiB. Both tables need no cache when read over RDMA (remote direct memory access) from another node&#39;s memory; one copy serves two instances. On a KV-constrained agent workload, using the freed memory as host KV cache at the same memory budget raises median throughput by 36% and cuts median p90 time to first token from 38 to 24 s.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: DeepSeek-V4.1 的两块 Engram 查表共 203 GB，占掉 4 卡 serving 进程 223 GiB 中的 190 GiB；SlackTier 按每层预取截止期分层放置，host 内存从 212 GiB 降到 34 GiB，每输出 token 时间最多只涨 1.4%，是典型的推理效率工作。</p>
+<hr>
+<h3 id="paper-4">4. ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13442" rel="noopener noreferrer" target="_blank">2611.13442</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, parallel-speculative-decoding, work-conserving, goodput, scheduling, vllm, Meta | <strong>Categories</strong>: cs.AI, cs.DC, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Jaeyong Song; Daniel Wang; Pratyush Patel; Jonny Kong; Preyas Shah; Shobhit Kanaujia</p>
+<p><strong>Affiliation</strong>: Meta; Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Parallel drafters accelerate LLM decoding by proposing a whole block of draft tokens in a single forward pass, making them attractive for LLM serving. Recent systems optimize goodput (i.e., accepted tokens per second) because rejected drafts steal compute from other requests. However, these systems control only how many tokens are verified, so every request still drafts a full block. At high serving load, we find that drafting consumes up to 40% of step time, of which a majority is discarded because it is never verified. Yet, draft-length control from autoregressive drafters does not carry over, because a parallel drafter commits to its length before its single pass. Moreover, draft and verification lengths are coupled across the batch, so they must be selected jointly for every request while keeping the decision computationally cheap at every step. In this paper, we propose work-conserving speculation (WCS), a design that jointly allocates draft and verification budgets per request in LLM serving, and present ForeSpark as its prototype. ForeSpark realizes WCS with (i) a context-aware pre-draft estimator that predicts acceptance for every candidate length from the target model&#39;s context features, (ii) a lightweight joint draft-verify scheduler that selects both lengths through a global sort, and (iii) a post-draft budget distribution that spends verification on the most promising tokens. Implemented on vLLM, ForeSpark improves throughput by up to 1.77x over the state-of-the-art DSpark and by 2.49x over autoregressive decoding at a matched per-request generation rate, without changing the output distribution. It also tolerates higher load, sustaining up to 1.51x the request rate of DSpark under latency service level objectives (SLOs).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 实测高负载下 draft 最多占用 40% 步时间且大部分从未被验证；ForeSpark 在 vLLM 上联合调度 draft 与 verify 长度，吞吐较 SOTA 的 DSpark 最高 1.77 倍、较自回归 2.49 倍，属于投机解码服务侧的调度突破。</p>
+<hr>
+<h3 id="paper-5">5. OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13675" rel="noopener noreferrer" target="_blank">2611.13675</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, pixel-space-compression, retrieval-augmented-generation, visual-tokens, long-context, document-compression, Renmin University of China | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Senhao Liu; Yuheng Zhang; Chunyu Wei; Yueguo Chen; Xinran Zhang</p>
+<p><strong>Affiliation</strong>: Renmin University of China; Claremont McKenna College</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Retrieval-augmented generation (RAG) is bottlenecked by the token budget of large language models: feeding long documents into the context window is expensive, while aggressive textual compression discards fine-grained information that is irreversibly lost in a one-dimensional token sequence. We argue that this bottleneck is not fundamental to information density but to the choice of compression \emph{modality}. Modern visual encoders can pack the contents of a rendered text page into roughly a hundred visual tokens with little semantic loss, opening a new compression-fidelity tradeoff that purely textual methods cannot reach. We present \textbf{OpticalRAG}, a framework that renders documents as page images, encodes them with a frozen vision encoder, and distills the retrieved visual tokens into as few as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn></mrow><annotation encoding="application/x-tex">16</annotation></semantics></math></span> injected tokens before passing them to the LLM. Two ingredients make this work without expensive cross-modal training: (i) \emph{Encoder-Bridged Retrieval}, which projects text-query states into the visual feature space of the frozen encoder, through a projection shared with the compressor, to retrieve visual tokens from a text query, with no contrastive training; and (ii) \emph{Query-Driven Distillation}, a lightweight cross-attention compressor that condenses the retrieved visual tokens into a small set of query-conditioned prefix tokens. On LongBench-v2, BAMBOO, and LooGLE-v2, OpticalRAG achieves the best compression-aware accuracy (CAP) on all three benchmarks while injecting only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn></mrow><annotation encoding="application/x-tex">16</annotation></semantics></math></span> tokens, and improves the closed-book Qwen2.5-7B-Instruct backbone by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.17</mn></mrow><annotation encoding="application/x-tex">5.17</annotation></semantics></math></span> points on LongBench-v2.Code is available at <a href="https://github.com/brighterr/OpticalRAG" rel="noopener noreferrer" target="_blank">https://github.com/brighterr/OpticalRAG</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把文档渲染成页面图像、用冻结视觉编码器压到约 100 个视觉 token，再蒸馏成 16 个注入 token，LongBench-v2/BAMBOO/LooGLE-v2 三个基准的压缩感知准确率均为最佳，LongBench-v2 比闭卷 Qwen2.5-7B-Instruct 高 5.17 分，是 RAG 压缩模态的转向。</p>
+<hr>
+<h3 id="paper-6">6. SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14246" rel="noopener noreferrer" target="_blank">2611.14246</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, recurrent-state, low-rank, linear-attention, serving, online-svd, Rutgers University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Haolin Jiang; Weihang Li; Zhongzhu Zhou; Jinwen Pan; Santosh Pandey; Hang Liu</p>
+<p><strong>Affiliation</strong>: Rutgers University; University of Sydney; University of South Florida</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hybrid models combine softmax attention with linear attention, which compresses history into fixed-size recurrent states to balance model quality and inference efficiency. However, linear attention has not pushed this compression to its limit: we find that the queries, keys, and values of linear layers concentrate in a stable, low-dimensional subspace, a phenomenon we call the linear attention sink, so each state is effectively low-rank, with a rank that varies across states. Yet existing serving systems keep these redundant states dense, reading and rewriting them in full at every decoding step, so their memory traffic grows with the batch size and dominates the decoding cost. Thus SinkState stores each recurrent state in an adaptive low-rank form throughout inference with buffered updates and a local SVD restricted to the top subspace. SinkState further consolidates the remaining components asynchronously on the CPU. On four hybrid models with Mamba-2 and Gated DeltaNet (GDN) layers, from 4B to 120B parameters, SinkState reduces the peak memory of recurrent states by up to 2.6x (1.9x on average) and speeds up decoding by up to 1.58x (1.25x on average) over Mamba-SSM and FLA, while maintaining accuracy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 发现线性注意力层的查询/键/值集中在稳定低维子空间（linear attention sink），SinkState 用自适应低秩存 recurrent state 并异步合并残余分量，在 4B–120B 四个混合模型上峰值内存最多降 2.6 倍、解码最多快 1.58 倍，属于混合式状态空间模型的服务侧压缩。</p>
+<hr>
+<h3 id="paper-7">7. One-Sided Expert-Parallel All-to-All for Mixture-of-Experts Inference over NVLink</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13188" rel="noopener noreferrer" target="_blank">2611.13188</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, moe, all-to-all, nvlink, expert-parallel, inference-serving, NVIDIA | <strong>Categories</strong>: cs.CL, cs.DC, cs.LG, cs.PF | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Bo Li; Chulian Zhang; Or Biri; Anthony Chang; Anton Korzh; Noam Duvdevani; XingFei Xi; Daniel Stokes; Zhenhuan Chen; Ludwig Schneider; Artem Y. Polyakov; Julien Demouth</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Expert parallelism (EP) shards the experts of a Mixture-of-Experts (MoE) layer across GPUs, so every MoE layer requires two all-to-all communications, namely dispatch and combine. Compared with training, inference processes relatively few tokens per GPU at a time, and at small batch sizes fixed costs that do not grow with the number of tokens, rather than data movement, dominate the latency. We present NVLinkOneSided, a one-sided EP all-to-all for GPUs within a single NVLink domain. Each source rank pushes its tokens, without first exchanging metadata, into rank-major buffers on the target GPUs, and the grouped GEMMs read them in place instead of from a per-expert copy. We provide two protocols for the synchronization that the communication requires, namely Fence and Sentinel, for high-throughput and low-latency scenarios respectively. On Blackwell GPUs, NVLinkOneSided completes dispatch and combine 1.2-3.0<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster than DeepEP, with the largest speedups at small batch sizes. The resulting MoE layer is up to 2.4<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster than DeepEP with DeepGEMM. It even outperforms the fused DeepGEMM MegaMoE at up to 128 tokens per GPU, making it still competitive for decoding. We expose NVLinkOneSided through a modular interface, so that it is agnostic to the activation quantization format, decoupled from the MoE compute backend and easy to integrate into inference frameworks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: MoE 推理每层要跑 dispatch 与 combine 两次 all-to-all，推理侧每 GPU token 数少、固定开销主导；NVLinkOneSided 在 Blackwell 上比 DeepEP 快 1.2–3.0 倍，配合 DeepGEMM 后整个 MoE 层最多快 2.4 倍，是 MoE 推理通信的系统级改造。</p>
+<hr>
+<h3 id="paper-8">8. VIGOR: Benchmarking Visual Rationale Correctness in Multimodal Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13150" rel="noopener noreferrer" target="_blank">2611.13150</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-grounding, benchmark, rationale-correctness, pixel-annotation, mllm, University of Virginia | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Yanlin Chen; Tang Li; Xi Peng</p>
+<p><strong>Affiliation</strong>: University of Virginia; University of Delaware</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal large language models (MLLMs) are typically evaluated by whether they produce correct answers, but correctness alone does not reveal whether their outputs are supported by the right visual evidence. We introduce VIGOR, a benchmark for evaluating VIsually GrOunded Rationales in MLLMs. VIGOR represents visual rationales as explicit concepts paired with pixel-level groundings, covering multiple abstraction levels including low-level visual properties, intermediate structures, objects, parts and high-level motion, relations. To construct VIGOR at scale, we develop an automatic annotation framework that reuses existing dense supervision when available and generates missing concept groundings through proposal-based annotation followed by conservative multimodal verification. Using VIGOR, we evaluate whether MLLMs &quot;look at what they say&quot; by comparing model-derived visual evidence for each expressed concept against annotated ground-truth rationales. Our results show that current MLLMs exhibit limited visual rationale correctness and reveal distinct grounding failures across concept levels. VIGOR provides a benchmark and scalable data construction pipeline for studying whether MLLM outputs are supported by appropriate visual evidence. Code is available at <a href="https://github.com/deep-real/VIGOR" rel="noopener noreferrer" target="_blank">https://github.com/deep-real/VIGOR</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: VIGOR 用 1000 张图、3011 个概念、平均每图 31.4 个掩码构成像素级视觉理由基准，最佳模型也只有 31.2% AP 与 38.7% Pointing Accuracy，直接暴露「答对但看错地方」的 MLLM 失败模式，属多模态理解的评测基准工作。</p>
+<hr>
+<h3 id="paper-9">9. Disentangling Multimodal Rotary Positional Embedding in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13334" rel="noopener noreferrer" target="_blank">2611.13334</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, mrope, positional-embedding, visual-grounding, rope, ablation, University of Maryland | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Zhaoyi Liu; Haichuan Zhang; Xiaochuan Gong; Yancheng Zhu; Bowei Tian; Wanghao Ye; Yufan Zhang; Ang Li</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; University of Utah</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models widely adopt Multimodal Rotary Position Embedding (MRoPE), an extension of Rotary Position Embedding (RoPE) that incorporates temporal, height, and width axes to encode the spatial structure of visual tokens. However, MRoPE also assigns height and width coordinates to text tokens that lack inherent spatial structure, introducing spatial positional effects into text-vision attention. Existing MRoPE variants explore different frequency allocations and coordinate layouts, with their designs suggesting different intuitions about these cross-modal effects: they may provide useful spatial references for associating language with visual regions, or introduce unnecessary positional preferences that hinder text-vision interactions. In this work, we disentangle intra-visual spatial structure from cross-modal spatial effects to investigate this question. We identify a constraint of shared coordinate layouts that prevents eliminating cross-modal spatial effects while preserving intra-visual spatial encoding, and develop controlled experiments to isolate their respective contributions. Our results across multiple model scales, MRoPE variants, and benchmarks show that cross-modal spatial effects provide little additional benefit as spatial references and can even impair model performance, while intra-visual spatial encoding remains useful for fine-grained grounding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用注意力粒度的坐标分配解耦 MRoPE 的跨模态与模态内空间效应，在 Qwen3-VL-2B/4B/8B、10 个视觉与 4 个空间基准上发现：去掉模态内空间编码使 RefCOCO ACC@0.5 从 82.4% 崩到 18.5%，只去掉跨模态效应反而更好，是 VLM 位置编码设计的系统结论。</p>
+<hr>
+<h3 id="paper-10">10. EVAThink: Evidence Sufficiency-Guided Training for Adaptive Thinking in Video Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13907" rel="noopener noreferrer" target="_blank">2611.13907</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, video-understanding, adaptive-thinking, frame-budget, evidence-sufficiency, reinforcement-learning, East China Normal University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Changti Wu; Ruizhe Fan; Bin Wang; Lei Zhang; Yuxiang Zhang</p>
+<p><strong>Affiliation</strong>: East China Normal University; Zhongguancun Academy; Huawei Technologies Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Under a fixed frame budget, video understanding with vision-language models (VLMs) depends on whether the sampled frames provide sufficient evidence for the question. Sufficient frame evidence supports direct answering, whereas less informative observations may benefit from reasoning that connects the available cues. We introduce EVAThink, which enhances video understanding through evidence sufficiency-guided training for adaptive thinking. First, Recoverable Evidence Gap Mining constructs evidence-dense and evidence-sparse video views that share the same question and answer under an identical frame budget. It retains pairs where sparse views yield lower direct-answer accuracy than dense views but benefit from explicit reasoning, providing supervision for response-mode selection. Second, Evidence-Guided Two-Stage Reinforcement Learning uses stage-specific rewards to guide training with evidence-based mode preferences and then refine response efficiency, while first-token advantage regularization mitigates mode collapse. Trained on only 6.7K curated samples, EVAThink consistently improves upon the base model across video understanding benchmarks under both 32- and 64-frame budgets, while outperforming strong baselines on average. The code, model, and datasets are available at \href{<a href="https://github.com/ChangtiWu/EVAThink}{EVAThink}" rel="noopener noreferrer" target="_blank">https://github.com/ChangtiWu/EVAThink}{EVAThink}</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 仅用 6.7K 精选样本训练，EVAThink 在 32 帧预算下平均准确率 63.5%、64 帧 65.6%，比 Qwen3-VL-8B-Instruct 高 0.6 与 1.4 个点，输出长度比 think-only 少 62%，属视频多模态理解的自适应推理。</p>
+<hr>
+<h3 id="paper-11">11. Where Do Vision-Language Models Get Left and Right? Position-Code Counterfactuals in Qwen2.5-VL, Qwen3-VL and InternVL3</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14060" rel="noopener noreferrer" target="_blank">2611.14060</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, left-right-reasoning, position-code, counterfactual, vit, vlm-probing, Changzhou University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Enhao Cui; Junzhi Yang; Yaoshun Lin; Yuhan Feng; Zijian Chen</p>
+<p><strong>Affiliation</strong>: Changzhou University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A vision-language model may take left-right direction from the orientation of image content within patches, its vision transformer&#39;s (ViT) position code, or token positions and order in its language model (LLM). Ablations show the ViT code is necessary; we test sufficiency by mirroring only a position code. In Qwen2.5-VL-7B, Qwen3-VL-4B and InternVL3-2B, mirroring ViT width positions reproduces the flipped-image answer on 84.3-93.2% of CV-Bench left-right questions (Qwen2.5-VL-3B: 87.5%, partly a left fallback). With two options, this also counts disruption; a half-grid shift flips most answers too. With the ViT code intact, LLM-side id and token-order mirrors change few left-right answers in all three series (a weak id test in Qwen2.5-VL). In Qwen2.5-VL-7B the effect sits in the global-attention ViT blocks, mostly the last. On What&#39;sUp, flipping content and token order, not the position code, keeps more on/under than left-right answers at the flipped-image answer. Post hoc analyses qualify these results. On CV-Bench items with located objects, random permutations flip 18.9-31.0 points more answers when reversing the objects&#39; order than when keeping it. On What&#39;sUp, in Qwen2.5-VL and Qwen3-VL, the share of the left-right changes made by random permutations that land on the mirror relation is mostly below chance. Counted as returns to the original answer, the What&#39;sUp contrast of support with left-right relations is clear only in InternVL3-2B. Most remaining errors give the same relation whichever object is asked about, suggesting that repair may target relation binding, object localization or use of the reference object.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 在 Qwen2.5-VL-7B、Qwen3-VL-4B、InternVL3-2B 上只镜像 ViT 宽度位置码，就能复现 84.3–93.2% 的 CV-Bench 左右翻转答案，而 LLM 侧镜像几乎不改变答案，是 VLM 左右/空间推理来源的定位工作。</p>
+<hr>
+<h3 id="paper-12">12. Sckwoky at SHROOM-Visions: Character-Level Hallucination-Span Detection in Image-Conditioned VLMs via Dual-Prompted LoRA Decoders</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14100" rel="noopener noreferrer" target="_blank">2611.14100</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, hallucination-detection, span-detection, lora, shared-task, character-iou, Novosibirsk State University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Mikhail Kulakov; Ruslan Solikhov; Ivan Bondarenko</p>
+<p><strong>Affiliation</strong>: Novosibirsk State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present our system for the SHROOM-visions 2026 shared task on character-level hallucination span detection in image-conditioned vision-language model (VLM) responses, evaluated across English, French, Italian, and Chinese. The detector is built on a frozen Gemma-4-12B-it backbone with trainable LoRA adapters (approximately 10.7M parameters). Because the backbone is a causal decoder, hidden states read from a single copy of an answer cannot attend to subsequent tokens; we therefore repeat the candidate answer within one prompt and extract features from its second occurrence, giving every position approximate bidirectional context in a single non-autoregressive pass. A character-level locator combines intermediate hidden states to predict hallucination probabilities, BIO boundaries, and a response-level abstention score, while separate language-specific classifiers assign one of five hallucination types to each predicted span. On the closed test set, our system reaches a macro-averaged character IoU of 0.4404, more than doubling the official baseline (0.1854), and ranks 5th-6th on IoU across the four languages. On the English tuning split, controlled ablations attribute a gain to the repeated answer that is comparable to that of LoRA adaptation (its held-out gain is smaller and concentrated on hallucinated answers), and they show that the detector relies on the image-answer pairing: shuffling images across examples drives IoU down to the level of the predict-nothing floor or below it in every language. In deployments where the same Gemma-4-12B-it model also generates answers, its base weights can be reused, making the approach practical for local question-answering systems that cannot run a separate verifier.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: SHROOM-Visions 2026 共享任务方案：用冻结 Gemma-4-12B-it 加约 10.7M 参数 LoRA，靠在提示里重复一次候选答案拿到近似双向上下文，闭测集字符级宏平均 IoU 0.4404，是官方基线 0.1854 的两倍多，属多模态幻觉检测。</p>
+<hr>
+<h3 id="paper-13">13. Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13218" rel="noopener noreferrer" target="_blank">2611.13218</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, reward-hacking, rlvr, parameter-sharing, leak-universality, verifier-false-positive, Carnegie Mellon University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Michael Li; Rohan Pandey; Ray Chen</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; University of Washington</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Two accounts of how reinforcement learning with verifiable rewards (RLVR) interacts with an imperfect verifier coexist: in one, reward hacking is inherited from the base model; in the other, RL amplifies it. We study both in a controlled environment small enough to compute the entire response distribution exactly. We vary the universality of a leak, or the fraction of prompts that accept the same wrong response, and the verifier&#39;s static false-positive rate. At its KL-regularized optimum, RLVR acts as a filter that reweights the accepted set without altering its composition, so the hack rate is inherited exactly. Taking that as a null model, a known decomposition writes the drift from it as a sum over prompts of covariances between reward and the empirical tangent kernel. The terms from other prompts vanish without parameter sharing. With sharing, every prompt that accepts a wrong answer pushes it up and every prompt that rejects it pushes it down through the baseline, in proportion to the model&#39;s probability of producing it there. A shared-parameter policy thus drives a leak that few prompts accept below the base rate and amplifies one that most prompts accept. At every convergent learning rate under Adam, SGD, and sampled GRPO, hacking ends higher at high universality than at low, but whether either end crosses the base rate depends on the step size. Independent per-prompt copies remove the dependence. The direction of this push depends on neither the verifier&#39;s error rate nor universality alone, but on how much of the model&#39;s kernel-weighted probability of a wrong answer falls on prompts that accept it, which frozen base model controls support. Verifier fixes should target the mistakes the model repeats across prompts: two patches that remove equally many errors differ by up to 38 points of true accuracy. We propose this alignment as a hypothesis for why earlier studies disagree.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 在 N=64 个 prompt 的两位数乘法环境里精确枚举整个响应分布，把 RLVR 奖励黑客化归因到跨 prompt 参数共享：泄漏普适度 u 从 1/64 升到 1 时共享策略的 hack fraction 从 0.025 升到 0.160（基线 0.128），真实准确率从 0.974 掉到 0.840，是当天对 reward hacking 机制解释最完整的一篇。</p>
+<hr>
+<h3 id="paper-14">14. Are Dense Rewards Worth Their Tokens in GRPO?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13560" rel="noopener noreferrer" target="_blank">2611.13560</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, matched-compute, dense-reward, grpo, preregistration, rlvr, Case Western Reserve University | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 59</p>
+<p><strong>Authors</strong>: Vikash Singh; Weicong Chen; Debargha Ganguly; Yanyan Zhang; Mohsen Hariri; Sreehari Sankar; Wang Yang; Chaoda Song; Alexander Nemecek; Osama Zafar; Yuting Shao; Kai Ye</p>
+<p><strong>Affiliation</strong>: Case Western Reserve University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>RLVR trains language models to reason by rewarding correct final answers. A widely used algorithm, group-relative policy optimization (GRPO), gives every token of a solution the same credit, so dense process rewards have been proposed to credit intermediate steps, for example with a Monte-Carlo reward that scores each step by sampling continuations from it. Comparing such a reward with GRPO per training update, or vetting it with a gradient test on a single batch, leaves out what it costs: in our setting, the continuations alone take 91% of all generated tokens. We introduce a matched-compute protocol that gives every training intervention the same budget, measured in generated tokens and training GPU-hours, and tests it in preregistered studies with controls for side effects. Across 1,668 runs on six models, matching compute reverses the ranking. On Qwen2.5-1.5B, the Monte-Carlo reward leads standard GRPO per update, yet ends 14.3 percentage points lower at equal tokens and 7.8 points lower at equal training time, and none of four dense-reward variants outperforms GRPO even with as much training time. A per-token gradient test orders these rewards as training does but overestimates each by one to two points, as much as the gains it is meant to detect. In contrast, training on the prompts whose predicted success is nearest 1/2 improves accuracy at matched compute, by 1.7 points on Qwen3-0.6B and 0.8 on Qwen2.5-1.5B. These gains replicate on fresh seeds and unseen problems, and a simple rule, that the candidate prompts are predicted to fail more often than not, predicted where they appear in five of six preregistered tests. Both gains come early in training, and standard GRPO with twice the initial learning rate comes within half a point of them. We argue that training interventions should be validated at matched compute, which overturns some apparent gains and confirms others.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 在 1,668 次运行、六个模型上引入按生成 token 与 GPU 小时双口径对齐的预注册评测协议，证明稠密过程奖励的排名会反转：蒙特卡洛奖励的续写占全部生成 token 的 91%，等 token 时比标准 GRPO 低 14.3 个点、等训练时长低 7.8 个点，对 RLVR 评测口径有直接方法论价值。</p>
+<hr>
+<h3 id="paper-15">15. Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14015" rel="noopener noreferrer" target="_blank">2611.14015</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, token-credit-assignment, rlvr, top-2-margin, math-reasoning, grpo, PayPal.AI | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Chi Liu; Xin Chen; Yuchuan Weng; Srinivasan Manoharan</p>
+<p><strong>Affiliation</strong>: PayPal.AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In reinforcement learning with verifiable rewards, a language model is rewarded for a correct final answer, and GRPO passes that reward to every token of the solution in equal measure. We instead place the credit where the model hesitated, in a method we call MCPO (Margin-Credit Policy Optimization). We measure hesitation by the top-2 margin <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">M=p_1-p_2</annotation></semantics></math></span> of the policy&#39;s next-token distribution, map it to a score with two fixed thresholds, and spread each solution&#39;s advantage over its tokens so that the mean stays unchanged. The margin is read from a forward pass the trainer already performs, so the method needs no extra model evaluation and no batch statistics. We train MiniCPM5-2B-Base with LoRA for 200 steps on 2,048 DAPO-Math problems and evaluate on six competition-math benchmarks. MCPO beats an unmodified GRPO baseline for all five data seeds, by 6.55 points of macro avg@32 on average (95% CI <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>4.1</mn><mo separator="true">,</mo><mn>9.0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[4.1, 9.0]</annotation></semantics></math></span>), and a Qwen3-4B-Base replication improves for all three seeds (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>4.75</mn></mrow><annotation encoding="application/x-tex">+4.75</annotation></semantics></math></span>). The gain is largest on problems that GRPO solves only some of the time and grows with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> in pass@<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, reaching 13.8 points at pass@32. MCPO models also write two to three times longer answers, and runs that write longer score higher; our experiments do not separate the two effects.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 用策略 next-token 分布的 top-2 margin 代替 GRPO 的 token 均匀信用，把 credit 放到模型犹豫的位置，在 MiniCPM5-2B-Base 上五个数据种子全部优于未改动的 GRPO，macro avg@32 平均高 6.55 点（95% CI [4.1, 9.0]），且不需要任何额外模型评估。</p>
+<hr>
+<h3 id="paper-16">16. Personalized Memory Rubrics: Learning What to Remember per User via Rubric-Guided Credit Assignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14017" rel="noopener noreferrer" target="_blank">2611.14017</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, memory-agent, credit-assignment, personalization, rubric-learning, grpo, University of Science and Technology of | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Yupeng Han; Kai Zhang; Shuochen Liu; Ze Liu; Xianquan Wang; Zhihong Pan; Xiangyu Zhao; Qi Liu; Enhong Chen</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; City University of Hong Kong; State Key Laboratory of Cognitive Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon personalized agents maintain an evolving memory by continuously deciding what to add, modify, or discard. However, learning an optimal update policy remains challenging. Conventional training relies solely on terminal question-answering accuracy, yielding a coarse feedback signal that treats all intermediate updates identically. Furthermore, update utility is inherently user-specific, as identical memory actions may yield opposite effects across different user personas. Existing methods fail to address this heterogeneity, relying on globally shared evaluation standards with at most a single scalar intermediate reward. To address these challenges, we propose \textbf{Personalized Memory Rubrics} (\textbf{PMR}), a framework that translates terminal feedback into fine-grained, per-step, and per-user credit assignment. PMR decomposes evaluation into a universal layer capturing cross-persona failure patterns and a per-user adaptive layer modeling individual traits as a specialized delta over the universal baseline. Through \textbf{Rubric-Guided Credit Assignment}, PMR redistributes credit at the token level, selectively amplifying validated decisions on successful trajectories while falling back to standard policy optimization on failed ones to avoid unreliable attribution. The rubric and memory policy \textbf{co-evolve} in a closed loop with anti-circularity guarantees. Crucially, PMR incurs zero inference overhead, operating without any rubric or external judge during deployment. Extensive experiments across four benchmarks demonstrate consistent gains over strong memory-augmented baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 把稀疏的终端 QA 奖励翻译成每步、每用户、token 级的信用分配：rubric 拆成跨用户通用层与每用户残差层，PMR 在 PersonaMem 32K 上取得 76.76 准确率，比最强基线 MemCoE 高 9.29 点、比 RL 类 MemAgent 高 15.32 点，且推理时不需要 rubric 与外部评委、零额外开销。</p>
+<hr>
+<h3 id="paper-17">17. Metric-Aligned Group Relative Policy Optimization for Explainable Deepfake Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14436" rel="noopener noreferrer" target="_blank">2611.14436</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, multimodal-grpo, deepfake-detection, explainability, vlm, metric-aligned-reward, University of Ljubljana | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Luka Dragar; Peter Peer; Vitomir Štruc; Borut Batagelj</p>
+<p><strong>Affiliation</strong>: University of Ljubljana</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deepfake detectors are commonly evaluated on real/fake classification alone, but real-world applications require explanations of the visual evidence behind each prediction. Joint vision-language models struggle with authenticity assessment, producing &quot;real&quot; narratives for manipulated images. To address this, we propose a decoupled predict-then-explain pipeline as our submission to the ACM Multimedia 2026 Explainable Deepfake Detection Challenge, with methods trained and evaluated on the XPlainVerse benchmark. A vision-foundation-model ensemble first classifies the image, then a Qwen3-VL-8B model generates a decision-conditioned explanation of the visual evidence. For fake images, a second Qwen3-VL-8B compresses that text into a short non-expert summary without using the image. We further apply metric-aligned Group Relative Policy Optimization (GRPO) to optimize both explainers against the challenge criteria. Under matched conditions, GRPO raises complex BERTScore-F1 from 0.686 to 0.712 and also improves grounding (entity and evidence F1); our submission ranked first on complex BERTScore-F1 and seventh overall.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 把评测指标本身写成 GRPO 的标量奖励来优化 VLM 解释器，在同样图像、检测判决与提示下把复杂解释 BERTScore-F1 从 0.686 提到 0.712、grounding 从 0.310 提到 0.341，复杂解释项在 ACM MM 2026 可解释深伪检测挑战赛上排名第一，是多模态 RL 后训练的少样本实用配方。</p>
+<hr>
+<h3 id="paper-18">18. Leveraging Psychophysical Attentional Distribution for Gaze-Augmented Reward Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13477" rel="noopener noreferrer" target="_blank">2611.13477</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, gaze-features, reward-modeling, eye-tracking, rlhf, psychophysics, KAIST | <strong>Categories</strong>: cs.AI, cs.CL, cs.HC, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Chaeho Lee; Junyup Kim; Wansoo Kim; Young Min Jung; Sang Ho Lee</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Integrating human feedback into language models has gained increasing attention as a means to align model outputs with human preferences, with Reinforcement Learning from Human Feedback (RLHF) serving as a prominent framework for preference-based alignment. Recent studies have incorporated eye-tracking (ET) data as an additional supervisory signal for reward model training, grounding reward learning in human reading behavior. Building on this approach, we extend prior fixation-centric models by leveraging established findings from cognitive psychology on human letter recognition. Specifically, we model visual attention as a spatially graded distribution centered on the current gaze location and incorporate this representation into reward model training. Our results show that the reward model trained with the proposed gaze distribution achieves higher preference prediction accuracy than a baseline model. Moreover, some results from our experiments are qualitatively consistent with established findings on human attention during reading, suggesting that they potentially capture cognitively meaningful aspects of human attention allocation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 把眼动注视从离散的 token 特征改写成以注视点为中心、可学习的非对称高斯空间分布，再注入奖励模型：在 OASST1 上把 Llama-3-8B 的偏好预测准确率从 69.23 提到 74.81（相对 +8.06%），在 UltraFeedback 上从 65.65 提到 74.20，是 reward model 引入认知信号的实证尝试。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-12">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

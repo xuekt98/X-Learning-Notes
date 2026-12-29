@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-23 · 强化学习核心算法 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-23">← Daily arXiv Digest</a><span>/</span><span>2026-10-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-23 &nbsp; / &nbsp; rl core</div><h1>强化学习核心算法</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Same Luck, Different Choice: Twin-World Credit Assignment for Agentic Reinforcement Learning</a>
+<a href="#paper-2">2. METTA: Memory-Enhanced Test-Time Adaptation for Meta-Reinforcement Learning</a>
+<a href="#paper-3">3. SpecMAGIC: Specification-Guided Multi-Task Generalization in Multi-Agent Reinforcement Learning</a>
+<a href="#paper-4">4. TerraTransfer++: Demonstration-Free End-to-End Planner</a>
+<a href="#paper-5">5. MPBRS: Multi-Potential-Based Reward Shaping for Unified Reward Configuration in Humanoid Locomotion</a>
+<a href="#paper-6">6. Ground-Truth-First Benchmarking of Reinforcement Learning via Converse Optimality: From Smooth, Fully Observed Systems to Non-Smooth or Partially Observed Tasks</a>
+<a href="#paper-7">7. DRILL: Training World Models to Improve Policies, Not Predict Pixels</a>
+<a href="#paper-8">8. SABLE: Scalable Affine Bayesian Latent-space Exploration</a>
+<a href="#paper-9">9. Primal-Dual Representation Learning for Low-Rank Constrained MDPs</a>
+<a href="#paper-10">10. PATH: Preference-Aware Traversability Estimation for Robotic Teleoperation in Off-Road Navigation</a></details></aside><article><h3 id="paper-1">1. Same Luck, Different Choice: Twin-World Credit Assignment for Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31544" rel="noopener noreferrer" target="_blank">2610.31544</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, credit-assignment, agentic-RL, counterfactual, GRPO | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Zeropy Surio, Tobias Engel, Mei-Lin Chou, Anika Raman, Samuel Okafor</p>
+<p><strong>Affiliation</strong>: University of Sheffield; Carnegie Mellon University; University of Michigan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic reinforcement learning rewards a complete episode, yet the policy needs credit for every decision inside it. Counterfactual branching estimates this credit by re-running the episode after an alternative decision, but the branch draws its sampling noise independently of the factual episode, so the outcome difference mixes the effect of the decision with the luck of everything that follows. We observe that in agentic search the retriever, the corpus, and the grader are deterministic, so an episode is a deterministic function of the policy&#39;s decisions and its sampling noise. Twin worlds are therefore realizable: the same noise, a different decision. We introduce TWICE (TWIn-world Credit Estimation), which keys the Gumbel noise of every token by turn and line, rolls out counterfactual twins that inherit the factual episode&#39;s downstream noise, and turns their paired outcome differences into turn-level advantages for policy-gradient updates on actor-sampled trajectories; only the actor is deployed. Twin credit is unbiased for any coupling quality, its variance is that of an independent counterfactual scaled by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">1-ρ</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">ρ</annotation></semantics></math></span> is the twins&#39; outcome correlation, and under coupling the number of rollouts needed to resolve an advantage of size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">Δ</annotation></semantics></math></span> falls from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi mathvariant="normal">Δ</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Θ(Δ^{-2})</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi mathvariant="normal">Δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Θ(Δ^{-1})</annotation></semantics></math></span>. A square-root rule spends the twin budget where outcomes are predicted to disagree per unit cost. On seven question-answering benchmarks, TWICE improves the average exact match of GRPO by 5.3 and 4.5 points on Qwen2.5-3B and 7B, outperforms tree-search and counterfactual-branching baselines, and uses 68% fewer auxiliary tokens than VinePPO.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 同噪声、不同决策：把反事实分支的运气与决策影响拆开，rollout 需求从 Θ(Δ⁻²) 降到 Θ(Δ⁻¹)。</p>
+<hr>
+<h3 id="paper-2">2. METTA: Memory-Enhanced Test-Time Adaptation for Meta-Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31656" rel="noopener noreferrer" target="_blank">2610.31656</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, meta-RL, memory, test-time-adaptation, linear-complexity | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Ali Najar, Hosein Hasani, Amir Kooshan Fattah, Yasamin Rajabi, Mahdieh Soleymani Baghshah</p>
+<p><strong>Affiliation</strong>: Sharif University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Meta-reinforcement learning aims to train agents that adapt quickly to unseen tasks from limited interaction, but this requires representing task evidence over long interaction histories. Classical recurrent agents compress experience into hidden states, while transformer-based agents retrieve from past trajectories at quadratic memory and computation cost. In this work, we propose Memory-Enhanced Test-Time Adaptation (METTA) for meta-reinforcement learning. It decomposes the fast adaptation phase into two temporal scales: a causal neural memory performs fine-grained within-episode adaptation with linear sequence complexity, while compact episode-level summaries support long-range cross-episode task inference without attending over the full interaction history. Moreover, equipping agents with neural memory provides sufficient expressive capacity and test-time training capability, enabling effective adaptation to unseen held-out tasks and task families at meta-test time. On unseen held-out Meta-World ML10/45 test environments, METTA achieves a success rate over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">50\%</annotation></semantics></math></span> while maintaining a low training budget and short wall-clock time. On long-context sparse-reward PointMaze tasks, it outperforms transformer-based baselines by exhibiting more structured exploration behavior. These results show that METTA provides an efficient path toward more adaptive and scalable long-context meta-RL.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把快适应拆成两个时间尺度：因果神经记忆做回合内适应，回合级摘要做跨回合推断。</p>
+<hr>
+<h3 id="paper-3">3. SpecMAGIC: Specification-Guided Multi-Task Generalization in Multi-Agent Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30443" rel="noopener noreferrer" target="_blank">2610.30443</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, MARL, temporal-logic, hierarchical, zero-shot | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zijian Guo, İlker Işık, H. M. Sabbir Ahmad, Wenchao Li</p>
+<p><strong>Affiliation</strong>: Boston University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-task generalization is an important yet underexplored problem in multi-agent reinforcement learning (MARL). Many real-world applications require multi-agent systems to generalize across complex, temporally extended tasks with diverse inter-agent coordination requirements. We introduce a specification language that combines temporal-logic task specifications with operators for expressing such requirements. We propose SpecMAGIC, a hierarchical framework that leverages the automaton structure of task specifications for subtask decomposition. A centralized high-level planner identifies and allocates compatible subtask sequences across agents, while decentralized low-level policies execute individual subtasks. This enables zero-shot generalization to new tasks by composing reusable subtask policies according to new specifications, without retraining. We establish soundness and probabilistic completeness of the high-level planner. Experiments on multi-agent navigation tasks show that SpecMAGIC substantially outperforms existing approaches on unseen task specifications and maintains strong performance as the number of agents increases.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用时序逻辑规格直接指挥多智能体协作：换规格就换任务，无需重训。</p>
+<hr>
+<h3 id="paper-4">4. TerraTransfer++: Demonstration-Free End-to-End Planner</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30319" rel="noopener noreferrer" target="_blank">2610.30319</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, sim-to-real, self-play, flow-matching, autonomous-driving | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zikang Xiong, Weixin Li, Zhouchonghao Wu, Akshay Rangesh, Saarth Bonde, Grantland Hall, Chen Tang, Yihan Hu, Wei Zhan</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end autonomous driving has achieved state-of-the-art performance on benchmarks and real-world deployments. Its standard training recipe, however, is expensive across all existing paradigms: imitation learning requires fleet-scale driving logs whose behavior distribution only thinly covers the safety-critical tail; closed-loop reinforcement learning in a photorealistic simulator, while offering diverse behaviors, is bottlenecked by sample-efficiency, per-step cost of rendering, and a forward pass through a large vision backbone. Self-play in vectorized simulators changes the economics: at millions of rollout steps per second, one can obtain a state distribution with natural diversity in collisions, near-misses, and recoveries that no driving log contains, and a highly reactive policy emerges from a basic driving-quality reward. Our approach exploits this asymmetry. We pretrain a single policy by self-play, distill its rollouts into a flow-matching trajectory teacher that also plans, and train lightweight adapters on a frozen pretrained vision backbone to reproduce the latent space of either teacher through the action KL divergence, a batch-relational low-rank structural loss, and, for the planner, a trajectory-matching loss. Every target traces back to the self-play policy, so alignment never supervises against a logged trajectory: a paired dataset of (image, scene-state) frames suffices, with no need for the curated expert demonstrations that imitation pretraining is built on. From this one self-play teacher we obtain two end-to-end students: a closed-loop policy that outperforms every published imitation-based end-to-end method on the photorealistic 3D Gaussian splatting closed-loop benchmark HUGSim, and a planner that reaches 59.4 EPDMS on NAVSIM navhard, above every published method including DriveZero-Scale (57.1), and 95.5 PDMS on navtest, without human demonstrations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 用自博弈一个老师，蒸出策略与规划器两个学生：全程不需要人工示范数据。</p>
+<hr>
+<h3 id="paper-5">5. MPBRS: Multi-Potential-Based Reward Shaping for Unified Reward Configuration in Humanoid Locomotion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30334" rel="noopener noreferrer" target="_blank">2610.30334</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, reward-shaping, humanoid, PBRS, transferability | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Van Chung Nguyen, Hung Manh La</p>
+<p><strong>Affiliation</strong>: University of Nevada, Reno</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Designing and tuning reward functions remains one of the main challenges in building effective reinforcement learning (RL) pipelines for humanoid locomotion. While shaping rewards can accelerate learning, naively formulated terms often conflict with the desired behavior, overfit to a specific robot, or become unstable under small weight changes. Potential-Based Reward Shaping (PBRS) offers an alternative solution: shaping the reward via differences of a potential function to guide exploration without changing the optimal policy. In this paper, we study Multi-PBRS for humanoid locomotion and propose a unified reward configuration. We then evaluate the same reward structure and weights across nine humanoid robots, requiring only robot-specific metadata (joint/link mappings and default poses) rather than per-robot reward redesign. Our experiments show that, compared to standard shaping, MPBRS provides more consistent scaling behavior and reduced tuning sensitivity across robots, making it easier to tune without altering the optimal policy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 一套奖励配置跑九台人形机器人：多势函数 PBRS 让奖励塑造不再一机一调。</p>
+<hr>
+<h3 id="paper-6">6. Ground-Truth-First Benchmarking of Reinforcement Learning via Converse Optimality: From Smooth, Fully Observed Systems to Non-Smooth or Partially Observed Tasks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30954" rel="noopener noreferrer" target="_blank">2610.30954</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, RL-theory, benchmark, oracle, converse-optimality | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 63</p>
+<p><strong>Authors</strong>: Grégoire Ouerdane, Sinan Ibrahim, Stefan Streif, Pavel Osinenko</p>
+<p><strong>Affiliation</strong>: Sirius University of Science and Technology; Technische Universität Chemnitz</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Benchmarking in reinforcement learning is usually relative: algorithms are ranked by returns on environments with unknown optima. Distance to optimality remains unobservable, while conclusions may depend on reward design, stochasticity, hyperparameters, environment selection, and simulator details. We develop a ground-truth-first framework based on converse optimality, constructing each task with a certified optimal value function and policy withheld from learners and used only for evaluation. The framework unifies two modes: sensitivity benchmarking samples certified environments from continuous-time generators to assess robustness to task variation, while oracle-referenced comparison uses native discrete-time generators to evaluate policies via optimality gap, regret, and policy error. Continuous-time models support physically interpretable sensitivity studies but introduce dependence on the simulator step (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Δt</annotation></semantics></math></span>) and numerical scheme. Native discrete-time models align the environment, oracle, and learner on the same transition law, eliminating external integration choices as a confounder. We reproduce quantitative results covering optimizer sensitivity and oracle-referenced comparisons on serial planar arms, dynamically extended nonholonomic vehicles, and quadrotor-inspired tasks. The methodology extends beyond smooth affine Gaussian systems: virtual-input pullback handles non-affine raw-action interfaces and finite-covariance non-Gaussian disturbances. A non-smooth converse optimality formulation enables certified benchmarks with kinked value functions and switching surfaces. For partially observed evaluation, an information-state formulation reduces benchmarking to converse optimality on a sufficient statistic and provides an information-penalty reference. Code, fixtures, and diagnostics are available on the public project page.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「先有标准答案再出题」：RL 评测终于有了认证过的最优值函数与最优策略。</p>
+<hr>
+<h3 id="paper-7">7. DRILL: Training World Models to Improve Policies, Not Predict Pixels</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30814" rel="noopener noreferrer" target="_blank">2610.30814</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-core, world-model, VLA, bilevel, GRPO | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Zhaolu Kang, Tailong Luo, Lei Wei, Guangyuan Dong, Sihan Liu, Yingjie He, Siheng Wang, Shuaibo Li, Rongchao Zhang, Zhen Tian, Richeng Xuan, Zhichao Hu</p>
+<p><strong>Affiliation</strong>: Tencent Hunyuan; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models are increasingly used to reduce environment interaction when post-training vision-language-action (VLA) policies with reinforcement learning. Yet they are typically trained to predict pixels one step ahead, even though their role here is not merely to render visually faithful videos but to produce learning signals from imagined rollouts that improve the policy. We show that this mismatch is substantial: lower pixel MSE can produce worse policy gradients, and a world model trained for policy utility can yield better downstream policies despite 17% higher pixel MSE on the next frame. We propose the Downstream-Return Imagination Learning Loop (DRILL), a bilevel framework that updates the world model to maximize the policy&#39;s return after an inner GRPO update on imagined rollouts. DRILL has two instantiations. DRILL-VWI is a closed-form surrogate, requiring no additional simulator rollouts, that reweights prediction errors by policy visitation, the group-relative GRPO advantage, and model confidence. DRILL-IMG is a full meta-gradient method that differentiates through the inner update using truncated Hessian-vector products. We show that DRILL-VWI recovers the local one-step component of the DRILL-IMG meta-gradient under score-compatibility and small-residual assumptions. Across five manipulation simulators and two VLA backbones, DRILL-IMG raises mean success rate by 13.1 points over WMPO and 7.9 points over RLVR-World, and complements RLVR pretraining rather than competing with it. More broadly, we believe video world models for VLA reinforcement learning can be productively trained by the policy gradients they produce, not only by pixel-level prediction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 世界模型该为谁而训？答案是为策略梯度而训——像素 MSE 更低反而梯度更差。</p>
+<hr>
+<h3 id="paper-8">8. SABLE: Scalable Affine Bayesian Latent-space Exploration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31495" rel="noopener noreferrer" target="_blank">2610.31495</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, exploration, bayesian-optimization, latent-space, high-dimensional | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 47</p>
+<p><strong>Authors</strong>: Erik Bodin, Lisa Maria Kreusser, Donney Fan, Henry Moss, Geoff Pleiss, Nicolas Durrande</p>
+<p><strong>Affiliation</strong>: Lancaster University; Vector Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Complex objects such as engineering designs and proteins are often difficult to optimise because their design spaces exhibit high-dimensional structure and objective evaluations are expensive. Generative models provide continuous latent representations, but their latent spaces can have thousands to tens of thousands of dimensions, creating a regime where the latent dimension <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> greatly exceeds the evaluation budget. We introduce SABLE, a Bayesian optimisation method for high-dimensional latent spaces with an isotropic distribution and limited budget. SABLE uses a Bayesian affine surrogate for prediction and acquisition, treating higher-order structure as surrogate discrepancy. After <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> observations, the slope update has dimension at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math></span>, yielding a decomposition of each query into an in-span component optimised by expected improvement (EI) in at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> dimensions and an off-span component governed by a scalar norm. We show that the off-span norm implicitly selected by affine EI can lead to underexploration, and SABLE instead prescribes it using a finite-horizon schedule, without restricting search to a learned subspace. A recompression scheme reduces information to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(M)</annotation></semantics></math></span> pseudo-observations, bounding refitting cost by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><msup><mi>M</mi><mn>2</mn></msup><mi>D</mi><mo>+</mo><msup><mi>M</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(M^2D+M^3)</annotation></semantics></math></span> while keeping parameter inference, prediction, and acquisition decisions to tens of milliseconds. Across synthetic benchmarks and latent-space optimisation tasks, SABLE achieves high sample efficiency and reduces decision time by several orders of magnitude at large budgets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 潜空间维度远超预算时怎么办：把高阶结构当作代理模型的「残差」而非硬塞进参数化。</p>
+<hr>
+<h3 id="paper-9">9. Primal-Dual Representation Learning for Low-Rank Constrained MDPs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30756" rel="noopener noreferrer" target="_blank">2610.30756</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, RL-theory, constrained-MDP, representation-learning, regret-bounds | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 44</p>
+<p><strong>Authors</strong>: Chenhao Zhou, Chao Zhang, Wensong Bai, Hanbin Zhao, Hui Qian</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Representation learning has substantially improved the efficiency of unconstrained continuous-state Markov Decision Processes (MDPs), but its extension to Constrained MDPs (CMDPs) is difficult because the transition representation must be learned while constraint violation is controlled. In this paper, we study representation learning for low-rank CMDPs with continuous state spaces, and propose REP-PD-TEG for the soft cumulative-violation setting. In the feature learning period, the algorithm interacts with the environment using a decaying-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span>-greedy mixture execution policy, and uses the collected samples to learn transition features by maximum likelihood. Based on the learned features, it constructs uncertainty bonuses and plans with an optimistic Lagrangian objective to obtain the return policy. We prove regret and soft-violation guarantees for the return policies, and quantify the influence of the decaying-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span>-greedy exploration. In particular, REP-PD-TEG achieves the optimal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msqrt><mi>K</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde O(\sqrt K)</annotation></semantics></math></span> return policy bound, and gives a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msup><mi>K</mi><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde O(K^{3/4})</annotation></semantics></math></span> overall sample bound when exploratory actions are charged. For the stricter hard cumulative violation, where feasibility must be verified episode by episode, we propose REP-PD-H-TEG. It plans under a bonus-corrected lower-confidence utility certificate with the learned representation, and performs a stabilized dual search to obtain the return policy, yielding regret and hard-violation bounds. Together, these results give the first theoretically guaranteed representation-learning method for low-rank continuous-state CMDPs with both soft cumulative guarantees and certified hard-violation control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 首个对低秩连续状态约束 MDP 有理论保证的表征学习方法，软约束与硬可行性都能给界。</p>
+<hr>
+<h3 id="paper-10">10. PATH: Preference-Aware Traversability Estimation for Robotic Teleoperation in Off-Road Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30605" rel="noopener noreferrer" target="_blank">2610.30605</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, inverse-RL, teleoperation, off-road, human-preference | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Xianghao Meng, Wenshuo Wang, Cheng Shao, Lewei Feng, Qingxiao Liu, Canyu Wang, Junqiang Xi</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University; China North Vehicle Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Traversability estimation is critical for ground vehicle teleoperation, yet existing methods often neglect the human operator&#39;s preferences for speed and risk tolerance. To address this gap, we propose PATH-Net, a Preference-Aware Traversability estimation Hierarchical Network that adaptively generates preference-conditioned traversability cost maps and speed profiles for off-road teleoperation. Our framework integrates visual and geometric bird&#39;s-eye-view features with short-term historical vehicle states through a multi-head shared-backbone architecture. Our PATH-Net infers traversability cost maps while optimizing speed recommendations by using maximum entropy inverse reinforcement learning and sparse speed supervision. Our method incorporates operator preference via an asymmetric feature aggregation mechanism, splitting inference into a cost branch that prioritizes high-risk traversability regions and a speed branch that outputs preference-adjusted recommended speeds. Experiments with 15 operators across 225 teleoperated trajectories show alignment with user-specific navigation strategies, achieving modified Hausdorff distance of 0.17 m (aggressive) and 0.15 m (conservative). In the questionnaire assessment, participants reported lower NASA-TLX workload scores with PATH-Net recommendations than without recommendations, decreasing from 34.7 to 22.2. These results support preference-conditioned trajectory and speed recommendation for off-road teleoperation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 越野遥操作也要照顾人的偏好：用最大熵逆强化学习从人类轨迹里学出「可通行性 + 建议速度」。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

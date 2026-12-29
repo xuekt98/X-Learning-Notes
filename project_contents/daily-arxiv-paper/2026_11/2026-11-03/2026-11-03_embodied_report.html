@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. ForceLDM: A Force-aware Latent Dynamics Model for Contact-Rich Manipulation</a>
+<a href="#paper-2">2. DexArena: A Unified Benchmark for Long-Horizon Dexterous Manipulation</a>
+<a href="#paper-3">3. Visuo-tactile Diffusion Policy for Robotic Manipulation with Auxiliary Tactile Dynamics Prediction</a>
+<a href="#paper-4">4. ReContact: Reconstruct and Retarget Human Contacts from Video for Contact-Rich Humanoid Manipulation</a>
+<a href="#paper-5">5. FineCraft: Enhancing VLA Models for Fine-Grained Manipulation</a>
+<a href="#paper-6">6. History Forcing: Distilling History-Dependent Continuations for Long-Horizon Video World Models</a>
+<a href="#paper-7">7. Beyond Policy Patches: Distilling RL Specialists into Vision-Language-Action Policies</a>
+<a href="#paper-8">8. Right Ranking, Wrong Scale: Reproducing the Robotic World Model's Dynamics Model and Testing the Uncertainty of Its Follow-up</a>
+<a href="#paper-9">9. Control Foundation Models across Changing Block Diagrams: Generalizing Time-Series Prediction to Dynamic Graphs</a>
+<a href="#paper-10">10. GoalDex: Learning Image-Goal-Conditioned Policies for Dexterous In-Hand Manipulation</a></details></aside><article><h3 id="paper-1">1. ForceLDM: A Force-aware Latent Dynamics Model for Contact-Rich Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03294" rel="noopener noreferrer" target="_blank">2611.03294</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, contact-rich, force-sensing, world-model, distillation, vla, Xi&#39;an Jiaotong University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Peiyuan Tang; Yao Li; Xiaodong Zhang; Wuyang Zhang; Qin Xia; Yanyong Zhang; Zijiang Yang</p>
+<p><strong>Affiliation</strong>: Xi&#39;an Jiaotong University; University of Science and Technology of China; Suzhou Artificial Intelligence Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Contact-rich manipulation requires fine-grained control and complex physical interactions with the environment, posing significant challenges for robot policy learning. Vision-only policies struggle with such tasks, as contact states and interaction forces are difficult to infer from visual observations alone. Existing methods mitigate this issue by incorporating force or tactile sensing. However, they often treat these signals as auxiliary observations without fully exploiting their role in modeling future interaction dynamics. To address this, we propose ForceLDM, a force-aware latent dynamics model that learns future contact and motion dynamics to guide action generation. Rather than directly predicting future observations, which can entangle task-relevant dynamics with irrelevant sensory details, ForceLDM learns a compact representation of future dynamics through knowledge distillation. Specifically, a teacher network with privileged future force/torque and optical flow signals extracts future dynamic features, which are then distilled into a student network trained only on current observations. This enables the student model to reason about upcoming contacts and physical dynamics without relying on future sensory inputs at deployment. To improve robustness and generalization, we further introduce a curriculum-based progressive noise injection strategy to mitigate over-reliance on future features. Experiments on five real-world contact-rich manipulation tasks demonstrate that ForceLDM outperforms state-of-the-art baselines, generalizes effectively to novel objects, and remains robust to environmental perturbations. Project page and code are available at <a href="https://tpy001.github.io/ForceLDM/" rel="noopener noreferrer" target="_blank">https://tpy001.github.io/ForceLDM/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 带力或触觉的 VLA 大多把力信号当成额外一路观测拼进去，却不建模下一步会发生什么接触。ForceLDM 的思路很直接：让一个能看到未来力矩与光流的特权教师，把未来动力学压进紧凑潜表示，再蒸馏给只看当前观测的学生，部署时教师和未来编码器全部撤掉。在五个真机接触丰富任务上平均成功率 87.1%，比最强基线 Seer 高 14.9 个百分点，USB 插入 92.0%，这是 NeurIPS 2026 的工作，值得作为力觉世界模型的参考实现。</p>
+<hr>
+<h3 id="paper-2">2. DexArena: A Unified Benchmark for Long-Horizon Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02629" rel="noopener noreferrer" target="_blank">2611.02629</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, benchmark, dexterous-manipulation, bimanual, teleoperation, long-horizon, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Haonan Ping; Jianshu Hu; Yimin Wang; Yi Zhu; Pai Liang; Qiyan Jin; Qirui Bao; Ying Qian; Xinyang Ding; Hongfei Qiao; Tianle Xue; Yucheng Bai</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Tsinghua University; Elastic Robotics; Shanghai Institute for Physical Artificial Intelligence and Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon dexterous manipulation remains a fundamental challenge for robot learning, requiring the composition of multiple skills, precise bimanual coordination, generalizable visual understanding, and robust skill transitions. Yet existing manipulation benchmarks largely emphasize isolated skills or support only a limited range of end-effectors, making these capabilities difficult to evaluate systematically. We introduce DexArena, a benchmark designed to evaluate learning and generalization in long-horizon bimanual dexterous manipulation. DexArena features 10 long-horizon tasks and 30 stage-level tasks spanning diverse household and industrial scenarios. Each long-horizon task is composed of explicitly defined stages with physically grounded success conditions, enabling reliable evaluation of both intermediate progress and end-to-end task completion. A unified benchmark interface and verified human-teleoperated demonstrations enable testing different policy learning algorithms, with standardized simulation configurations, scene randomization, trajectory replay, and task-level evaluation. Through extensive baseline experiments, we identify substantial challenges in precise manipulation, generalization to scene variation, and skill composition. DexArena establishes a challenging and reproducible benchmark for developing robot learning methods that move toward generalizable long-horizon dexterous behavior.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 长程灵巧操作此前要么只测孤立技能、要么只支持一两种手，DexArena 用统一的仿真接口把 10 个长程任务和 30 个阶段级任务放进同一套物理框架，还配了经人工遥操作验证的演示数据。基线结果很说明问题：六个策略里最好的 GR00T 阶段级平均成功率也只有 61.4%，PPO 只有 27.9%，30 个任务里有一半被大面积打成 0%。</p>
+<hr>
+<h3 id="paper-3">3. Visuo-tactile Diffusion Policy for Robotic Manipulation with Auxiliary Tactile Dynamics Prediction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02677" rel="noopener noreferrer" target="_blank">2611.02677</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, diffusion-policy, visuotactile, tactile-prediction, assembly, mujoco, Harbin Institute of Technology | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Kaihong Ouyang; Zihao Su; Chengxuan Zheng; Weiyi Lai; Dong Zhou</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon robotic assembly requires reliable perception and action across grasping, alignment, and insertion. Vision captures global object pose and scene context, where as fingertip touch provides local contact cues that are especially useful as contact states change. We present a visuotactile diffusion policy that combines four-step histories from two camera views and two fingertip tactile images to condition action-sequence generation. A recurrent temporal representation integrates recent observations from both modalities. To encourage it to capture how contact evolves under action, an auxiliary objective predicts fingertip-image changes two steps ahead from the temporal representation and demonstrated actions. This objective is used only during training and adds no inference-time computation. Across three independent training seeds in MuJoCo assembly experiments, the full model achieves an average success rate of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59.0</mn><mi mathvariant="normal">%</mi><mo>±</mo><mn>2.6</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">59.0\% \pm 2.6\%</annotation></semantics></math></span>, improving on the visual-only baseline (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42.7</mn><mi mathvariant="normal">%</mi><mo>±</mo><mn>1.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">42.7\% \pm 1.5\%</annotation></semantics></math></span>) by 16.3 percentage points.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 长程装配在抓取、对齐、插入三个阶段要靠不同的信息源：视觉给全局位姿，指尖触觉给接触变化。这篇把两路四帧历史一起喂进扩散策略，再加一个只在训练时存在、零推理开销的辅助目标去预测两步后的指尖图像变化，MuJoCo 装配实验在三个随机种子上从视觉-only 的 42.7% 提到 59.0%，提升 16.3 个百分点。</p>
+<hr>
+<h3 id="paper-4">4. ReContact: Reconstruct and Retarget Human Contacts from Video for Contact-Rich Humanoid Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02968" rel="noopener noreferrer" target="_blank">2611.02968</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, humanoid, contact-plan, human-video-retargeting, unitree-g1, loco-manipulation, Tohoku University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Zhongkai Gu; Yang Liu; Wei Zhu; Mitsuhiro Hayashibe</p>
+<p><strong>Affiliation</strong>: Tohoku University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Contact transitions allow humanoid robots to redistribute object support across the whole body, enabling manipulation beyond hand-only grasps. Human videos provide a scalable source of such transitions for robots to learn from. However, body occlusion disrupts object pose tracking and corrupts retargeted motion. Moreover, accurately reproducing the object trajectory does not ensure that the robot applies stabilizing forces at the intended contacts, risking slips or drops in later phases. To address these challenges, we propose ReContact, which reconstructs and retargets human-object interactions through an object-centric contact plan. The plan specifies contact phases, contact pairs, anchors, pressing directions, and sticking or sliding modes. Contact priors stabilize object pose reconstruction through occlusion. A residual policy over a frozen whole-body tracker is rewarded for making contact at planned anchors with forces aligned to the specified directions. In simulation, on a thigh-supported regrasp task, ReContact achieves the planned two-palm bottom hold in 83.5 of episodes over three training seeds, versus 0.16% for the best adapted baseline. One policy trained on 247 references re-solved for new placements raises in-workspace tube-transfer success from 20.4% (source reference only) to 97.8%. On a real Unitree G1, policies execute seven contact-rich manipulation and two loco-manipulation tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 让机器人从人体视频学接触而不是只学动作，难点在于视频里的物体位姿被身体遮挡搞坏，而且轨迹对了不等于力对了。这篇用物体中心的接触计划（接触阶段、接触对、锚点、施力方向、粘或滑模式）先稳住位姿重建，再用冻结全身追踪器之上的残差策略去按计划施力，在仿真里大腿托举再抓取的任务上把计划中的双手底部托住做到 83.5% ± 5.2%，最好基线只有 0.16%。</p>
+<hr>
+<h3 id="paper-5">5. FineCraft: Enhancing VLA Models for Fine-Grained Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03163" rel="noopener noreferrer" target="_blank">2611.03163</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, vla, fine-grained-manipulation, policy-mixture, leaderboard, replanning, Harbin Institute of Technology Shenzhen | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Shuaike Zhang; Ziheng Quan; Junhao Ran; Muhe Ding; Shaokun Wang; Jianlong Wu</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology Shenzhen; Xi&#39;an Jiaotong University; Shenzhen Loop Area Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Fine-grained manipulation couples instruction grounding, local visual precision, and sustained execution. We present FineCraft, a framework that adapts pretrained models for fine-grained manipulation in the MetaFine Challenge. A task-routed mixture of policies selects independently adapted DINOv2-DiT or pretrained <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span> policies through a common observation-action interface. Local visual features help identify the instructed object parts, demonstrations and expert continuations teach the required actions, and new observations guide replanning during execution. FineCraft ranks fourth with an overall score of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.878</mn></mrow><annotation encoding="application/x-tex">0.878</annotation></semantics></math></span>, exceeding the published reference on all five tasks. Official results and local diagnostics characterize performance across visual perturbations, instruction changes, and multi-stage manipulation. Code is available at <a href="https://github.com/eqcy/FineCraft" rel="noopener noreferrer" target="_blank">https://github.com/eqcy/FineCraft</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: MetaFine 挑战赛考察的是精细操作，要么抓瓶子上的某个部位，要么在指令改写、光照与相机扰动下仍要对准目标部件。FineCraft 的做法朴素但有效，按任务 ID 路由到各自独立适配的策略，DINOv2-DiT 或 pi0.5 骨干共用一套观测-动作接口，执行时用新观测重规划。公开榜上总分 0.878 排第四，但五个任务全面超过官方 pi0 参考（参考均值 0.430，领先 44.8 个百分点），这个对照比名次更有参考价值。</p>
+<hr>
+<h3 id="paper-6">6. History Forcing: Distilling History-Dependent Continuations for Long-Horizon Video World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02782" rel="noopener noreferrer" target="_blank">2611.02782</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, video-diffusion, distillation, long-video, few-step, world-model, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Hangyi Kuang; Chengzhi Wang; Yefei He; Weijie Wang; Yuke Zhao; Zhuokun Chen; Zisu Huang; Yifan Yang; Xiaoxuan He; Feng Chen; Bohan Zhuang</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Microsoft Research; Monash University; Adelaide University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step autoregressive video diffusion enables efficient generation, yet maintaining consistency over long rollouts remains challenging, especially when subjects or scenes reappear after going out of sight. Despite progress in fidelity and rollout robustness, existing distillation methods do not fully exploit richer historical information to constrain the student&#39;s current prediction. To address this gap, we introduce \textbf{History Forcing}, a unified on-policy distillation framework that strengthens historical supervision for few-step autoregressive video generators. The framework uses the residual between teacher predictions with and without informative historical context to decouple this supervision. Such a historical context can be obtained using earlier generated chunks with less accumulated drift or a fixed-view teacher rollout that keeps the scene visible while the student looks away. The residual is then weighted and added to the score or velocity prediction used for distillation, forming a corrected target. By aligning the student with this corrected target through distillation, History Forcing incorporates long-range historical constraints into autoregressive generation. Our method achieves state-of-the-art performance among 1.3B models, with a VBench quality score of 85.07 for 15s video generation and a VBench-Long aggregate score of 79.82 for 60s generation. For out-of-sight world modeling, evaluations further demonstrate more plausible scene evolution and more consistent states when the camera returns, with Evolution Quality improving from 2.35 to 2.70 on PlayWorld and Object Consistency from 58.43 to 62.18 on MemoBench.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 少步自回归视频扩散在长 rollout 上最典型的失败是主体出了视野再回来就变了样。这篇的做法很有意思：用教师在有历史上下文和无历史上下文两种设定下的预测残差，把历史监督从生成监督里解耦出来，再加权加到蒸馏目标上。1.3B 模型规模下拿到 15 秒 VBench 85.07、60 秒 VBench-Long 79.82，且在离开视野再回来这类场景评测上 Evolution Quality 从 2.35 提到 2.70、Object Consistency 从 58.43 提到 62.18。</p>
+<hr>
+<h3 id="paper-7">7. Beyond Policy Patches: Distilling RL Specialists into Vision-Language-Action Policies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02777" rel="noopener noreferrer" target="_blank">2611.02777</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, vla, distillation, rl-specialist, flow-matching, real-robot, University of Chinese Academy of Sciences | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zhennan Jiang; Tingying Xie; Shilong Ji; Shu&#39;ang Yu; Tianxing Zhou; Yuhui Chen; Jiahuan Gao; Kaizhi Xie; Yuanfan Xu; Feng Gao; Yu Wang; Haoran Li</p>
+<p><strong>Affiliation</strong>: University of Chinese Academy of Sciences; Striding AI; Tsinghua University; Institute of Automation Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) policies can handle noncritical stages of long-horizon manipulation yet fail during short precision-critical phases. Lightweight reinforcement learning (RL) specialists can address these failures without directly applying RL to the full VLA, but retain auxiliary controllers and switching mechanisms at deployment. We study how to transfer their capabilities into a single flow-matching VLA. Direct imitation of specialist rollouts can reproduce action jitter and leave the VLA unprepared for states encountered during its own execution. We introduce REPAIR, a value-guided distillation framework that combines offline initialization with on-policy refinement. At each critical-phase observation, REPAIR queries the corresponding specialist for multiple action candidates and weights them using its critic to construct a supervision distribution. A shared weighted flow-matching objective trains the VLA first on observations from specialist-assisted rollouts, then on observations collected through its own execution. Specialists provide supervision without taking control during on-policy collection and are removed at deployment. Across six real-robot tasks with 30 evaluation trials per task, REPAIR achieves 100% success on all six tasks, with lower mean end-effector jerk than specialist-assisted execution on every task.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: VLA 策略能做完长程任务里的普通阶段，却在短暂的精度关键阶段崩掉；轻量 RL 专家能补，但部署时得带着辅助控制器和切换逻辑，很别扭。这篇把 RL 专家的能力蒸进单个流匹配 VLA：离线初始化加在线精修，关键阶段由专家提供多个候选动作并用 critic 加权成监督分布，在线收集时专家只给监督不接管控制。六个真机任务各 30 次评测全部 100% 成功，且末端 jerk 还更低。</p>
+<hr>
+<h3 id="paper-8">8. Right Ranking, Wrong Scale: Reproducing the Robotic World Model&#39;s Dynamics Model and Testing the Uncertainty of Its Follow-up</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02699" rel="noopener noreferrer" target="_blank">2611.02699</a> | <strong>Score</strong>: 8.1 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied, replication, uncertainty-estimation, ensemble, world-model, offline-rl, Independent Researcher | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Joyjeet Singh</p>
+<p><strong>Affiliation</strong>: Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We reimplement the dynamics model of the Robotic World Model (RWM) and test the uncertainty estimate that its follow-up, RWM-U, uses to penalize reward in offline policy optimization. Our implementation matches the released model&#39;s gradients. On held-out data, training on the model&#39;s own rollouts beats one-step training at the preregistered long horizon for all ten episodes, but loses on short one-step windows. RWM-U&#39;s ensemble disagreement ranks rollout errors better than forecast step (Spearman rho = 0.90 at 100 steps), yet its spread substantially understates error: one-sigma coverage on the released checkpoint is 4.6% at 100 steps, versus 68% for a calibrated Gaussian. Rolling ensemble members on their own predictions raises coverage to 33%. The implemented squared-error loss on sampled predictions drives each member&#39;s variance toward zero. A horizon-specific rescaling restores one-sigma coverage under leave-one-episode-out evaluation, but not two-sigma coverage. We also identify two defects in the released evaluation pipeline. The study covers one robot, one gait and one dataset; it trains no policy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 这是一篇复现与审计型论文，价值在于它检验了世界模型的不确定性估计能不能用来做离线策略优化这个常见假设。复现结论是：排序能力还行，RWM-U 的集成分歧比预测步长更能排序 rollout 误差（100 步处 Spearman ρ=0.90）；但幅度严重失准，发布 checkpoint 的 1σ 覆盖率在 100 步只有 4.6%，标定高斯是 68%。论文还指出了原评测流水线的两处缺陷。</p>
+<hr>
+<h3 id="paper-9">9. Control Foundation Models across Changing Block Diagrams: Generalizing Time-Series Prediction to Dynamic Graphs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02900" rel="noopener noreferrer" target="_blank">2611.02900</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, control, time-series-foundation-model, dynamic-graph, closed-loop, system-identification, RIKEN | <strong>Categories</strong>: cs.LG, eess.SY | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yuji Okamoto; Kenta Hoshino; Masaki Inoue</p>
+<p><strong>Affiliation</strong>: RIKEN; Institute of Science Tokyo; Keio University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In the prediction and control of physical systems, combining records from different experiments and operations is expected to supply information that no single experiment provides on its own. Time-series foundation models, which learn a shared predictor from diverse time series, offer a framework for treating such records as a common training resource. Moreover, query-based prediction models, which switch between known and target signals within the same time series, make it possible to handle response prediction and control-input generation in a unified manner. However, in control-experiment data, the connections between signals change with the experimental stage, such as system identification, filtering, and feedback control, which calls for a formulation that handles signal values and connection structures dynamically and in a unified way. We formulate a control foundation model that defines a data space of dynamic graphs containing connections, signal values, and missing values, together with an operation on this space that specifies the known signals and the prediction targets. This allows response prediction and control-input generation to be described as a common masked prediction problem, even for experimental data with different connections and recorded signals. The Block Diagram Transformer (BDT), which implements this formulation, combines attention along the time axis with a graph neural network that follows the block-diagram connections, and can be initialized with the pretrained parameters of existing time-series foundation models. Trained on control-experiment data that mix multiple experimental settings, the proposed model stabilized an unstable system through feedback control, which is difficult to achieve by fine-tuning existing time-series foundation models. Ongoing work applying this approach to a wide range of target systems is also yielding promising results.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 这是本线里偏控制理论的一篇：把控制系统实验的框图（信号之间的连接结构）连同信号值一起表示成动态图，于是不同实验阶段（辨识、状态估计、稳定化、跟踪）可以当成同一个掩码预测问题来学。BDT 沿时间轴做注意力、沿通道轴按框图连接做图注意力，并且能直接继承已有时间序列基础模型的权重。在一个不稳定线性系统上，微调后的 Chronos-2 闭环发散，BDT 却把系统稳住了。</p>
+<hr>
+<h3 id="paper-10">10. GoalDex: Learning Image-Goal-Conditioned Policies for Dexterous In-Hand Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02171" rel="noopener noreferrer" target="_blank">2611.02171</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, dexterous-manipulation, image-goal, sim-to-real, visuomotor-distillation, in-hand-reorientation, ETH Zurich | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Arjun Bhardwaj; Mayank Mittal; Maximum Wilder-Smith; Vaishakh Patil; Marco Hutter</p>
+<p><strong>Affiliation</strong>: ETH Zurich; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dexterous in-hand manipulation is commonly formulated around explicit object pose estimation, yet reliable pose tracking is challenging under severe hand-object occlusions and often requires object-specific supervision. This dependence creates a bottleneck between perception and control that can limit robustness and scalability. We present an end-to-end visuomotor framework for dexterous in-hand reorientation that operates on RGB observations and proprioception without intermediate pose estimation. Our approach jointly learns visual representations and control policies through behavior distillation from privileged state teachers and auxiliary reconstruction objectives. Furthermore, we introduce image-goal-conditioned reorientation, allowing desired object configurations to be specified directly through images rather than canonical pose representations. We evaluate our approach across a diverse set of object geometries and instances in simulation, where it consistently outperforms pose-based methods and policies built on pretrained visual encoders. Finally, we demonstrate direct sim-to-real transfer of a single image-goal-conditioned policy across five real-world objects, showing that accurate dexterous reorientation can be achieved without explicit pose estimation. For videos and code release, please refer to the project website: <a href="https://rffr.leggedrobotics.com/works/goaldex/" rel="noopener noreferrer" target="_blank">https://rffr.leggedrobotics.com/works/goaldex/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 在手操作里显式估计物体位姿是个瓶颈，遮挡严重、还要物体专属监督。GoalDex 直接把这条链路砍掉，策略只看单目 RGB 加本体感知加一张目标图，靠特权状态教师蒸馏加辅助重建任务学表示，还提出用图像指定目标构型而不是用规范位姿参数。在 5 个真机物体、100 次硬件试验上做到 80% 成功率，而最强位姿基线是 27%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

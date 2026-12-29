@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-22 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-22">← Daily arXiv Digest</a><span>/</span><span>2026-10-22</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-22 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SP-HLM: Sparse-Pose-Driven Motion Generation and Whole-Body Control for Humanoid Loco-Manipulation</a>
+<a href="#paper-2">2. COWBOY: A Scalable Sim-to-Real Framework for Learning Contextual Whole-Body Manipulation</a>
+<a href="#paper-3">3. Rethinking Video Autoencoders for Interactive World Models</a>
+<a href="#paper-4">4. From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation</a>
+<a href="#paper-5">5. DepState-JEPA: Learning Depth-Grounded State Representation for Visual Perception and Manipulation</a>
+<a href="#paper-6">6. Real2Sem2Real: 3D Semantic Augmentations for Robot Learning from a Single Human RGB Demonstration</a>
+<a href="#paper-7">7. RangeNav: Task-Aligned LiDAR Range-Image Pretraining for Robot Navigation</a>
+<a href="#paper-8">8. DONIC: Generalist Dexterous Bimanual Tracking Control from Human Demonstrations</a>
+<a href="#paper-9">9. T-WLA: Bridging Slow Vision and Fast Touch</a>
+<a href="#paper-10">10. CW-WAM: A Structured Contact-Wrench World Action Model for Force-Sensitive Manipulation</a></details></aside><article><h3 id="paper-1">1. SP-HLM: Sparse-Pose-Driven Motion Generation and Whole-Body Control for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30044" rel="noopener noreferrer" target="_blank">2610.30044</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, humanoid, loco-manipulation, motion-generation | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zhaohui Yang, Quanbao Lin, Chengqi Shi, Zhenglang Weng, Jicheng Lin, Boyu Chen, Tengjie Zhu, Guanzhu Ren et al.</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University, The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid loco-manipulation requires an effective interface between high-level task policies and whole-body control. Existing interfaces typically rely on a single action representation for both task intent and whole-body coordination. This may burden the high-level policy or leave one aspect underspecified. We present SP-HLM, a framework built on a sparse-pose-driven interface. The interface combines five task-critical body poses with a learned latent motion prior to represent spatial intent and whole-body coordination in complementary forms. SP-VLA, a vision-language-action model, first predicts task-relevant sparse poses and finger joint positions from multimodal observations and language instructions using asynchronous action-chunk inference. Given these sparse targets, SP-MGM, a motion generation model trained through two-stage distillation, reconstructs coordinated full-body motion in real time. A pretrained motion encoder maps this motion to a compact latent representation. SP-GMT, a general motion tracker, then integrates the explicit sparse targets with this implicit motion prior for whole-body control. Experiments in simulation and on a real humanoid robot demonstrate improved motion tracking, whole-body coordination, and loco-manipulation success over existing approaches. Additional results and videos are available on our \href{<a href="https://sp-hlm.github.io/}{\textcolor{blue}{project" rel="noopener noreferrer" target="_blank">https://sp-hlm.github.io/}{\textcolor{blue}{project</a> page}}.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它质疑了「高层策略和全身控制必须共用一个动作表征」这个默认设定，提出用<strong>五个任务关键姿态 + 学习到的运动先验</strong>做接口，把两者的负担分开。</p>
+<hr>
+<h3 id="paper-2">2. COWBOY: A Scalable Sim-to-Real Framework for Learning Contextual Whole-Body Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28948" rel="noopener noreferrer" target="_blank">2610.28948</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, sim-to-real, mobile-manipulation, whole-body | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Jiahui Yang, Jason Jingzhou Liu, Ray Muxin Liu, Andrew E. Wang, Kenneth Shaw, Deepak Pathak, Ruslan Salakhutdinov</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mobile manipulators must adapt not only to objects, but also to the spatial context in which they appear: where to position the base, how to manipulate, and where to look while navigating surrounding scene geometry. To address this, we present COWBOY, a scalable sim-to-real framework for learning such contextual whole-body manipulation. On whole-body dexterous grasping, COWBOY transfers zero-shot to hundreds of objects and diverse in-the-wild scenes, spanning cluttered tabletops, shelves, drawers, and other unstructured settings. Rather than learning scene adaptation directly with RL in simulation, a vectorized environment-aware whole-body controller (WBC) handles reaching in thousands of scenes by coordinating base-arm motion, collision avoidance, and active vision. Then, local RL experts are trained in local scenes for object interaction and can be reused across thousands of full-scene layouts. We distill these composed WBC-RL teachers into a single vision policy that controls the mobile base, arm, dexterous hand, and actuated camera from point-cloud observations. The resulting policy exhibits contextual whole-body behavior, automatically adapting base placement, camera viewpoint, arm trajectory, and grasp strategy to observed scene and object geometry. Videos are available at <a href="https://cowboy-manip.com" rel="noopener noreferrer" target="_blank">https://cowboy-manip.com</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它处理的是移动操作里被长期忽略的<strong>上下文</strong>问题：机器人不仅要适应物体，还要适应物体所处的空间——基准在哪、怎么操作、看向哪。</p>
+<hr>
+<h3 id="paper-3">3. Rethinking Video Autoencoders for Interactive World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30129" rel="noopener noreferrer" target="_blank">2610.30129</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, video-autoencoder, compression, latency | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Adrien Ramanana Rahary, Yutong Bai, Nicolas Dufour, Patrick Pérez, David Picard</p>
+<p><strong>Affiliation</strong>: ENPC, Kyutai AI, UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video world models predict future frames from past frames and actions. They serve as simulators in which agents train, plan or are evaluated, and that humans can control interactively. They generate in the latent space of a video autoencoder, whose compression sets their cost per frame and how long each action waits to take effect. Yet world models often reuse the autoencoders of text-to-video generators, built for offline generation with no agent waiting and, without their training data and code, not retrainable at another compression. We therefore ask how, where and how much a world model should compress. We build CADRE, an open family of causal diffusion representation autoencoders spanning multiple spatio-temporal compressions. Its members differ only in a small bottleneck on frozen features and share a diffusion decoder self-distilled to one or a few steps. We train the same world model on each autoencoder in two domains, manipulation and navigation, with two environments each. CADRE forms most of the latency-quality frontier, especially with a moving camera. Our study also leads to four findings. At strong compression, a diffusion decoder is sharper than perceptual regression. In robot manipulation, temporal compression is more effective in the autoencoder than in the world model. Manipulation and navigation call for opposite compressions: temporal compression costs little when the camera is still, and spatial compression when it moves. Surprisingly, with a still camera, coarser spatial tokens hurt motion far more than image quality. Code, models and a live demo are at <a href="https://kyutai.org/blog/2026-10-21-cadre" rel="noopener noreferrer" target="_blank">https://kyutai.org/blog/2026-10-21-cadre</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它问了一个被整个领域默认掉的问题：世界模型<strong>到底该压缩到什么程度</strong>？答案不是唯一值——而<strong>相机动与不动需要相反的压缩</strong>。</p>
+<hr>
+<h3 id="paper-4">4. From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29560" rel="noopener noreferrer" target="_blank">2610.29560</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, VLA, memory, long-horizon | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Tingwen Du, Haoyu Guo, Hanxue Zhang, Xuanxu Wang, Junting Dong, Chao Gao, Mingfei Han, Tao Lu et al.</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models achieve strong performance across embodied manipulation tasks by unifying visual understanding, language conditioning, and action generation. However, long-horizon tasks can involve non-Markovian dependencies: successful decisions may require retaining task progress and past interaction outcomes, while partial observability and execution errors compound over time. Existing work has begun to address these challenges by augmenting foundation-model policies with memory and by introducing hierarchical architectures that separate high-level planning from low-level execution. We organize the high-level VLM as a robotic agent through an editable harness to maintain task context and improve planning through execution experience. We instantiate this approach as SERA (Self-Evolving Robotic Agent), with a fixed VLA executor providing low-level control. The harness maintains and updates task context using observations and execution feedback to guide subsequent planning. Self-evolution uses environment rollouts to propose and evaluate harness revisions, with the selected configuration fixed before held-out testing. On RoboMME, SERA achieves 51.38% overall success with autonomous selection, compared with 44.38% without self-evolution. Our exploration suggests that agentic planning is a promising direction for history-dependent robotic manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把「VLA 缺记忆」这个问题重新表述为<strong>非马尔可夫依赖 + 部分可观测 + 执行误差</strong>三重叠加，并给出自进化 harness 作为解。</p>
+<hr>
+<h3 id="paper-5">5. DepState-JEPA: Learning Depth-Grounded State Representation for Visual Perception and Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29246" rel="noopener noreferrer" target="_blank">2610.29246</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, JEPA, representation-learning, depth | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Xiujian Liang, Liuyuan Na, Zehao Du, Jiacheng Xu, Weixi Song, Mingyang Sun, Xingjun Ma, Cewu Lu et al.</p>
+<p><strong>Affiliation</strong>: Fudan University / Shanghai Innovation Institute (SII) / Shanghai Jiao Tong University / Shandong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Predictive representations for robot manipulation should connect scene geometry with the state changes induced by actions. Our intuition is that understanding what an action will change starts with understanding where things are: complementary RGB and depth observations ground a common scene representation from which to infer those changes. Guided by this intuition, we introduce \textbf{DepState-JEPA}, a dual-stream RGB--Depth joint-embedding predictive architecture that connects spatial understanding with action-conditioned prediction through a shared latent state, \textbf{DepState}. Built on V-JEPA~2.1, the framework uses depth both as a complementary observation stream and to ground both modalities in metric 3D space, aggregating shared information into DepState while retaining modality-private features for decoding. Ray-conditioned readouts predict local features without target depth; after an action-conditioned transition, the same decoders predict future RGB and depth features using the predicted state and fixed initial private features. Robot-state readouts provide recursive proprioceptive inputs; object-trajectory supervision and calibrated forward kinematics shape state learning through motion targets and joint--TCP consistency. Comparisons show stronger RGB-encoder transfer after RGB-D adaptation, feature completion, conditioned visual forecasting, and manipulation success. Within-model ablations identify contributions from depth content, metric coordinates, and future-state matching, with additional control gains from FK regularization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它的出发点很干净：<strong>理解一个动作会改变什么，先得知道东西在哪里</strong>——所以用 RGB + 深度双流把几何与状态变化接起来。</p>
+<hr>
+<h3 id="paper-6">6. Real2Sem2Real: 3D Semantic Augmentations for Robot Learning from a Single Human RGB Demonstration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28880" rel="noopener noreferrer" target="_blank">2610.28880</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, robot-learning, data-generation, gaussian-splatting | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Matthew Strong, Ankush K. Dhawan, Julien Poffet, Giuse Pham, Jinho So, Monroe Kennedy</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human video scales easily and does not need robot hardware, but existing methods require depth sensing, overlay the robot onto 2D video, or generate data only for the demonstrated objects. We present Real2Sem2Real (R2Sem2R), a real-to-semantic-to-real pipeline that turns one monocular RGB video of a human demonstration into thousands of robot demonstrations across the semantic object instances of a category. R2Sem2R tracks the SE(3) pose of each object with DINOv3-distilled Gaussian splats, outperforming existing methods and FoundationPose with estimated metric depth. R2Sem2R then aligns digital cousins, each generated from one or a few photographs, to the demonstrated objects with a semantic alignment. This alignment matches whole objects and the functional regions of target objects, such as a coffee machine&#39;s tray. R2Sem2R maps the human hand to a feasible robot grasp that extends to the cousins. Robot demonstrations are generated either in IsaacSim, for photorealistic rendering, or MuJoCo, for contact physics, and R2Sem2R can generate over 2,000 episodes in about two hours. On two real robots and four tasks, we train a vision-language-action policy on data from one human video per task, and policies trained on our data match or exceed policies trained on teleoperation across diverse object instances. The project page is available at <a href="https://real2sem2real.github.io/" rel="noopener noreferrer" target="_blank">https://real2sem2real.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它用一条 real → semantic → real 的流水线，把<strong>一段人类单目 RGB 演示</strong>变成数千条机器人演示——绕开了机器人数据采集这个最贵的环节。</p>
+<hr>
+<h3 id="paper-7">7. RangeNav: Task-Aligned LiDAR Range-Image Pretraining for Robot Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29845" rel="noopener noreferrer" target="_blank">2610.29845</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, navigation, lidar, RL-efficiency | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Samuel Foo Enze, Manthan Patel, Fan Yang, Linus Kramer, Pascal Roth, Marco Hutter, Cesar Cadena</p>
+<p><strong>Affiliation</strong>: ETH Zurich, Robotic Systems Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous mobile robots operating in dense crowds and cluttered sites require <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>360</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">360^\circ</annotation></semantics></math></span> perception to react to surrounding hazards. While panoramic LiDAR offers full-surround coverage, learning representations within reinforcement learning (RL) is sample-inefficient under sparse rewards, and existing 3D pretrained point-cloud encoders are too memory-heavy for massively parallel RL simulation. We present RangeNav, a compact (183k parameters) LiDAR range-image encoder pretrained entirely on synthetic data. RangeNav uses anisotropic convolutions and circular padding to handle the extreme aspect ratio and azimuthal seam of range images. We pretrain the network using a navigation-aligned objective combining range reconstruction, semantic segmentation, and bird&#39;s-eye-view (BEV) prediction, then freeze it for policy learning. In simulation, adding semantic and BEV supervision increases success rates over a reconstruction-only baseline by an average of 32.03 and 23.73 percentage points (pp) in procedurally generated training and out-of-distribution realistic test environments, respectively. Zero-shot real-world deployments on a Unitree B2-W quadruped demonstrate robust navigation through dense crowds, low-light settings, and construction zones where limited-field-of-view depth policies struggle. Code and models will be open-sourced.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它把「全景 LiDAR 表示学习」和「稀疏奖励下的 RL 样本效率」这两个老问题接在一起，用一个 <strong>183k 参数</strong>的编码器解决。</p>
+<hr>
+<h3 id="paper-8">8. DONIC: Generalist Dexterous Bimanual Tracking Control from Human Demonstrations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.29997" rel="noopener noreferrer" target="_blank">2610.29997</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, dexterous, bimanual, imitation-learning | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Mingze Sun, Ziang Cao, Yuan Fei, Qiankuan Tao, Zihan Wang, Tianqi Liu, Junhao Chen, Haiwen Diao et al.</p>
+<p><strong>Affiliation</strong>: Ropedia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite recent progress in dexterous reference tracking, existing models focus primarily on single-hand manipulation and a limited range of interactions, leaving the bimanual dexterous behaviors common in real life unaddressed. The scarcity of contact-rich bimanual manipulation data and the increased complexity of coordinating contacts make developing a generalist bimanual tracker particularly challenging. Therefore, we present 1) DONIC, the first generalist bimanual tracker jointly trained across operation categories and human-motion sources, together with 2) BiHOI, a multi-view dataset of 1,575 sequences spanning 229 objects and emphasizing sustained bimanual interaction, where reconstructed interactions are retargeted into robot references. DONIC combines proximal policy optimization with behavioral cloning in a feedback loop that recycles verified successful executions into training demonstrations. An object-centered per-hand reward maintains object-motion feedback while supervising each hand according to its reference contact role. Clip-Centered Advantages remove reference-dependent advantage offsets while preserving within-trajectory differences. Together, these designs enable one single policy to learn coordinated manipulation across heterogeneous references. Without finetuning, a single checkpoint achieves 86.79% success on unseen trajectories of training objects and 57.32% on held-out objects, surpassing the state-of-the-art bimanual tracking baselines by 77.36 and 45.73 percentage points.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它填的是灵巧操作里最明显的一个洞：现有灵巧参考跟踪模型几乎都只做<strong>单手</strong>，而现实生活里最难的交互恰恰是双手。</p>
+<hr>
+<h3 id="paper-9">9. T-WLA: Bridging Slow Vision and Fast Touch</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28814" rel="noopener noreferrer" target="_blank">2610.28814</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, tactile, world-language-action, latency | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Kaichen Zhou, Yuzhen Chen, Hannah Yao, Chonghe Jiang, Rao Fu, Xihang Yu, Wei Dai, Bashar Kabbarah et al.</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology / Harvard University / University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In contact-rich manipulation, contact conditions can change before a visual policy updates its action plan. Recomputing the plan through the visual policy adds latency, while tactile feedback alone does not specify how the ongoing motion should be revised for the task. We introduce T-WLA, a world-language-action architecture that uses shared visual memory to guide both action generation and tactile correction. At each visual update, the visual branch integrates the current image, task instruction, and retrieved history into a visual memory that conditions base-action generation. The same memory is cached for a lightweight tactile editor, which combines it with the active action chunk and incoming touch to predict residual corrections to unexecuted actions without rerunning the visual branch. Future-image and future-pressure prediction provide training-only supervision, encouraging the visual memory and tactile features to capture interaction dynamics relevant to action generation and correction. We evaluate T-WLA on tactile-conditioned hand-motion prediction using EgoTouch and Tachin, and on four real-world dexterous manipulation tasks. T-WLA reduces finger-joint MPJPE by 30% relative to the strongest reported baseline and achieves an average success rate of approximately 50.0% across real-robot manipulation tasks. Videos and code are available at <a href="https://anonymous-submission-20.github.io/T-WLA.github.io/" rel="noopener noreferrer" target="_blank">https://anonymous-submission-20.github.io/T-WLA.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它指出了一个时序事实：接触条件<strong>在视觉策略更新动作之前就已经变了</strong>——所以触觉修正必须能在不重跑视觉分支的前提下完成。</p>
+<hr>
+<h3 id="paper-10">10. CW-WAM: A Structured Contact-Wrench World Action Model for Force-Sensitive Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30117" rel="noopener noreferrer" target="_blank">2610.30117</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, force-sensing, contact | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Houzhu Ding, Xinda Qi, Luqi Wang, Ming Yang</p>
+<p><strong>Affiliation</strong>: Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Force-sensitive manipulation requires contact and load information that is not provided explicitly by visual observations. We present CW-WAM, a world action model that jointly predicts video, motion, and contact wrench. Inspired by hybrid motion-force control, it contains a unified interaction module that treats both motion and contact wrench as modeling targets and predicts time-aligned motion-wrench chunks as control references. A pair-causal attention mechanism structures the motion-wrench dependencies, while a long fixed-length wrench memory retains past interaction information. The predicted wrench chunk acts as a force reference for a 20-Hz outer-loop admittance controller within a slow-fast control system that maintains force feedback and smooth motion between model queries. CW-WAM improves contact prediction and increases the insertion success rate from 25% to 70% for square pegs with 1-mm clearance per side and from 40% to 95% for power adapters, compared with WAM without wrench input. It also improves lifting-height accuracy across different loads. Our framework with an admittance controller reduces force-reference RMSE from 4.8 to 2.7 N for peg insertion and from 2.0 to 1.3 N for wiping, respectively, with smaller force fluctuations during successful execution. Project website: <a href="https://cw-wam-project.github.io/" rel="noopener noreferrer" target="_blank">https://cw-wam-project.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它补上了世界动作模型普遍缺的一块输出：<strong>接触力</strong>。结果是把 1mm 间隙方销的插入成功率从 25% 拉到 70%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-22">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

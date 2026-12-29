@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Controlling Sharpening in LLM Post-Training</a>
+<a href="#paper-2">2. Order-Only On-Policy Distillation</a>
+<a href="#paper-3">3. Bernoulli On-Policy Distillation: Don't Ignore High-Confidence Student Tokens</a>
+<a href="#paper-4">4. Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation</a>
+<a href="#paper-5">5. SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding</a>
+<a href="#paper-6">6. Chain of Faith: Policy-Internal Rewards for Reasoning Reliance</a>
+<a href="#paper-7">7. What Drives the Zero-to-One Jump? Diagnosing and Steering Hard-Prompt Learning in RLVR</a>
+<a href="#paper-8">8. Hindsight Credit Assignment over Trees for Agentic RL</a>
+<a href="#paper-9">9. Whitened Advantage Summation Policy Optimization: Correlation-Aware Aggregation for Multi-Reward Reinforcement Learning</a>
+<a href="#paper-10">10. RLVR Sharpens the Pencil, Not the Mind</a></details></aside><article><h3 id="paper-1">1. Controlling Sharpening in LLM Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03146" rel="noopener noreferrer" target="_blank">2611.03146</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, sharpening, pass-at-k, policy-optimization, adaptive-pressure, EPFL | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Simon Matrenok; Nicolas Menet; Nicolas Flammarion; Andreas Krause</p>
+<p><strong>Affiliation</strong>: EPFL; ETH Zurich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM post-training via reinforcement learning has shown consistent improvements in accuracy at the cost of reducing behavioral coverage - a phenomenon known as sharpening that can stall progress on difficult tasks. Repeated sampling objectives such as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{pass@k}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{max@k}</annotation></semantics></math></span> are known to mitigate sharpening, but the mechanism behind it remains poorly understood. Moreover, existing approaches for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> optimization use dedicated algorithms, and no general framework exists for adapting established policy optimization methods from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{@}1</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span>. We derive the optimal policies for KL-regularized <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{pass@k}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{max@k}</annotation></semantics></math></span> objectives in closed form. Our explicit solutions reveal that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> optimization naturally redistributes learning pressure based on prompt difficulty, directing it toward harder problems. Crucially, we show that standard <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{@}1</annotation></semantics></math></span> objectives achieve these exact same optimal policies through prompt-adaptive regularization or reward transformation. Ultimately, this yields an optimizer-independent explanation for why <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> objectives reduce sharpening on easy tasks while prioritizing success on harder ones. Building on these insights, we introduce <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> Adaptive Pressure for Policy Optimization (KAPPO). Following a one-time reference calibration, KAPPO seamlessly adapts existing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{@}1</annotation></semantics></math></span> methods to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> via prompt-adaptive regularization or reward transformation, without otherwise altering their training procedures. Experiments with several RL methods on mathematical reasoning and code generation demonstrate that KAPPO provides direct control over sharpening. Crucially, we demonstrate that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> pressure can be fully realized with single completion training, matching the performance of multi-completion <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mi mathvariant="normal">k</mi></mrow><annotation encoding="application/x-tex">\mathrm{@k}</annotation></semantics></math></span> optimizers at a fraction of the cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: LLM 后训练用 RL 换来准确率的同时会「锐化」，行为覆盖变窄，难题上的进展因此停滞；pass@k、max@k 这类重复采样目标能缓解，但机制一直没被讲清楚，也没有把现有 @1 优化器改造成 @k 的通用框架。这篇给出 KL 正则下 pass@k 与 max@k 目标的闭式最优策略，并证明这些最优策略可以由标准 @1 目标经提示自适应的正则或奖励变换得到，从而给出一个与优化器无关的解释。</p>
+<hr>
+<h3 id="paper-2">2. Order-Only On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02112" rel="noopener noreferrer" target="_blank">2611.02112</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, ranking-loss, teacher-temperature, math-reasoning, University of Memphis | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Guangzeng Han; Yu Wu; Xiaolei Huang</p>
+<p><strong>Affiliation</strong>: University of Memphis; University of Missouri</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) trains a student on its own generations by matching the teacher&#39;s token probabilities. These probabilities entangle two kinds of information: which tokens the teacher prefers, and how confident it is. The latter reflects the teacher&#39;s own capacity and calibration, which a smaller student may be unable to reproduce. Because the teacher temperature changes these values without changing the ordering, OPD is also sensitive to the temperature choice. We ask whether the teacher&#39;s ordering of candidate tokens is enough, and propose Order-Only On-Policy Distillation (O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^{3}</annotation></semantics></math></span>PD). At each student-generated prefix, O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^{3}</annotation></semantics></math></span>PD trains the student to reproduce the order of the teacher&#39;s top-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> tokens, without fitting their probability values. The objective is therefore invariant to the teacher temperature and needs no temperature tuning. Across six teacher--student pairs, O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^{3}</annotation></semantics></math></span>PD outperforms OPD on the average over HMMT25, AIME24, and AIME25 in every pair, by up to 2.9 points, with gains of up to 5.6 points on AIME25. Other ranking losses yield similar gains, so the benefit comes from ordinal supervision itself. Analysis shows that O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^{3}</annotation></semantics></math></span>PD departs further from the teacher&#39;s probabilities than OPD, yet reproduces its ranking more faithfully and yields a stronger student. The ranking, not the probability values, thus carries the knowledge that on-policy distillation needs to transfer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: OPD 用师生 token 概率做监督，但这组概率同时编码了「老师偏好哪些 token」和「老师有多自信」，后者反映老师自身的容量与校准，小学生模型往往复制不了，还让方法对教师温度异常敏感。这篇把两者拆开，只让学生复现老师 top-K token 的排序而不拟合概率值，目标因而对教师温度不变、无需调温。结论很直接——排序才是蒸馏需要传递的知识。</p>
+<hr>
+<h3 id="paper-3">3. Bernoulli On-Policy Distillation: Don&#39;t Ignore High-Confidence Student Tokens</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02093" rel="noopener noreferrer" target="_blank">2611.02093</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, gradient-allocation, high-confidence-tokens, reverse-kl, University of Surrey | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Mingyu Cao; Yaokai Jin; Shiwei Liu; Lu Yi</p>
+<p><strong>Affiliation</strong>: University of Surrey; University College London; Max Planck Institute for Intelligent Systems; LIS Institute Tubingen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) trains a student language model on its own trajectories using token-level supervision from a stronger teacher. We show that standard sampled reverse-KL OPD systematically suppresses updates to high-confidence tokens, such that their weak gradient contribution does not necessarily imply weak or uninformative teacher supervision. We introduce Bernoulli On-Policy Distillation (Bernoulli OPD), which directly matches the teacher and student probabilities for that token. This yields a bounded probability space correction that preserves teacher-student disagreement while avoiding the additional confidence-dependent suppression induced by vanilla OPD. Fixed-rollout analyses show that Bernoulli OPD substantially restores optimization signal to high-confidence tokens while remaining sensitive to teacher-student disagreement. We further analyze the resulting model behavior through confidence distributions, answer calibration, policy movement, and training dynamics, showing that Bernoulli OPD&#39;s gains cannot be explained simply by longer reasoning, larger optimization steps, or more uniform imitation of the teacher. Code is available at <a href="https://github.com/duterscmy/Bernoulli-OPD" rel="noopener noreferrer" target="_blank">https://github.com/duterscmy/Bernoulli-OPD</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 标准采样式 reverse-KL 的 OPD 有个几何性质：梯度带 1−p_S 因子，学生本来就自信的 token 会被系统性压制，但这些 token 上的教师监督未必弱或无用。这篇把问题定位到 softmax 几何本身，提出 Bernoulli OPD 直接匹配教师与学生在该 token 上的概率差，去掉对数比与 1−p_S 两个抑制源，同时保留师生分歧的可观测性。配套的 GC-OPD 作为诊断对照，把「只去掉 1−p_S」和「换成概率空间匹配」两件事分开验证。</p>
+<hr>
+<h3 id="paper-4">4. Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03133" rel="noopener noreferrer" target="_blank">2611.03133</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, on-policy-distillation, teacher-adaptation, rlvr, prefix-recovery, Beijing Jiaotong University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Xue Zhang; Songming Zhang; Yunlong Liang; Fandong Meng; Yufeng Chen; Jinan Xu</p>
+<p><strong>Affiliation</strong>: Beijing Jiaotong University; Weixin AI Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>On-policy distillation (OPD) mitigates the student&#39;s exposure bias by optimizing on student-generated trajectories. However, student-generated prefixes may contain reasoning errors or follow patterns unfamiliar to the teacher, undermining the reliability of its token-level supervision. This degradation becomes more pronounced as prefixes grow longer. To address this teacher-side distribution mismatch, we propose Student-Prefix Teacher Adaptation (SPTA), which adapts the teacher to the states on which it is queried during distillation. Specifically, before OPD starts, we collect student rollout prefixes with random lengths and continually train the teacher to continue from the prefixes using reinforcement learning with verifiable rewards (RLVR). By treating each prefix as context and rewarding correct final answers, the teacher learns to recover from student-induced states rather than imitate the student&#39;s reasoning. Then, the adapted teacher is used for standard OPD, with no changes to the distillation objective. Experiments on mathematical reasoning benchmarks show that our SPTA improves average student performance over standard OPD and OPD with task-level RLVR-adapted teachers. These results highlight the importance of adapting teachers not only to solve problems independently, but also to provide reliable guidance on the states their students actually visit.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: OPD 在学生自己的轨迹上训练缓解了暴露偏差，但学生前缀里可能有推理错误或老师不熟悉的模式，老师的逐 token 监督随之可靠性下降，且前缀越长越严重。这篇不动蒸馏目标，而是先把老师适配到学生实际会走到的状态上：蒸馏前收集不同长度前缀，用可验证奖励的 RL 训练老师从这些前缀续写并拿到正确答案，让老师学会「从学生造成的状态里恢复」而不是模仿学生的推理。</p>
+<hr>
+<h3 id="paper-5">5. SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02846" rel="noopener noreferrer" target="_blank">2611.02846</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, speculative-decoding, on-policy-distillation, parallel-rollout, acceptance-length, Qwen Business Unit of Alibaba | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Tianyu Liu; Jun Zhang; Wenjie Huang; Yuhao Shen; Tianqi Xu; Xinyue Hao; Hongyaoxing Gu; Xuyang Liu; Baolin Zhang; Yating Zhu; Shuang Ge; Jun Dai</p>
+<p><strong>Affiliation</strong>: Qwen Business Unit of Alibaba; University of Science and Technology of China; Zhejiang University; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speculative decoding (SD) accelerates large language model inference by reducing the sequential cost of token-by-token generation. Advanced SD methods reduce proposal cost with parallel drafters that predict entire blocks in one forward pass, but overall speedup still depends on acceptance length. On-policy distillation (OPD) can push well-trained drafters beyond acceptance-length plateaus, yet conventional pipelines collect supervision through sequential draft-and-verify rollouts. Our key insight is that on-policy supervision need not inherit these dependencies: a draft block can be supervised using only its reference prefix and draft-sampled history. We propose SpecOPD, a branch-parallel OPD framework that parallelizes draft sampling and target supervision across independent branches drawn from the evolving drafter policy at reference anchors. We pack these branches into proposal trees to share target-prefix computation, using tree masks for full attention, branch-consistent indexer groups for sparse attention, and indexed state replay for linear attention to preserve each branch&#39;s history. We train the drafter with an E2E-TV surrogate that directly targets acceptance length. Our study spans 8B full-attention (GQA), 27B full-linear (GQA--GDN), and 125B sparse-linear (QSA--GDN) targets, three parallel draft architectures (DFlash, DSpark, and DFlash V2), and four task domains (dialogue, coding, mathematics, and agentic). SpecOPD achieves up to 41.45% higher mean acceptance length, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16.09</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">16.09\times</annotation></semantics></math></span> supervised-token throughput over sequential-rollout OPD under native configurations, and up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.56</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.56\times</annotation></semantics></math></span> generation speedup over autoregressive decoding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 投机解码加速 LLM 推理，但并行 drafter 的整体加速仍取决于接受长度，而 OPD 能把训练好的 drafter 推过接受长度平台期——瓶颈在于传统流水线要顺序地做 draft-and-verify rollout 才能收监督。这篇的关键观察是在线监督不必继承这些依赖：一个 draft block 只用它的参考前缀和自身采样历史就能被监督，于是可以在参考锚点处并行采样出多条独立分支，把它们打包成 proposal tree 共享目标前缀计算。</p>
+<hr>
+<h3 id="paper-6">6. Chain of Faith: Policy-Internal Rewards for Reasoning Reliance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02672" rel="noopener noreferrer" target="_blank">2611.02672</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, reasoning-reliance, grpo, policy-internal-reward, faithfulness, University of California Davis | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Fanyu meng; Zhaodan Kong; Xin Liu</p>
+<p><strong>Affiliation</strong>: University of California Davis</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Chain-of-thought (CoT) explanations can sound plausible while having little influence on a model&#39;s final answer. We study four rewards that use the policy&#39;s own signals to encourage reliance on generated reasoning: gradient sensitivity, confidence gaps, progressive confidence gains, and reasoning--prompt swaps. We add each reward to group relative policy optimization (GRPO) and evaluate two small instruction-tuned models on GSM8K and StrategyQA using reasoning edits, paraphrases, and prompt hints. Several configurations increase answer reliance to reasoning edits, while effects on accuracy and paraphrase robustness vary. We also observe answer copying at a high reward weight and high reliance in decomposition settings with poor task accuracy. The study compares practical objectives for reasoning reliance, confirms the trade-off between reliance and performance, and proposes four lightweight rewards that can improve reasoning reliance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 思维链可能听起来合理却对最终答案毫无影响，这篇把这个「依赖度」当成可训练目标：设计梯度敏感度、置信度差、渐进置信增益与推理-提示互换四种只用策略自身信号的奖励，加到 GRPO 上，在 GSM8K 与 StrategyQA 上用 Llama 与 Qwen 两个小模型、plain-CoT 与分解式两种格式评测。结论并不乐观但很有价值——依赖度与准确率是竞争关系，加了依赖奖励准确率常下降，且高权重下会诱发答案复制这种退化解。</p>
+<hr>
+<h3 id="paper-7">7. What Drives the Zero-to-One Jump? Diagnosing and Steering Hard-Prompt Learning in RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02747" rel="noopener noreferrer" target="_blank">2611.02747</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, rlvr, hard-prompt, entropy-signal, group-relative, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Rui Zhu; Yumou Liu; Zhenzhe Zheng; Fan Wu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning with Verifiable Rewards (RLVR) has substantially improved mathematical reasoning, yet progress on hard prompts often stalls: a prompt can remain unsolved for many training steps before abruptly transitioning to solved--a discrete &quot;zero-to-one&quot; jump whose underlying dynamics and steerability remain poorly understood. We investigate two questions: what drives this transition, and can it be steered? Through event-based analysis measuring the time-to-first-positive (TTFP), we find that negative rollouts preceding successful transitions consistently retain higher early-stage generation entropy, distinguishing near-solvable failures from dead ends. This signal motivates NAPO (Negative-Augmented Policy Optimization), a method integrated with Group Relative Policy Optimization (GRPO) that ranks negatives in unsolved groups via an early-branching driver and assigns graded advantages, injecting informative gradients precisely where standard group-relative updates vanish. Under fixed rollout budgets, NAPO accelerates early solution discovery and improves Pass@256 by 10.0 points on AIME24 and 6.6 points on AIME2025, demonstrating that zero-to-one transitions are diagnosable and steerable through driver-guided negative learning. Our code is available at <a href="https://github.com/jameszhu-pixel-time/Z2O" rel="noopener noreferrer" target="_blank">https://github.com/jameszhu-pixel-time/Z2O</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: RLVR 在数学推理上很有效，但难题经常卡住——一个提示可能几十个训练步都解不出来，然后突然跳变到解出，这个「从 0 到 1」的离散跃迁的机制与可操控性一直没讲清楚。这篇用基于事件的首次命中时间（TTFP）分析，发现成功跃迁之前的负样本 rollout 在早期阶段保留更高的生成熵，从而把「差一点就解出」和「彻底死路」区分开。基于这个信号提出 NAPO，接进 GRPO 后在固定 rollout 预算下把难题的首次解出显著提前。</p>
+<hr>
+<h3 id="paper-8">8. Hindsight Credit Assignment over Trees for Agentic RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02706" rel="noopener noreferrer" target="_blank">2611.02706</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, tree-rollout, hindsight-credit, agentic-rl, group-relative, Alibaba Cloud Computing | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Penghong Zhao; Yihao Chen; Maoheng Yuan; Yunjian Zhang; Abudukelimu Wuerkaixi; Haoran Xu; Man Lv; Yaolong Wang; Zhijie Sun; Guohua Liu; Yuewei Zhang</p>
+<p><strong>Affiliation</strong>: Alibaba Cloud Computing; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning for long-horizon LLM agents faces a fundamental dilemma: successful experiences are essential for policy improvement, yet limited policy capabilities make such experiences difficult to discover. Sparse outcome rewards compound this challenge, leaving sampled trajectories with little relative feedback for learning. In this paper, we propose TriGRPO, a tree-based reinforcement learning framework that turns scarce successes into exploration and learning signals through hindsight credit assignment within and across rollout trees. TriGRPO constructs rollout trees through hindsight-guided branching: when an ongoing trajectory reaches a matched decision state, a successful action discovered during rollout initiates a sibling branch that continues autonomously, enabling further exploration and parent-sibling comparisons. Three complementary groups organize policy optimization over these trees: root groups capture within-prompt relative returns, node groups assign credit from parent-sibling outcome differences, and cross groups supplement sparse feedback with historical performance on related tasks. Experimental results demonstrate consistent gains in task performance and rollout efficiency across model scales, highlighting structured hindsight credit assignment as an effective approach to long-horizon agent learning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 长程 LLM 智能体的 RL 有个根本两难：成功经验是改进所必需，但能力有限时又很难发现成功，稀疏结果奖励让采样轨迹几乎没有相对反馈。这篇用「事后信用分配」破这个局：构造 rollout 树，当进行中的轨迹走到一个与成功轨迹匹配的状态时，用那条成功动作开出一条兄弟分支继续自主探索，从而把稀缺成功转化为树内与树间的学习信号。由此得到 root、node、cross 三组优势，把信用分配拆成三个粒度。</p>
+<hr>
+<h3 id="paper-9">9. Whitened Advantage Summation Policy Optimization: Correlation-Aware Aggregation for Multi-Reward Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02609" rel="noopener noreferrer" target="_blank">2611.02609</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, multi-reward, reward-correlation, advantage-whitening, policy-optimization, ProofMed AI | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Olaitan Olaleye; Jayson Meribe; Temidayo Olaleye</p>
+<p><strong>Affiliation</strong>: ProofMed AI; Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning for language models often combines several rewards by normalizing each one and adding them with fixed weights. When the rewards are correlated, the variation they share is counted once for every reward that carries it. In terms of the ZCA-decorrelated components of the reward signal, the weighted sum applies weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Σ</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">Σ^{1/2} w</annotation></semantics></math></span> rather than the chosen weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">Σ</annotation></semantics></math></span> is the reward correlation matrix. We study WAS-PO, which whitens the normalized advantages with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Σ</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">Σ^{-1/2}</annotation></semantics></math></span> before adding them, so that the chosen weights apply to those components. We derive the scalarized objective whose gradient it follows when normalization statistics are held fixed, show that its weights on the raw rewards can be negative, give an exact two-reward condition under which the lighter-weighted reward is reversed, and give a loose bound on the error from estimating <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">Σ</annotation></semantics></math></span> during training. On tool calling with Qwen2.5-1.5B-Instruct, WAS-PO reached a higher mean training reward than GDPO in all seven seeds with three rewards (3.8% higher) and all three seeds with four (3.9% higher). WAS-PO also replaces GDPO&#39;s per-prompt normalization with batch-level normalization, and we did not separate the two changes with three or four rewards. The training-reward gains did not carry over to held-out accuracy, which was slightly lower than GDPO&#39;s with three rewards (not significant) and 0.03 lower in absolute terms with four (two seeds evaluated). With two rewards, WAS-PO trailed GDPO in training reward, and a three-seed control weakly suggests that the gap comes from batch-level normalization rather than whitening. In a math setting where the two rewards were nearly identical by construction, WAS-PO drove down the lighter-weighted reward, as the sign condition predicts.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: LLM 后训练里常把多个奖励各自归一化后按固定权重相加，但当奖励之间高度相关时，共享的那部分波动会被重复计入——按 ZCA 去相关分解来看，加权求和实际施加的是 Σ^{1/2}w 而不是选定的 w。这篇提出用 Σ^{-1/2} 先白化归一化优势再相加，并给出所遵循的标量化目标、权重可能为负的结论与双奖励下轻权重被反转的精确条件。难得的是作者做了大量自我否定式的对照。</p>
+<hr>
+<h3 id="paper-10">10. RLVR Sharpens the Pencil, Not the Mind</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02574" rel="noopener noreferrer" target="_blank">2611.02574</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, rlvr, sharpening, probing, mechanistic-interpretability, Indian Institute of Technology Roorkee | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Shreeyam Bangera; Manya Gupta</p>
+<p><strong>Affiliation</strong>: Indian Institute of Technology Roorkee</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Models like DeepSeek-R1 made Reinforcement Learning with Verifiable Rewards (RLVR) famous: reward a model for correct answers and it gets dramatically better at reasoning without being taught how. The leading explanation is sharpening---that the base model already knows how to solve these problems and RLVR just makes it more likely to reach for its best solution paths. This has only ever been checked by comparing before and after training, never by watching what changes inside across it. We tracked OLMo-2-1B across all 13 training checkpoints on GSM8K. First-try accuracy climbs from 58.0% to 61.3%, but ask the model 256 times and solution coverage actually rises from 94.5% to 96.9%, proving the knowledge was already there. We then planted reasoning mistakes into problems and trained simple probes to detect them. Those probes held between AUROC 0.798 and 0.840 across all 13 checkpoints and 3 error types, a spread smaller than the confidence interval; the model never builds a sharper internal picture of what a reasoning mistake looks like. The one place we find real internal change is at the final answer token, where a probe distinguishing early from late checkpoints hits an AUROC of 0.93, while the same probe on the actual reasoning steps lands near chance. RLVR makes the model lead with its best thinking. It does not change what that thinking is.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「RLVR 只是锐化基座模型已有能力」这个解释一直只被训练前后对比验证过，从没有人沿着训练过程去看模型内部到底变了什么。这篇把 OLMo-2-1B 在 GSM8K 上的全部 13 个 checkpoint 逐个追踪，并往题目里植入推理错误、训练探针去检测。结果是：唯一发生真实内部变化的位置是最终答案 token，而不是推理步骤本身——这直接反驳了「RLVR 教会模型识别错误推理」的直觉。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

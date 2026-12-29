@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Do Visual RL Gains Scale at Test Time? A Quantile View of Post-Training</a>
+<a href="#paper-2">2. OmniOPD: Stable On-Policy Distillation for Joint Audio-Video Generation</a>
+<a href="#paper-3">3. Efficient Hybrid Distillation: Synergizing Score and Adversarial Objectives for One-Step Diffusion</a>
+<a href="#paper-4">4. Latent Diffusion-GAN: Adversarial Learning in the Autoencoded Latent Space</a>
+<a href="#paper-5">5. Utility-Aware Generative Recommendation: Utility-Enriched Semantic Codes and Utility-Guided Decoding</a>
+<a href="#paper-6">6. Balancing Representations by Identifying and Generating Under-represented Data</a>
+<a href="#paper-7">7. Probing Local Conditional Fit for Diffusion Model Membership Inference</a>
+<a href="#paper-8">8. Unlocking the Potential of Contrastive Regularization for Diffusion Transformer Training</a>
+<a href="#paper-9">9. LAND: Learning an Adaptive Number of Draws for Bayesian Best-of-N Selection</a>
+<a href="#paper-10">10. GEAR: Generative Editing for Scene-Conditioned Outfit Retrieval for VR Travel</a></details></aside><article><h3 id="paper-1">1. Do Visual RL Gains Scale at Test Time? A Quantile View of Post-Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02366" rel="noopener noreferrer" target="_blank">2611.02366</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, best-of-n, rl-post-training, test-time-scaling, quantile-analysis, reward-distribution, ByteDance Seed | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Austin Wang; Lexing Ying</p>
+<p><strong>Affiliation</strong>: ByteDance Seed</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) post-training improves the single-sample quality of visual generative models, but deployment often provides additional inference compute through Best-of-N sampling. Whether RL gains transfer under such test-time scaling, particularly on difficult held-out tasks, remains poorly understood in the visual domain. Our central contribution is to systematically identify and characterize a failure mode of scaling transfer in visual RL: across multiple RL methods, model backbones, and evaluations spanning compositional generation, text rendering, and preference alignment, higher single-sample reward does not necessarily imply a better quality-compute frontier. RL gains may attenuate, saturate, or even reverse at large sampling budgets, with the base model eventually outperforming its post-trained counterpart. We explain these regimes through a quantile-transfer framework, showing that Best-of-N places increasing weight on the upper tail of the reward distribution as N grows. Consequently, RL can improve typical samples while compressing or degrading the rare high-quality outcomes that test-time scaling exploits. As a simple intervention motivated by this analysis, we introduce Quantile Utility Policy Optimization (QUPO), which optimizes a controllable mixture of quantile utilities corresponding to different inference budgets. Experiments on SD3.5-M and BAGEL show that QUPO better preserves upper-tail quality and substantially improves scaling on challenging held-out prompts relative to standard RL post-training. Our results suggest that visual generative models should be evaluated and optimized not only for single-sample quality, but for how post-training reshapes the full reward distribution that inference-time scaling exploits.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 这是本批次最该先读的一篇，它直接质疑视觉 RL 后训练在推理期 Best-of-N 扩展下的收益是否可迁移。在 GenEval2 上所有后训练模型（FlowGRPO / GRPO-Guard / AWM / DiffusionNFT）的 Best-of-1 都提升，但优势随 N 增大持续衰减、最终被基座 SD3.5-M 反超，对应的上尾奖励分位提升是 FlowGRPO -0.019、GRPO-Guard -0.041。QUPO 把标量 advantage 换成可控的分位数效用混合后，GenEval2 Best-of-1 从 0.1804 提到 0.2287，Best-of-128 仍高于基座（0.7000 对 0.6850），在 ConceptMix 上也保住了大 N 前沿（0.8559 对 0.8543）。</p>
+<hr>
+<h3 id="paper-2">2. OmniOPD: Stable On-Policy Distillation for Joint Audio-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02803" rel="noopener noreferrer" target="_blank">2611.02803</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, on-policy-distillation, audio-video-generation, cross-modal-interference, teacher-student, reward-design, University of Science and Technology of | <strong>Categories</strong>: cs.AI, cs.CV, cs.SD | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Zihao Fan; Xin Lu; Jie Huang; Hexin Zhang; Xueyang Fu; Zheng-Jun Zha</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) elevates joint audio-video generation, but optimizing heterogeneous, modality-specific audio and video rewards often introduces cross-modal interference. On-policy distillation (OPD) alleviates this issue by transferring the capabilities of specialized audio and video RL teachers into a single student model. However, a significant imbalance in cross-modal token counts leaves audio with sparse supervision, causing unstable distillation. We observe that naively increasing the audio loss weight fails to solve this problem since audio learning relies heavily on visual context, indicating richer visual cues are crucial to offset sparse audio signals. To address this, we propose OmniOPD, a modality-wise on-policy distillation framework designed for balanced and stable audio-video generation. First, we construct privileged visual information using asymmetric noise scheduling, allowing the audio teacher to generate more informative targets from cleaner video context. Second, we introduce grouped multi-noise sampling to expand audio supervision coverage and stabilize training. Third, we introduce timestep-wise importance weighting based on teacher-student transition divergence, preserving reliable supervision while down-weighting unreliable learning signals, to stabilize fluctuations in audio learning. Evaluated on JavisBench and VBench demonstrate OmniOPD preserves audio quality while significantly enhancing video generation, achieving effective joint distillation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 多模态生成里 RL 直接优化异构的音频/视频奖励会产生跨模态干扰，这篇给的替代路径是把专用 RL 教师蒸馏进一个学生模型。关键诊断是：单纯加大音频损失权重无效，因为音频学习高度依赖视觉上下文；用非对称噪声调度给音频教师更干净的视频上下文后，JavisBench 视觉质量 VQ 从 3.174 升到 3.332、音频质量 AQ 从 5.342 升到 5.376。分组多噪声采样（G=3 时 JavisScore 0.233）与基于师生转移散度的时间步重要性加权（p=0.5 时 AQ 5.407）进一步稳定了稀疏的音频监督。</p>
+<hr>
+<h3 id="paper-3">3. Efficient Hybrid Distillation: Synergizing Score and Adversarial Objectives for One-Step Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03017" rel="noopener noreferrer" target="_blank">2611.03017</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, one-step-generation, distillation, adversarial-training, flow-matching, image-generation, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Fei Peng; Junqiang Wu; Haoxian Tan; Jun Zhou; Jie Hu; Xiaoming Wei; Jie Guo; Xiu Li</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Peng Cheng Laboratory; Meituan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Numerous distillation methods have been developed to accelerate diffusion models. Recent research indicates that hybrid strategies---blending different paradigms---yield superior results compared to single-method approaches. However, current works predominantly rely on a simple combination of objectives, leaving the question of how to effectively synergize them largely underexplored. In this paper, we specifically investigate the synergy between Score Distillation and Adversarial Distillation. We reveal that their operating zones are distinct and complementary: Score Distillation is effective in high-noise regimes for capturing the global distribution yet lacks fine-grained supervision in low-noise regions. Conversely, Adversarial Distillation is effective in low-noise regions but is prone to instability and suffers from discriminator failure when applied to high-noise intervals. Leveraging this insight, we propose Efficient Adversarial Score Distillation (EASD), a framework that synergizes these objectives via a regime-adaptive sampling strategy, directing each objective to focus on its effective interval. We further apply this paradigm to DiT-based Flow Matching models. Empirically, our method achieves a promising one-step FID of 1.39 on ImageNet 256<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>256 using the SiT-XL/2+REPA model. This work provides a concrete guideline for maximizing the potential of hybrid distillation. Our code and model are available at <a href="https://github.com/pf0607/EASD" rel="noopener noreferrer" target="_blank">https://github.com/pf0607/EASD</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它把对抗目标放进了少步生成蒸馏这条 RL/AIGC 交叉线上，并给出可操作的分区结论：Score Distillation 在高噪声区间擅长抓全局分布却缺低噪声细节监督，Adversarial Distillation 在低噪声有效却会在高噪声出现判别器失效。用 regime-adaptive 采样把两者分配到各自生效的区间后，SiT-XL/2+REPA 在 ImageNet 256×256 上训练 20 epoch 即达一步 FID 1.49，60 epoch 达 1.39，在 ImageNet 64×64 上 100K 步达 1.46，超过 DMD2 用 200K 步的 1.51。</p>
+<hr>
+<h3 id="paper-4">4. Latent Diffusion-GAN: Adversarial Learning in the Autoencoded Latent Space</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02625" rel="noopener noreferrer" target="_blank">2611.02625</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-aigc, adversarial-training, latent-diffusion, energy-discriminator, text-to-image, Sookmyung Women&#39;s University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: U-Chae Jun; Jaeeun Ko; Jiwoo Kang</p>
+<p><strong>Affiliation</strong>: Sookmyung Women&#39;s University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models are powerful generative frameworks for producing high-quality images by denoising latent variables from random noise. However, training with likelihood-based objectives, such as denoising score matching, can lead to locally over-smoothed high-frequency details, including fine textures and sharp edges, thereby limiting perceptual fidelity and structural detail. Adversarial training with GANs enhances sharpness but typically requires additional discriminator networks, increasing computational costs and destabilizing training. To this end, we propose Latent Diffusion Generative Adversarial Networks (LD-GAN), a novel framework that seamlessly integrates adversarial learning into diffusion models without modifying their original pipeline. LD-GAN leverages the pretrained variational autoencoder (VAE) in latent diffusion models as an energy-based discriminator, enabling adversarial training without extra parameters and preserving the structured latent priors learned from large datasets. We also introduce a structural consistency energy that aligns encoder and decoder feature representations, thereby enhancing perceptual quality and compatibility with the pretrained latent space. Extensive experiments demonstrate that LD-GAN significantly improves sample fidelity, perceptual sharpness, and diversity over state-of-the-art baseline methods across various generation tasks while ensuring efficient training dynamics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 对抗训练通常要额外挂一个判别器网络，而 LD-GAN 把 latent diffusion 里本来就有的 VAE 编码器与解码器改造成能量判别器，零新增参数完成对抗训练，并用结构一致性能量对齐编码器与解码器的多尺度特征来稳住潜空间结构。在 SD-2.1 上 FID 从 13.79 降到 9.42、CLIP 从 0.3098 升到 0.3428，在 SD-3.5-M 上 FID 7.983 降到 6.732，条件生成上 GLIGEN 的 FID 从 11.97 降到 9.03、Textual Inversion 从 12.65 降到 8.43。</p>
+<hr>
+<h3 id="paper-5">5. Utility-Aware Generative Recommendation: Utility-Enriched Semantic Codes and Utility-Guided Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02981" rel="noopener noreferrer" target="_blank">2611.02981</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, generative-recommendation, semantic-ids, online-ab-test, utility-alignment, beam-search, Kuaishou Technology | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yang Hu; Duo Wang; Ning Li; Kang Li; Junda She; Chengcheng Guo; Kuo Cai; Bin Liu; Youhua Liu; Xiaoshuang Chen</p>
+<p><strong>Affiliation</strong>: Kuaishou Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative recommendation has been widely adopted in large-scale industrial recommendation systems, where multimodal item embeddings are quantized into offline semantic identifiers (SIDs) and items are retrieved by autoregressively generating their SIDs. However, conventional SID construction often underrepresents item utility reflected in post-exposure behaviors such as shares, long views, and video completion, making semantically similar items with different utility insufficiently distinguishable while struggling to accommodate rapidly changing utility signals. Moreover, generation likelihood may be misaligned with downstream utility, causing high-utility candidates to be prematurely pruned during beam search before post-generation reranking or training-time reward alignment can effectively compensate. To address these limitations, we propose UAGR, which aligns both SID construction and decoding with downstream multi-objective utility. Our Utility-Enriched Semantic Codes preserve the original semantic information while incorporating item-level utility without increasing SID length or vocabulary size, supporting incremental utility updates with no additional tokenization or sequence-decoding cost. Meanwhile, our Utility-Guided Decoding estimates candidate utility by combining predictions of multiple post-exposure outcomes and incorporates these estimates into beam scoring, reducing the risk of prematurely pruning high-utility paths while enabling flexible utility control without interfering with generative backbone training. Extensive offline experiments and online A/B tests under real-world traffic demonstrate the effectiveness and deployability of UAGR, which has been fully deployed on Kuaishou and increases video watch time by 0.206% online.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 这是本批次唯一带线上 A/B 的生成式模型工作（已在快手全量部署），也罕见地直接把常规 RL 路线当基线打：作者把同一批效用信号分别用 GRPO 训练时对齐和生成后重排实现，UAGR 在全部离线指标上优于两者，只用解码侧的 UGD 也胜过 GRPO。离线 KuaiRand 上 Recall@3 相对最强基线提升 7.74%、NDCG@3 提升 16.52%，线上 App 使用时长 +0.074%、视频观看时长 +0.206%、播放量 +0.164%、QPS -0.03%。</p>
+<hr>
+<h3 id="paper-6">6. Balancing Representations by Identifying and Generating Under-represented Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02952" rel="noopener noreferrer" target="_blank">2611.02952</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, self-supervised-learning, long-tail, diffusion, data-repair, representation, Humboldt-Universitat zu Berlin | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Filipe Laitenberger; Hirokatsu Kataoka; Yuki Asano; Cees Snoek; Mohammadreza Salehi</p>
+<p><strong>Affiliation</strong>: Humboldt-Universitat zu Berlin; University of Oxford; University of Technology Nuremberg; University of Amsterdam</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Self-supervised learning inherits the coverage of its source data. When an unlabeled corpus is long-tailed, the representation becomes dense around frequent modes and thin where coverage is weak. Objectives for long-tailed SSL reweight the images already in the corpus and add no new ones. We introduce BRIDGE (Balancing Representations by Identifying and Generating Under-represented Data), a label-free feedback loop around the source set. The current encoder scores every source image by its mean kNN distance, and a budgeted acquisition rule selects images from a band of that score distribution where support is thin and the generator still produces faithful variants. A frozen image-to-image diffusion model then adds local variants of the selected anchors, and pretraining continues on the enlarged source set. We formulate acquisition as recoverability-weighted allocation of local support and derive when a finite budget should favor a sparse band that excludes the extreme tail and when reallocation after each repair is optimal under a fixed objective. Across five long-tailed, web-scraped and synthetic source regimes, BRIDGE has the highest seven-task linear-probe and kNN average of the compared methods, and paired experiments extend the gain to ViT-S under contrastive and self-distillation objectives, to low-label fine-tuning and to semantic segmentation. The linear-probe gain is smaller under masked reconstruction. Generated repair matches an oracle that restores the withheld real images, and under a frozen encoder the inserted images shrink the neighborhoods of the selected anchors about twice as much as those of matched unselected images. BRIDGE needs no labels and leaves the pretraining objective unchanged, so it can be added to pretraining on uncurated web data, where the encoder decides which images to generate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 本批次「RL for AIGC」（扩散与流匹配 RL、生成式奖励模型）方向的硬供给只有 5 篇，剩下 5 个名额用「生成内容模型方向但不含 RL」的相邻论文补位，这篇是其中之一。它的信息量在于把扩散生成器当数据修复算子而不是采样器：编码器用平均 kNN 距离给源图打分，只在稀疏但生成器仍能忠实变化的分数带里选锚点，再由冻结的图生图扩散模型补局部变体。修复效果达到补真实 withheld 图像的 oracle 水平（41.5 对 40.7），幂律不均衡的 ImageNet-100 上加 11.1 分而同规模类别均衡数据只加 0.1 分。  [wild-card=yes] 该论文用扩散生成修复长尾自监督数据，属于「生成模型作为数据引擎」的方向，本身不含 RL，补位计入。</p>
+<hr>
+<h3 id="paper-7">7. Probing Local Conditional Fit for Diffusion Model Membership Inference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02578" rel="noopener noreferrer" target="_blank">2611.02578</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, membership-inference, privacy-audit, text-to-image, forward-only, model-security, Sony Group | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: ByungHee Cha; Naoki Murata; Yuhta Takida; Jong Chul Ye; Yuki Mitsufuji</p>
+<p><strong>Affiliation</strong>: Sony Group Corporation; KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Membership inference determines whether a candidate example was used to train a text-to-image diffusion model and is an important tool for auditing training-data use. We identify a directional membership signal in \emph{conditional prediction shifts}, the changes in predicted noise under alternative text conditions at a fixed noisy input: whether movement toward the alternative prediction initially lowers or raises the denoising loss from its value under the original caption. Members exhibit less room for such local improvement. To quantify this response, we propose \emph{LoFIT} (Local Conditional Fit), which measures the initial response of the denoising loss along normalized prediction shifts and aggregates it across multiple text conditions and diffusion states. LoFIT requires no target-model gradients and can be computed using only forward queries to the denoiser. Evaluations on four datasets show improved membership discrimination across fine-tuned and pretrained models. LoFIT distinguishes members early in fine-tuning, while the naive denoising-loss baseline remains near chance. Controlled comparisons show that the membership signal is concentrated in the first-order response, with little discrimination from prediction-shift magnitude alone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 这同样是补位论文——本批次 RL for AIGC 硬供给只有 5 篇，其余名额由不含 RL 的生成内容模型论文填充——但对这条线有直接工程含义：任何在开源图像或用户数据上做扩散 RL/DPO 后训练的团队都绕不开成员推断风险。LoFIT 只用去噪器的前向查询、不需要目标模型梯度，就能测出「条件预测偏移下的一阶去噪损失响应」，在微调 SD v1.4 上 AUROC 达 0.935、0.954、0.896，优于 CLiD 与 PFAMI 等基线。  [wild-card=yes] 该论文是扩散模型的成员推断攻击，属于生成模型隐私审计方向，本身不含 RL，补位计入。</p>
+<hr>
+<h3 id="paper-8">8. Unlocking the Potential of Contrastive Regularization for Diffusion Transformer Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02921" rel="noopener noreferrer" target="_blank">2611.02921</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, diffusion-transformer, contrastive-learning, representation-regularization, imagenet, Nanyang Technological University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Yi Tan; Beier Zhu; Sirui Chen; Yunzhe Lin; Yuan Zhou; Cheng Chen; Xingyu Zhu; Tianrun Chen; Yanbin Hao; Hanwang Zhang</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; University of Science and Technology of China; Tongji University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Representation regularization has emerged as an effective way to improve diffusion transformer training. Yet one of the most canonical regularizers--InfoNCE-style contrastive learning--remains largely underexplored in this setting. We naturally ask a question: can standard contrastive learning serve as an effective regularizer for diffusion transformers? Surprisingly, we find that naive InfoNCE regularization brings only marginal gains. Our analysis reveals that the objective is easily dominated by a shortcut: near-orthogonal noise components in diffusion inputs provide a bypass for enlarging negative-pair distances while weakening positive-pair alignment, especially at high noise levels. To unlock the benefit of contrastive regularization, we propose Clean Representation-ANchored Contrastive (CRAN) regularization. Specifically, CRAN anchors contrastive dispersion with clean-sample representation distances, transferring clean relational semantic structure to noisy diffusion representations to suppress the noise shortcut. Extensive experiments on ImageNet show that CRAN consistently improves diffusion transformer training across model scales and training budgets, outperforming internal feature-alignment and dispersive regularization baselines while matching external DINO-guided REPA. These results re-establish InfoNCE-based contrastive learning as an effective regularizer for diffusion training, once its noise-driven over-dispersion is properly constrained.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 这是补位论文——本批次 RL for AIGC 的硬供给只有 5 篇，其余名额用不含 RL 的生成内容模型论文填充——但它提供的是后训练的前置条件：扩散 Transformer 的表示质量决定了 RL/DPO 后训练的上限，而 CRAN 指出 InfoNCE 在扩散训练里几乎无效，是因为输入高斯噪声的近正交分量提供了撑开负样本距离的捷径，反而削弱正样本对齐。用干净样本的表示距离锚住对比分散后，SiT-B/2 的 FID-50K 从基线 33.0 降到 26.3（InfoNCE 只有 28.5），SiT-XL/2 无 CFG 达 6.2、800 epoch 带 CFG 达 1.45。  [wild-card=yes] 该论文是扩散 Transformer 的对比正则训练方法，属于生成模型训练方法但不含 RL，补位计入。</p>
+<hr>
+<h3 id="paper-9">9. LAND: Learning an Adaptive Number of Draws for Bayesian Best-of-N Selection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03388" rel="noopener noreferrer" target="_blank">2611.03388</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-aigc, best-of-n, compute-allocation, bayesian-decision, machine-translation, inference-efficiency, Aleph Alpha Research | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Koen Oostermeijer; Teryn Jones</p>
+<p><strong>Affiliation</strong>: Aleph Alpha Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Best-of-N decoding improves generation quality by sampling multiple candidates and selecting the best, but it allocates equal compute to sources regardless of how much they benefit from additional sampling: the expected benefit is small for sources with low-variance score distributions and potentially much larger for those with high-variance distributions. To address this shortcoming, we propose LAND (Learning an Adaptive Number of Draws), which dynamically allocates samples according to their posterior-predictive marginal value. LAND learns a discrete empirical mixture of source-conditioned score distributions from calibration data, updates its belief about a source as completion scores are observed, and stops sampling when the expected improvement of another draw falls below a shared compute price. Across machine-translation experiments with multiple models and language pairs, LAND achieves better MetricX scores than fixed best-of-N at matched average compute. Conversely, at matched translation quality, LAND requires approximately 20-40% fewer candidate generations. Adaptive allocation therefore provides a simple way to retain the benefits of best-of-N while substantially improving its compute efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 补位论文——本批次 RL for AIGC 的硬供给只有 5 篇，其余 5 个名额用不含 RL 的生成内容模型论文补位。它之所以值得进这条线，是因为与 QUPO 正好构成一对：QUPO 指出 Bo-N 会把权重压到奖励分布上尾，LAND 则给出推理期把预算按期望边际收益动态分配的方案。LAND 从校准数据学出源条件分数分布的离散经验混合，按观测到的完成分数更新后验，当再一次采样的期望改进低于全局算力价格时停止，在 Gemma4 四个语向对上同等平均算力下 MetricX 优于固定 Bo-N，同等质量下少生成约 20-40% 候选。  [wild-card=yes] 该论文研究生成式解码的 Best-of-N 采样预算自适应分配，属于推理期扩展而非 RL 训练，补位计入。</p>
+<hr>
+<h3 id="paper-10">10. GEAR: Generative Editing for Scene-Conditioned Outfit Retrieval for VR Travel</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02363" rel="noopener noreferrer" target="_blank">2611.02363</a> | <strong>Score</strong>: 6.7 (relevance 6.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, generative-retrieval, diffusion-editing, virtual-reality, vlm-pipeline, human-study, University of Science Ho Chi Minh City | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Gia-Huy Dinh; Thinh-Phuc Nguyen; Thanh-Hai Nguyen; Lam-Huy Nguyen-Ngoc; Hoang-Bach Nguyen-Phan; Nam-Quan Nguyen; Minh-Triet Tran; Trung-Nghia Le</p>
+<p><strong>Affiliation</strong>: University of Science Ho Chi Minh City; Vietnam National University Ho Chi Minh City</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In virtual environments, choosing appropriate outfits requires contextual harmony with surrounding scenes, yet bridging the visual gap between 3D ambient views and catalog garment assets remains challenging. This paper investigates scene-conditioned outfit retrieval for interactive 3D environments, where a user&#39;s egocentric view serves as the retrieval signal. We present GEAR (Generative Editing for Asset Retrieval), a framework that bridges the cross-domain gap by synthesizing intermediate visual queries rather than predicting direct compatibility. GEAR uses a vision-language model to describe suitable clothing from a captured scene, employs an instruction-guided diffusion model to render the concept onto a standardized reference character, and utilizes the cropped clothing region to retrieve existing 2D outfit assets via embedding similarity. An interactive Unity prototype demonstrates real-time scene capture, asset retrieval, and in-engine 3D avatar fitting. We benchmark GEAR against direct visual similarity, aesthetic scoring, and VLM-based reranking on a controlled dataset using automated Swiss-system pairwise judgments, where GEAR achieves competitive top-ranked performance (mean Elo@5 of 1012.75 and top-10 overlap of 0.180) alongside 0.539 pairwise agreement. Furthermore, a user study across 20 virtual travel scenes demonstrates that GEAR achieves the highest overall participant preference in both visual appeal (34.5%) and contextual suitability (34.5%).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 补位论文——本批次 RL for AIGC 的硬供给只有 5 篇，其余名额用不含 RL 的生成内容模型论文补位。它的价值在于把生成模型用在检索链路上而不是采样链路上：用 VLM 描述场景该穿什么，再用指令引导扩散模型把概念渲染到标准参考角色上，裁出服装区域去做 2D 服装资产检索，从而绕开 3D 环境视图与商品图之间的跨域鸿沟。受控数据集上 top-ranked 平均 Elo@5 达 1012.75，20 个虚拟旅行场景的用户研究中视觉美感与场景适配偏好都以 34.5% 居首。  [wild-card=yes] 该论文用指令扩散模型合成中间查询再做服装检索，属于生成式编辑应用，本身不含 RL，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

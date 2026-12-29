@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-29 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-29">← Daily arXiv Digest</a><span>/</span><span>2026-10-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-29 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. A Tutorial on Generative Models for Music Audio</a>
+<a href="#paper-2">2. Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge)</a>
+<a href="#paper-3">3. DRC-TTS: A Dual-Resolution Codec-Based Architecture for Lexicon-Free Malay Speech Synthesis</a>
+<a href="#paper-4">4. Beyond Utterance-Level Speaker Similarity: Perception-Aligned Segmental Evaluation of Accent in Speech Generation</a>
+<a href="#paper-5">5. MiDiff: MIDI-Conditioned Diffusion Models for Drum Audio Enhancement</a>
+<a href="#paper-6">6. SelectSep: Target-Selective Video Queries for Audio Source Separation</a>
+<a href="#paper-7">7. Who Called? V33DA: A Physically Verified Multimodal Benchmark for Vocal Attribution in Zebra Finch Groups</a>
+<a href="#paper-8">8. ODAQ-Collection: Expanding the Open Dataset of Audio Quality with a Focus on Spatial Distortions</a>
+<a href="#paper-9">9. Universal Short-Time Fourier Transform: Data-Adaptive Window-Length Selection for Time-Frequency Analysis</a>
+<a href="#paper-10">10. Beyond Low-Pass Dynamics: Frequency-Selective Spiking Reservoirs with Resonant Neurons</a></details></aside><article><h3 id="paper-1">1. A Tutorial on Generative Models for Music Audio</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38252" rel="noopener noreferrer" target="_blank">2610.38252</a> | <strong>Score</strong>: 8.2 (relevance 8.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-generation, neural-audio-codec, diffusion-flow-matching, preference-optimization, listening-test-protocol, Warsaw | <strong>Categories</strong>: cs.AI, cs.ET, cs.MM, cs.SD, eess.AS | <strong>Pages</strong>: 132</p>
+<p><strong>Authors</strong>: Mateusz Modrzejewski; Joanna Kurkowska; Dorien Herremans</p>
+<p><strong>Affiliation</strong>: Warsaw University of Technology; ZAiKS Lab; Singapore University of Technology and Design</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Music audio generation spans instrumental clips, full songs with vocals, edits of existing recordings, and systems that play alongside a musician in real time. This monograph explains the methods behind these systems for readers familiar with neural-network training who are new to music generation. It introduces neural audio codecs and autoencoders, autoregressive and masked token models, diffusion and flow matching, sampling acceleration, and preference optimization in a shared notation. Worked examples connect training objectives and sampling procedures to published systems. The application sections relate the musical requirements of instrumental generation, songs, editing, and live performance to model design. Comparison tables record representations, methods, inputs, tasks, and release information documented in papers and official sources. Symbolic composition, speech, and sound effects are included where they connect to music audio. We explain how to interpret automatic metrics and learned judges, design and report listening tests, and assess evidence about data provenance, memorization, attribution, and output detection. Selected legal decisions and disputes illustrate the implications for training and release. The reviewed systems combine established generative paradigms with new representations, planning stages, and post-training procedures. Differences in data, scale, and evaluation limit what cross-system comparisons can establish about the sources of reported gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把音乐生成的表征、采样与评测放进同一套记号里，是这条线上少见的一次系统性梳理。</p>
+<hr>
+<h3 id="paper-2">2. Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge)</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38384" rel="noopener noreferrer" target="_blank">2610.38384</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, low-resource-tts, pronunciation-critic, rejection-finetuning, irish-gaeilge, character-error-rate, Laneguage | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: William Lane</p>
+<p><strong>Affiliation</strong>: Laneguage; Trinity College Dublin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech technology for Irish must be built from very little transcribed speech, yet the language&#39;s pronunciation is thoroughly documented in dictionaries and dialect descriptions. We ask whether that documentation can supervise the adaptation of a large pretrained text-to-speech model to a language it was never trained on. We adapt Qwen3-TTS to Irish using 12.8 hours of crowdsourced Common Voice speech, correcting two defects in the vendor fine-tuning script that training loss does not reveal (Appendix A), and reach character error rate (CER) 0.225 on held-out cross-corpus text, against 0.397 for an exhaustively tuned from-scratch system and 0.437 for zero-shot cloning. We then compile the Wiktionary pronunciation record into a lexicon and a phoneme critic, and use that critic as the verifier in one round of rejection fine-tuning: CER 0.159 cross-corpus and 0.067 in-domain, with the voice still anonymous across all 202 training speakers. The same critic explains why the voice cannot yet be steered to a minority dialect: 229 of 12,311 training clips lean Ulster against 8,451 Munster. Pronunciation documentation, converted into a verifier, is a practical lever for low-resource speech synthesis, and a way to measure what the available data cannot support.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 Wiktionary 发音文档转成 verifier 做一轮 rejection fine-tuning，用发音知识顶替大部分低资源语音数据。</p>
+<hr>
+<h3 id="paper-3">3. DRC-TTS: A Dual-Resolution Codec-Based Architecture for Lexicon-Free Malay Speech Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38316" rel="noopener noreferrer" target="_blank">2610.38316</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, malay-tts, discrete-codec, dual-resolution, lexicon-free, length-regulation, Universiti Sains Malaysia | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Tianhui Su; Tien-Ping Tan</p>
+<p><strong>Affiliation</strong>: Universiti Sains Malaysia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern discrete neural audio codecs facilitate speech synthesis by replacing continuous acoustic representations with low-frame-rate discrete token sequences. For Malay speech synthesis, character-level input reduces reliance on pronunciation lexicons. However, combining character-level inputs with low-frame-rate discrete codecs introduces a temporal alignment challenge. When predicted character durations are quantized into frame counts at 12.5 Hz, durations shorter than one codec frame may be assigned zero frames. Consequently, the corresponding character representations may be lost during length regulation, potentially leading to pronunciation omissions. This study proposes DRC-TTS, a dual-resolution codec-based architecture for lexicon-free Malay speech synthesis. The model expands character representations at a temporal resolution of 50 Hz and subsequently downsamples them through strided convolution to 12.5 Hz for discrete codec-token prediction. Objective evaluations show that the proposed model reduces the character error rate (CER) from 27.11% for the baseline to 21.86%, an absolute reduction of 5.25 percentage points. The proposed model also achieves a mean opinion score (MOS) of 4.30, compared with 4.12 for the baseline. These results suggest that the dual-resolution design may improve character-level alignment and perceived speech naturalness under the evaluated conditions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 点明低帧率离散 codec 会把短字符时长量化成 0 帧，并用 50Hz 到 12.5Hz 的双分辨率接住被丢掉的字符。</p>
+<hr>
+<h3 id="paper-4">4. Beyond Utterance-Level Speaker Similarity: Perception-Aligned Segmental Evaluation of Accent in Speech Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37912" rel="noopener noreferrer" target="_blank">2610.37912</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, accent-evaluation, listening-test, speaker-similarity, subword-annotation, objective-metrics, Centre for Speech Technology Research | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jinzuomu Zhong; Alice Ross; Catherine Lai; Korin Richmond</p>
+<p><strong>Affiliation</strong>: Centre for Speech Technology Research, University of Edinburgh</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Utterance-level similarity ratings do not reveal where perceived accent differences occur in generated speech. We introduce a segmental evaluation protocol combining speaker and accent similarity ratings with subword annotations of perceived accent differences provided by listeners from target accent regions. Using newly collected recordings, 47 retained listeners evaluate 200 content-matched reference--candidate pairs spanning four Scottish and Australian voices, two zero-shot TTS systems, and an articulation-based voice conversion system. Subword annotations locate salient pronunciation differences and sometimes yield different system rankings from similarity ratings. Speaker and accent ratings remain strongly associated (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.71</mn></mrow><annotation encoding="application/x-tex">ρ= 0.71</annotation></semantics></math></span>), highlighting the value of examining local perceptual evidence beyond these scores. Evaluation of seven objective distances reveals weak correspondence with subword selections, with correlations reaching at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">ρ= 0.22</annotation></semantics></math></span>. We release code, data, and an interactive demo to support the development of perceptually grounded segmental accent evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把口音差异发生在哪一段变成可标注的听测协议，同时证明现有客观距离几乎测不出这种局部差异。</p>
+<hr>
+<h3 id="paper-5">5. MiDiff: MIDI-Conditioned Diffusion Models for Drum Audio Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38619" rel="noopener noreferrer" target="_blank">2610.38619</a> | <strong>Score</strong>: 7.3 (relevance 7.5 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, drum-enhancement, midi-conditioning, stft-diffusion, symbolic-prior, classifier-guidance, Bar-Ilan | <strong>Categories</strong>: eess.AS, eess.SP | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Elad Aspis; Sharon Gannot</p>
+<p><strong>Affiliation</strong>: Bar-Ilan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bridging the semantic gap between perfect symbolic musical structure and severely degraded acoustic signals offers a powerful paradigm for high-fidelity audio restoration. We introduce MiDiff, a diffusion-based generative model for drum audio enhancement that conditions the reverse process on temporally aligned Musical Instrument Digital Interface (MIDI) piano rolls. We extend the Score-Based Generative Models for Speech Enhancement (SGMSE) framework in the complex Short-Time Fourier Transform (STFT) domain by integrating a pretrained MIDI encoder, multi-scale temporal alignment, and three complementary conditioning strategies: early injection, Feature-wise Linear Modulation (FiLM), and cross-attention. We further show that providing the same piano roll only through classifier guidance, driven by an Automatic Drum Transcription (ADT) model on the audio-only score, yields no measurable gain: the symbolic prior is effective when it conditions the score network. To relax the requirement for ground-truth MIDI at inference, we further propose a hybrid reverse schedule that transcribes the diffusion state online with the same noise-aware ADT network and hands over from the audio-only score to MiDiff at a tunable switch time, cutting test FAD by 47% relative to the audio-only baseline without any symbolic input (switch time selected on the test set). We train our model on the StemGMD dataset using a non-additive degradation pipeline that simulates room reverberation with echo, electret capsule frequency response, and soft-clipping saturation with noise. MiDiff substantially outperforms the SGMSE baseline in terms of Fréchet Audio Distance (FAD) on both the validation and held-out test sets. Ablation studies demonstrate that combining all three conditioning strategies yields superior performance and that authentic MIDI velocity dynamics are critical for effective symbolic conditioning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用 MIDI piano roll 条件化扩散反向过程修复鼓组，并证明符号先验只有条件 score 网络时才真正生效。</p>
+<hr>
+<h3 id="paper-6">6. SelectSep: Target-Selective Video Queries for Audio Source Separation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38624" rel="noopener noreferrer" target="_blank">2610.38624</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-source-separation, video-query, click-conditioning, target-selectivity, text-conditioning, Korea Advanced | <strong>Categories</strong>: cs.MM, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Suyeon Lee; Doyeop Kwak; Joon Son Chung</p>
+<p><strong>Affiliation</strong>: Korea Advanced Institute of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video-queried sound separation (VQSS) aims to isolate a target sound from an audio mixture using its corresponding video as a query. However, scene-level video queries can become ambiguous when multiple sounding objects are visible, particularly when the target and interferer are semantically similar. We propose SelectSep, a target-selective VQSS framework that jointly uses text and a single click coordinate to specify the target source and instance without requiring segmentation at inference time. We adapt the visual encoder through target-feature distillation with text and click conditioning, and then fine-tune the separator using the adapted visual features. We also introduce an on-screen interference setting, where both the target and interferer are visible, to evaluate target selectivity. Experiments on standard benchmarks and the on-screen interference setting demonstrate consistent improvements in separation quality and target selectivity, particularly for mixtures containing semantically similar sources.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用文本加一次点击代替分割掩码，解决画面里多个发声体同时可见时的目标歧义。</p>
+<hr>
+<h3 id="paper-7">7. Who Called? V33DA: A Physically Verified Multimodal Benchmark for Vocal Attribution in Zebra Finch Groups</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38109" rel="noopener noreferrer" target="_blank">2610.38109</a> | <strong>Score</strong>: 6.5 (relevance 6.5 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, vocal-attribution, multimodal-benchmark, zebra-finch, accelerometer-verification, spatial-reasoning, Institute of Neuroinformatics | <strong>Categories</strong>: cs.CV, cs.LG, cs.SD, q-bio.QM | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Maris Basha; Yuhang Wang; Xiaoran Chen; Longbiao Cheng; Luca Yapura; Anja T. Zai; Mathieu Salzmann; Richard Hahnloser</p>
+<p><strong>Affiliation</strong>: Institute of Neuroinformatics, University of Zurich and ETH Zurich; Swiss Data Science Center and CVLab, EPFL</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deciding which member of an animal group produced a vocalization and where that vocalization was produced are central to studying social communication but are rarely evaluated with physically verified ground truth. Existing resources either localize sounds without identifying the caller, or recognize individuals from isolated vocalizations without reliance on the 3D candidate geometry. We close this gap with V33DA, a dataset-centered multimodal benchmark for spatial vocal attribution in social zebra finches: it comprises 33,625 verified events coupling 5-channel audio with three camera views, calibrated 3D pose for every visible candidate, and per-bird radio telemetry across 10 individuals and three experiments. Caller identity is verified from an on-body accelerometer-derived vibration signal; this channel is withheld from benchmark models and used only by an on-body reference ceiling. Given a detected vocalization and the visible candidate birds, the task is to select the caller. We evaluate it under three regimes: session-disjoint testing on familiar birds from held-out recording dates, held-out-experiment transfer to a new cohort, and leave-one-individual-out evaluation on a bird whose vocalizations are held out from training. Reference methods expose a consistent gap between in-domain accuracy and transfer to unseen individuals: methods that can exploit familiar vocal identity perform well on known callers but degrade sharply on unseen ones, whereas candidate-aware methods preserving explicit spatial reasoning transfer substantially better. The on-body reference stays near-perfect across regimes, confirming the internal consistency of the accelerometer-verified labels. We release V33DA with fixed protocols and code for the evaluated methods, and V33DA++, an unevaluated companion set of verified overlapping-call events and +/-2 s context windows.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: wild-card 补位：它不做生成，而是给群体里谁发出了这声配上物理验证的真值，落在声音层面而非生成主线。  [wild-card=yes] 斑马草雀鸣叫归属的多模态基准与物理验证数据集，评测的是发声者识别，属音频数据集方向的补位。</p>
+<hr>
+<h3 id="paper-8">8. ODAQ-Collection: Expanding the Open Dataset of Audio Quality with a Focus on Spatial Distortions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37959" rel="noopener noreferrer" target="_blank">2610.37959</a> | <strong>Score</strong>: 6.0 (relevance 6.0 x 0.7 + quality 6.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-quality-assessment, binaural-distortion, mushra, open-dataset, spatial-audio, Netflix | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Chih-Wei Wu; Matteo Torcoli; Mhd Modar Halimeh; Pablo M. Delgado; Sascha Dick; Christoph Thompson; Phillip A. Williams; Emanuël A. P. Habets</p>
+<p><strong>Affiliation</strong>: Netflix; Fraunhofer Institute for Integrated Circuits IIS; Ball State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The Open Dataset of Audio Quality (ODAQ) is an expanding resource that addresses the scarcity of openly available data in audio quality assessment research. While previous contributions focused mainly on timbral distortions, with spatial processing limited to basic mid-side and left-right stereo conditions, we present a new contribution featuring high-quality music and speech recordings with diverse stereo images, controlled spatial distortions, and subjective listening test results from trained listeners in a laboratory setting. With 148 pairs of stereo audio samples processed by three different method classes, two applying controlled binaural cue distortions and one applying dialogue enhancement, this addition expands the collection to 688 pairs of processed and unprocessed audio signals spanning 17 processing method classes, along with 18,984 raw subjective ratings from listeners. All associated data and code are released as open resources to facilitate future expansions and research on objective audio quality metrics.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: wild-card 补位：它是评测资源而非生成方法，但把空间失真听不听得出来做成了带主观评分的公开语料。  [wild-card=yes] 开放音频质量数据集（含空间失真），属音频资源方向而非生成模型，补位计入。</p>
+<hr>
+<h3 id="paper-9">9. Universal Short-Time Fourier Transform: Data-Adaptive Window-Length Selection for Time-Frequency Analysis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37795" rel="noopener noreferrer" target="_blank">2610.37795</a> | <strong>Score</strong>: 5.8 (relevance 5.5 x 0.7 + quality 6.5 x 0.3) | <strong>Tags</strong>: AIGC-audio, stft, adaptive-window, renyi-entropy, overlap-add, time-frequency-analysis, Stony Brook | <strong>Categories</strong>: cs.IT, cs.SD, eess.AS, eess.SP, stat.ML | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Manan Mittal; Kanad Sarkar; Ryan M. Corey; John R. Buck; Andrew C. Singer</p>
+<p><strong>Affiliation</strong>: Stony Brook University; University of Illinois Urbana-Champaign; University of Illinois Chicago; University of Massachusetts Dartmouth</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The short-time Fourier transform (STFT) characterizes the local frequency content of time-varying signals by evaluating the discrete Fourier transform over a sliding analysis window. The STFT is governed by a fundamental resolution trade-off: a short window localizes rapid transients in time at the cost of frequency resolution, whereas a long window resolves closely spaced harmonics at the expense of temporal resolution. The Universal Short-Time Fourier Transform (U-STFT) resolves this trade-off sequentially by modeling the analysis window duration as a data-adaptive state variable that indexes the number of hops included in the current observation interval. At each frame, a bank of candidate window durations is scored using normalized order-three Rényi entropy to quantify joint time-frequency concentration. A window length trellis aggregates the resulting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><msup><mn>3</mn><mi>M</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(3^M)</annotation></semantics></math></span> candidate window schedules with linear complexity per frame, guaranteeing a cumulative mix-loss regret bound of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}((k+1)\log M)</annotation></semantics></math></span> relative to any hindsight window schedule with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> resolution changes over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> frames. By linearity of the Fourier transform, posterior expectation across the candidate bank yields a single spectrum equivalent to an STFT evaluated with a data-adaptive effective window, while an envelope-normalized synthesis stream guarantees exact overlap-add reconstruction. Evaluations on synthetic and marine bioacoustic signals demonstrate adaptive resolution tracking, enhanced spectral concentration, and exact time-domain invertibility.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: wild-card 补位：这是信号处理底座而非生成模型，但它把 STFT 的时频折中做成了数据自适应的在线决策。  [wild-card=yes] 数据自适应窗长的时频分析变换，是音频制作工具链的基础件而非生成模型，补位计入。</p>
+<hr>
+<h3 id="paper-10">10. Beyond Low-Pass Dynamics: Frequency-Selective Spiking Reservoirs with Resonant Neurons</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37906" rel="noopener noreferrer" target="_blank">2610.37906</a> | <strong>Score</strong>: 5.6 (relevance 5.5 x 0.7 + quality 6.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, spiking-reservoir, liquid-state-machine, frequency-selectivity, energy-efficiency, neuromorphic, Delft | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Aurora Micheli; Claudio Gallicchio; Nergis Tomen</p>
+<p><strong>Affiliation</strong>: Delft University of Technology; University of Pisa</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spiking reservoir computing combines the training efficiency of fixed recurrent reservoirs with the energy efficiency of event-driven inference, where computation is triggered by sparse spikes rather than executed densely at every timestep. However, existing spiking reservoirs almost exclusively rely on Leaky Integrate-and-Fire (LIF) neurons, whose low-pass dynamics limit their ability to distinguish information encoded at different temporal frequencies. We introduce HRF-Res, a liquid state machine in which LIF neurons are replaced by a heterogeneous population of Harmonic Resonate-and-Fire (HRF) neurons. These neurons exhibit intrinsic oscillatory dynamics and selectively respond to input frequencies, enabling the reservoir to capture frequency-specific temporal patterns. The result is more discriminative representations and higher classification accuracy than LIF-based reservoirs, achieved without sacrificing the energy efficiency of spiking computation, with up to 19x lower energy consumption than an equivalent non-spiking oscillatory reservoir. Evaluated on ten benchmarks spanning time series, sequential images, audio spike trains, and neuromorphic vision, HRF-Res achieves state-of-the-art accuracy among spiking reservoir methods. These results demonstrate that introducing frequency-selective dynamics into spiking reservoirs improves representational quality and classification performance while preserving their inherent energy efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card 补位：它是一套低功耗脉冲储备池方法，音频只是其十个基准之一，与语音语言模型没有直接关系。  [wild-card=yes] 频率选择性脉冲储备池（含音频脉冲轨基准），属音频表征与分类方向，补位计入。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

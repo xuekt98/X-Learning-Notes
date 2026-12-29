@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-14 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-14">← Daily arXiv Digest</a><span>/</span><span>2026-11-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-14 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Does Your World Model Know Actions Have Consequences?</a>
+<a href="#paper-2">2. Prediction or Persistence? What Future-Prediction Scores Miss About World Models</a>
+<a href="#paper-3">3. AFTER: A World Model with Adaptive Fast--Slow Timescales for Error-Driven Retention</a>
+<a href="#paper-4">4. What World Model Does Active Object Search Need? A Study under Imperfect Detection</a>
+<a href="#paper-5">5. ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving</a>
+<a href="#paper-6">6. BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model</a>
+<a href="#paper-7">7. Driving World Models Move the Camera, Not the Scene</a>
+<a href="#paper-8">8. Embedded Sim-to-Real Visual Servoing: Learned Reaching and Force-Guided Placement</a>
+<a href="#paper-9">9. What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation</a>
+<a href="#paper-10">10. VOKE: Visual Object Kinematics Estimator for Dexterous In-Hand Manipulation</a>
+<a href="#paper-11">11. FORGE: Force-Aware Multi-Granularity Control for Efficient Humanoid Loco-Manipulation</a>
+<a href="#paper-12">12. PolyMorphWBC: Whole-Body Control from End-Effector Trajectories for Quadrupedal Mobile Manipulation across Arm Morphologies with Extended Reach</a>
+<a href="#paper-13">13. What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</a>
+<a href="#paper-14">14. Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deployment Lessons and a Case for Graduated Force Authority</a>
+<a href="#paper-15">15. Robot Navigation and Obstacle Avoidance from Randomly Positioned External Cameras</a></details></aside><article><h3 id="paper-1">1. Does Your World Model Know Actions Have Consequences?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15048" rel="noopener noreferrer" target="_blank">2611.15048</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, sensitivity-analysis, counterfactual-audit, td-mpc2, Northwestern University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Ayush Gaggar; Jared Berry; Todd D. Murphey</p>
+<p><strong>Affiliation</strong>: Northwestern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embodied world models (WMs) are implicit learning systems that predict the next future latent state directly from observations and actions. Unique from other end-to-end learning systems, the dynamics predictor of WMs can simulate the environment&#39;s response to alternative actions without physical deployment nor pre-specifying states of the dynamical system. Current metrics focus on the quality of model outputs, e.g., clarity of reconstructions or task success, but fail to assess the fidelity of modeling consequences of counterfactual actions. Inspecting the forced response to action perturbations through sensitivity analysis is one way to audit how well WMs can predict the consequences of counterfactual actions. Deploying WMs on hardware will require new evaluation frameworks to analyze the tradeoffs between state error and accurate sensitivity prediction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 论文指出当前世界模型的评测只看重建清晰度或任务成功率，无法反映它是否真的建模了动作的后果；作者在 TD-MPC2 上提出动作扰动指标 AP=‖Δ̂−Δ‖/‖Δ‖，用 86 个初始状态、4 维动作空间的 8 个单位球方向与 50 条 on-policy 轨迹共 34,400 次扰动来量化灵敏度，结果显示加噪动力学头的状态误差与模仿学习头相当，动作灵敏度预测精度却分别高约 16% 与 48%。</p>
+<hr>
+<h3 id="paper-2">2. Prediction or Persistence? What Future-Prediction Scores Miss About World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15082" rel="noopener noreferrer" target="_blank">2611.15082</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, video-world-model, evaluation, persistence-baseline, vjepa, Deccan AI | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Animesh Maheshwari</p>
+<p><strong>Affiliation</strong>: Deccan AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained video world models are compared and chosen as components for robot learning largely by future-prediction scores. On its own, such a score cannot be read as evidence of prediction, because it mixes encoder quality, the near future&#39;s resemblance to the recent past, and the predictor&#39;s own contribution. We separate the three with a matched control. On 27,000 future-retrieval trials from household egocentric video, a model must pick the true continuation of a clip among eleven candidates from the same video (chance 0.091), ranked zero-shot by its own training criterion. Each model is paired with a persistence control, an identical copy whose predictor is never invoked, so the paired difference isolates the predictor. Score and contribution dissociate within the native-video V-JEPA family alone: the predictor adds +0.291 top-1 for V-JEPA 2.1 but +0.03 to +0.04 for V-JEPA 2 on the identical trials. Across five models the contribution ranges from +0.291 to negative, and it is negative only for the two action-conditioned models, which we evaluate outside their training regime. Persistence alone recovers the encoder ordering expected from pretraining, a sign that the probe tracks real signal. We suggest reporting each future-prediction score together with its persistence baseline. The gap between them, not the score, is what makes the number interpretable: a necessary check costing one forward pass. Establishing downstream usefulness is a separate matter, for a planning or control evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 论文指出预训练视频世界模型的未来预测分数同时混入了编码器质量、近未来与近过去的相似度以及预测器自身的贡献；作者在 27,000 次未来检索试验（11 选 1，随机基线 0.091）上把每个模型与一个从不调用预测器的持久性对照配对，发现 V-JEPA 2.1 的预测器贡献 +0.291，而 V-JEPA 2 只有 +0.028~0.041，五个模型的贡献从 +0.291 一路到负值，因此入选 world_model。</p>
+<hr>
+<h3 id="paper-3">3. AFTER: A World Model with Adaptive Fast--Slow Timescales for Error-Driven Retention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15215" rel="noopener noreferrer" target="_blank">2611.15215</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, dynamics-adaptation, multi-timescale, fast-slow, Tongji University | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 62</p>
+<p><strong>Authors</strong>: Haoyi Zhang; Qi Zhang; Yunfan Ren; Yi Bin; Lei Zhu; Heng Tao Shen</p>
+<p><strong>Affiliation</strong>: Tongji University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In robotics and embodied AI, a core challenge for world models is adapting to sudden, persistent, yet initially unknown changes in robot dynamics during interaction. For instance, when a robotic arm grasps an object with an unknown payload, the robot dynamics change suddenly. If the world model fails to adapt, its prediction errors accumulate over the open-loop rollout and ultimately mislead the robot&#39;s actions. Existing world models, however, struggle to simultaneously satisfy three critical requirements for dynamics adaptation: responsiveness, reacting promptly to sudden changes to curb prediction error accumulation; stability, distinguishing persistent changes from transient disturbances to prevent incorrect updates; and persistence, retaining the adapted dynamics without new observations so that later predictions do not revert to the old dynamics. Inspired by predictive coding in the human brain with multi-timescale adaptation, we propose AFTER-WM, a world model with Adaptive Fast-slow Timescales for Error-driven Retention, whose prediction errors drive a fast correction that fades and a slow correction that persists, while dynamically adjusting the combination weights of pre-trained experts without altering them, to overcome the trade-offs among responsiveness, stability and persistence. On five simulated robot datasets and real UAV data, AFTER-WM has a lower multi-step mean error than all ten compared models and the highest mean return in a joint-failure control task. In simulation, its multistep mean error is 16%-34% below the strongest compared model&#39;s and is also the lowest 1-4 steps after a change and under transient disturbances alone, and its step-40 error is the lowest as well, reflecting responsiveness, stability and persistence. All code (method, baselines, experiments) and datasets will be released online.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 世界模型要在机器人动力学突变时同时满足响应性、稳定性与持久性三个要求，AFTER-WM 用预测误差驱动一快一慢两路修正，并只调整预训练专家的组合权重而不改动专家本身；在 2 个已有变更协议数据集、3 个新仿真数据集和 1 个真实 UAV 数据集共 6 个数据集上，它的多步平均误差比 10 个对比模型中最强者低 16%<del>34%，并在变化后 1</del>4 步与第 40 步误差上均为最低。</p>
+<hr>
+<h3 id="paper-4">4. What World Model Does Active Object Search Need? A Study under Imperfect Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15689" rel="noopener noreferrer" target="_blank">2611.15689</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, active-search, belief-state, object-search, detection-noise, Superb AI | <strong>Categories</strong>: cs.RO, eess.SY | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Kyeongryeol Go</p>
+<p><strong>Affiliation</strong>: Superb AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In active object search, a robot must decide where to look and when to stop. Imperfect detection complicates both decisions: a non-detection may indicate occlusion, an out-of-view target, or a false negative, while a detection may be a false positive. This raises the question of which representations a world model needs to support reliable search under imperfect detection. We introduce Bayesian Active Miss-aware Object Search (BAMOS) to investigate how target belief, occupancy belief, and detector errors affect search decisions. Through comprehensive ablations in Isaac Sim and HSSD houses, we examine the roles of these representations and their update mechanisms across different detector configurations. Notably, target belief and its update mechanisms are critical to search performance, with their contribution generally increasing as detection errors become more prevalent. These findings highlight the importance of maintaining and updating target beliefs to support reliable active search under uncertain detector observations, providing insights into the design of world models for embodied agents. Code is available in <a href="https://github.com/gokyeongryeol/BAMOS" rel="noopener noreferrer" target="_blank">https://github.com/gokyeongryeol/BAMOS</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 主动物体搜索在检测不完备时需要世界模型给出目标信念、占据信念与检测器误差，论文提出只预测「检测与否」而不重建场景的贝叶斯世界模型 BAMOS；在 Isaac Sim 的 345 个测试回合与 HSSD 42 个房屋共 1,248 个 ObjectNav 验证回合上做消融，显示目标信念及其更新机制对成功率的贡献最大，且该贡献随检测错误变多而增大，因此入选 world_model。</p>
+<hr>
+<h3 id="paper-5">5. ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16579" rel="noopener noreferrer" target="_blank">2611.16579</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa, latent-planning, autonomous-driving, trajectory-reranking, Nanyang Technological University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Ziying Song; Shengkai Zhang; Caiyan Jia; Lei Yang; Lin Liu; Yuchen Liu; Ziyang Liu; Zirui Li; Gang Wang; Peiliang Wu; Li Wang; Yadan Luo</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Beijing Jiaotong University; Dalian University of Technology; North University of China; Tsinghua University; NingboTech University; Yan Shan University; Beijing Institute of Technology; The University of Queensland</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint-Embedding Predictive Architectures (JEPAs) enable future prediction in latent space without pixel reconstruction. However, latent predictive consistency alone does not establish the relative driving quality of candidate plans. We present ActWorld-JEPA, a joint-embedding formulation for candidate-based driving. Where Plan-Conditioned JEPA (PC-JEPA) uses global and step-wise trajectory intentions to guide recurrent latent prediction, then combines the predicted future with the current scene through gated cross-attention; Relational Residual Reranking (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">R^3</annotation></semantics></math></span>) models agreement and discrepancy between plan and future representations under planning supervision, yielding bounded, gated residual corrections to the base planning scores. This formulation connects latent prediction to candidate selection using only observed context and proposed trajectories at inference. Benchmark-specific implementations report 94.1 PDMS on NAVSIM v1 navtest, with the final selector calibrated using aggregate NAVTEST feedback, and 91.6 and 42.7 EPDMS on NAVSIM v2 navtest and navhard, respectively. The nuScenes evaluation reports a mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">L_2</annotation></semantics></math></span> error of 1.20 m and a predicted collision rate of 0.76% over 1--6 s. This work provides an effective path from JEPA&#39;s predictive representations to driving decisions informed by anticipated consequences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 论文用 JEPA 式潜空间预测给候选轨迹排序，把计划条件潜预测 PC-JEPA 与计划—未来表征的 Relational Residual Reranking（R³）接到候选式驾驶决策上；在 NAVSIM v1 navtest 上取得 94.1 PDMS，超过 Drive-JEPA 的 93.7 与 DriveDPO 的 90.0，NAVSIM v2 navtest/navhard 为 91.6 与 42.7 EPDMS，nuScenes 上 1–6 秒平均 L2 误差 1.20 m、预测碰撞率 0.76%。</p>
+<hr>
+<h3 id="paper-6">6. BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14815" rel="noopener noreferrer" target="_blank">2611.14815</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, driving-world-model, bev-video, video-diffusion, ego-control, NVIDIA | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Junyoung Seo; Jaewoo Seo; Seungryong Kim; Laura Leal-Taixé; Xiuming Zhang; Seung Wook Kim</p>
+<p><strong>Affiliation</strong>: NVIDIA; KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Driving world models aim to simulate how a scene unfolds under different ego actions. This requires plausible motion of surrounding vehicles as well as precise ego-trajectory control. Learning vehicle motion from perspective video alone is challenging because motion is entangled with appearance and vehicles can be occluded. Prior work therefore conditions video generation on layouts that specify vehicle motion, providing control over surrounding vehicles but requiring their future trajectories as inputs. We introduce BirdDreams, an autoregressive driving world model that jointly generates perspective video and a schematic bird&#39;s-eye-view (BEV) video, making scene layout part of the predicted future. The BEV, rendered from scene annotations for training, depicts roads and vehicles as simple shapes at a fixed metric scale, providing a top-down view of their positions and motion with reduced occlusion between vehicles. Perspective video, by contrast, retains scene details that the BEV omits, such as traffic signals and object appearance. Joint attention between two video diffusion transformers, one per stream, lets each stream inform the other during generation. The predicted BEV also provides a geometric interface for ego control: we translate and rotate its latest frame along an input ego trajectory and use the resulting frames as a soft condition that shows how the scene would appear to move if only the ego vehicle moved. At inference, BirdDreams generates both videos from a single camera image without requiring an HD map or vehicle-state inputs. On PhysicalAI-AV and nuScenes, BirdDreams follows input ego trajectories more faithfully than prior driving world models and generates more plausible ego motion without ego-action conditioning. Human evaluation shows that BirdDreams outperforms a perspective-only baseline in generating realistic surrounding-vehicle behavior.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 驾驶世界模型从透视视频学运动会被外观与遮挡纠缠，BirdDreams 联合生成透视视频与固定尺度鸟瞰图视频，让场景布局本身成为被预测的未来；无自车动作条件时在 PhysicalAI-AV 与 nuScenes 上 minADE 为 6.15/3.91、minDTW 258/205，均优于 OmniDreams (Vanilla) 的 7.76/6.20 与 413/393，且推理时只需单张相机图像、不需要 HD 地图或车辆状态输入。</p>
+<hr>
+<h3 id="paper-7">7. Driving World Models Move the Camera, Not the Scene</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15260" rel="noopener noreferrer" target="_blank">2611.15260</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, driving-world-model, plan-conditioning, scene-response, training-free, Chongqing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Yuqiao Feng; Xiaoyu Ao</p>
+<p><strong>Affiliation</strong>: Chongqing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Plan-conditioned driving world models are used to compare candidate plans, so their forecast should change with the plan as the real scene would, yet widely used control metrics check only whether the camera follows the command. Recorded drives already contain real outcomes of plans that were never driven: retiming a log gives pose-matched images and LiDAR for other speeds, and a stereo rig records a laterally shifted view. Against these references, released world models move their camera but barely move the scene: their scene response, the share of the real change in distance that the forecast reproduces, reaches at most about a third of real video&#39;s, and the trajectory score cannot tell an executed speed command from an ignored one. Interventions inside the generator trace the failure to the plan&#39;s channel. The forecast geometry follows the context frames; once they carry the planned geometry, plan tokens add little. ReTime-Compose therefore delivers the plan as geometry, without training. It transports the frames of one logged-speed rollout to the planned cameras, and the frozen model completes only what no frame covers. Frozen generators then follow a 0.54 m lateral shift nearly as the real scene does on KITTI, nuScenes and Argoverse 2, and respond more than re-sampling to slow-down plans in three generators and to speed-up plans in two.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 论文用真实录像构造反事实参照（重定时录像得到不同速度下的位姿对齐图像与激光雷达，立体双目记录 0.54 m 横向平移），据此提出场景响应 α；已发布的驾驶世界模型 α 最高只有 0.23（Orbis 2），而真实视频是 0.64–0.73，轨迹分还分不出「执行了速度指令」和「忽略指令」，因此入选；无需训练的 ReTime-Compose 把计划当几何搬运帧，让冻结模型跟随 0.54 m 横移。</p>
+<hr>
+<h3 id="paper-8">8. Embedded Sim-to-Real Visual Servoing: Learned Reaching and Force-Guided Placement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15658" rel="noopener noreferrer" target="_blank">2611.15658</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, sim-to-real, visual-servoing, force-control, embedded-ai, University of Twente | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Dezhi Sun; Duy Khang Banh; Kenan Niu</p>
+<p><strong>Affiliation</strong>: University of Twente</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embedded perception-to-control systems must combine visual targeting with reliable contact handling under tight computational constraints. We present a shared architecture on an NVIDIA Jetson AGX Orin controlling a Franka Research 3 through Cartesian impedance control. RealSense D435i observations, YOLO11-seg segmentation, depth back-projection, and hand--eye calibration provide metric robot-frame targets. We compare two strategies: compact proximal policy optimization (PPO) policies transferred from simulation for object- and hole-region reaching, and force-guided Cartesian placement using approximately 2 N normal contact and spiral search. The PPO policies achieved 87.2% and 83.1% success over 1000 simulation episodes each. Across 50 real-robot trials per strategy, the learned hybrid and force-guided analytical pipelines achieved 70.0% and 74.0% completion, respectively. Mean perception latency with TensorRT was 34.55 ms. These results support an embedded architecture combining learned free-space reaching with explicit contact correction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 论文把感知到控制的整链路放进 NVIDIA Jetson AGX Orin：RealSense D435i、YOLO11-seg、深度反投影与手眼标定给出机器人坐标系下的度量目标，PPO 策略在 RLBench 上每个任务 1000 回合成功率 87.2% 与 83.1%，真机各 50 次试验完成率 70.0% 与 74.0%，TensorRT 下平均感知延迟 34.55 ms，是本批嵌入式部署证据最完整的 sim-to-real 工作。</p>
+<hr>
+<h3 id="paper-9">9. What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16246" rel="noopener noreferrer" target="_blank">2611.16246</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, experience-distillation, embodied-navigation, lora, Tsinghua Shenzhen International Graduate | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jinze Tao; Yuxiao Han; Kangkang Dong; Yancong Wei; Xiaojun Zhu; Bokui Chen; Houde Liu</p>
+<p><strong>Affiliation</strong>: Tsinghua Shenzhen International Graduate School, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Navigation agents use a large language model (LLM) planner to call a vision-language-action (VLA) model. Each episode needs the LLM, adding cost and delay. We distill successful agent experience into the VLA instead of distilling the planner. The VLA then navigates alone at test time. Agent sessions are not VLA demonstrations. They include motions driven by planner tools and sub-instructions, along with detours. We present H2E, a task-level experience distillation method that converts these sessions into VLA training data. Every motion becomes a VLA action under the original task instruction, with the resulting poses as targets. H2E masks the loss on steps that move away from the goal. It labels every visited state within 1 m of the goal as a stop. We then update the VLA with low-rank adaptation. The VLA learns to stop at the goal and find goals the base model never reaches. On all 3,189 REVERIE-CE val-unseen episodes, H2E raises the success rate of an 8B VLA from 35.0% to 44.9%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 导航智能体每回合都要调 LLM 规划器，成本与延迟都高，论文提出 H2E：把调用 VLA 的智能体会话转成 VLA 训练数据，每个运动在原任务指令下变成一个 VLA 动作目标，背离目标的步骤屏蔽损失、离目标 1 m 内的访问状态一律标为停止，再用 LoRA 更新 VLA；在 REVERIE-CE 全部 3,189 个 val-unseen 回合上，8B VLA 成功率从 35.0% 提升到 44.9%，而测地线适应没有增益。</p>
+<hr>
+<h3 id="paper-10">10. VOKE: Visual Object Kinematics Estimator for Dexterous In-Hand Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16423" rel="noopener noreferrer" target="_blank">2611.16423</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, in-hand-manipulation, object-kinematics, pose-refinement, perception, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Shengjia Zhu; Wenqiang Xu; Lin Shao</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; National University of Singapore; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-based dexterous in-hand manipulation requires knowing not only where an object is, but also how it moves. However, most robotic manipulation systems rely on off-the-shelf visual perception models whose outputs are limited to static object masks, geometry, or 6D poses, leaving downstream controllers to infer object dynamics implicitly from noisy visual observations. We present VOKE, a kinematics-aware perception framework that augments existing object and hand-object pose estimators to recover a complete object kinematic state comprising pose, linear and angular velocity, and linear and angular acceleration. VOKE contains two core perception modules and a downstream application study. First, a Pluggable Kinematics Module (PKM) attaches to the output of a standard pose estimator and predicts the object&#39;s linear and angular velocity and acceleration from temporal visual features. Second, a Kinematics-guided Pose Refinement Module (KPRM) converts this motion vector into a second-order, motion-prior reference pose and refines the per-frame pose estimates. We evaluate VOKE on DexYCB and OakInk, where it consistently improves object pose estimation across three different backbones and substantially reduces velocity and acceleration estimation error compared with pose differencing. As a downstream application, we use Kinematics-Augmented Reinforcement Learning (KARL) to compare a kinematics-augmented policy with a pose-history baseline. After training the policies in simulation, we transfer the kinematics-augmented policy to the physical robot without policy fine-tuning, demonstrating the complete perception-to-control pathway in the target domain.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 灵巧在手的操作需要的不只是物体位姿，还有速度与加速度，VOKE 用可插拔运动学模块从时序视觉特征预测物体线/角速度与线/角加速度，再用运动学引导的位姿精化模块把运动矢量转成二阶运动先验参考位姿去修正逐帧估计；在 DexYCB 与 OakInk 上跨 3 种骨干一致提升，平移 RPE 下降 41.0%–64.4%，下游运动学增强强化学习策略成功率 78.90% 对位姿历史基线的 68.20%。</p>
+<hr>
+<h3 id="paper-11">11. FORGE: Force-Aware Multi-Granularity Control for Efficient Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17142" rel="noopener noreferrer" target="_blank">2611.17142</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, humanoid, loco-manipulation, force-estimation, whole-body-control, Shanghai AI Laboratory | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Liangjun Xing; Ke Fan; Kailin Li; Bin Wang; Xiaojie Niu; Qingwei Ben; Jiafei Cao; Wei Yao; Yebin Liu; Jingbo Wang; Weinan Zhang</p>
+<p><strong>Affiliation</strong>: Shanghai AI Laboratory; Tsinghua University; Zhejiang University; Shanghai Jiao Tong University; The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid loco-manipulation requires coordinated locomotion, balance regulation, and manipulation under frequent contacts, making teleoperated demonstration collection difficult: a practical controller must simultaneously provide precision, stability, and contact awareness. We propose FORGE, a force-aware multi-granularity control system with a coarse-to-fine command space spanning velocity navigation, planar foot placement, wrist-pose tracking, and optional force-conditioning inputs. Policy training requires no full-body human motion trajectories or joint-angle references; deployment consumes only sparse bilateral wrist poses relative to the pelvis, coarse motion commands, and optional desired wrist-load inputs. For sustained contact, FORGE combines a momentum observer with a learned correction trained using simulator contact-force supervision. At deployment, it estimates low-frequency, wrist-equivalent interaction forces from proprioception and reconstructed low-level arm PD torques, without wrist force/torque sensors. A quasi-static virtual-target loop uses this estimate and an optional desired applied-force input to adapt the wrist target. A frozen locomotion prior and asymmetric residual actions stabilize manipulation-induced whole-body corrections. Experiments evaluate unified-control stability, task-space tracking, quasi-static wrist-equivalent force estimation, squeezing forces during sustained contact with a rigid box, and downstream diffusion-policy execution of a squat-and-lift task across payload conditions. Website: <a href="https://bb0928.github.io/forge/" rel="noopener noreferrer" target="_blank">https://bb0928.github.io/forge/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: FORGE 用粗到细的命令空间覆盖速度导航、平面足底落位、腕部位姿跟踪与可选力条件，训练不需要全身人体动作或关节角参考，部署只吃骨盆相对的双腕位姿与可选期望腕部载荷；混合力估计在 x/y/z 三轴的 RMSE 为 0.81/1.97/0.87 N，明显优于纯动量观测器的 2.83/5.15/3.02 N，0–2 kg 载荷的搬运任务每种 20 次试验分别成功 20/20、20/20、18/20、18/20。</p>
+<hr>
+<h3 id="paper-12">12. PolyMorphWBC: Whole-Body Control from End-Effector Trajectories for Quadrupedal Mobile Manipulation across Arm Morphologies with Extended Reach</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15117" rel="noopener noreferrer" target="_blank">2611.15117</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, mobile-manipulation, whole-body-control, morphology-conditioning, extended-reach, [unverified] | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Heng Li; Yang Li; Yifan Duan; Ren Fang; Matao Duan; Wenhao Yu; Lu Zhang; Jianmin Ji; Yanyong Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Quadrupedal mobile manipulators can extend their manipulation workspace by coordinating the mounted arm with the mobile base. At the task level, short-horizon end-effector (EE) trajectories provide an interface for specifying the desired manipulation motion without prescribing how it should be realized by the arm and base. However, executing such trajectories remains challenging because the controller must determine when and how the base should move, and this decision depends on the mounted-arm morphology. We therefore present PolyMorphWBC, a hierarchical controller that takes an EE trajectory as the sole task-level motion command and generates coordinated arm--base motions across four families of 6-DoF mounted arms, with extended-reach trajectories beyond the initial fixed-base reach. Within PolyMorphWBC, a trajectory-conditioned coordinator determines the base motion from previewed EE targets, while arm-specific Inverse Kinematics (IK) tracks the current target, and a frozen locomotion backend executes the resulting motion. Cross-arm reuse is enabled by a Unified Robot Description Format (URDF)-derived morphology conditioning, together with online residual-wrench feedback. We train PolyMorphWBC on procedurally generated arms and structured trajectories within and beyond fixed-base reach. In IsaacLab, it achieves 93.95% completion with 2.30cm position error and 4.81° orientation error on held-out trajectories and arm morphologies. In MuJoCo evaluation against UMI-on-Legs, PolyMorphWBC reduces EE position error by 69--72% and orientation error by 91--97% across four within- and extended-reach trajectories. On a physical Go2--ARX5 system, we demonstrate language-conditioned extended-reach pick-and-place using EE trajectories from pi_0 without vision-language-action (VLA)-generated base commands.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: PolyMorphWBC 把短时域末端执行器轨迹当作唯一任务级运动指令，用轨迹条件协调器决定基座何时与如何移动，由臂专属 IK 跟踪当前目标、冻结的 locomotion 后端执行；靠 URDF 派生的形态条件化与在线残差力反馈实现跨臂复用，在 IsaacLab 上留出轨迹与留出臂形态的完成率 93.95%、位置误差 2.30 cm、姿态误差 4.81°，MuJoCo 上对 UMI-on-Legs 的位置误差降低 69%–72%、姿态误差降低 91%–97%。</p>
+<hr>
+<h3 id="paper-13">13. What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15491" rel="noopener noreferrer" target="_blank">2611.15491</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, action-chunking, async-inference, dynamic-manipulation, Karlsruhe Institute of Technology (KIT) | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zhuoyue Li; Zhendong Han; Pankhuri Vanjani; Wenting Li; Rudolf Lioutikov</p>
+<p><strong>Affiliation</strong>: Karlsruhe Institute of Technology (KIT); Robotics Institute Germany (RIG)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models predict chunks of future actions, and when objects move, those chunks go stale before they are executed. We study what makes a pretrained VLA reactive, using \pihalf{} on two dynamic simulation benchmarks and three real-robot tasks. We vary the prediction and execution horizons, compare synchronous and asynchronous inference, test methods that deliver actions sooner or keep successive chunks continuous, and adapt the policy with motion cues and latent-space reinforcement learning. The best prediction horizon is about one second, and the best execution horizon depends on the checkpoint. Short horizons help more with asynchronous execution, and methods that keep the trajectory continuous outperform those that only reduce latency. Adapting the policy repairs targeted failures, but on the conveyor task changing the execution horizon gained as much. Reactivity depends on the execution pipeline as much as on the policy, so both should be evaluated together.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: VLA 预测的动作块在物体移动后会过期，论文在两个动态仿真基准与三个真机任务上系统改变预测与执行时域：最佳预测时域约为 1 秒（DOM 25 步 @25 Hz、DOMINO 30 步 @30 Hz），最佳执行时域取决于检查点（1k 在 s=5、5k 在 s=15），保持轨迹连续的方法优于单纯降延迟，熵自适应时域 AAC 从未超过最佳固定时域。</p>
+<hr>
+<h3 id="paper-14">14. Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deployment Lessons and a Case for Graduated Force Authority</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15928" rel="noopener noreferrer" target="_blank">2611.15928</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, humanoid-safety, emergency-stop, deployment, force-authority, University of Colorado Boulder | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Max Conway; Yutong Zhang; Allen Devaraj; William Xie; Alessandro Roncone; Nikolaus Correll</p>
+<p><strong>Affiliation</strong>: University of Colorado Boulder; University of Notre Dame</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-size humanoid robots are being considered for hazardous industrial work such as disassembling electric-vehicle batteries. We describe the safety mechanisms of an open-source autonomy stack for the Unitree H1-2 humanoid and what deploying them taught us. All joint commands pass through a safety layer that runs separately from the control software. It enforces joint position, velocity, and torque limits, and it stops the robot when a state estimate becomes stale or when the hard-wired emergency stop (e-stop) is pressed or disconnected. We pushed the standing robot until it lost balance. With a model-predictive lower-body controller it never recovered, and the operator had to press the e-stop in every trial. Pressing it removes balance control, and the robot falls. The safety layer&#39;s own limits trigger the same stop, and limits chosen for manipulation were exceeded during normal walking. Near an operator or a battery pack, the fall can be more dangerous than the cause of the stop. Joint limits bound how much force a robot can apply, but not when applying it is appropriate. Drawing on research on responsibility and on child and adolescent development, we therefore make a case for granting robots force authority in stages, with a person or organization explicitly responsible for its use.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 论文公开了 Unitree H1-2 全尺寸人形机器人的开源自主栈中与控制软件分离运行的安全层，它强制关节位置、速度与力矩上限，并在状态估计变陈旧或硬接线急停被按下或断开时停机；推挤试验里 MJPC 下操作员每次都必须按急停（4.68±2.86 s），而 ALMI 在 15 次试验中 14 次恢复；由于急停直接切掉力矩，机器人倒下可释放约 600 J 能量，因此入选 embodied_ai 方向。</p>
+<hr>
+<h3 id="paper-15">15. Robot Navigation and Obstacle Avoidance from Randomly Positioned External Cameras</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16282" rel="noopener noreferrer" target="_blank">2611.16282</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, visual-navigation, exocentric-vision, obstacle-map, sim-to-real, University of Tsukuba | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Raul Steinmetz; Jair Augusto Bottega; Ayanori Yorozu; Akihisa Ohya</p>
+<p><strong>Affiliation</strong>: University of Tsukuba</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study robot navigation in indoor environments from fixed exocentric cameras (infrastructure-mounted, external to the robot). We show that standard Proximal Policy Optimization (PPO), which succeeds with onboard cameras, fails to learn this navigation end-to-end in our setup. This failure results from the perspective mismatch between exocentric observations and egocentric action and goal formulations, which is too complex to resolve from the reward signal alone. To address this, we propose Viewpoint-Invariant Navigation from Exocentric Cameras (VINE). VINE uses an obstacle map estimation network, trained with supervised learning, that takes exocentric images, camera pose, robot pose, and room dimensions as input and produces a viewpoint-invariant obstacle map. This map can be used either by a PPO policy or by a planner such as A*. VINE&#39;s map estimation performs better than perspective mapping approaches, handles cameras placed across a wide range of positions and orientations without view-specific tuning, requires only approximate camera pose estimates (noise with a standard deviation of 30cm per axis in x, y, and z and about 20° of rotation error on average), is robust to intrinsic variation, and extends to two-camera setups with partial coverage. Despite operating from cameras randomized in position during evaluation, VINE surpasses the navigation success rate of PPO with an onboard camera in simulated environments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 标准 PPO 用机载相机可以学会导航，但换到外置固定相机就训不出来，论文提出 VINE：用监督学习的外置相机障碍物地图估计网络（输入图像、相机位姿、机器人位姿与房间尺寸）产出视角无关地图，再交给 PPO 或 A*；在随机相机设置下 VINE-PPO 单相机成功率 92.3%、双相机 93.5%，高于机载 PPO 的 83.9%，而固定世界相机的 PPO 只有 24.7%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

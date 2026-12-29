@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-23 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-23">← Daily arXiv Digest</a><span>/</span><span>2026-10-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-23 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos</a>
+<a href="#paper-2">2. EmoFI-TTS: Face-Conditioned Expressive Voice Synthesis with Intensity Modulation</a>
+<a href="#paper-3">3. Piano2Pop: Expanding Piano Demos into Pop Productions Without Aligned Supervision</a>
+<a href="#paper-4">4. CAVC: Convergence-Adaptive Audio-Visual Cache for Modality-Asymmetric Diffusion Generation</a>
+<a href="#paper-5">5. When Do Self-Supervised Representations Help Speech Restoration?</a>
+<a href="#paper-6">6. HC-AINet: An Auditory-Inspired Network with Harmonic Compensation for Low-Complexity Speech Enhancement</a>
+<a href="#paper-7">7. Measuring the Verifier's Floor: How Much Apparent Rare-Word Text-to-Speech Error Is ASR Error?</a>
+<a href="#paper-8">8. MQAScore: Fine-Grained Text-Music Alignment Evaluation via Large Audio Language Model</a>
+<a href="#paper-9">9. MixJudge: Learning a Language-Queryable Critic for Vocal Mixing</a>
+<a href="#paper-10">10. Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization</a></details></aside><article><h3 id="paper-1">1. HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30470" rel="noopener noreferrer" target="_blank">2610.30470</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-cloning, talking-video, multimodal-TTS | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Pavel Andreev, Andrei Gusev, Adithya Narayan, Yi Ren, Ivan Somov, Zijian Li, Sergey Demyanov, Viktor Goriachko, Alan Tan, Nik Nolte, Sam Prokopchuk, Andy Pan</p>
+<p><strong>Affiliation</strong>: HeyGen Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most voice-cloning systems are built for audio alone: they copy the reference recording&#39;s delivery and acoustics, so a voice cloned on a phone sounds like a phone recording whether the speaker is pictured in a studio, on a street, or in a cathedral. Speech for a talking video should sound like the pictured person speaking in the pictured place. We present HeyGen Voice, a scene-aware voice-cloning model that separates who is speaking from how and where: it keeps the speaker&#39;s voice from an everyday recording while the target image sets the delivery and acoustics. Prior image-conditioned TTS does half of this job: it either adds scene acoustics without keeping a specific speaker or infers a voice from a face. HeyGen Voice is a multimodal autoregressive transformer conditioned on the image, speaker and scene captions, and the voice recording, trained in five stages that move from multilingual TTS pretraining through simulated and real cross-scene adaptation to reinforcement and preference optimization. Two clone policies trade scene adaptation against fidelity to the original recording, and an audio anchor holds long scripts in one voice and one acoustic environment. Listeners prefer HeyGen Voice over leading commercial systems across a third-party arena, production votes, and talking-video studies: it ranks first (Elo 1201) on the public Artificial Analysis controlled-voice TTS leaderboard (October 2026); in a blind test, users cloning their own voice chose it over ElevenLabs v4 and Cartesia Sonic 3.6 in 62% and 54% of votes; and volunteers rated talking videos of their own digital twin about 10 to 30 points higher (out of 100) when voiced by HeyGen Voice than by leading commercial alternatives. Try HeyGen Voice and hear samples at <a href="https://heygen.com/heygen-voice" rel="noopener noreferrer" target="_blank">https://heygen.com/heygen-voice</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 场景感知的语音克隆：把「谁在说」与「在哪儿说、怎么说」彻底分开，本批音频生成侧最完整的产品级技术报告。</p>
+<hr>
+<h3 id="paper-2">2. EmoFI-TTS: Face-Conditioned Expressive Voice Synthesis with Intensity Modulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30477" rel="noopener noreferrer" target="_blank">2610.30477</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, TTS, emotion-control, intensity-modulation | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yejin Jeon, Luel Hagos Beyene, Marie Maltais, Hyounghun Kim, David Ifeoluwa Adelani</p>
+<p><strong>Affiliation</strong>: Mila-Québec AI Institute; McGill University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controlling emotional intensity remains challenging in expressive text-to-speech synthesis, particularly when emotion must be inferred without explicit labels. We propose EmoFI-TTS, a face-conditioned framework that derives emotion category and intensity from a single facial image while extracting speaker characteristics from reference audio. Modality-specific representations are fused to condition a pretrained speech synthesizer, with cross-speaker training encouraging separation of affect and vocal identity. An intensity-conditioned refinement module enhances the generated mel-spectrogram, while interpolation of learned intensity embeddings enables continuous control without additional training. On speaker-disjoint MEAD evaluation, EmoFI-TTS achieves on average 64.4% and 75.2% objective and subjective emotion intensity accuracies, while retaining low word error rate and high naturalness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 从单张人脸推断情绪<strong>类别与强度</strong>，并用插值实现免训练的连续强度控制。</p>
+<hr>
+<h3 id="paper-3">3. Piano2Pop: Expanding Piano Demos into Pop Productions Without Aligned Supervision</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31510" rel="noopener noreferrer" target="_blank">2610.31510</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-generation, flow-matching, pseudo-supervision | <strong>Categories</strong>: cs.LG, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yun-Chen Cheng, Chih-Pin Tan, Tzu-Hung Huang, Yi-Hsuan Yang</p>
+<p><strong>Affiliation</strong>: National Taiwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce Piano2Pop, a music-expansion task that transforms piano MIDI into instrumental pop productions. Enabled by recent advances in music generation and polyphonic music transcription, our pseudo-supervised approach conditions a pretrained flow-matching model on piano rolls without aligned piano-pop supervision. We train on synthetic piano-instrumental pairs derived from pop recordings, comparing pair-free transcription, including function-selective (FST) and register-density (RDA) augmentations, with a pair-supervised piano-cover generator as pseudo-demo sources. On 476 testing real-world piano-cover/pop pairs, the pair-supervised approach achieves the best Frechet Audio Distance, Accompaniment Prompt Adherence, and spectral shape on real-piano inputs, while FST mitigates piano-heavy outputs in pair-free training and remains a promising alternative. All fine-tuned systems significantly outperform the zero-shot baselines, which suggests a role for task-specific modeling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 没有配对监督也能做音乐扩展：借多声部转录把钢琴 MIDI 变成流行编曲的「伪监督」训练信号。</p>
+<hr>
+<h3 id="paper-4">4. CAVC: Convergence-Adaptive Audio-Visual Cache for Modality-Asymmetric Diffusion Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30854" rel="noopener noreferrer" target="_blank">2610.30854</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-visual-generation, cache, training-free | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Lifan Jiang, Yibo Zhao, Senlin cheng, Bolei Xu, Xiaobo Li, Can Ye, Dehai Zhao, Deng Cai, Boxi Wu</p>
+<p><strong>Affiliation</strong>: State Key Lab of CAD&amp;CG, Zhejiang University; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based audio-visual generation methods typically perform joint denoising of audio and video latents throughout the entire sampling trajectory, repeatedly executing modality-specific denoising branches and cross-modal attention at every timestep. However, we observe that such uniform joint computation is not always necessary. The key is a modality-asymmetric recoverability: audio-side drift introduced by mid-stage caching can be substantially reduced by only a few terminal joint denoising steps, whereas video-side degradation caused by caching leads to persistent loss of motion and temporal details. This asymmetry suggests that inference acceleration should selectively cache recoverable audio-side computation while preserving full video refinement. Motivated by this observation, we propose \textbf{Convergence-Adaptive Audio-Visual Cache (CAVC)}, a training-free modality-asymmetric caching framework. CAVC adopts a sandwich-structured computation allocation: after detecting that audio denoiser outputs enter a cache-tolerant regime, it caches and reuses the audio denoiser output to bypass audio denoising and cross-modal attention in the middle stage, while the video branch continues independent spatio-temporal refinement; a few joint steps are then restored at the end to reduce accumulated cross-modal drift and improve synchronization. Experiments across multiple public benchmarks demonstrate that CAVC achieves 1.10--1.35x wall-clock acceleration, improves several visual dynamics and temporal statistics, and maintains competitive audio fidelity and audio-visual alignment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 音视频联合扩散里的「模态不对称」：缓存音频侧、保全视频侧，只用几步联合去噪补回漂移。</p>
+<hr>
+<h3 id="paper-5">5. When Do Self-Supervised Representations Help Speech Restoration?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30869" rel="noopener noreferrer" target="_blank">2610.30869</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-restoration, SSL-representation, negative-result | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yongjoon Lee, Younghoo Kwon, Jung-Woo Choi</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Self-supervised learning (SSL) representations are widely used in speech restoration (SR), and the prevailing trend is SSL feature cleansing: fine-tuning the SSL to recover clean features from degraded speech, then conditioning the restoration model on them. However, the representational capability of SSL when encoding degraded speech has been underexplored, and we ask whether cleansing always benefits SR training. Across SSL encoders and perceptual quality proxies, we discover perceptual correlation collapse---under severe degradation, cleansing degraded SSL features toward clean ones misaligns with the SR objective. We hypothesize the restoration backbone can supply the SSL with clues to resolve this collapse, since its intermediate layers already produce partially restored features. We therefore propose Early Restoration Injection (ERI), which routes intermediate features from the restoration backbone into the SSL through a lightweight conditioning network. ERI excels over the unconditioned baseline and, on the VoiceFixer benchmark, achieves competitive performance among multiple baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 反直觉结论：严重退化下，把 SSL 特征「清洗」回干净反而与恢复目标错配——一篇有价值的 negative result。</p>
+<hr>
+<h3 id="paper-6">6. HC-AINet: An Auditory-Inspired Network with Harmonic Compensation for Low-Complexity Speech Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30818" rel="noopener noreferrer" target="_blank">2610.30818</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-enhancement, ERB-filterbank, edge-efficient | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Nan Li, Xiaoxiong Wu, Huawei Liu, Ziping Zhao</p>
+<p><strong>Affiliation</strong>: Tianjin Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech enhancement on resource-constrained devices requires noise suppression with limited computation and minimal loss of spectral detail. Auditory-inspired subband processing reduces computation, but its smooth gains have limited ability to distinguish harmonic peaks from neighboring noise. We propose a harmonic-compensated auditory-inspired network (HC-AINet) for low-complexity speech enhancement. A triangular equivalent rectangular bandwidth (ERB) filterbank supplies compact features to a lightweight network comprising inverted-residual units, temporal Conformer layers, and parallel frequency-gated convolutions. The network predicts global and harmonic gains together with fusion weights. A harmonic-location map derived from the noisy spectrum confines the harmonic contribution to selected bins on the original frequency grid, while the global branch controls the broader spectral envelope. The compensated magnitude, noisy phase, and a magnitude-derived minimum-phase cue jointly condition a compact phase estimator for waveform reconstruction. On VoiceBank-DEMAND, the 64-band model achieves a PESQ of 3.20 and a STOI of 0.95 with approximately 0.27 million parameters.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 0.27M 参数做到 PESQ 3.20 / STOI 0.95：把听觉启发式子带处理补上谐波补偿。</p>
+<hr>
+<h3 id="paper-7">7. Measuring the Verifier&#39;s Floor: How Much Apparent Rare-Word Text-to-Speech Error Is ASR Error?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31470" rel="noopener noreferrer" target="_blank">2610.31470</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, TTS-evaluation, ASR-round-trip, measurement-error | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Kirill Borodin, Vasilii Kudryavtsev, Nikita Vasiliev, Grach Mkrtchian</p>
+<p><strong>Affiliation</strong>: BitmanagerAI, Dubai; lab260, Yerevan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-speech (TTS) is usually evaluated by transcribing its output with an automatic speech recognition (ASR) system, so the word error rate also counts recognizer errors. We measure these errors on human recordings of the test sentences. On LibriSpeech and FLEURS, the evaluation recognizer misses 33-67% of very rare words even in human speech, and all three recognizers miss 22-42%. Checking every word with two more recognizer families lowers the apparent TTS error on words that at least one recognizer hears two- to three-fold (very rare LibriSpeech words: from 10-13% to 3-5%), yet very rare words remain the hardest. Ignoring words the recognizer misses in human speech is biased: the other recognizers find TTS errors far more often on these words (4-6% vs. 0.2-0.3%) and overturn about half of the errors this mask keeps. As half of the remaining adjudicated errors may be spelling variants, a listening test is needed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 量化 TTS 评测的地板误差：罕见词上的「ASR 错误」有多少其实是识别器自己的错。</p>
+<hr>
+<h3 id="paper-8">8. MQAScore: Fine-Grained Text-Music Alignment Evaluation via Large Audio Language Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31083" rel="noopener noreferrer" target="_blank">2610.31083</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, text-to-music, evaluation, audio-LLM, WILD | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Wei-Jaw Lee, Chun-Ping Wang, Xuanjun Chen, Yi-Hsuan Yang</p>
+<p><strong>Affiliation</strong>: National Taiwan University; Taiwan AILabs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-music alignment is commonly evaluated by the global similarity between text and audio embeddings, which collapses all described attributes into a single score and obscures which ones are missing. We instead introduce MQAScore, which verifies each atomic musical concept along five clip-level dimensions (genre, instrument, mood/theme, vocal, and usage) by the probability that a large audio language model (LALM) answers affirmatively to a binary question. To assess evaluator reliability, we construct verification labels from presence/absence annotations and LLM-guided concept substitutions, and propose the Sensitivity-Invariance Ratio, which measures how selectively an evaluator responds to meaning-changing substitutions. Experiments show that concept-level scoring improves both question-answering and similarity-based evaluators, and MQAScore can be a more reliable and interpretable fine-grained complement to global similarity for evaluating text-to-music alignment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用大音频语言模型逐概念核验 text-to-music 对齐，而不是把一切压成一个相似度分数。  [wild-card]</p>
+<hr>
+<h3 id="paper-9">9. MixJudge: Learning a Language-Queryable Critic for Vocal Mixing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30783" rel="noopener noreferrer" target="_blank">2610.30783</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-critic, vocal-mixing, language-queryable, WILD | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Kuan-Hsun Ho, Yuan-Chiao Cheng, Yen-Tung Yeh, Yi-Hsuan Yang</p>
+<p><strong>Affiliation</strong>: Georgia Institute of Technology; National Taiwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mixing requires not only applying processing but also assessing the resulting mix. Audio-language models can provide conversa- tional mixing advice, but existing evaluations do not separately test whether they can judge specific mixing issues. Since professional supervision for such judgments is scarce, we construct a curriculum of 11 vocal-mix issues at multiple severity levels and use it to train MixJudge, a language-queryable audio critic. MixJudge shows its ability to retrieve mixing issues, distinguish opposite issues, and order the severity of an issue. Moreover, its judgments transfer to menu selection: given a set of processing candidates, MixJudge often favors versions acoustically closer to a held-out professional version, demonstrating how explicit mixing judgment can support comparison and downstream mixing decisions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 人声混音的语言可查询评判器：11 类问题、多级严重度，评判结果能直接用于选择处理方案。  [wild-card]</p>
+<hr>
+<h3 id="paper-10">10. Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30872" rel="noopener noreferrer" target="_blank">2610.30872</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, audio-visual-forensics, deepfake, retalking, WILD | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Jian Zong, Chenghan Lin, Meng Liu, Zhao Xu, Junyu Wang, Siyuan Zhang, Peiyuan Jiang, Longbiao Wang, Jianwu Dang</p>
+<p><strong>Affiliation</strong>: Tianjin University; Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech-content manipulation changes what a visible person appears to say by replacing the speech track and, in stronger attacks, regenerating mouth motion to match the forged utterance. Such attacks are difficult to expose with texture artifacts or coarse lip-sync scores because modern retalking models explicitly optimize audio-visual synchrony. We test the narrower hypothesis that speech replacement still perturbs the local relationship between acoustic dynamics and mouth motion after speaker identity or coarse synchrony is controlled. To isolate this signal, we introduce SyncSpeech, an LRS3-derived benchmark containing real videos, audio-splicing cheapfakes and Wav2Lip retalking attacks under same-speaker and different-speaker replacement. We then introduce C-MIND, a lip-focused detector that aligns audio and mouth-motion representations at frame level and models their agreement and disagreement without transcripts, automatic speech recognition features or an unmanipulated reference. On SyncSpeech, pretrained SyncLip-C achieves 95.813% scenario-averaged accuracy and 0.9943 AUC, outperforming sentence-level fusion, full-face inputs and a reproduced SyncNet baseline under the reported protocol. When trained on the corresponding FakeAVCeleb training split, C-MIND correctly classifies 278 of 280 samples in the selected unseen-speaker test subset, whereas accuracy falls to 82.775% on unseen Video-Retalking attacks. These results identify lip-focused speech-articulation consistency as a useful but generator-sensitive forensic signal within the evaluated settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 口型局部一致性这一取证信号：绕开粗粒度唇同步，专门抓语音被替换后的唇部微扰。  [wild-card]</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

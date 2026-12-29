@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-09 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-09">← Daily arXiv Digest</a><span>/</span><span>2026-12-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-09 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Spectral Tracing for Fast Diffusion</a>
+<a href="#paper-2">2. StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation</a>
+<a href="#paper-3">3. TASC: Sparse Attention for Video Diffusion with User-Specified Speedup Targets</a>
+<a href="#paper-4">4. MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment</a>
+<a href="#paper-5">5. Source Motion Forcing for Trajectory-Consistent Causal Video Generation</a>
+<a href="#paper-6">6. Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</a>
+<a href="#paper-7">7. LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</a>
+<a href="#paper-8">8. MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion</a>
+<a href="#paper-9">9. Improving Hybrid Attention for Efficient Autoregressive Video Generation</a>
+<a href="#paper-10">10. Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a>
+<a href="#paper-11">11. Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</a>
+<a href="#paper-12">12. Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</a>
+<a href="#paper-13">13. R-OPSD: Realizable On-Policy Self-Distillation for Diffusion Models</a>
+<a href="#paper-14">14. JELLO: Learning to Loop Diffusion Transformers for Reward Alignment</a>
+<a href="#paper-15">15. Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></details></aside><article><h3 id="paper-1">1. Spectral Tracing for Fast Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12113" rel="noopener noreferrer" target="_blank">2612.12113</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, spectral-tracing, progressive-resolution, training-free-sampling, diffusion-acceleration, nyquist-estimation, Stanford University | <strong>Categories</strong>: cs.CV, cs.GR, cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Ting-Hsun Chi; Brian Chao; Lior Yariv; Howard Xiao; Gordon Wetzstein</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Progressive-resolution samplers speed up diffusion models by denoising early steps at low resolution. They work because diffusion generates images from coarse to fine in frequency, and high frequencies stay hidden in noise until later denoising steps. However, existing samplers hand-pick a small range of stages, such as 1/4, 1/2, and full resolution, and determine when to upsample the image based on carefully-tuned hyperparameters or statistics derived from a large dataset that are shared across all samples. Here, we introduce Spectral Tracing, a training-free sampler that grows the latent resolution with each sample&#39;s spectral frontier, the highest frequency that has emerged from noise. At each step, Spectral Tracing infers the power at the Nyquist frequency of the current latent, the highest frequency that the latent can represent. It infers this power from lower frequencies that are already clean, and grows the latent as soon as this frequency emerges from noise. The number of stages and their sizes are therefore no longer hyperparameters, instead adaptively estimated in an online, per-sample fashion. On FLUX.2 [klein] at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2048</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2048^2</annotation></semantics></math></span>, Spectral Tracing samples natural images <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.7</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4.7\times</annotation></semantics></math></span> faster than full-resolution sampling with comparable image quality, and outperforms other training-free acceleration approaches in image quality at the same speed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 训练无关的渐进分辨率采样器，按每个样本自身的频谱前沿在线推断 Nyquist 频率功率，自适应决定何时升分辨率；阶段数与尺寸不再是超参。在 FLUX.2 [klein] 的 2048 平方上比全分辨率采样快 4.7 倍且图像质量相当。</p>
+<hr>
+<h3 id="paper-2">2. StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12344" rel="noopener noreferrer" target="_blank">2612.12344</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sparse-attention, audio-video-generation, training-free, temporal-stripes, paged-flash-attention, Hong Kong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV, cs.MM, cs.SD | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Qirui Chen; Lunjie Zhu; Yumeng Zhang; Jun Zhang</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint audio-video diffusion transformers have achieved remarkable generation quality, but they suffer from high computational costs. In particular, attention consumes 66% of the denoising time in MiniMax-H3. Since video tokens form over 98% of the sequence, their computation dominates this cost. Existing sparse attention methods overlook the role of audio in joint generation, while current joint audio-video acceleration techniques require expensive additional training. Through empirical analysis, we reveal a clear spatial pattern: when attending to distant frames, a video token concentrates its attention primarily on its own spatial stripe. Motivated by this insight, we introduce StripeAttn, a training-free sparse attention for joint audio-video generation that keeps text and audio attention exact and sparsifies only the attention among video tokens. Specifically, StripeAttn achieves this through three core designs: (i) continuous temporal stripes combined with a local window to preserve local motion and maintain audio-video consistency across frames; (ii) a multimodal routing module that utilizes text, audio, and video queries to retrieve semantically aligned video blocks to provide additional spatial contexts; and (iii) a zero-copy Paged FlashAttention-3 execution that directly accesses scattered keys, translating theoretical sparsity into actual wall-clock speedup. We evaluate StripeAttn on MiniMax-H3 across every denoising step. StripeAttn outperforms all competing methods with a 1.767x end-to-end speedup. Furthermore, it maintains high generation quality across benchmarks, yielding the lowest KVD and FAD and the best TV-IB, CLIP, and CLAP while preserving its audio-visual synchrony on JavisBench-mini. Crucially, it improves 12 of 16 dimensions on VBench, raising the Total score from 80.74% to 82.21%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 免训练稀疏注意力：文本与音频注意力保持精确，只稀疏化视频 token 之间的注意力。视频 token 占序列 98% 以上，注意力占 MiniMax-H3 去噪时间的 66%，端到端提速 1.767 倍，VBench 总分从 80.74% 提升到 82.21%。</p>
+<hr>
+<h3 id="paper-3">3. TASC: Sparse Attention for Video Diffusion with User-Specified Speedup Targets</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09221" rel="noopener noreferrer" target="_blank">2612.09221</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, sparse-attention, runtime-calibration, speedup-target, video-diffusion, budget-allocation, University of Southern California | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Hossein Entezari Zarch; Lingyi Liu; Binh Tang; Baolin Li; Shaojing Li; Murali Annavaram</p>
+<p><strong>Affiliation</strong>: University of Southern California; Netflix</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Transformers (DiTs) enable high-quality video generation but incur substantial computational costs due to quadratic spatiotemporal attention, particularly at high resolutions and long video durations. Existing sparse attention methods reduce these costs by selectively computing important attention interactions, but their sparsity parameters do not directly translate into predictable runtime speedups, and their budgeting policies may overlook substantial differences in attention characteristics across model components. We present TASC, a speedup-guided adaptive attention budgeting framework that translates user-specified speedup targets into attention computation budgets using a calibrated runtime model and dynamically adjusts sparsity through online calibration. TASC further exploits variations in attention concentration to distribute computation across groups of similar query tokens, allocating larger budgets to those with more concentrated attention distributions. Evaluations across Wan2.1, Wan2.2, and HunyuanVideo on text-to-video and image-to-video generation demonstrate that TASC consistently improves generation fidelity over existing sparse attention methods while requiring fewer exact attention computations, achieving up to 74.4<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> attention computation reduction. Across multiple models and resolutions, TASC achieves a mean absolute deviation of only 1.48% from requested speedups and delivers up to 41<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> per-iteration speedup over dense attention for 4K video generation. The code will be released upon acceptance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把用户指定的加速目标换算成注意力计算预算，用标定过的运行时模型加在线校准动态调整稀疏度，并按注意力集中度在查询组间分配算力。注意力计算最多减少 74.4 倍，请求加速与实测的平均绝对偏差仅 1.48%，4K 视频单迭代最高提速 41 倍。</p>
+<hr>
+<h3 id="paper-4">4. MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09934" rel="noopener noreferrer" target="_blank">2612.09934</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, npu-deployment, sparse-attention-kernel, coarse-to-fine, distillation, ascend-910b, School of Artificial Intelligence | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Yunfeng Wu; Liwei Xu; Zihao He; Songhua Liu</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence, Shanghai Jiao Tong University; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose Ascend-H3, a full-stack acceleration framework for MiniMax-H3 on NPU, involving sparse kernel designs, generation pipelines, parallelism strategies, etc. First, Video Sparse Attention (VSA) accelerates attention on GPU through dynamic block selection, but its GPU-oriented tiling yields scattered KV accesses and fragmented tiles on Ascend NPUs, limiting Cube utilization. To address these drawbacks, we redesign the VSA kernel to process selected KV blocks in groups and pack fragmented blocks into dense tiles suited to the NPU&#39;s Cube units. Second, we identify a trade-off in conventional coarse-to-fine generation: mild refinement can preserve the draft&#39;s layout while failing to recover fine structures that native high-resolution generation can produce, whereas stronger refinement can disrupt the original composition. We argue that a self-contained coarse layout is necessary for the refinement stage to recover high-resolution detail with only fine-grained corrections. To bring the best of both worlds, we therefore propose (1) cross-resolution distribution-matching distillation to improve coarse layouts under the guidance of a native high-resolution teacher, and (2) a Bezier-inspired refinement mechanism that restores fine details while preserving the draft&#39;s composition. Moreover, we improve inference efficiency through device-count-aware communication scheduling, layer pruning, quantization, and AdaLN precomputation. Experiments on a single Ascend 910B NPU show that Ascend-H3 achieves 24.7x and 66.3x speedups over MiniMax-H3 for 124- and 345-frame videos, respectively. Ascend-H3 also runs on a Huawei smartphone NPU and outperforms recent state-of-the-art baselines in generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 面向昇腾 NPU 的全栈加速：重写 VSA 稀疏注意力 kernel，把碎片化 KV 块打包成适合 Cube 单元的密集块，再配跨分辨率分布匹配蒸馏与 Bezier 式细化。在单张 Ascend 910B 上，124 帧与 345 帧视频分别取得 24.7 倍与 66.3 倍提速。</p>
+<hr>
+<h3 id="paper-5">5. Source Motion Forcing for Trajectory-Consistent Causal Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10325" rel="noopener noreferrer" target="_blank">2612.10325</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, causal-video-generation, motion-supervision, kv-cache, trajectory-consistency, training-only-head, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Kai Wu; Lesi Wei; Xinji Tan; Shuning Jia; Jiabo Zhan; Hao Yu; Chun Yuan</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Block-causal autoregressive (AR) video diffusion is widely adopted for streaming generation and world modeling because it pairs parallel teacher-forcing flow matching (FM) during training with key-value (KV) caching at inference. However, FM supervises denoising only at noisy future destinations, propagating gradients to clean historical object tokens solely through cross-chunk attention and leaving the source states that write the KV cache without direct motion supervision. Analyzing cached representations shows that future displacement emerges in intermediate clean-history states upstream of KV routing. We therefore propose Source Motion Forcing (SMF), which attaches a lightweight, training-only head to directly regress next-chunk 2D displacements from intermediate clean-history object tokens, overcoming indirect cross-chunk credit assignment with zero inference overhead. On pretrained Wan2.1, SMF accelerates convergence to match 70-epoch FM by epoch 50, raises five-epoch parabolic test accuracy from 37.99% to 48.32% (reducing latent prediction MSE by 24.8%), and lowers rollout trajectory error in 3D billiards over FM and geometry attention distillation across multi-seed evaluations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 在 Wan2.1 上加一个仅训练时使用的轻量头，直接从中间 clean-history 物体 token 回归下一块 2D 位移，补上写 KV 缓存状态的直接运动监督，推理零开销；五 epoch 的抛物线测试精度从 37.99% 提升到 48.32%，隐变量预测 MSE 下降 24.8%。</p>
+<hr>
+<h3 id="paper-6">6. Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.10446" rel="noopener noreferrer" target="_blank">2612.10446</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, attention-sparsity, progressive-resolution, training-free, power-spectrum, diffusion-acceleration, Stanford University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Howard Xiao; Weiwei Wu; Gordon Wetzstein</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have been widely used for visual content generation, but self-attention in diffusion transformers scales quadratically with the number of generated tokens, making it substantially more costly to scale to higher resolutions and longer videos. The power-law spectra of images and videos suggest that diffusion models resolve coarse low-frequency structure early in denoising, with attention increasingly localized as high-frequency details emerge. We propose Coarse-to-Sparse (C2S) Diffusion, a principled framework that accelerates diffusion models by progressively increasing resolution and localizing attention during denoising. To this end, we use the model&#39;s power spectrum to determine spatiotemporal coarse and sparse schedules with only two hyperparameters. C2S accelerates pre-trained diffusion models training-free by up to 12.8x on images, 7.6x on videos, and 86.6x with few-step distillation, generating faster than one base-model denoising step while maintaining high generation quality. It also accelerates world-action models while maintaining success rate, improves quality and efficiency with post-training, and supports pre-training with an order of magnitude less compute.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用模型自身的功率谱决定时空的粗粒与稀疏调度，只需两个超参；免训练加速图像最高 12.8 倍、视频 7.6 倍，配合少步蒸馏可达 86.6 倍，总生成速度快过基座模型单个去噪步。</p>
+<hr>
+<h3 id="paper-7">7. LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11071" rel="noopener noreferrer" target="_blank">2612.11071</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, agentic-video, multimodal-diffusion, director-llm, streaming-generation, 1080p-refinement, LynnReal AI | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Xiaofeng Mao; Peijia Lin; Shaohao Rui; Yibo Zhang; Ruiyu Yan; Weijie Ma</p>
+<p><strong>Affiliation</strong>: LynnReal AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for native 1080p film production and world interaction. For planning, Omni-Agent adapts a community post-trained Qwen3.8-27B checkpoint via SFT and RLOO into our 27B Omni-Director, handling visual grounding, storyboarding, white-box 3D authoring, and closed-loop diffusion tool calling. For rendering, our 32B 50-block Omni-Base and 27B 42-block Omni-Flash share one end-to-end multimodal diffusion pipeline across text, image/video/audio references, body and hand pose, white-box 3D proxies, editing, native first-pass restoration, and bidirectional streaming with simulated history-error replay. Paired Reference-DINO bounding-box supervision, inverse-CFG training, and a T2V anchor mixture stabilize scaling and suppress pose and proxy leakage. To reach native HD without multi-step overhead, Omni-Refiner upgrades 756p drafts to 1080p in one forward pass while repairing white-box, pose, hand, and structural defects. A unified TDM and motion-region DMD distillation recipe accelerates both models, with Omni-Flash reaching 0.479 s latency on one H100 using a 3-step LoRA and Light-VAE, while aligning Omni-Director as the DiT&#39;s shared text encoder enables single-laptop deployment. Trained on ~190 TB of curated multimodal data and native-1080p repair pairs, Omni-Base ranks first on 432 WorldDraft conditions (66.81 overall, 82.64 realization, 78.44 persistence, 18.77 leakage), improves editing, reference generation, restoration, and visual reasoning, and directs a 12-shot, 120-second film. With bidirectional streaming and a 2B stereoscopic diffusion model, the system also supports interactive binocular 3D viewing on XR/VR displays.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 27B 的 Omni-Director 负责分镜、白盒三维搭建与扩散工具调用，32B 50 块 Omni-Base 与 27B 42 块 Omni-Flash 负责端到端多模态扩散渲染；训练约 190 TB 数据，Omni-Base 在 432 个 WorldDraft 条件下以 66.81 综合分排名第一。</p>
+<hr>
+<h3 id="paper-8">8. MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13005" rel="noopener noreferrer" target="_blank">2612.13005</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, city-mesh, masked-voxel-token, aerial-imagery, metric-scale, gaussian-splatting, KAIST AI | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Minkyung Kwon; Youngjin Shin; Jooho Son; Sangoh Kim; Seungryong Kim; Jin-Hwa Kim</p>
+<p><strong>Affiliation</strong>: KAIST AI; NAVER AI Lab; SNU AIIS</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing city meshes from aerial images typically relies on per-scene optimization, which requires dense observations and is repeated for every new city. 3D generative models learn a prior that completes unobserved regions from a single image, but they generate objects in a normalized space without metric scale. We present MetroMesh, which brings this prior to city mesh generation from sparse aerial views. It generates a city in overlapping chunks, first generating voxel occupancy from the input views, then a textured mesh within occupied voxels, and assembles the chunks into a complete mesh. Its main component, Masked Voxel Completion, trains the generative model to recover masked voxel tokens from the unmasked ones, so it learns to complete unobserved regions behind tall buildings. A geometry-anchored shortcut feeds the noisy latent and the observed geometry of every token to the decoder. Geo-Semantic Conditioning provides each chunk of a fixed metric size with a point cloud and image features aggregated from the input views. We train on real aerial images paired with city meshes, supplemented with synthetic data from public city models. On three cities unseen during training, MetroMesh reduces the Chamfer distance by 26-66% over the best baseline per city in the extremely sparse setting, and its distilled variant runs 1.2-2.0x faster than 2DGS.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把三维生成先验用到城市网格：先由输入视角生成体素占据，再在占据体素内生成带纹理网格并拼接成完整城市。每平方公里仅需 1,324 张航拍图（比常用航拍基准少约 14 倍），在三个未训练城市上 Chamfer 距离比最佳基线降低 26% 到 66%，蒸馏版比 2DGS 快 1.2 到 2.0 倍。</p>
+<hr>
+<h3 id="paper-9">9. Improving Hybrid Attention for Efficient Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13428" rel="noopener noreferrer" target="_blank">2612.13428</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, hybrid-attention, kv-cache, layer-selection, autoregressive-video, memory-reduction, HKUST | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Liuzhou Zhang; Disen Lan; Harold Haodong Chen; Yuanlei Wang; Jingwen Wu; Kexu Cheng; Zhenhao Zhang; Haoqin Hong; Xinye Li; Harry Yang</p>
+<p><strong>Affiliation</strong>: HKUST; FDU; SYSU; NJNU; UCAS</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50% replacement on VBench Short and Long, while a nominal 75% budget achieves a 2.14<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup and 51.7% peak memory reduction at 921 frames alongside a 4.19<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster layer selection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用重叠局部 softmax 窗口配合多帧联合记忆更新替代逐帧顺序写入，再用在全网络特征对齐下做离散层选择的 DLS 挑选替换层。在 921 帧、75% 替换预算下取得 2.14 倍加速与 51.7% 峰值显存下降，层选择比孤立的逐层排序快 4.19 倍。</p>
+<hr>
+<h3 id="paper-10">10. Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13678" rel="noopener noreferrer" target="_blank">2612.13678</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, visual-program, domain-specific-language, spatiotemporal-control, video-diffusion, low-rank-adapter, Adobe Research | <strong>Categories</strong>: cs.AI, cs.CV, cs.GR | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Niladri Shekhar Dutt; Hyeonho Jeong; Niloy J. Mitra; Jakub Fiser</p>
+<p><strong>Affiliation</strong>: Adobe Research; University College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at <a href="https://program2video.github.io/" rel="noopener noreferrer" target="_blank">https://program2video.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用 DSL 写的紧凑视觉程序统一表达身份、位置、运动、时序、堆叠顺序与相机运动，编译器算出运动、光栅化成可预览可编辑的控制视频，再用低秩适配器微调预训练视频扩散模型；在 Physics-IQ Verified 上让基座 Wan 2.2 提升 12 分。</p>
+<hr>
+<h3 id="paper-11">11. Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.11698" rel="noopener noreferrer" target="_blank">2612.11698</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, sparse-edit-map, local-editing, content-preservation, edit-locality, few-step-editor, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Chih-Hao Lin; Jin Huang; Haoxiang Li; Shenlong Wang</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign; Pixocial; Zeromatter; Inspiren</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single forward step, and a sparse editor, fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input. Unedited tokens are thus kept exactly, and compute follows the edit. Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> less diffusion transformer compute, more than prior region-skipping methods and superior content preservation. The method further enables map-guided editing and drift-free multi-turn editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 复用电编辑扩散 Transformer，在一次前向里预测稀疏编辑图，再只对被标记的 token 去噪、其余直接从输入复制；图像与视频编辑器上扩散 Transformer 计算减少 2.8 到 3.9 倍，未编辑区域保持逐像素不变。</p>
+<hr>
+<h3 id="paper-12">12. Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12697" rel="noopener noreferrer" target="_blank">2612.12697</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, live-video-streaming, reference-guided, autoregressive-diffusion, latency-optimization, character-replacement, [unverified] | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Dingcheng Zhen; Qian Qiao; Bo Hu; Tan Yu; Xinsheng Wang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the motion of each incoming frame while maintaining consistent character appearance across time, achieving real-time throughput under strict latency constraints. With Dual-Stream Asymmetric Attention, each frame query reads only the time-aligned latent from the driving stream. It also attends to the reference image, the first target frame as an attention sink, and a short window of target frames. The four denoising steps run in two pipeline stages on separate GPUs. With Stage-Local Forcing, both steps of each stage reuse the cleanest target history already in its local cache. The first step thus reads history one denoising step cleaner than its query without an extra forward pass or a cross-GPU cache transfer. Within Stage-Local Forcing, we introduce Cross-Timestep Fine-Tuning to learn this cross-timestep dependency before distillation, by jointly training on two copies of the same target sequence noised at the two timesteps of each stage. We synthesize paired training videos by animating two characters in the same scene using a shared source performance. On four RTX PRO 6000 GPUs, Loxi-Edit sustains 41 FPS at 480 x 832, with a mean steady-state latency of 397 ms per frame on a 24 fps input stream. It achieves the highest MLLM-Scores on the short- and long-video benchmarks: 4.397 and 4.372, respectively. In a blind study on 30 selected clips, its first-choice share among the three streaming methods is 64.4%</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 1.3B 的四步自回归扩散模型，双流非对称注意力让每帧 query 只读时间对齐的驱动流 latent，并以首目标帧作注意力 sink；四张 RTX PRO 6000 上 480 乘 832 稳定 41 FPS、24 fps 输入流下稳态延迟 397 毫秒，短视频与长视频基准 MLLM 分分别为 4.397 与 4.372。</p>
+<hr>
+<h3 id="paper-13">13. R-OPSD: Realizable On-Policy Self-Distillation for Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09044" rel="noopener noreferrer" target="_blank">2612.09044</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reward-hacking, on-policy-distillation, held-out-evaluator, posterior-covariance, reward-model, Adobe | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Cheng Wan; Xiaoyan Cong; Zhiqi Li; Zhexiao Xiong; Yiyang Fan; Ajinkya Kale; Qingyu Zhao; Huijuan Huang</p>
+<p><strong>Affiliation</strong>: Adobe; Cornell; Brown; Georgia Tech; WashU</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward fine-tuning of text-to-image models is judged by the reward it optimizes, yet a rising trained reward cannot tell a better image from one that the reward model overrates. Measured with held-out evaluators and against the base model&#39;s image from the same noise, the on-policy self-distillation method DiffusionOPSD, which raises the trained reward fastest, hacks its rewards: on SD3.5-M 37-93% of its final images gain on the trained reward and lose on a held-out evaluator, and a 16-pixel lattice appears. We trace this hacking to the target: DiffusionOPSD takes the best reward step in a Euclidean ball in latent space, which prices all directions alike, including those along which the base model&#39;s images do not vary. Pricing a step instead by the divergence from the base model that fitting it requires, we show that the best step is the reward&#39;s gradient multiplied by the base model&#39;s posterior covariance, the first-order prediction of the reward-tilted model. Realizable on-policy self-distillation (R-OPSD) estimates this direction with paired denoising passes of the frozen base model, without backpropagating through it; R-OPSD+ adds a band limit against the lattice and a diversity term. On two backbones and six rewards, R-OPSD and R-OPSD+ hack fewer images than DiffusionOPSD at the same trained reward in 8 and 7 of 10 settings (on PickScore with SD3.5-M: a third fewer for R-OPSD, half as many for R-OPSD+). R-OPSD keeps DiffusionOPSD&#39;s trained reward with 16% more time per update, and both score higher on held-out DeQA in nearly every setting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 指出扩散模型奖励微调中训练奖励上涨不等于图变好：改用基座模型后验协方差给奖励梯度定价，得到奖励倾斜模型的一阶预测方向，并用成对去噪前向估计而不反传基座。在 PickScore 加 SD3.5-M 上 R-OPSD 与 R-OPSD+ 被 hack 的图像占 30% 与 24%，而 DiffusionOPSD 为 51% 与 46%。</p>
+<hr>
+<h3 id="paper-14">14. JELLO: Learning to Loop Diffusion Transformers for Reward Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09015" rel="noopener noreferrer" target="_blank">2612.09015</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, looping-schedule, evolutionary-search, adapter-tuning, reward-alignment, test-time-scaling, Vamana AI | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 59</p>
+<p><strong>Authors</strong>: Leo Zhu; Abhinav Shrivastava; Anirud Aggarwal</p>
+<p><strong>Affiliation</strong>: Vamana AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers (DiTs) generate images and videos by spending test-time compute on iterative denoising, yet execute each transformer block only once per denoising step. Recent work loops DiT blocks to increase effective depth without adding parameters, but relies on hand-crafted loop schedules at inference or requires training from scratch with fixed loops. Learning to loop a pretrained DiT poses a joint optimization problem: deciding which blocks to repeat, when, and how often, while adapting weights not trained to loop. We introduce JELLO (Jointly Evolving Loops via Lamarckian Optimization), which couples evolutionary search over loop schedules with lightweight adapter training, with offspring inheriting their parents&#39; adapted weights. We use JELLO to align pretrained DiTs with human preference proxies, improving visual quality and reducing artifacts and compositional errors. Across five latent- and pixel-space backbones, JELLO improves preference scores and prompt following; on Scale-RAE DiT-9.8B, it outscores Loop Guidance on DPG-Bench (83.85 vs. 82.55) with 75% less inference compute. JELLO likewise outscores every test-time scaling (TTS) sampler on DPG-Bench with up to 5x less compute on four of five backbones. Learned schedules also compose with reward fine-tuning and test-time scaling, and transfer zero-shot to video generation on PixelUMM, establishing looping as a learnable axis of computation even in DiTs never trained to loop. Project website: <a href="https://jello-diffusion.github.io/" rel="noopener noreferrer" target="_blank">https://jello-diffusion.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 用拉马克式进化搜索同时演化 DiT block 的循环调度并轻量适配器训练权重，后代继承父代权重；在 Scale-RAE DiT-9.8B 上 DPG-Bench 得分 83.85（Loop Guidance 为 82.55）而推理算力少 75%，在五个骨干中的四个上比测试时扩展采样器最多省 5 倍算力。</p>
+<hr>
+<h3 id="paper-15">15. Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.09450" rel="noopener noreferrer" target="_blank">2612.09450</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, world-model, distilled-video-model, group-based-rl, long-horizon-credit, task-vector, Decart.ai | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 53</p>
+<p><strong>Authors</strong>: Chuyang Ke; Nikhil Vemuri; Kuangxiao Gu; Gabriele Serussi; Kfir Aberman; Noam Malali; Chaim Baskin</p>
+<p><strong>Affiliation</strong>: Decart.ai; Massachusetts Institute of Technology; INSIGHT Lab, Ben-Gurion University of the Negev, Israel; Google DeepMind</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models enable interactive generation by evolving virtual environments in response to user actions. While traditionally driven by discrete controls, real-time video-to-video world models support richer interactions by continuously responding to visual inputs. Such interactions can span long horizons, requiring the generated world to remain consistent with the input. However, these behaviors are often sparsely represented in training data and fragile in aggressively distilled autoregressive generators. Mode-seeking distillation can suppress rare interaction trajectories, leaving successful behaviors inaccessible to reinforcement learning; supervised fine-tuning on the few-step model can degrade generation quality. We introduce Recover, Then Reinforce (RTR), a two-stage post-training framework for enhancing long-horizon interactions in distilled autoregressive models. The recovery stage fine-tunes the non-distilled teacher on interaction data and transfers the resulting task vector to the distilled generator, making successful interactions reachable without redistillation. The reinforcement stage optimizes the recovered generator using its own rollouts through Dual-horizon Autoregressive Video Policy Optimization (DAVPO), which estimates each chunk&#39;s advantage at two horizons: short-horizon credit captures its immediate consequences, while long-horizon credit captures its impact over the remainder of the episode. We evaluate RTR on Lucy, a real-time video world model, across three interaction scenarios: ball interaction, cat following, and punching bag interaction. RTR reduces trajectory error by 73.6%, 67.8%, and 21.3% over the baseline. Live deployments demonstrate that these improvements persist during real-time interaction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 两阶段后训练：先把非蒸馏教师在交互数据上微调并把任务向量迁移给蒸馏生成器，再用 DAVPO 的双时间尺度优势（短程看紧随后果、长程看整段剩余影响）做强化；在 Lucy 实时视频世界模型的三种交互场景下，轨迹误差分别下降 73.6%、67.8% 与 21.3%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

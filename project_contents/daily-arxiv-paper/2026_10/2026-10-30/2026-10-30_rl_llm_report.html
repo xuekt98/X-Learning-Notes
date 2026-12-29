@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-30 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-30">← Daily arXiv Digest</a><span>/</span><span>2026-10-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-30 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Aligning Medical Vision Language Models at the Capability Boundary with Entropy Adaptive Rubric Grounding</a>
+<a href="#paper-2">2. There Is No Free Lunch in RLVR: Every pass@1 Gain Has a pass@k Price</a>
+<a href="#paper-3">3. Reasoning or Pattern Exploitation? Mechanistic Insights from RL-Trained Language Models</a>
+<a href="#paper-4">4. Distributional Reward Calibration and Budget-Neutral Credit Assignment for Multimodal RLVR</a>
+<a href="#paper-5">5. H$^2$R: Hierarchical Hint-Based Reward for Mathematical Reasoning via Reinforcement Learning</a>
+<a href="#paper-6">6. Grounding Multimodal Reasoning with Evidence-Ablated Negatives</a>
+<a href="#paper-7">7. SCARL: Sequence Confidence-Aligned Reinforcement Learning</a>
+<a href="#paper-8">8. Training language models in simulation for psychiatric intake</a>
+<a href="#paper-9">9. When Does Closed-Loop Curriculum Adaptation Help GRPO? An Analysis on Countdown</a>
+<a href="#paper-10">10. Reward-Adaptive Co-Evolution of Policy and Rubric</a></details></aside><article><h3 id="paper-1">1. Aligning Medical Vision Language Models at the Capability Boundary with Entropy Adaptive Rubric Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39835" rel="noopener noreferrer" target="_blank">2610.39835</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, medical-vlm, preference-optimization, rubric-reward, entropy-gating, capability-boundary, Shanghai Jiao Tong | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Hongyu Bai; Jiaqi Zeng; Chunzheng Zhu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Hunan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Medical diagnostic reasoning requires verifiable links between visual evidence and clinical knowledge, yet current medical vision language models are aligned with objectives that reward the wrong behavior. Uniform supervised fine tuning lets easy cases dominate updates while clinically critical boundary cases saturate prematurely. Sparse rewards based only on final-answer correctness cannot assess anatomical grounding or clinical logic, inviting reward hacking through answer shortcuts. We propose MedCBR, a two-stage alignment framework coupling boundary-aware preference optimization with rubric-grounded reinforcement learning. First, we construct counterfactual boundary preferences at the model&#39;s capability frontier using empirical pass rates and preference pairs that share reasoning prefixes but diverge at decisive diagnostic branches. Difficulty Weighted Boundary Preference Optimization (DBPO) concentrates learning on this calibrated boundary region. Second, we distill reusable clinical rubrics from boundary trajectories and activate them according to prediction entropy. Entropy Gated Grounded Policy Optimization (EGPO) rewards answer correctness, anatomical grounding, and reasoning fidelity while suppressing rubric noise on reliable samples. A reference policy anchored to the boundary-aligned model couples population-level boundary priors with instance-level uncertainty, making diagnostic reasoning more accurate and clinically grounded. Experiments on six medical benchmarks show consistent improvements over strong general, specialized, and reinforcement learning baselines, reaching 61.2% average accuracy with the largest gains on challenging differential diagnosis tasks. Ablations show super-additive gains: combining the two stages exceeds the sum of their individual improvements.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把有限的偏好学习预算精确投到模型的能力边界，而不是让容易样本与已经饱和的难题互相稀释。</p>
+<hr>
+<h3 id="paper-2">2. There Is No Free Lunch in RLVR: Every pass@1 Gain Has a pass@k Price</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39295" rel="noopener noreferrer" target="_blank">2610.39295</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-llm, rlvr, pass-at-k, exponential-tilt, entropy-collapse, learning-theory, Unknown | <strong>Categories</strong>: cs.AI, cs.LG, math.OC, stat.ML | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yinuo Liu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) makes a language model solve more problems on the first try and fewer when given many tries: it raises pass@1 while the base model overtakes it at large sampling budget k. Is this a failure of RL to add reasoning, or a transient that more training removes? We settle the question with a theorem. The reversal is a price, and we compute its exact rate. Modeling RLVR as an exponential tilt of a base policy over strategies shared across prompts, we prove that under exclusive specialization every update that raises pass@1 strictly lowers the success of some prompt; a strictly positive price on prompts (Stiemke duality) is the exact condition, and being merely the best strategy on a prompt is provably not enough. When the loss reaches the hardest prompts, it forces a pass@k crossover, and the number of crossings is at most the sign variation of the shift in per-prompt success, a totally positive bound that is tight and that recovers the known single-crossover result as its order-preserving case. The crossover is not a bug to patch: a constrained update traces the exact pass@1 versus pass@k frontier, and removing the crossover entirely costs the entire pass@1 gain. The same tilt identity yields entropy collapse and the entropy-performance law with an identifiable exponent, unifying two literatures under one mechanism. Reinforcement cannot widen the reasoning frontier; it can only move along it, at a price we make measurable by a diagnostic that reads the bound, the order-preserving test, and the price from any evaluation log. There is no free lunch, only a price.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把 RLVR 最刺眼的副作用——pass@1 涨而 pass@k 跌——从工程现象变成一条可计算、可证明的价格。</p>
+<hr>
+<h3 id="paper-3">3. Reasoning or Pattern Exploitation? Mechanistic Insights from RL-Trained Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39182" rel="noopener noreferrer" target="_blank">2610.39182</a> | <strong>Score</strong>: 8.2 (relevance 8.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, mechanistic-interpretability, sparse-autoencoder, grpo, tic-tac-toe, reasoning-vs-pattern, Carnegie Mellon | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Aishik Nagar; Cheston Tan</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; Institute of High Performance Computing (IHPC), A<em>STAR; Centre for Frontier AI Research (CFAR), A</em>STAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) are increasingly described as acquiring &quot;reasoning&quot; skills after reinforcement learning with verifiable rewards. However, whether these gains reflect genuine reasoning or more superficial adaptations remains underexplored. In this work, we probe LLMs trained in a finite and exhaustively analyzable logical domain, namely Tic-Tac-Toe, and trace how internal representations evolve across reinforcement learning (RL) with Group Relative Policy Optimization (GRPO). Quantitatively, RL yields high accuracy and robustness across prompt variations, suggesting the emergence of game reasoning. Mechanistic interpretability, however, paints a different picture: features extracted with sparse autoencoders (SAEs) reveal that models primarily adapt to rely more heavily on information already explicit in the prompt, such as whose turn it is, game progression and board occupancy. In comparison, high-level concepts like board symmetries and strategic forks remain weakly represented, raising concerns that reasoning benchmarks overestimate model abilities. This suggests that RL-driven &quot;reasoning&quot; may conflate task-specific adaptations to input information with reasoning ability. We provide, for the first time: (i) a systematic interpretability pipeline tracing representation dynamics across RL training in small-scale LLMs; (ii) an extension of SAE-based feature discovery to hypothesis-driven testing in a finite logical domain; and (iii) an interpretability-based demonstration that RL post-training neither adds nor removes concept information but reorganizes which features dominate the representation, with causal interventions locating the decision downstream of it, in the late-layer state.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它在可穷举的井字棋域里用 SAE 逐层追踪 GRPO 训练后的表征，给出「RL 学到的是推理还是读题」的硬证据。</p>
+<hr>
+<h3 id="paper-4">4. Distributional Reward Calibration and Budget-Neutral Credit Assignment for Multimodal RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40250" rel="noopener noreferrer" target="_blank">2610.40250</a> | <strong>Score</strong>: 8.2 (relevance 8.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, grpo, advantage-estimation, optimal-transport, credit-assignment, multimodal-rlvr, Shenzhen | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Lang Chen; Zongxin Xu; Borui Wang; Anran Liu; Shitong Chen</p>
+<p><strong>Affiliation</strong>: Shenzhen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We revisit advantage estimation in Group Relative Policy Optimization (GRPO) and observe that any token-level advantage admits a two-stage factorization: a \emph{sample-level baselining} step that converts scalar verifier rewards into a comparable sequence-level signal, and a \emph{token-level credit assignment} step that distributes that signal over the trajectory. Existing estimators typically address only one of these stages: affine baselines preserve the shape of each task&#39;s reward law, so heavy tails and binary cliffs propagate into the gradient, while token-level credit rules tie the size of each token&#39;s update to raw confidence scales and need not conserve the total credit issued by the verifier. We propose \textbf{TACE} (Two-stage Advantage and Credit Estimation), a two-stage estimator that addresses both stages. At stage~(S1), we replace linear standardization with a one-dimensional optimal-transport map to a standard normal, which gives a common population reward law across tasks and caps finite-sample outliers deterministically. At stage~(S2), we rank-calibrate a stop-gradient evidence contrast within each trajectory and renormalize the clipped token weights to have mean one, so credit is redistributed across tokens while its total mass and sign are conserved. We prove population-level inter-task moment equity, a deterministic tail bound, and mass-conservation, boundedness, and sign-anchoring properties that affine baselines and unnormalized token weights do not satisfy. On a multimodal reasoning suite, TACE obtains the strongest results on a majority of the benchmarks but does not dominate every setting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它把 GRPO 的 advantage 拆成基线与信用两段，分别补上现有估计器各自漏掉的那一半机制。</p>
+<hr>
+<h3 id="paper-5">5. H<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>R: Hierarchical Hint-Based Reward for Mathematical Reasoning via Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39934" rel="noopener noreferrer" target="_blank">2610.39934</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, rlvr, hierarchical-hint, math-reasoning, intermediate-supervision, benchmark, New York | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: He Tu; Siye Li; Hongyi Wen</p>
+<p><strong>Affiliation</strong>: New York University Shanghai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning with Verifiable Rewards has shown great promise in enhancing mathematical reasoning in large language models. However, existing approaches provide limited intermediate supervision for complex, multi-step reasoning tasks. To bridge this gap, we propose \textbf{Hierarchical Hint-based Reward}, a framework that leverages the intrinsic sub-question structure of mathematical problems as structured intermediate conditioning signals during RLVR training. Unlike chain-of-thought prompting, these hierarchical hints serve as logically grounded intermediate milestones that effectively reduce the reasoning horizon toward the final answer. To validate this framework, we introduce \textbf{HiMath}, a benchmark of hierarchically structured mathematical problems. Across diverse LLMs, hierarchical hints consistently improve reasoning performance even without task-specific training. When integrated into RL training via H<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>R, they boost Qwen2.5-Math-7B accuracy on HiMath from 30.4% to 39.1% using hierarchical hints, and up to 45.6% with Oracle Hierarchical Hints. This pronounced improvement demonstrates that incorporating reliable intermediate checkpoints into reward design is essential for sustaining complex mathematical reasoning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它用数学题自身的子问题结构充当中间条件信号，填补复杂多步推理在 RLVR 中最缺的那块中间监督。</p>
+<hr>
+<h3 id="paper-6">6. Grounding Multimodal Reasoning with Evidence-Ablated Negatives</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39237" rel="noopener noreferrer" target="_blank">2610.39237</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, multimodal-rlvr, evidence-ablation, negative-sampling, shortcut-learning, vlm, University of Maryland | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Chenxi Liu; Tianyi Xiong; Yanshuo Chen; Heng Huang</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) has become a powerful tool for improving multimodal reasoning. However, standard outcome supervision suffers from credit assignment ambiguity, as a model may receive positive rewards by exploiting language priors or dataset shortcuts rather than grounding its reasoning in the requisite visual evidence. This makes high-quality negative responses critical, since effective negatives should remain plausible under the current policy while exposing the shortcut that should be suppressed. In this paper, we propose EVAN, a multimodal reinforcement learning framework utilizing EVidence-Ablated Negatives to train LMMs against their own language-prior failures. EVAN first identifies highly visually dependent examples using a scaled image information gain metric and preserves data diversity with a mixed-ranking strategy. It then constructs evidence-ablated images by masking the most discriminative image patches, eliciting plausible but visually ungrounded responses from the current policy. During policy optimization, these negative responses are incorporated as bounded auxiliary signals under the clean image, penalizing shortcut learning while maintaining RL stability. Experiments across challenging multimodal reasoning benchmarks demonstrate that EVAN mitigates modality imbalance and improves over strong RLVR baselines. Our code is available at <a href="https://github.com/DawnLIU35/EVAN.git" rel="noopener noreferrer" target="_blank">https://github.com/DawnLIU35/EVAN.git</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它用被遮掉判别区域的图像逼模型说出看似合理却无视觉依据的答案，再把这些负样本变成压制捷径的信号。</p>
+<hr>
+<h3 id="paper-7">7. SCARL: Sequence Confidence-Aligned Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40407" rel="noopener noreferrer" target="_blank">2610.40407</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, rlvr, confidence-calibration, advantage-reshaping, entropy-collapse, exploration, Baidu Frontier Research Department | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Zhenghong Ke; Jingbo Zhou; Hua Wu</p>
+<p><strong>Affiliation</strong>: Baidu Frontier Research Department; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) improves language-model reasoning by scoring sampled responses with a rule-based verifier and reinforcing those that pass. Where a classifier&#39;s training couples predicted probability to labels, nothing ties an RLVR policy&#39;s confidence in a response to its reward: aligned training would drive responses with the same advantage toward equal confidence, yet the advantage is blind to confidence. Under this sequence-confidence misalignment, a success the policy barely found earns the same update as one it produces with near certainty, and a confident error is corrected no harder than an exploratory one. We propose SCARL (Sequence Confidence-Aligned Reinforcement Learning), which reshapes, but never re-signs, each advantage with the alignment gap between the response&#39;s group-relative confidence and the outcome its advantage certifies, normalized into shares of each class&#39;s advantage budget. Misaligned samples absorb the force, responses with the same advantage are driven toward equal confidence, and repairing the misalignment doubles as a remedy for the entropy collapse that erodes exploration. SCARL provably reduces to its base estimator when a class&#39;s confidences agree, adds no extra passes and one hyperparameter. On Qwen3-4B-Base it lifts average Pass@32 by 2.4 points over DAPO and is best among nine compute-matched methods on both coverage and per-draw accuracy; applied unchanged across four estimators and four backbones, it improves 14 of 16 settings while preserving policy entropy and widening the confidence-correctness separation. Our code is available at <a href="https://github.com/kezhh163/scarl" rel="noopener noreferrer" target="_blank">https://github.com/kezhh163/scarl</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 它指出了 RLVR 里一个被普遍忽略的错配：策略对自己答案的置信度与奖励认证的结果之间没有任何绑定。</p>
+<hr>
+<h3 id="paper-8">8. Training language models in simulation for psychiatric intake</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40476" rel="noopener noreferrer" target="_blank">2610.40476</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, multi-turn-rl, clinical-simulation, psychiatric-intake, composite-reward, safety-eval, Google DeepMind | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 76</p>
+<p><strong>Authors</strong>: Samuel Schmidgall; Tim Strother; Alex Bijamov; Min Woo Sun; Anil Palepu; Akshay Goel; Ulysse Marteau-Ferey; Théo Moutakanni; Yubin Kim; Joseph Breda; Christina Chen; Justin Chen</p>
+<p><strong>Affiliation</strong>: Google DeepMind; Google Research; Google for Health; Stanford University; Johns Hopkins University; Harvard Medical School</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In psychiatric practice, the clinical intake interview remains a primary diagnostic instrument, requiring the clinician to establish rapport while disentangling complex, overlapping presentations. Here, we show that multi-turn reinforcement learning (RL) in simulation environments improves language model performance on structured text-based psychiatric intake, spanning history-taking, differential diagnosis, and initial management planning. In a randomized, double-blind crossover study (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">N = 60</annotation></semantics></math></span> matched scenario pairs, 120 encounters) comparing the RL-trained agent against its identically prompted base model, 32 board-certified psychiatrists role-played standardized patients while a separate panel of 15 independent, board-certified psychiatrists scored the de-identified transcripts. The trained agent outperformed the base model in 76.7% of matched scenario pairs (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.0001</annotation></semantics></math></span>), with gains on an adapted clinical-examination rubric (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>z</mi></msub><mo>=</mo><mn>0.77</mn></mrow><annotation encoding="application/x-tex">d_z = 0.77</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.0001</annotation></semantics></math></span>), patient-centered communication (82.0% vs. 65.2%, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math></span>), and differential diagnosis appropriateness (68.3% vs. 33.3%, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math></span>). Across 127 psychiatrist-validated simulated intake scenarios, the trained agent nearly doubled its base model&#39;s clinical rubric score (0.706 vs. 0.379; composite reward 0.564 vs. 0.294, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.0001</annotation></semantics></math></span>). To systematically probe conversational safety, we established two Delphi-consensus taxonomies, of clinical safety risks and relational competencies, from which 256 challenging adversarial presentations were derived; we find that training in simulation environments more than halved under-triage of acute safety risks (12.9% vs. 30.5%, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.0001</annotation></semantics></math></span>). Simulation environments thus provide a controlled testbed for training and stress-testing psychiatric conversational agents, with gains that transferred to psychiatrist-enacted encounters, though residual gaps require safeguards and clinician oversight.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它把多轮 RL 放进医生角色扮演的模拟环境，并用双盲交叉实验确认收益能迁移到真人扮演的问诊。</p>
+<hr>
+<h3 id="paper-9">9. When Does Closed-Loop Curriculum Adaptation Help GRPO? An Analysis on Countdown</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39056" rel="noopener noreferrer" target="_blank">2610.39056</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, grpo, curriculum-learning, difficulty-adaptive, sample-efficiency, reasoning, Texas Christian | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Yuv Raj Pant; Moshiur Rahman Tonmoy; Kaiqun Fu</p>
+<p><strong>Affiliation</strong>: Texas Christian University; Texas A&amp;M University - Kingsville</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement fine-tuning has become an effective post-training paradigm for improving the reasoning ability of large language models, but it remains sample-inefficient when the training distribution is mismatched to the model&#39;s current capability. In group-relative objectives such as Group Relative Policy Optimization (GRPO), problems that are too hard often produce uniformly failed rollouts, while problems that are too easy provide little useful advantage signal. In this work, we introduce CLOSEDLOOPGAUSSIAN, a lightweight adaptive curriculum method for efficient reinforcement fine-tuning on ordered reasoning tasks. Instead of following a fixed easy-to-hard schedule, CLOSEDLOOPGAUSSIAN preserves the structure of an Easy-to-Hard Gaussian sampler while dynamically adjusting its pace and spread using periodic probe estimates of per-difficulty accuracy. The controller accelerates training when the model is ahead of a reference curriculum, slows down when the model falls behind, and broadens sampling when earlier difficulties regress. This feedback mechanism keeps training focused on tasks that are challenging but still learnable, without changing the reward function, model architecture, or underlying GRPO optimizer. Experiments on symbolic arithmetic reasoning task show that CLOSEDLOOPGAUSSIAN improves exact-match accuracy over vanilla GRPO and fixed open-loop curricula, with the strongest gains in intermediate-difficulty regimes where group-relative learning signals are most informative. Codes are available at <a href="https://github.com/yuvrajpant56/Closed_Loop_Curriculum" rel="noopener noreferrer" target="_blank">https://github.com/yuvrajpant56/Closed_Loop_Curriculum</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把固定由易到难的开环课程换成用难度探测实时调节的闭环采样器，且完全不动 reward 与优化器。</p>
+<hr>
+<h3 id="paper-10">10. Reward-Adaptive Co-Evolution of Policy and Rubric</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40096" rel="noopener noreferrer" target="_blank">2610.40096</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-llm, rubric-reward, policy-rubric-coevolution, reward-routing, open-ended-rl, event-triggered, Peking | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Yizhu Chen; Jianguang Jiang; Jiameng Huang; Chuyu Fang; Bojun Zhang; Zhenyu Jiao; Xing Yuan; Tong Lin</p>
+<p><strong>Affiliation</strong>: Peking University; Baidu Inc.; Institute of Automation, Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rubric-based rewards provide fine-grained, interpretable supervision for open-ended reinforcement learning, where holistic scalar rewards struggle to capture multidimensional response quality. Static rubrics can lose discriminative power as the policy distribution evolves, while existing policy--rubric co-evolution methods rely on globally prescribed update schedules that ignore heterogeneous reward informativeness. We introduce RACE, a Reward-Adaptive Co-Evolution framework. At the group level, per-rollout-group training-signal routing classifies groups as informative, diversity-collapsed, or rubric-failed, updating the policy only with informative groups while caching rubric failures. At the phase level, event-triggered phase switching enters rubric optimization upon persistent reward saturation and returns when rubric-reward improvement plateaus. Rubric phases train the generator on cached pairs using a frozen judge and a scale-normalized pairwise-margin reward. Across both levels, online threshold adaptation adjusts routing and switching thresholds through proportional control. Under a unified evaluation protocol, RACE achieves the highest average performance and outperforms the strongest fixed-alternation baseline on all eight tasks, while improving rubric discrimination.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 静态 rubric 会随策略分布漂移而失去区分力，RACE 用奖励信息量自适应地决定何时该训策略、何时该训 rubric。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

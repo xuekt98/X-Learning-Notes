@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-16 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-16">← Daily arXiv Digest</a><span>/</span><span>2026-10-16</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-16 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Each Reward to Its Relevant Tokens: Reward-Specific Token-Level Credit Assignment for Multi-Reward RL</a>
+<a href="#paper-2">2. What Should We Remove? Evaluating the Reliability and Costs of RLVR Data Decontamination</a>
+<a href="#paper-3">3. KnowGPO: Knowledge-Grouped Policy Optimization for Search Agents</a>
+<a href="#paper-4">4. Judging the Judges: Confidence and Disagreement in Rubrics as Rewards</a>
+<a href="#paper-5">5. Enhancing Multimodal RLVR with Pairwise Token Contrast and Adaptive Trajectory Confidence</a>
+<a href="#paper-6">6. Routing Policy Optimization for Online Diffusion Reinforcement Learning</a>
+<a href="#paper-7">7. Constrained Multi-Agent Reinforcement Learning in Imagination</a>
+<a href="#paper-8">8. All-in-One Memory: Process-Rewarded Reinforcement Learning for Memory Agents</a>
+<a href="#paper-9">9. MemComposer: Learning to Assemble Memories for LLM Agents via Reinforcement Learning</a>
+<a href="#paper-10">10. CleanRM: Reward Modeling from Noisy Feedback with a Few Clean Feedback for RLHF</a></details></aside><article><h3 id="paper-1">1. Each Reward to Its Relevant Tokens: Reward-Specific Token-Level Credit Assignment for Multi-Reward RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21439" rel="noopener noreferrer" target="_blank">2610.21439</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Skylar Zhai, Haonan Wang, Zhining Liu, Linxin Song, Xuwei Ding, Jingcheng Liang, Jian Kang</p>
+<p><strong>Affiliation</strong>: Each Reward to Its Relevant Tokens: | βNational University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language models are increasingly trained against several verifiable rewards at once, such as the correctness and the format of a tool call, or the individual constraints of a complex instruction. Reward-decoupled normalization (GDPO) normalizes each reward separately so that different reward combinations keep distinct advantages, but it still spreads every reward&#39;s advantage evenly over the whole response, although each verifier checks only a few positions. We propose MRTPO, which assigns the advantage of each reward to the tokens relevant to it, using the information its verifier checks, without auxiliary models or token-level annotations. For each reward, the policy replays its own response with and without that reward&#39;s verifier information, and the per-token Jensen-Shannon distance between the two next-token distributions measures each token&#39;s relevance and reassigns the advantage. On text-to-SQL, multi-constraint instruction following and tool calling, MRTPO converges faster and achieves better performance than the compared methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 多奖励设定在工具调用与复杂指令上已成常态，而「每个奖励该作用于哪些 token」此前被默认成全体。</p>
+<hr>
+<h3 id="paper-2">2. What Should We Remove? Evaluating the Reliability and Costs of RLVR Data Decontamination</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21229" rel="noopener noreferrer" target="_blank">2610.21229</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Esther Xin</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) math corpora are routinely screened for benchmark overlap, but the reliability and data-loss costs of cleaning policies remain underexamined. We audit sixteen open RLVR math corpora comprising 1,673,514 corpus-specific training items against six benchmarks containing 1,949 questions. We evaluate eight policies based on exact, lexical, and semantic matching using 594 independently and blindly dual-reviewed training-benchmark pairs. Calibration and held-out sets have disjoint benchmark questions and training-example families. A separate review of all 83 candidate matches for 80 sampled training items measures item-level false removal. At cosine threshold 0.80, 52 of 59 sampled removals (88%) were confirmed false removals; this is not a demonstrated population rate. No semantic threshold in our preregistered grid (0.80-0.98) meets the 90% conservative-precision target on calibration. The existing judge-adjudicated policy achieves 98.1% resolved precision and 98.2% candidate-frame recall on held-out corpora. It has zero confirmed false removals among six sampled removals, with one unresolved case; this does not establish zero risk. Within the evaluated candidate frame, this policy offers a more favorable precision-recall balance than the semantic-threshold alternatives tested. Recall does not measure contamination outside the candidate frame. We release reviewed labels, per-policy decisions, and coverage accounting to support evaluation of cleaning reliability and cost rather than overlap counts alone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 本项目日报审计线索中<strong>规模最大的一例</strong>：167 万条训练项被系统性审计并给出可靠性与代价的量化。</p>
+<hr>
+<h3 id="paper-3">3. KnowGPO: Knowledge-Grouped Policy Optimization for Search Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22331" rel="noopener noreferrer" target="_blank">2610.22331</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Siqi Chen, Zhengxi Lu, Yuchen Yan, Xingyu Wu, Qipeng Chen, Xin Zhang, Aiting Liu, Chao Deng, Jie Liu, Jin Ma, Weiming Lu, Jun Xiao</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University, 2Tencent.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deep search agents solve knowledge-intensive tasks through long-horizon, multi-turn interactions, where assigning credit to individual search decisions is fundamentally difficult. Outcome-based reinforcement learning provides only a single terminal reward shared across an entire trajectory. Recent process-supervision methods aim to assign credit at finer granularity, but they typically anchor credit to either surface-level trajectory states or model-internal signals, both of which become unreliable in deep search where observations are heterogeneous and retrieved contexts are long and noisy. We propose KnowGPO, a reinforcement learning framework that aligns trajectories by the task-relevant knowledge they have acquired rather than by their surface observations. For each query, KnowGPO decomposes the information required to derive the answer into atomic knowledge conditions, and represents the state of a trajectory at each step by the subset of conditions it has satisfied. Trajectories sharing the same knowledge state are grouped for within-group comparison, and the incremental knowledge gain between consecutive steps serves as an environment-grounded process reward. Experiments on Xbench, BrowseComp-ZH, and GAIA show KnowGPO consistently outperforms outcome-only (GRPO) and process-supervision baselines (GiGPO, IGPO) by 3.8 to 4.2 points, with our 8B model rivaling or exceeding most 32B open-source systems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把信用按「知识」而非「步骤」分组，是一个新的分组维度。</p>
+<hr>
+<h3 id="paper-4">4. Judging the Judges: Confidence and Disagreement in Rubrics as Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21179" rel="noopener noreferrer" target="_blank">2610.21179</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Michael Tian-Yue Liu, Anne Harrington, Trevor Darrell, Yutong Bai</p>
+<p><strong>Affiliation</strong>: Michael Tian-Yue Liu* and Anne Harrington* and Trevor Darrell and Yutong Bai | UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Rubrics as Rewards (RaR) extends reinforcement learning to non-verifiable domains by using an LLM judge to score responses against a structured rubric. Prior work has focused on improving the rubric or strengthening the single judge, with comparatively little attention to how different single or multiple judges might be used during RaR training. We first show that judge identity alone produces a substantial spread in scores when training Qwen3-4B-Base on RaR-Medicine and RaR-Science across five frontier and open-weight judges. Building on this, we propose RaRE (Rubrics as Rewards with Ensembles), a novel judge ensemble strategy for RaR with two mechanisms: a soft-Likert reward that uses judge logprobs to weight more confident judges more heavily, and a drop-on-disagreement mask that excludes high-disagreement rollouts from the GRPO update. We find that this design is critical: while a naive average of judge scores fails to outperform the best single judge, RaRE outperforms every single-judge RaR variant on both HealthBench and GPQA Diamond, with per-theme analysis showing that it inherits the complementary strengths of its constituent judges. Our findings establish judge ensembling as a compelling axis for improving RaR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「裁判该用几个」此前默认是一个，本篇把它变成可设计的变量。</p>
+<hr>
+<h3 id="paper-5">5. Enhancing Multimodal RLVR with Pairwise Token Contrast and Adaptive Trajectory Confidence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21671" rel="noopener noreferrer" target="_blank">2610.21671</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yiran Zhang, Hanbo Huang, Jielan Li, Zhen Zhao, Shiyu Liang, Hongxia Hao</p>
+<p><strong>Affiliation</strong>: 1Shanghai Jiao Tong University | 2 Shanghai Artificial Intelligence Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) improves multimodal reasoning, but group-relative policy optimization broadcasts a single sequence-level advantage to every token of a response, although errors usually localize to a few decisive steps. Recent self-distilled variants refine credit with a teacher--student likelihood gap. However, this signal cannot tell whether it relies on the image or on a language shortcut, and is applied uniformly even when the teacher is uninformative. To address this, we propose Pairwise token contrast and Adaptive trajectory ConfidencE (PACE). Pairwise token contrast scores each response under four teacher views, crossing a correct or incorrect answer hint with the image present or removed, and compares the two hints for every token, which cancels shifts shared by both hints and reveals whether the token&#39;s support relies on the image. Adaptive trajectory confidence measures how well the teacher predicts each response given the correct hint and the image, normalizes this score within the batch, and uses it to set how far the token contrast redistributes credit within that response. PACE achieves the best average accuracy on three backbones and ranks first on all evaluated multimodal reasoning benchmarks with Qwen3-VL-8B-Instruct. Experiments show that both components matter: replacing pairwise token contrast with a single-view signal underperforms our method, while adaptive trajectory confidence adds further improvement.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「错误通常集中在少数决定性步骤」是本项目日报信用分配线索反复出现的假设，今天又得到一次确认。</p>
+<hr>
+<h3 id="paper-6">6. Routing Policy Optimization for Online Diffusion Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22282" rel="noopener noreferrer" target="_blank">2610.22282</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Qiuhong Shen, Yiding Yang, Yuxin Zhang, Xinwei Huang, Minxuan Lin, Bo Liu, Hao Kang, Haotian Yang, Yizhi Wang, Chongyang Ma, Xinchao Wang</p>
+<p><strong>Affiliation</strong>: 1National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning can align visual generators with reward signals beyond their pretraining objectives, but existing score-function methods typically introduce stochasticity by perturbing the reverse denoising trajectory, leading to costly rollout-based optimization. We instead ask whether stochastic exploration can be introduced inside the generator while preserving its original sampler. Routing Policy Optimization (RPO) answers this question by turning attention routing into a stochastic exploration action. At a few selected denoising levels, each query block keeps its own block and samples further key blocks in proportion to the generator&#39;s native attention mass, or keeps dense attention. The sampled route perturbs the velocity of that transition, and a Gaussian likelihood around the dense velocity scores the perturbation with a score-function objective. RPO further uses a controlled two-rollout estimator: two rollouts share the same prompt, initial latent, routed denoising levels, and dense anchor layers, differing only in their sampled attention routes. Their reward difference provides an advantage signal for the routed transitions. Because the likelihood differentiates the dense velocity itself, the learned updates remain effective after routing is removed. At inference, RPO restores dense attention and retains the original deterministic sampler. Experiments on text-to-image and text-to-video generation show that RPO improves generation quality while achieving nearly 4x higher training efficiency than Flow-GRPO-style methods. Please see our project page at <a href="https://velox-world.com/rpo" rel="noopener noreferrer" target="_blank">https://velox-world.com/rpo</a> for visual results.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「探索应该放在生成器内部还是外部」是一个被默认的架构选择。</p>
+<hr>
+<h3 id="paper-7">7. Constrained Multi-Agent Reinforcement Learning in Imagination</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21319" rel="noopener noreferrer" target="_blank">2610.21319</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: multi-agent-rl, rl-algorithm | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Raz Shmueli, Shahaf S. Shperberg</p>
+<p><strong>Affiliation</strong>: Ben-Gurion University of the Negev</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Predicting cost in a multi-agent world model moves most constrained policy updates into imagination: the stronger model-free baseline needs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn></mrow><annotation encoding="application/x-tex">10</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">20</annotation></semantics></math></span> times CA-MAMBA&#39;s interactions on the median SMAC configuration, and CA-MAMBA earns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn></mrow><annotation encoding="application/x-tex">2.8</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math></span> times the baselines&#39; MAMuJoCo reward at equal budget. In controlled tests on one task per benchmark, pricing the model&#39;s cost advantages at parity more than halves a cost-blind learner&#39;s cost and meets a tight continuous-control limit the learned multiplier misses, suggesting the model&#39;s cost estimates are not the bottleneck.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 给出了本批最具体的一组对照数字（10–20× 交互、2.8–12× 回报）。</p>
+<hr>
+<h3 id="paper-8">8. All-in-One Memory: Process-Rewarded Reinforcement Learning for Memory Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21147" rel="noopener noreferrer" target="_blank">2610.21147</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Bingbing Wang, Jingjie Lin, Weiming Qiao, Jing Li, Ruifeng Xu</p>
+<p><strong>Affiliation</strong>: 1 Harbin Institute of Technology, Shenzhen, 2 The Hong Kong Polytechnic University, | processing benchmarks (OpenAI, 2023; Touvron et al., 2023). Yet in long-context, multi-step rea-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models increasingly rely on external memory to answer queries grounded in long-horizon histories such as multi-session dialogues and lengthy documents. However, existing memory methods often optimize retrieval and memory construction separately, without a shared reward space for evaluating search, writing, and stopping decisions. To address this, we propose All-in-One Memory (AiO-Mem), which organizes these operations as transitions over a shared evidence state and directly evaluates the semantic quality of each action in a unified reward space. AiO-Mem compiles heterogeneous histories into source-traceable multi-view events, providing a shared substrate for retrieval and memory writing. A unified memory policy actor then rolls out complete interaction trajectories over this shared evidence state. A separate trajectory-conditioned process reward model is trained through evidence-grounded supervised fine-tuning and trajectory-level DPO to assign process scores to the collected trajectories. These scores are aggregated into an action-balanced trajectory reward and used by Process-Aligned DAPO (PA-DAPO) to optimize the memory policy. Across long-context memory benchmarks, AiO-Mem consistently improves answer accuracy over both static memory systems and RL-trained memory agents.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「搜索/写入/停止缺少共享奖励空间」是记忆 RL 的结构性缺陷。</p>
+<hr>
+<h3 id="paper-9">9. MemComposer: Learning to Assemble Memories for LLM Agents via Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21091" rel="noopener noreferrer" target="_blank">2610.21091</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Yixuan Xie, Xueqiang Xu, Xinyi Fan, Xinxi Lyu, Tao Feng, Xing Fan, Chenlei Guo, Jie Hao, Shaowen Wang, Jiashuo Sun, Jiawei Han</p>
+<p><strong>Affiliation</strong>: prepared data directly to its</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agent memory enables large language model (LLM) agents to reuse past experiences without updating their parameters. However, semantic similarity alone does not guarantee memory usefulness: downstream performance depends on how memories are selected and presented to the agent. We propose MemComposer, a memory composer that jointly examines the current query and retrieved candidates to decide which experiences to include, how many to select, and how to order them. We train the composer using Experience Policy Optimization (ExPO), a GRPO-based framework that evaluates assembled memory contexts through complete agent interactions and uses task-success feedback to optimize the assembly policy. Across three <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">τ^2</annotation></semantics></math></span>-bench domains with two frozen executors, MemComposer outperforms the strongest baseline for each executor while reducing average memory-token usage by 16.9% and 4.9%, respectively. The learned policy also transfers to unseen domains, executors, and memory banks, and benefits from memories generated by stronger models without further training. These results demonstrate the value of learning query-specific memory assembly using downstream task feedback.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「相似 ≠ 有用」是一个精准的区分，且直接给出了优化目标。</p>
+<hr>
+<h3 id="paper-10">10. CleanRM: Reward Modeling from Noisy Feedback with a Few Clean Feedback for RLHF</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21138" rel="noopener noreferrer" target="_blank">2610.21138</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.AI, stat.ML | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Licheng Pan, Haocheng Yang, Yuzhou Chen, Yichen Sun, Yuan Lu, Yunfei Teng, Jiajun Fan, Guangyi Liu, Zhixuan Chu, Hao Wang</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University, 2Xiaohongshu Inc, 3National University of Singapore, 4New York University, 5University of Illinois | at Urbana-Champaign, 6Mohamed bin Zayed University of Artificial Intelligence | of frontier models including GPT-6 (OpenAI, 2026), Claude 5 (Anthropic, 2026), and GLM-5 (Zeng et al., 2026). At the</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feedback noise is pervasive in preference data, arising from subjective human judgments, annotation mistakes, and imperfect LLM judges. Standard reward modeling trained on such feedback yields a biased estimate of the clean risk. Although classical denoising methods are directly applicable to noisy feedback learning, they generally assume a uniform noise ratio across samples. However, this assumption fails for feedback data, where noise is intrinsically sample-wise. To address this challenge, we propose CleanRM, which uses a few clean feedback to calibrate sample-wise noise ratios via optimal transport. Specifically, CleanRM aligns the joint distribution of preferences reverted from noisy feedback with that of clean feedback and then trains the reward model using a noise-corrected surrogate loss. Theoretically, we prove that the resulting objective is unbiased with respect to the clean risk. Extensive experiments demonstrate that CleanRM outperforms state-of-the-art denoising baselines and yields more effective downstream RLHF alignment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「有偏的干净风险估计」是偏好学习中一个容易被忽略的统计问题。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-16">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

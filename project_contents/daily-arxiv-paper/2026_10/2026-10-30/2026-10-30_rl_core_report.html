@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-30 · 强化学习核心算法 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-30">← Daily arXiv Digest</a><span>/</span><span>2026-10-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-30 &nbsp; / &nbsp; rl core</div><h1>强化学习核心算法</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Reinforcement Learning for the Game of Balatro: A Fast Simulator and Two-Policy Training Approach</a>
+<a href="#paper-2">2. Cheap Retrieval and Observation Credit Assignment from One Quantity: The Value of Information</a>
+<a href="#paper-3">3. Online Dense Reinforcement Learning with Planning-Grounding Agent for UI Navigation on Live IOS Apps</a>
+<a href="#paper-4">4. Timbre: Reliability-aware harmonic consensus for label-free multimodal test-time rexinforcement learning</a>
+<a href="#paper-5">5. Safe Multi-Objective Reinforcement Learning: Zero Constraint Violation and Primal-Averaging Convergence</a>
+<a href="#paper-6">6. Event2Reward: Learning Robotic Rewards from Progress Relations</a>
+<a href="#paper-7">7. How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function</a>
+<a href="#paper-8">8. Value Function-Guided MPPI for Hierarchical Planning and Control in Off-Road Autonomous Navigation</a>
+<a href="#paper-9">9. Robotic Data Inoculation</a>
+<a href="#paper-10">10. VeriCUA: Verification as Agentic Exploration for Computer-Using Agents</a></details></aside><article><h3 id="paper-1">1. Reinforcement Learning for the Game of Balatro: A Fast Simulator and Two-Policy Training Approach</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39049" rel="noopener noreferrer" target="_blank">2610.39049</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, multi-agent-ppo, credit-assignment, fast-simulator, roguelike, phase-decomposition, Duke | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Ajay Vikram Periasami; Anjaneya Gupta; Ethan Cheng; Ivan Rosales</p>
+<p><strong>Affiliation</strong>: Duke University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Balatro, a 2024 roguelike deckbuilder, presents three difficulties that have historically derailed reinforcement learning methods: a 3,000-action state-dependent action space, horizons of several hundred decisions with sparse rewards, and pervasive stochasticity in both card draws and shop generation. Published RL results on the game remain scarce. We introduce an end-to-end pipeline comprising (i) a high-throughput Rust simulator that is automatically state-diffed against the live game client via BalatroBot, (ii) a condensed observation-action interface with dynamic per-step masking of legal moves, and (iii) a multi-agent PPO architecture that decomposes play into a tactical blind policy and a strategic shop policy that share the full game state but act in disjoint phases. Long-horizon credit assignment is partially addressed by per-agent reward routing with explicit cross-agent credit. On the main joint run, training metrics show a sharp phase transition in which the first-blind clear rate converges above 99% and mean episode return increases by roughly an order of magnitude, plateauing at a mean maximum ante of 3 out of 8; single-agent baselines under identical rewards oscillated between greedy and hoarding failure modes and did not stably clear the first blind. These results establish the two-policy decomposition as a strong reactive baseline for Balatro and localise the remaining gap to long-horizon strategic planning rather than tactical blind play.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把长程稀疏奖励游戏拆成战术与战略两个阶段策略，让多智能体 PPO 的信用分配问题有了可操作的解法。</p>
+<hr>
+<h3 id="paper-2">2. Cheap Retrieval and Observation Credit Assignment from One Quantity: The Value of Information</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40030" rel="noopener noreferrer" target="_blank">2610.40030</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, value-of-information, memory-retrieval, credit-assignment, world-model, td-target, Technical | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Daniel Strauss; Nikolaos Sotirakis; Zhenshan Bing; Alois Knoll</p>
+<p><strong>Affiliation</strong>: Technical University of Munich; Nanjing University; Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Memory in reinforcement learning raises two problems. Attention finds the relevant item by scoring the whole store, which is costly for robots under latency and energy limits. When a retrieved memory pays off, credit for acquiring it must cross the whole sequence. We argue that both are governed by one quantity, the value of information, and propose to estimate it from archived rollouts with a learned world model. We obtain that, when read at the observation, it yields a provable lower bound on the optimal value of the acquiring action, which floors its TD target and attributes this floor to the observation that earned it. Read at the decision, it defines the optimal retrieval set. A pilot retrieval system, to be trained and improved with this signal, solves a memory task with reduced context.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把记忆的检索代价与跨序列信用分配统一到信息价值这一个量上，是把记忆模块接进 RL 训练循环的干净接口。</p>
+<hr>
+<h3 id="paper-3">3. Online Dense Reinforcement Learning with Planning-Grounding Agent for UI Navigation on Live IOS Apps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39264" rel="noopener noreferrer" target="_blank">2610.39264</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, online-rl, ui-navigation, dense-reward, llm-as-judge, critic-stability, Apple | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Peitong Duan; Khashayar Gatmiry; Jeffrey Nichols; Samy Bengio; Emmanuel Abbe</p>
+<p><strong>Affiliation</strong>: Apple</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While frontier vision-language models demonstrate strong capabilities in user interface (UI) navigation, their high inference costs prohibit everyday use. Conversely, smaller models trained via supervised fine-tuning (SFT) or offline reinforcement learning often memorize static trajectories, leading to brittle execution and an inability to recover from errors. To address these limitations, we propose a novel online reinforcement learning framework that trains UI navigation agents directly on live iOS applications. Our framework decouples the agent into two specialized components: a Planning agent and a UI Grounding model. We rely on an LLM-as-a-Judge to provide comprehensive reward signals, combining dense, step-level feedback to evaluate intermediate progress with a terminal reward for overall task completion. To effectively leverage this dual reward structure, we optimize the agent using Proximal Policy Optimization (PPO) with step-level advantage estimation. Furthermore, we introduce GiGPPO, a novel neighbor-conditioned value estimation method that improves critic stability by leveraging reward signals from visually similar states across concurrent trajectories. To support this online training paradigm at scale, we introduce an efficient infrastructure that orchestrates hundreds of concurrent virtual iOS devices. Evaluations on rigorous benchmarks, including UINavBench, iOSWorld, and AndroidWorld, demonstrate that our online RL trained agents substantially outperform both SFT and terminal-only RL baselines while accelerating training convergence. Notably, our 8B RL agents achieve nearly a sevenfold improvement over the SFT baseline in out-of-distribution generalization to Android environments, while outperforming Gemini-3.5-Flash and tying with Gemini-3.1-Pro on real iOS applications.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在真实 iOS 应用上做在线稠密 RL，还顺手用邻居条件化的价值估计治了 critic 稳定性这个老大难。</p>
+<hr>
+<h3 id="paper-4">4. Timbre: Reliability-aware harmonic consensus for label-free multimodal test-time rexinforcement learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39439" rel="noopener noreferrer" target="_blank">2610.39439</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, test-time-rl, pseudo-labeling, harmonic-consensus, modality-reweighting, chi2-barycenter, University of Melbourne | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Haotian Lyu; Haoyu Wang; Ru Wang; Feng Ji; Ziwen Li; Jiaxian Guo; Mingming Gong</p>
+<p><strong>Affiliation</strong>: University of Melbourne; Mohamed bin Zayed University of Artificial Intelligence; The University of Tokyo; Google</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Label-free test-time reinforcement learning adapts vision--language models using rewards derived from their own predictions. However, misinterpreted visual evidence and sensitivity to textual formulation can produce a consistent but incorrect consensus that majority voting reinforces. Cross-view aggregation can expose such errors, but image and text transformations may themselves degrade task-relevant evidence to different extents. We introduce \method, a reliability-aware harmonic consensus framework for multimodal test-time reinforcement learning. \method constructs a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math></span> grid combining original and perturbed images with direct-solving and reframing modes, selects pseudo-labels through weighted harmonic aggregation, and adapts modality-level weights using batch-averaged, temporally smoothed shifts in pseudo-label confidence as a heuristic reliability signal. We formulate consensus as a weighted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">χ^2</annotation></semantics></math></span>-barycenter problem whose unique minimizer is the normalized weighted harmonic aggregate, without requiring correct-answer invariance. An exact support--dispersion decomposition characterizes when harmonic aggregation preserves or corrects arithmetic rankings, while a sensitivity analysis establishes how modality reweighting changes pairwise ranking margins, informing interpretation of the heuristic updates. Across six benchmarks and three Qwen3-VL model scales, \method outperforms TTRV in 16 of 18 benchmark--model settings on adaptation instances and 17 of 18 settings on held-out instances under matched estimation and optimization rollout counts. These results demonstrate improved target-task adaptation and transfer to unseen instances without further updates.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 无标签 test-time RL 最大的坑是「一致但错误」的共识，这篇用可靠性加权的调和聚合去纠正伪标签偏差。</p>
+<hr>
+<h3 id="paper-5">5. Safe Multi-Objective Reinforcement Learning: Zero Constraint Violation and Primal-Averaging Convergence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39409" rel="noopener noreferrer" target="_blank">2610.39409</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, safe-rl, multi-objective, pareto-optimal, constraint-violation, sample-complexity, Harbin | <strong>Categories</strong>: cs.AI, cs.LG, math.OC, stat.ML | <strong>Pages</strong>: 58</p>
+<p><strong>Authors</strong>: Chenxi Li; Yao Shu; Siyang Gao; Shuang Qiu; Guangxin Jiang</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology; The Hong Kong University of Science and Technology (Guangzhou); City University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Many applications of multi-objective reinforcement learning (MORL) require policies that balance conflicting objectives while satisfying safety constraints. We study safe MORL with zero constraint violation throughout learning, covering both cumulative and stepwise constraints. A key challenge is to explore sufficiently under unknown dynamics and constraint costs without violating the constraints. For a given preference over objectives, we develop an algorithm to learn a safe Pareto optimal policy by combining optimistic reward estimates with pessimistic cost bounds. With high probability, every policy executed over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> episodes incurs zero constraint violation. The algorithm returns a safe Markov policy induced by the averaged occupancy measure and achieves an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>T</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{O}(1/\sqrt{T})</annotation></semantics></math></span> suboptimality gap under smooth Tchebycheff scalarization. We further develop a preference-free algorithm that first explores safely without a prespecified preference and then computes a safe policy for any given preference without further interaction. Over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> exploration episodes and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> planning iterations, it retains the same safety guarantee and achieves an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>T</mi></msqrt><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>K</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{O}(1/\sqrt{T}+1/\sqrt{K})</annotation></semantics></math></span> suboptimality gap. Both algorithms require knowledge of a policy that strictly satisfies the constraints and its costs. We then relax these requirements, incurring at most constant cumulative violation. To our knowledge, we provide the first sample-efficient MORL algorithms that guarantee safety for every executed policy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 安全多目标 RL 第一次把「每个被执行策略都零约束违反」写成可证的保证，而不是训练时的经验观察。</p>
+<hr>
+<h3 id="paper-6">6. Event2Reward: Learning Robotic Rewards from Progress Relations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39212" rel="noopener noreferrer" target="_blank">2610.39212</a> | <strong>Score</strong>: 7.7 (relevance 7.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, reward-shaping, progress-prediction, potential-based, libero, failure-demonstrations, Peking | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 44</p>
+<p><strong>Authors</strong>: Junnan Nie; Zitian Fan; Jiachen Zhang; Junyi Lao; Likui Zhang; Chenghao Liu; Xiaoyang Lu; Yunbo Wang; Yixue Zhang; Linbo Zhai; Jiayi Li; Mengzhe Wang</p>
+<p><strong>Affiliation</strong>: Peking University; JD Explore Academy</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Learning task progress from robot demonstrations provides a practical way to construct dense shaping rewards for robotic reinforcement learning. A common approach uses normalized demonstration time as progress labels, implicitly assuming monotonically increasing task progress. During policy exploration, however, actual task progress can stall or even regress. Such models may mistake regressions for progress, assigning positive shaping rewards to actions that cause progress loss. Real suboptimal and failed executions offer corrective experience, but assigning absolute progress values to their states is difficult. Our key observation is that stalls, regressions, and recoveries establish local relative progress relations even when absolute progress is unknown. We introduce Event2Reward, which uses normalized temporal labels to anchor the progress scale and these within-trajectory relations to constrain local changes, combining absolute and relative progress supervision. Its progress predictions serve as potentials for reward shaping. We curate an event-annotated dataset from approximately 100K raw real-robot execution records, covering successful, suboptimal, and failed executions, without requiring framewise absolute progress labels. Under the same training budgets, Event2Reward improves average policy success by 18.16 percentage points over a baseline using only sparse task rewards across 40 tasks in four LIBERO suites. On real robots, average success after 30 minutes of wall-clock training reaches 60.0% on three precise insertion tasks and 90.0% on three object manipulation tasks, exceeding the sparse-reward baseline under the same budget by 36.7 and 23.3 percentage points, respectively. Ablation studies further show that absolute progress supervision and relative progress relations are complementary, with joint supervision yielding better downstream policy learning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把失败轨迹当成进度监督来挖，从停滞、倒退与恢复里榨出奖励学习的相对信号，这是稀疏奖励场景最稀缺的数据。</p>
+<hr>
+<h3 id="paper-7">7. How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40002" rel="noopener noreferrer" target="_blank">2610.40002</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, classifier-free-guidance, value-function, reasoning-strength, vla-policy, driving, Seoul National | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Dabin Seo; Eunhyek Joa</p>
+<p><strong>Affiliation</strong>: Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reasoning vision-language-action (VLA) policies write a reasoning trace and then decode the action from it. A wrong trace yields a wrong action, and even a correct-looking trace can mislead the plan. Existing remedies ask whether the reasoning is right. We ask how strongly it should steer. CoC-CFG applies classifier-free guidance between the policy&#39;s context and the same context without the reasoning span. One weight per Euler step attenuates or amplifies the reasoning, and w=1 recovers the original policy. We treat the choice of this weight as a Markov decision process whose action values are measured, not bootstrapped. With the expert frozen and the noise fixed, applying a weight for one step and finishing the plan under the current controller returns that weight&#39;s value exactly. Q-adaptive guidance fits these values with small critics and improves the controller conservatively. In the Alpasim driving simulator it outperforms every fixed weight and online RL (SAC, GRPO) in open loop, and in closed loop it passes 262 of 300 scenes, against 252 for the original policy. On held-out frames of the Waymo end-to-end driving benchmark, its first three stages outperform every fixed weight, four adaptive-guidance methods, SAC and GRPO. On the hidden test set, a frozen Alpamayo 1.5 with rule-based camera and vehicle conversions and Q-adaptive guidance sets a new state of the art among published methods: 8.135159 rater feedback score, against 8.079 for the best published method.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 不再问推理链对不对，而是问它该以多强力度引导动作，把「该信多少推理」变成可测量、可优化的动作。</p>
+<hr>
+<h3 id="paper-8">8. Value Function-Guided MPPI for Hierarchical Planning and Control in Off-Road Autonomous Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.38731" rel="noopener noreferrer" target="_blank">2610.38731</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, mppi, value-function, cost-map-free, online-policy-evaluation, off-road, Robotics Institute | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Anoushka Alavilli; Raymond Song; Guanya Shi; Jeff Schneider</p>
+<p><strong>Affiliation</strong>: Robotics Institute, Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous navigation in off-road terrain is commonly achieved using hierarchical control and planning architectures that rely on explicit cost maps and one-way information flow from a high-level planner to a low-level controller, decoupling planning from the true execution cost experienced during control. We propose a hierarchical planning and control framework in which information flows bidirectionally, allowing the low-level controller to guide trajectory selection at the planning level. The highest level of the hierarchy is a Model Predictive Path Integral (MPPI) control-style planner that determines optimal trajectories and passes these waypoints to a pretrained low-level reinforcement learning (RL) controller. Rather than drawing from an explicit cost map, our MPPI planner leverages the value function of the RL controller as an implicit cost representation. In this formulation, MPPI serves as a trajectory exploration mechanism, while the low-level controller&#39;s value function guides the search. To account for the distribution shift seen by the value function between training and evaluation, we propose an online policy evaluation process that adapts the value function to unseen driving experiences, and we demonstrate this adaptation in unseen off-road simulation environments. We evaluate our approach in a high-fidelity off-road driving simulator across a range of challenging terrain conditions and compare its performance against a baseline MPPI controller. The results demonstrate that our method achieves safer and more effective navigation to goal locations while eliminating the need for explicit cost maps and enabling tighter coupling between planning and control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用学出来的 value function 当 cost map，把越野导航里手绘代价地图这件苦活整个消掉，还让规划与控制双向耦合。</p>
+<hr>
+<h3 id="paper-9">9. Robotic Data Inoculation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.39054" rel="noopener noreferrer" target="_blank">2610.39054</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, data-collection, shared-control, residual-policy, coverage, offline-rl, UC Berkeley | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Qiyang Li; Zhiyuan Zhou; Charles Xu; Sergey Levine</p>
+<p><strong>Affiliation</strong>: UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern robot learning systems feed on high-quality demonstration data, and their performance hinges on coverage. Without good coverage, small errors compound and the policy can quickly go into out-of-distribution states from which it cannot recover. Yet there is no principled way of collecting high-coverage data, and data collection often relies on heuristic instructions to human operators. Purely online reinforcement learning (RL) explores at the cost of safety and sample efficiency, while DAgger-style interventions require the policy to fail by chance before a human can correct it. In this paper, we ask instead whether we can modify how the robot behaves during data collection to collect more useful data. We propose Data Inoculation (DI), a shared-control framework in which a human provide closed-loop teleoperation commands while a residual policy perturbs these commands. The residual policy is trained online, on the growing dataset, with the same reward-maximizing objective later used for policy extraction, so its perturbations steer data collection toward the deviations a policy trained on the data would make. These perturbations expose the robot to a wider range of states, while the human&#39;s continuous corrections provide recovery demonstrations, &quot;inoculating&quot; the dataset against the learner&#39;s future mistakes while the human remains in control. On three challenging real-world robotic tasks, DI consistently improves or matches the success rate of policies trained with both behavioral cloning and offline RL, showing DI as an effective data collection strategy for improving downstream policy performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 不改算法改采集：让一个 residual policy 专门把机器人推向「学出来的策略会犯的错」，人类同时兜底纠正。</p>
+<hr>
+<h3 id="paper-10">10. VeriCUA: Verification as Agentic Exploration for Computer-Using Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40578" rel="noopener noreferrer" target="_blank">2610.40578</a> | <strong>Score</strong>: 7.1 (relevance 7.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: rl-core, computer-use-agent, task-verification, agentic-exploration, gui-and-code, evidence-rules, Google | <strong>Categories</strong>: cs.AI, cs.CL, cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Qiushi Sun; Da Yu; Alexander Knop; Amer Sinha; Lingpeng Kong; Ben Kao; Ravi Kumar; Pritish Kamath</p>
+<p><strong>Affiliation</strong>: Google; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Building and scaling computer-using agents (CUAs) across desktop, mobile, and web environments requires reliable task-completion verification for data curation, evaluation, and reinforcement learning. Typical automated approaches prompt vision-language models (VLMs) to judge trajectories or generate programs to inspect application state. However, both rely on partial views of complex digital environments. VLM judges are restricted to supplied observations, while generated programs depend on accessible state. These views can omit decisive evidence or leave completion judgments unsupported. Tailoring separate verifiers to different platforms and access settings adds further engineering cost. We present VeriCUA, a platform-agnostic framework for verification through agentic exploration. It treats verification as dynamic evidence gathering and assessment within a shared procedure for online and offline settings across platforms and observation modalities. After inspecting the available context to construct a task rubric, the verifier selects GUI or code checks for unresolved requirements and combines their findings under explicit evidence rules. Experiments show improved agreement with reference labels over the compared baselines across these settings, with the largest offline gains on hard cases and stronger rejection of false completion claims online. Further analyses connect these gains to complementary evidence and test-time exploration.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把任务完成验证做成会主动去查环境的 agent，承认判定本身就需要探索预算，这直接决定 RL 奖励质量。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

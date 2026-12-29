@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 · AIGC 与 3D 重建 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-29">← Daily arXiv Digest</a><span>/</span><span>2026-12-29</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-29 &nbsp; / &nbsp; aigc 3d</div><h1>AIGC 与 3D 重建</h1></div>
+<div class="stats"><span><b>30</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 30 篇</summary><a href="#paper-1">1. SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation</a>
+<a href="#paper-2">2. SynthGD: Leveraging Image Generation for Synthetic Graphic Design Data</a>
+<a href="#paper-3">3. When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a>
+<a href="#paper-4">4. Evo4D: Agentic Evolution of Seen &amp; Unseen 4D Worlds for Video Generation</a>
+<a href="#paper-5">5. Beyond Erasure: Editing Text-to-Image Diffusion Models to Generate a Concept with a Chosen Attribute</a>
+<a href="#paper-6">6. Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE</a>
+<a href="#paper-7">7. DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos</a>
+<a href="#paper-8">8. CoMO4D: Temporally Consistent Multi-Object 4D Generation from a Single Monocular Video</a>
+<a href="#paper-9">9. DisCoMesh: Efficient and Flexible Artist Mesh Generation via Sparse Computation powered Discrete Diffusion</a>
+<a href="#paper-10">10. Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation</a>
+<a href="#paper-11">11. Parts by Boundaries: Native Part-Aware 3D Generation with Seg-Voxel Representation</a>
+<a href="#paper-12">12. WanDrive: Factorized Conditioning for Multi-View Driving Video Generation</a>
+<a href="#paper-13">13. SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion</a>
+<a href="#paper-14">14. Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past</a>
+<a href="#paper-15">15. DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation</a>
+<a href="#paper-16">16. Structured Voxel Diffusion for 3D Generation</a>
+<a href="#paper-17">17. Subject-Consistent Multi-Shot Video Generation via Condition Selection</a>
+<a href="#paper-18">18. ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation</a>
+<a href="#paper-19">19. TLK-Edit: Efficient Ultra-Resolution Video Editing Beyond Training Resolution</a>
+<a href="#paper-20">20. SlotFree: Permutation-Invariant and Compositional Routing for Multi-Reference Image Customization</a>
+<a href="#paper-21">21. AGE: Agentic Gaussian Editing in 3D Scenarios</a>
+<a href="#paper-22">22. LumiOmini: Spatially-Grounded Interactive Lighting Editing for Indoor Images</a>
+<a href="#paper-23">23. When Local Matches Conflict: Rethinking Feature Reuse in Diffusion Style Transfer</a>
+<a href="#paper-24">24. DIVE-Mapping: Metric-Divergence-Guided Large-Scale Multi-Session LiDAR Mapping</a>
+<a href="#paper-25">25. OrthoSpin-GS: Non-Coaxial Event-RGB 3D Reconstruction and Conditional Color Recovery under Fast Rotation</a>
+<a href="#paper-26">26. TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting</a>
+<a href="#paper-27">27. VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos</a>
+<a href="#paper-28">28. GaussTrace: Persistent 3D Trajectories for Dynamic Gaussian Reconstruction from Monocular Video</a>
+<a href="#paper-29">29. HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images</a>
+<a href="#paper-30">30. CRISP-SLAM: Calibration-Free Rotation-Consistent Feed-Forward-Guided Monocular SLAM for Kilometer-Scale Driving</a></details></aside><article><h3 id="paper-1">1. SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42023" rel="noopener noreferrer" target="_blank">2612.42023</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, autoregressive, video-generation, temporal-consistency, benchmark, attention, The University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Jia Li; Xiaomeng Fu</p>
+<p><strong>Affiliation</strong>: The University of Hong Kong; University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency. Retaining the key-value (KV) cache can hinder adaptation to a new prompt, whereas clearing it can disrupt visual continuity. Existing cache management strategies primarily focus on compressing or selectively retaining historical information. However, the roles of different memory sources in video generation remain poorly understood. By analyzing attention outputs across heads and denoising steps, we uncover a spectral division of labor among memory sources. Persistent sink memory primarily provides low-frequency information that supports global structure, whereas recent memory contributes relatively more high-frequency details that help maintain local continuity. Attention to the current block increases with motion magnitude. Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory. The attenuation strength adapts to the semantic distance between prompts. We further introduce ARIS-256, a dedicated benchmark for interactive video generation comprising 256 prompt pairs across seven representative scenarios, from local object edits to complete scene changes. It jointly evaluates prompt adoption, source retention, and transition smoothness with scenario-specific weights. SpectralMemory achieves the highest ARIS scores on both Self-Forcing and LongLive, outperforming native caching by 2.0 and 2.4 points, respectively. Our work establishes spatial frequency as a complementary dimension to temporal position in autoregressive cache management, enabling finer control over the trade-off between prompt responsiveness and temporal consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 分析交互式自回归视频生成中不同 KV cache 记忆来源的频谱分工，提出免训练的频率感知缓存控制，兼顾提示响应与时间连续性。</p>
+<hr>
+<h3 id="paper-2">2. SynthGD: Leveraging Image Generation for Synthetic Graphic Design Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44269" rel="noopener noreferrer" target="_blank">2612.44269</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-image, image-generation, dataset, attention, The University of Tokyo | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 70</p>
+<p><strong>Authors</strong>: Julian Jorge Andrade Guerreiro; Hideki Nakayama</p>
+<p><strong>Affiliation</strong>: The University of Tokyo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Graphic design can be encountered in a variety of situations in our daily lives, where it is used to attract attention, advertise products, or simply communicate information. Recent generative models have shown promising results in creating graphic designs, but they heavily rely on large amounts of closed-source data. Unlike simple raster images, graphic design data is layered, consisting of an arrangement of various elements, such as images, shapes, or text, which makes it more difficult to collect at scale. Public datasets are small, whereas crawling design templates online is constrained by permission and copyright restrictions. To address this limitation, we propose a data pipeline that leverages state-of-the-art image generation models to create synthetic, structured graphic design data. Specifically, we process raster images of graphic designs created by an image generation model and use an image-to-layer model to decompose the designs into raster elements. After classifying each element as an image, shape or text, we reconstruct text elements by detecting fonts and fitting them with a text renderer. Quantitative and qualitative evaluations, including user studies, confirm that our synthetic data generation approach produces graphic designs on par with real-world references. We further validate that training on our synthetic data improves performance on a downstream task, namely, layout generation. The dataset and code are publicly available at <a href="https://julianguerreiro.github.io/synthgd" rel="noopener noreferrer" target="_blank">https://julianguerreiro.github.io/synthgd</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 提出 SynthGD 数据流水线，利用图像生成模型合成具有图层结构的图形设计数据，并用图像到图层模型分解为图像、形状和文本元素，缓解设计数据稀缺与版权限制。</p>
+<hr>
+<h3 id="paper-3">3. When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44930" rel="noopener noreferrer" target="_blank">2612.44930</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-image, reward-model, policy-optimization, diffusion, autoregressive, image-generation, Sun Yat-sen University | <strong>Categories</strong>: cs.CV, cs.IR | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Wenhong Huang; Shen Zhang; Jiahao Fan; Weizhen Wang; Ke Cao; Haohan Wang; Yexing Xu; Wei Feng; Yuxin Qin; Ao Ma; Yuhao Luo; Jinyuan Zhao; Zheng Zhang; Jingjing Lv; Changping Peng; Fangjun Huang</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University; JD.COM; Guangdong Provincial Key Laboratory of Information Security Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal advertisement generation aims to synthesize coordinated and user-engaging advertisement image-title pairs. However, existing decoupled paradigms often suffer from limited multimodal synergy and unimodal reward bias. Motivated by the insight that images speak with titles, we propose CoDiA, the first Cooperative Diffusion-Autoregressive paradigm for generating high-CTR image-text advertisements. Within this paradigm, an autoregressive semantic planner (AR planner) jointly predicts advertisement titles and visual priors, organizing textual messages and visual semantics within a shared multimodal perception space. These semantic signals then condition a diffusion-based visual renderer (DM renderer) to synthesize semantically aligned, high-fidelity advertisement images. To enhance multimodal synergy, we introduce Self-Evaluation Coordination (SEC). It reuses the AR planner to self-assess the coordination quality of the generated title and visual priors, and revises suboptimal plans before image synthesis, thereby avoiding costly post-rendering correction. Furthermore, to mitigate unimodal reward bias, we directly model reduced-bias click-through rate (CTR) feedback from image-title pairs, and develop Multimodal Group Relative Policy Optimization (MGRPO) to jointly optimize the AR planner and DM renderer toward user preferences. Additionally, we construct MAd, a large-scale Multimodal Advertisement dataset tailored for high-CTR advertisements, covering over 3.27 million advertisement image-title pairs and 351 million real user interactions. Offline and online experiments show that CoDiA achieves state-of-the-art multimodal generation quality and real-world advertisement effectiveness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 提出协作扩散-自回归范式 CoDiA，由自回归语义规划器联合预测标题与视觉先验，再生成协调的高点击率广告图像-标题对。</p>
+<hr>
+<h3 id="paper-4">4. Evo4D: Agentic Evolution of Seen &amp; Unseen 4D Worlds for Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45392" rel="noopener noreferrer" target="_blank">2612.45392</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, llm-agent, coding-agent, agent, active-perception, video-generation, Google DeepMind | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Shangzhe Di; Zeren Jiang; Junyu Xie; Dima Damen; Andrew Zisserman; Chuhan Zhang; Tengda Han</p>
+<p><strong>Affiliation</strong>: Google DeepMind; Shanghai Jiao Tong University; University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Camera-controlled video generators simulate only what a camera sees. Once objects or ongoing actions leave the view, off-screen dynamics stall, breaking consistency across time and cameras. We trace this failure to state representation: these models passively cache past observations rather than modeling an underlying world, so unseen dynamics cannot progress coherently. We present Evo4D, an agentic framework that represents the world explicitly as an executable 4D scene program in Blender. Given a first frame and a prompt, a coding agent reconstructs the visible 3D scene, extends it into unseen regions, and evolves its dynamics over time through scripted motion and physics simulation. An independent critic agent audits the constructed scene and motion programs against rubrics derived from the inputs, routing failures back for closed-loop revision. Virtual cameras then render the verified 4D scene along target trajectories into proxy videos, which an off-the-shelf video model translates into photorealistic footage with faithful camera control. Because every camera observes one shared 4D world, off-screen events progress continuously in time and synchronized views agree across space. We also introduce GloMo-Bench, a benchmark for out-of-view world evolution under global object motion in single- and multi-view settings. Beyond static object permanence, it evaluates whether off-screen dynamics evolve coherently, requiring subjects that leave the frame to reach expected destinations while vacated regions remain empty. Using only off-the-shelf models, Evo4D achieves state-of-the-art performance, substantially improving task success on STEVO-Bench and the overall score on GloMo-Bench in both settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 提出智能体框架 Evo4D，用编码智能体在 Blender 中显式构造可执行 4D 场景程序并演化画外动态，再由视频模型渲染出相机可控且跨视角一致的视频。</p>
+<hr>
+<h3 id="paper-5">5. Beyond Erasure: Editing Text-to-Image Diffusion Models to Generate a Concept with a Chosen Attribute</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42901" rel="noopener noreferrer" target="_blank">2612.42901</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, aigc-image, diffusion, benchmark, evaluation, Tel Aviv University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Zvika Guttman; Shimon Malnick; Ohad Fried</p>
+<p><strong>Affiliation</strong>: Tel Aviv University; Reichman University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce the problem of concept binding, in which the weights of a text-to-image diffusion model are edited so that a given concept has to be generated with a target attribute. For example, after binding the concept &quot;car&quot; to the target attribute &quot;red&quot;, every prompt that refers to a car should yield a red car. Such a binding can serve a model provider who wants to enforce a rule on a sensitive concept or to tie a product to a commercial brand. The binding should hold however a prompt describes the concept, while other concepts are generated as before. Unlike the well-studied problem of concept erasure, which removes a concept, concept binding keeps the concept while associating it with a target attribute. We propose BATCON (Binding ATtributes to CONcepts), a method that fine-tunes a small part of the model, pulling the concept toward the target attribute and away from conflicting attributes, while keeping the model&#39;s behavior on other concepts unchanged. We further introduce BindBench, the first benchmark for concept binding, covering diverse domains, with prompts held out from editing to evaluate generalization. BATCON achieves the best performance, binding the concept more reliably than all compared methods, including on held-out prompts, while preserving other concepts and image quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出概念绑定任务，通过编辑文生图扩散模型权重让给定概念稳定生成指定属性，同时保持其他概念的生成行为不变。</p>
+<hr>
+<h3 id="paper-6">6. Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43772" rel="noopener noreferrer" target="_blank">2612.43772</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, world-model, streaming, real-time, distillation, diffusion-transformer, MVP Lab, Imperial College London | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yanzuo Lu; Ronglai Zuo; Shuiyang Mao; Wei Liu; Stefanos Zafeiriou; Jiankang Deng</p>
+<p><strong>Affiliation</strong>: MVP Lab, Imperial College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most recent works on interactive world models distill offline teachers into few-step streaming students through Distribution Matching Distillation (DMD). However, this distillation is heterogeneous, as DMD must not only reduce steps but also address exposure bias and adapt bidirectional attention over a full clip to causal or windowed attention for generating video chunk by chunk. To resolve this mismatch, we introduce Relay Forcing, which pretrains a relay teacher in the streaming regime of the student so that DMD is homogeneous and focuses on reducing steps. In each window, our relay DiT attends bidirectionally over an attention sink, clean relay frames, and noisy targets, passing trailing denoised targets as the next relay frames. To mitigate exposure bias, we add noise to ground truth history in each window and reconstruct it without gradients to rehearse imperfect context. We then initialize the student and critics from this teacher and attach a nonlinear trajectory head to unroll eight ODE steps at the floating point operations (FLOPs) of 1.58 relay DiT passes, reported as 1.58 in the number of function evaluations (NFE) per chunk. Since the trajectory is unrolled rather than collapsed into one step, we apply DMD across all steps and a GAN loss only to the later steps to sharpen details while limiting disruption to scene geometry and camera motion. On Wan2.2-TI2V-5B and LTX-2.3-22B, Relay Forcing reaches 27.3 and 25.2 FPS with 0.44 and 0.95s latency on one H200 GPU, running faster than prior streaming world models and surpassing them in visual quality and camera control on 15 and 60s videos. Our code, data and models are all available at <a href="https://github.com/mvp-ai-lab/Relay-Forcing" rel="noopener noreferrer" target="_blank">https://github.com/mvp-ai-lab/Relay-Forcing</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 提出 Relay Forcing 同质蒸馏框架，在流式机制下预训练中继教师，再由分布匹配蒸馏压缩步数，实现 1.58 NFE 的实时流式视频生成。</p>
+<hr>
+<h3 id="paper-7">7. DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41578" rel="noopener noreferrer" target="_blank">2612.41578</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-image, aigc-video, novel-view-synthesis, 3d-reconstruction, diffusion, University of Maryland, College Park | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Phuc D. A. Nguyen; Samin Khan; Ming C. Lin; Sudipta N. Sinha</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; Stack A V</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative novel view synthesis (NVS) methods for dynamic scenes typically reconstruct a full 4D representation of the scene and then generate refined video outputs using a video diffusion model (VDM), conditioned on the rendered views of the 4D structure. However, conventional VDMs require extensive training, exhibit significant memory inefficiency, and remain constrained to generating short video sequences. We present DrivENVS, an efficient alternative to VDM-based enhancement that employs a few-step image-diffusion model to sequentially refine coarse rendered views into a realistic and temporally coherent video. A key architectural novelty is an efficient conditioning mechanism that involves leveraging several reference frames selected from the source video using a reconstruction-aware strategy. Incorporating relative camera pose and capture time-step information for reference frames also provides useful spatio-temporal context. Across nuScenes, Waymo, and Argoverse 2, DrivENVS outperforms baseline methods on video quality metrics in challenging NVS settings, while also providing memory-efficient inference and enabling the generation of extended video sequences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 提出 DrivENVS，用少步图像扩散模型依次精化粗渲染视图，从单目驾驶视频生成时序一致的新视角视频，避免训练昂贵的长视频扩散模型。</p>
+<hr>
+<h3 id="paper-8">8. CoMO4D: Temporally Consistent Multi-Object 4D Generation from a Single Monocular Video</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41988" rel="noopener noreferrer" target="_blank">2612.41988</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, depth-estimation, 3d-reconstruction, reasoning, 3d-generation, Tongji University | <strong>Categories</strong>: cs.CV, cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Zhenyong Wei; Wangzheng Cheng; Hao Yang; Ziyi Zhu; Weizhong Zhang; Zhongming Jin; Xian-Sheng Hua</p>
+<p><strong>Affiliation</strong>: Tongji University; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Observation-conditioned generative reconstruction of temporally consistent multi object 4D scenes from a monocular video is fundamental to dynamic scene mod eling, yet existing methods often struggle to retain semantic object organization and maintain spatial and temporal consistency under occlusion. We propose CoMO4D, a structured generative 4D reconstruction framework that explicitly represents each tracked dynamic rigid object with a single shared canonical ge ometry and a sequence of frame-wise spatial states, thereby describing both the stable object structure and its time-varying spatial evolution throughout the video. CoMO4D combines monocular depth estimates with semantic cues to construct object-level point-cloud sequences. At its core is a spatiotemporal completion mechanism that integrates semantic-region and inter-object relational reasoning, cross-frame temporal reasoning, and adaptive gated fusion to aggregate comple mentary observations for canonical geometry reconstruction and consistent frame wise object-state prediction. We further construct CoScene4D, a CARLA-based 4D dataset for structured semantic, geometric, spatial, and temporal supervision. CoMO4D is trained using CARLA-based CoScene4D together with nuScenes, while V2X-Sep, Waymo, and PandaSet form three held-out test domains. Quan titative pose and foreground-appearance results on all three test datasets support cross-domain transfer of the reconstructed 4D object representation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出结构化生成式 4D 重建框架 CoMO4D，用共享规范几何与逐帧空间状态表示被跟踪动态物体，从单目视频生成时序一致的多物体 4D 场景。</p>
+<hr>
+<h3 id="paper-9">9. DisCoMesh: Efficient and Flexible Artist Mesh Generation via Sparse Computation powered Discrete Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42270" rel="noopener noreferrer" target="_blank">2612.42270</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-image, diffusion, 3d-generation, University of Science and Technology of China | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Kaixu Chen; Xinyu Lian; Weipeng Zhong; Li Luo; Bo Dai; Feng Zhao; Zhaoyang Lyu</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Shanghai Artificial Intelligence Laboratory; Fudan University; Shanghai Jiao Tong University; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Meshes used in games and interactive 3D applications require not only accurate geometry, but also clean topology, fine details, and editable semantic parts. However, existing generative methods struggle to produce such assets within a practical computational budget. Motivated by the lack of clear sequential dependencies among semantic parts, we introduce DisCoMesh, a discrete diffusion framework that models artist meshes as sets of parts coupled by sparse global relationships. Each part is canonicalized to utilize the full coordinate vocabulary, preserving fine-grained geometry across scales. A shared discrete diffusion model then denoises all parts simultaneously, removing the need for an artificial part-generation order. To coordinate simultaneous part generation, we introduce a global interaction module that integrates part placement and global geometric context with sparse token-level communication across parts, maintaining coherent connections and spatial relationships. This part-wise formulation enables flexible control over parts, supporting selective part regeneration while preserving the rest of the mesh. Experiments demonstrate that DisCoMesh outperforms existing methods in generation quality, maintains competitive inference speed, and supports diverse downstream applications.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 提出离散扩散框架 DisCoMesh，将艺术家网格建模为稀疏全局关联的部件集合，在实用计算预算内生成拓扑干净、细节丰富且部件可编辑的 3D 网格。</p>
+<hr>
+<h3 id="paper-10">10. Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42579" rel="noopener noreferrer" target="_blank">2612.42579</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, agent, diffusion, video-generation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yihui Qu; Liming Tan; Ye Chen; Feifei Li; Feng Gu; XiaoYi Joye Mao; Dongjin Zhang; Bingbing Ni</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-form video production is inherently iterative. As creators develop, revise and extend a video, they need to control individual scene elements precisely, maintain consistency across distant moments and preserve visual fidelity throughout successive revisions. A central challenge lies in how to represent an evolving scene to support these requirements. Video diffusion models synthesize detailed appearance and natural motion, but their outputs entangle geometry, appearance, motion and visibility, making individual elements difficult to manipulate and reuse. Programmatic representations expose these variables explicitly, yet capturing realistic appearance and complex interactions requires extensive modeling and animation. We introduce Polyphony, an agentic framework that orchestrates programmatic rendering and video synthesis through a persistent, editable scene representation. Our key insight is that a shot can be too coarse a unit for editing and too narrow a unit for continuity. Polyphony therefore combines independently editable layers within shots with a shared scene graph, timeline and event history across shots. This shared state keeps rendered and synthesized elements aligned in space and synchronized at key events. Language agents interleave generation and verification, using the same spatiotemporal constraints encoded in this shared state to guide rendering and synthesis and to detect and correct inconsistencies as the video evolves. Across diverse production scenarios, Polyphony supports targeted edits to scene layouts, motion, lighting and camera views while preserving unrelated elements. These results illustrate how a persistent scene representation can help creators maintain visual fidelity and spatiotemporal consistency as they revise videos, revisit scenes from new viewpoints and extend sequences over time.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出时空编排表示，把长视频场景解耦为可控元素并支持节目化描述与迭代修改，实现可控、一致的长时视频生成。</p>
+<hr>
+<h3 id="paper-11">11. Parts by Boundaries: Native Part-Aware 3D Generation with Seg-Voxel Representation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44617" rel="noopener noreferrer" target="_blank">2612.44617</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, 3d-generation, planning, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Junlin Hao; Jiatong Xia; Xibin Song; Senbo Wang; Zongming Guo; Pan Ji; Xinggong Zhang</p>
+<p><strong>Affiliation</strong>: Peking University; Adelaide University; Vertex Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent 3D generative models produce high-quality assets but typically treat objects as monolithic shapes. Existing part-aware approaches address this limitation through external segmentation, predefined layouts, or additional planning, leaving shape generation and part discovery largely decoupled. In this work, we propose a native part-aware 3D generation framework that models inter-part separation instead of explicit part assignments. Our key observation is that recovering part structure does not require explicit part assignments over the entire shape; it is sufficient to identify the interfaces where contacting parts should be separated. We therefore cast part decomposition as a local boundary prediction task, replacing open-ended part assignments with simple binary separation cues. To support this formulation, we introduce \textbf{Seg-Voxel}, a sparse voxel representation built upon the voxel design of TRELLIS.2 that jointly encodes geometry and inter-part boundaries. We further develop a native 3D generative pipeline that synthesizes Seg-Voxel to jointly generate object geometry and the separation structure required to partition it into individual components. The predicted boundaries are refined to ensure reliable geometric separation, then reassigned to adjacent components to recover coherent part assets. Experiments demonstrate that our method outperforms existing part-aware approaches in geometric quality, decomposition accuracy, and efficiency, enabling high-quality native part-aware generation without external segmentation or complex post-generation planning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 提出原生部件感知 3D 生成框架，用 Seg-Voxel 表示建模部件间边界而非依赖外部部件分配，生成结构清晰、部件可分离的 3D 资产。</p>
+<hr>
+<h3 id="paper-12">12. WanDrive: Factorized Conditioning for Multi-View Driving Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44723" rel="noopener noreferrer" target="_blank">2612.44723</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, aigc-video, video-generation, pretraining, transformer, attention, School of Computer Engineering and Science, Shanghai University | <strong>Categories</strong>: cs.CV, cs.AI | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zihang Li; Qian Ye; Zhen Wang; Rongshen Hu; Xiaoqiang Li</p>
+<p><strong>Affiliation</strong>: School of Computer Engineering and Science, Shanghai University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable multi-view driving video generation requires integrating textual semantics, camera geometry, object motion, and road topology, which differ in how they are represented and where they guide generation. Existing methods often process these heterogeneous conditions through shared cross-attention or a unified ControlNet, which may cause cross-condition interference and expensive model adaptation. To alleviate this limitation, we propose WanDrive, a factorized conditioning framework that matches each condition to its representation, interaction mechanism, and injection scope. Text and camera tokens are accessible to every transformer block, while a lightweight controller injects structured controls only once at an intermediate block. Specifically, image-aligned layouts modulate video features through a dense residual branch, object tracks guide video features through attention local to each frame and view, and HD maps are retrieved from a visibility-filtered ego-centric BEV memory. This design limits disruption to the pretrained video prior while improving visual quality and control fidelity. Under the same backbone, initial frame, conditioning inputs, and training protocol, WanDrive achieves a multi-view FVD of 12.3 and outperforms shared cross-attention and unified ControlNet baselines. Compared with the latter, it uses 98.4% fewer additional parameters and 27.6% less peak training memory.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 提出因子化条件注入框架 WanDrive，为文本、相机几何、物体运动与道路拓扑分别匹配表示、交互机制和注入范围，实现可控多视角驾驶视频生成。</p>
+<hr>
+<h3 id="paper-13">13. SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41851" rel="noopener noreferrer" target="_blank">2612.41851</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, llm-context, llm-efficiency, streaming, kv-cache, speculative-decoding | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Ruiqiang Zhang; Zhenxin Zhu; Zhijian Huang; Xiuyuan Ma; Bing Wang; Guang Chen; Hangjun Ye; Zehua Ma; Weiming Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video diffusion models, the basis of interactive world models and streaming generation, generate a video frame by frame with a KV cache; even a four-step large model runs four denoising passes and a commit pass per frame. We present SpecAhead, in which a small Drafter drafts upcoming frames while a frozen large Target writes all the memory. After an anchor frame&#39;s first denoising step, Lookahead Scheduling predicts the drafting error of the next frames from the current anchor&#39;s difficulty estimate and a position prior and chooses how many to draft under a budget <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">λ</annotation></semantics></math></span>. Lockstep Speculative Decoding denoises the drafts at the anchor&#39;s noise level from the Target&#39;s in-flight features and clean estimate, has the Target commit every drafted frame, and trains the Drafter by lockstep trajectory distillation. With a 14B few-step Target and a 1.3B Drafter, SpecAhead speeds up the generation loop by a measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.73</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.73\times</annotation></semantics></math></span> when 51% of the latent frames are drafted, is orthogonal to step distillation, and spans Target-only generation to the densest route with one <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">λ</annotation></semantics></math></span>. On a VBench subset, SpecAhead maintains broadly comparable performance to Target-only generation across evaluated dimensions, with aesthetic, imaging, and consistency-related scores within 0.88 points.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 提出前瞻调度与推测解码方法 SpecAhead，让小型 Drafter 预生成后续帧而冻结的大型 Target 维护全部记忆，加速自回归视频扩散生成。</p>
+<hr>
+<h3 id="paper-14">14. Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41961" rel="noopener noreferrer" target="_blank">2612.41961</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, real-time, diffusion, autoregressive, Peking University, Melon Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Zekun Zhang; Yixiang Cai; Zhenyi Deng; Tianle Liu; Tianxiang Wang; Zhengyang Huang; Yuxi Liu; Kun Yuan</p>
+<p><strong>Affiliation</strong>: Peking University, Melon Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications. While overlapping consecutive chunks offers a natural solution, naive overlap can introduce visible temporal seams, or abrupt changes at chunk boundaries. In this work, we show that the causal constraints of autoregressive video diffusion are finer-grained than commonly assumed. Different denoising steps require different levels of information from the preceding chunk, allowing early steps to proceed with coarse predictions while later steps benefit from progressively refined history. These observations suggest two principles for early reads. The relevant content should have largely settled, and its representation should be legible to the model. Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions. StepRelay achieves a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.93</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.93\times</annotation></semantics></math></span> denoising speedup while maintaining comparable video quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 揭示自回归视频扩散在不同去噪步对前序片段的信息需求差异，利用步间因果约束实现重叠分块的高效无缝视频生成。</p>
+<hr>
+<h3 id="paper-15">15. DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41969" rel="noopener noreferrer" target="_blank">2612.41969</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, dycopart, dynamic, body, Shenzhen University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Xingzu Zhan; Honghang Chen; Chen Xie; Qifeng Chen; Genpei Zhang; Wenbo Wang; Xiaochun Mai</p>
+<p><strong>Affiliation</strong>: Shenzhen University; ShanghaiTech University; Institute of Computing Technology, Chinese Academy of Sciences; The Ohio State University; University of Wisconsin–Madison</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-motion (T2M) generation aims to synthesize realistic and physically plausible human motion sequences that are semantically consistent with natural-language descriptions. Despite substantial progress, existing T2M methods still face two key limitations: holistic models tend to miss fine-grained local articulations, while fixed part-based models struggle to capture motion-dependent body coordination due to predefined body-part partitions. To address these limitations, we propose DyCoPart, a dynamic coordinated part-aware framework for text-to-motion generation. DyCoPart first encodes joint-level kinematic dependencies with a lightweight graph module and softly routes joints into six dynamic parts under anatomical-prior guidance, producing part tokens that capture both fine-grained local dynamics and motion-dependent coordination. These part tokens are then processed by a shared spatial Part State Space Model, through which whole-body spatial structure is further modeled in the dynamic-part space. Based on the coordinated part representations, a directed causal coordination rectifier is introduced, where temporally causal cross-part messages are propagated among dynamic-part slots so that whole-body coherence can be recovered from corrupted or misaligned local dynamics.Experiments on HumanML3D and KIT-ML demonstrate strong quantitative performance, and coherence-level evaluations further show that DyCoPart generates more fine-grained, physically plausible, and globally coordinated whole-body motions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 提出动态身体部件协调的文本到动作生成框架 DyCoPart，按动作依赖动态组织关节级运动学特征，提升细粒度局部动作与身体协调性。</p>
+<hr>
+<h3 id="paper-16">16. Structured Voxel Diffusion for 3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41992" rel="noopener noreferrer" target="_blank">2612.41992</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, diffusion, 3d-generation, Peking University | <strong>Categories</strong>: cs.CV, cs.AI | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yizhao Xu; Hongyuan Zhu; Diedong Feng; Caiyun Liu; Keyu Chen; Tianfu Wang; Zechen Li; Sicheng Xu; Jiaolong Yang; Nicholas Jing Yuan; Shengli Sun; Qi Zhang</p>
+<p><strong>Affiliation</strong>: Peking University; Microsoft AI; Microsoft Research; HKUST(GZ)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent 3D generative models often rely on multiview intermediates or learned latent representations, separating the generated variables from the final geometry. We introduce GRAVER, an image-conditioned framework that combines compact latent modeling of coarse structure with direct generation of fine geometry in an explicit sparse representation. Direct high-resolution geometric generation is challenging because volumetric cost grows cubically while the surface signal is highly sparse. GRAVER addresses this challenge with a staged block-UDF formulation that predicts (i) active blocks on a global grid, (ii) local surface-support masks within those blocks, and (iii) fine unsigned distance values only near the predicted support. The first two stages organize sparse structure, whereas the final stage predicts explicit UDF values without a geometry autoencoder. This decomposition concentrates computation near surfaces, accommodates open and non-watertight geometry, and reconstructs meshes through sparse marching cubes. The same spatially indexed representation also enables native local editing by preserving selected support and UDF values, and supports a preliminary adaptation to blockwise PBR prediction. Experiments show competitive image-shape alignment, validate the support-conditioned fine-UDF design, and demonstrate strong preservation of fixed regions during editing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出 GRAVER，以分块 UDF 显式稀疏体素扩散直接生成高分辨率几何，兼顾粗结构潜变量建模与精细表面生成。</p>
+<hr>
+<h3 id="paper-17">17. Subject-Consistent Multi-Shot Video Generation via Condition Selection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43285" rel="noopener noreferrer" target="_blank">2612.43285</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-video, calibration, reward-model, test-time, autoregressive, video-generation, Zhejiang University, China | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Kaixin Shen; Ruijie Quan; Jun Xiao; Yi Yang</p>
+<p><strong>Affiliation</strong>: Zhejiang University, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video generation has shown strong potential for long-form synthesis by propagating visual context across segments, improving temporal coherence and subject consistency. Yet inherited conditioning may also make generation overly conservative, weakening its responsiveness to shot-specific prompts in multi-shot videos. This creates a fundamental trade-off between subject consistency and shot-level prompt responsiveness. To address this challenge, we propose CondiShot, a lightweight test-time condition selection framework for subject-consistent multi-shot video generation. CondiShot keeps the autoregressive video generator frozen and learns a lightweight policy to select among reference-derived and history-derived visual conditions, including the reference image embedding, the reference image latent, and historical latents from previous frames. The selector retains conditions useful for subject preservation while suppressing inherited conditions that conflict with the current prompt. To supervise policy learning, we introduce a confidence-aware multi-dimensional reward that decomposes generation quality into person presence, subject consistency, scene alignment, and action correctness, yielding distinct feedback for different failure modes. We further propose a dual-channel adaptation strategy that separates condition-selection learning from stochastic initialization management. The selection channel derives the policy-gradient signal from same-initialization mask comparisons, whereas the initialization channel uses average rewards under a shared mask set to maintain a dynamic initialization pool for final generation. Experiments demonstrate improved shot-level prompt alignment while preserving subject consistency, without fine-tuning the underlying video generator.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 提出测试时条件选择框架 CondiShot，在多镜头视频生成中筛选自回归继承的视觉条件，平衡主体一致性与镜头级提示响应。</p>
+<hr>
+<h3 id="paper-18">18. ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43692" rel="noopener noreferrer" target="_blank">2612.43692</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, aigc-image, aigc-video, 3d-reconstruction, compression, inpainting, diffusion, S-Lab, Nanyang Technological University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Wenqi Ouyang; Yifan Zhou; Yuxi Wang; Yushi Lan; Zeqi Xiao; Xiaoyang Kang; Lei Yang; Shuai Yang; Xingang Pan</p>
+<p><strong>Affiliation</strong>: S-Lab, Nanyang Technological University; SenseTime Research; Wangxuan Institute of Computer Technology, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage&#39;s effectiveness for long-video history compression. Please see our project page at <a href="https://vicky0522.github.io/recollage-webpage/" rel="noopener noreferrer" target="_blank">https://vicky0522.github.io/recollage-webpage/</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出自监督 token 拼贴记忆 ReCollage，在有限上下文预算下压缩长视频历史信息，兼顾可控性与一致性且无需额外训练生成器。</p>
+<hr>
+<h3 id="paper-19">19. TLK-Edit: Efficient Ultra-Resolution Video Editing Beyond Training Resolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43007" rel="noopener noreferrer" target="_blank">2612.43007</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, video-editing, diffusion-transformer, diffusion, benchmark, transformer, Dartmouth College | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Ziyang Mai; Yijun Li; Yifan Gong; Soo Ye Kim; Chongjian Ge; Weifeng Chen; Yuqian Zhou; Yan Kang; Zhe Lin; Yu-Wing Tai</p>
+<p><strong>Affiliation</strong>: Dartmouth College; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-based video editing remains difficult to scale beyond training resolutions. High-resolution paired editing data are scarce, while directly applying existing editors to 4K videos incurs substantial computation and can degrade editing quality. We introduce TLK-Edit, a video editor that transfers editing capabilities learned at conventional resolutions to native 4K videos. Our design combines resolution-consistent local interactions with low-resolution editing guidance to support transfer beyond the training resolution. Built on a predominantly linear-attention diffusion transformer, TLK-Edit introduces a Transferable Locality Kernel (TLK). TLK constrains interactions within the target and with its aligned source to fixed spatiotemporal neighborhoods, keeping the per-token interaction range and attention cost constant across resolutions. To coordinate changes across the video, a shared-weight, two-pass procedure first generates a low-resolution edited preview and then uses it as global guidance for full-resolution editing. Trained only on 540p and 1080p editing pairs, TLK-Edit outperforms existing editors in editing quality on our native 4K benchmark, TLK-4K Bench. On a single NVIDIA B200 GPU, TLK-Edit edits a 49-frame 4K video in 111.87 seconds, achieving a 37.9x speedup over the full-attention Wan 2.2-5B baseline. Project page: <a href="https://ziyang1106.github.io/TLK-Edit/" rel="noopener noreferrer" target="_blank">https://ziyang1106.github.io/TLK-Edit/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 提出 TLK-Edit，以分辨率一致的局部交互与低分辨率编辑引导，把常规分辨率学到的视频编辑能力迁移到原生 4K 视频编辑。</p>
+<hr>
+<h3 id="paper-20">20. SlotFree: Permutation-Invariant and Compositional Routing for Multi-Reference Image Customization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42548" rel="noopener noreferrer" target="_blank">2612.42548</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, personalization, style-transfer, distillation, University of Salamanca | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Diego Espadero; Enzo Vega; Rafael Carlos</p>
+<p><strong>Affiliation</strong>: University of Salamanca</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>PromptRoute performs both multi-subject generation and content-preserving style transfer through simple routing prompts, yet it remains brittle in practice. Fixed input slots tie content and style to specific image indices and cause order confusion, unbalanced training mixtures bias empty prompts toward stylization, disjoint routing prevents joint subject-and-style composition across realistic and stylized domains, and uniform distillation trades off style fidelity against subject consistency. We propose \textbf{SlotFree}, a drop-in training and inference framework that binds semantic roles to reference indices using zero-cost tags from the built-in Qwen2.5-VL-7B encoder. SlotFree combines order-swapped slot augmentation, temperature-balanced task sampling with an explicit null-prompt route, self-distilled domain-pair and compositional subject-and-style triplets, and route-weighted Phased DMD regularization. Across style transfer and multi-reference customization benchmarks, \textbf{SlotFree} surpasses the best style transfer model \textbf{TeleStyle V2}.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 提出免槽位、置换不变的引用路由框架 SlotFree，绑定语义角色与参考索引，支持多参考图像的主体生成与内容保持风格迁移联合定制。</p>
+<hr>
+<h3 id="paper-21">21. AGE: Agentic Gaussian Editing in 3D Scenarios</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42191" rel="noopener noreferrer" target="_blank">2612.42191</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, recon-3dgs, gaussian-splatting, reasoning, agent, multi-agent, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Hao Qin; Tesi Lin; Mingwei Wei; Yukai Sun; Mengxu Lu; Ming Kong; Qiang Zhu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Zhejiang Key Laboratory of Geographic Information Science</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian editing has recently attracted increasing attention with the rapid adoption of 3D Gaussian Splatting (3DGS). However, most existing approaches assume static user intent and rely on fixed execution pipelines. By treating editing as a one-shot operation, these methods are fundamentally limited due to the lack of interactive feedback loops, insufficient 3D spatial reasoning, and poor generalization across diverse tasks. We present AGE, a multi-agent framework for continual and flexible 3D Gaussian editing that reformulates the task as a longhorizon decision-making process. Instead of executing edits in a single pass, AGE decomposes complex user goals through a dedicated planning agent and progressively applies modular editing skills. To enable reliable multi-turn interaction, we introduce a structured memory mechanism that records editing histories, perceptual feedback, and prior decisions, allowing the system to maintain long-term coherence, prevent destructive modifications, and support backtracking. We further integrate 3D perceptual analysis into both the planning and reflection agents, explicitly grounding decisions in geometric and structural cues rather than relying solely on 2D understanding. Extensive experiments demonstrate that AGE achieves robust, controllable, and coherent editing across diverse and challenging tasks, significantly outperforming existing pipeline-based approaches.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 提出多智能体框架 AGE，将 3D 高斯场景编辑重述为长程决策过程，借助交互反馈与 3D 空间推理实现持续、灵活的 3DGS 编辑。</p>
+<hr>
+<h3 id="paper-22">22. LumiOmini: Spatially-Grounded Interactive Lighting Editing for Indoor Images</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43471" rel="noopener noreferrer" target="_blank">2612.43471</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, aigc-image, image-editing, relighting, manipulation, image-generation, Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jiahao Niu; Xuankai Zhang</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interactive lighting design requires direct and precise control over the spatial placement and photometric properties of light sources. However, existing image editing methods struggle to translate user-specified lighting adjustments into spatially coherent and consistent changes in scene appearance. We present LumiOmini, a unified framework for spatially grounded, interactive lighting editing from a single indoor image. At its core, LumiOmini employs Multi-Plane Light Irradiance (MPLI), a physically motivated representation that translates light position, color, and intensity into spatially structured illumination fields, providing a unified interface for continuous and compositional lighting control. To establish the correspondence between MPLI and illuminated scene appearance, we jointly train light-conditioned image generation and editing within a shared generative model. We further introduce MPLI-Aware Continuous Control Training, which incorporates consecutive lighting states, MPLI-guided noise initialization, and fixture-region supervision to improve control responsiveness and preserve fixture appearance across successive edits. To support learning and evaluation, we construct Lumi-47K, an indoor relighting dataset comprising paired lighting edits and continuous lighting trajectories, and introduce the Indoor Lighting Control Benchmark (ILCBench), covering both single-image editing and continuous control. Extensive experiments on ILCBench demonstrate the effectiveness of LumiOmini in spatially grounded lighting manipulation, achieving accurate control over light position, color, and intensity while maintaining visual fidelity and consistency across successive lighting adjustments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #22</strong>: 提出多平面光辐照表示 MPLI，将光源位置、颜色和强度映射为空间结构化光照，实现单张室内图像上的空间可控交互式光照编辑。</p>
+<hr>
+<h3 id="paper-23">23. When Local Matches Conflict: Rethinking Feature Reuse in Diffusion Style Transfer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44455" rel="noopener noreferrer" target="_blank">2612.44455</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-3D, aigc-edit, style-transfer, diffusion | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Zihan Li; Jiahao Kong; Zhihan Ren; Zhihao Zhao; Lijun He</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based style transfer has achieved impressive visual results, especially with training-free methods that match and inject local features from a style reference. However, existing methods often ignore how reference features are reused across content regions. When multiple content regions select the same reference feature, the appearance of a dominant reference region can spread across object boundaries and suppress subtle local styles. We propose C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>Style, a lightweight training-free framework that rethinks feature reuse in diffusion style transfer. At its core is Calibrated and Consistent Matching (CCM), which combines Conflict-Aware Matching (CAM) and Position-Consistent Matching (PCM). CAM reduces the scores of reference features that match many content locations and penalizes dissimilar content regions for choosing the same feature, while PCM encourages each reference feature to reappear near its previous location in later stylization rounds. The selected match determines which feature is injected, and its original cosine similarity determines the injection strength. Extensive experiments on diverse content-style pairs demonstrate that C<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>Style reduces texture leakage, improves spatial consistency, and outperforms representative training-free style transfer methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #23</strong>: 提出免训练框架 C²Style，通过校准与一致的局部特征匹配缓解扩散风格迁移中参考特征复用冲突，抑制风格跨物体边界扩散。</p>
+<hr>
+<h3 id="paper-24">24. DIVE-Mapping: Metric-Divergence-Guided Large-Scale Multi-Session LiDAR Mapping</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41852" rel="noopener noreferrer" target="_blank">2612.41852</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-mv, recon-occupancy, slam, lidar, mapping, dataset | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Xiaoyi Zhong; Lijie Wang; Xieyuanli Chen; Yuxin Fan; Shuhang Ji; Kenghou Hoi; Qianhao Wang; Jialiang Hou; Fei Gao</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-session LiDAR mapping aligns independent trajectories while keeping overlapping scans geometrically consistent. Pose graph optimization (PGO) corrects trajectory drift without eliminating point-cloud misalignment, whereas global LiDAR bundle adjustment (BA) scales poorly and local BA struggles with region selection, subproblem size control, and globally consistent fusion. We present DIVE-Mapping, a metric-divergence-guided framework for large-scale multi-session mapping. Evaluated directly on registered point clouds, metric divergence and its pose-information matrix provide a physically interpretable geometric criterion jointly capturing alignment evidence strength and directional observability across heterogeneous LiDARs and optimization stages. From coarsely aligned trajectories, DIVE-Mapping extracts and verifies continuous overlap regions, uses pre-BA information to split large regions into size-controlled, strongly coupled subproblems for local spatial BA, and weights global PGO factors with post-BA information to propagate local refinements across sessions without per-dataset tuning. Across public and self-collected datasets spanning five LiDAR types with a single parameter set, it outperforms multi-session SLAM, map-merging, and BA baselines in trajectory accuracy, map quality, and global relocalization, reducing average absolute trajectory error by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>51.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">51.5\%</annotation></semantics></math></span> while running up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.0</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6.0\times</annotation></semantics></math></span> faster and using up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">59.7\%</annotation></semantics></math></span> less peak memory than hierarchical BA.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #24</strong>: 提出度量散度引导的多会话 LiDAR 建图框架 DIVE-Mapping，以姿态信息矩阵选择与融合子问题，实现大规模全局一致地图构建。</p>
+<hr>
+<h3 id="paper-25">25. OrthoSpin-GS: Non-Coaxial Event-RGB 3D Reconstruction and Conditional Color Recovery under Fast Rotation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.42952" rel="noopener noreferrer" target="_blank">2612.42952</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-3dgs, gaussian-splatting, event-camera, depth-estimation, 3d-reconstruction, Beihang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Shizheng Zhou; Zixun Gao; Qingyin Wang; Yitong Chen; Yanke Jiang; Chengcai Wang</p>
+<p><strong>Affiliation</strong>: Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Under fast rotation without a shaft encoder, finite RGB exposures blur motion and create transfer zeros that erase periodic textures. Prior methods rely on frame-only deblurring, coaxial beam splitters, or 2D alignment and generative priors to fuse monochrome events. Yet frame-only methods cannot invert nulled frequencies, and coaxial optics lose light and demand tight alignment. Separating cameras introduces depth parallax that breaks 2D warps on non-convex surfaces, and monochrome events leave color order ambiguous at exposure zeros. We present OrthoSpin-GS, an encoder-free non-coaxial framework that separates cross-orbit 3D reconstruction from conditional color recovery. It recovers rotation from swept silhouettes and event timing, then fits a shared 3D Gaussian field on native rays with analytic streaks and scale-free event-ray supervision. We further characterize the joint null space, infer missing colors from low-frequency color lines, and apply luminance-preserving chroma updates after screening and two-view phase checks. On 6 unseen simulated objects, our joint backbone attains 31.08 dB PSNR (5.12 dB over RGB-only, 56.7% lower LPIPS) and outperforms EDI+3DGS, BAD-Gaussians, EvDeblurNeRF, and E-D3DGS. On a controlled cylinder with independently flipped material slope and event phase, conditional recovery restores erased stripe color order with +9.74/+10.17 dB upper-band gains.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #25</strong>: 提出无需编码器的非同轴事件-RGB 3D 重建框架 OrthoSpin-GS，在高速旋转下结合事件与图像互补恢复几何与条件色彩。</p>
+<hr>
+<h3 id="paper-26">26. TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44502" rel="noopener noreferrer" target="_blank">2612.44502</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-3dgs, llm-efficiency, gaussian-splatting, 4d-gaussian-splatting, compression, real-time, University of Bonn, Germany | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Stefan Schulz; Fernando Edelstein; Hannah Dröge; Reinhard Klein; Markus Plack</p>
+<p><strong>Affiliation</strong>: University of Bonn, Germany</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>4D Gaussian Splatting (4DGS) enables real-time rendering of complex dynamic scenes with high fidelity, but its trajectory representation remains expensive to store. Recent rate-distortion optimized methods substantially reduce this cost, yet important dynamic components remain largely uncompressed. In particular, position wavelet approximation coefficients and rotation keyframes account for over 30% of the total bitstream. The key challenge is not simply to quantize these trajectory attributes, but to first put them into a form that can be quantized effectively. In their native form, these signals carry structure that is benign for representation but detrimental to codebook learning: wavelet approximation coefficient magnitudes vary by orders of magnitude across Gaussians, from near-static to fast-moving points, risking severe gradient imbalance during quantization-aware training if not explicitly conditioned, while absolute rotations and positions retain predictable temporal variation. We present TAC-4DGS, a trajectory-aware compression method that reparameterizes these components before quantization. A data-adaptive logarithmic companding transform balances wavelet approximation coefficient scales and enables stable end-to-end codebook training, while inter-frame delta rotation coding and reference-frame position subtraction remove predictable structure before quantization. TAC-4DGS achieves 41.9% average bitstream reduction on N3V and 33.8% on Technicolor relative to state-of-the-art 4DGS compression, with PSNR differences of only -0.31 dB and +0.40 dB respectively. As a coding-level extension requiring no changes to the underlying rendering pipeline, TAC-4DGS achieves a 93.6-99.1% total size reduction relative to the uncompressed 4DGS representation. The project page can be found here with accompanying code: <a href="https://stefanmschulz.github.io/TAC4DGS" rel="noopener noreferrer" target="_blank">https://stefanmschulz.github.io/TAC4DGS</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #26</strong>: 提出轨迹感知压缩方法 TAC-4DGS，对 4D 高斯泼溅的位置小波系数与旋转关键帧进行有效量化，改善动态场景表示的率失真性能。</p>
+<hr>
+<h3 id="paper-27">27. VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45341" rel="noopener noreferrer" target="_blank">2612.45341</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-3dgs, gaussian-splatting, 4d-gaussian-splatting, 3d-reconstruction, test-time, benchmark, University of Maryland, College Park | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Vinayak Gupta; Dae Yeol Lee; Ashish Tiwari; Guan-Ming Su; Jia-Bin Huang</p>
+<p><strong>Affiliation</strong>: University of Maryland, College Park; Dolby Laboratories</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present VAMANA4D, a feed-forward 4D Gaussian splatting method that converts an unposed casual video into a compact representation averaging 4.3MB (16Mbps). Existing methods face a trade-off. Per-scene optimization produces high-quality results but takes several minutes to hours, while feed-forward methods are fast but produce large representations that are difficult to store and stream. To bridge this gap, we encode a scene as a bitstream of triplanes, anchors, and MLPs. We propose a tracked bounding box that aligns dynamic triplanes so standard video codecs can compress them efficiently. The bitstream is decoded into Gaussians for interactive 4D playback on a phone. To better evaluate 4D reconstruction, we introduce Everyday4D, a benchmark of videos with diverse camera and object motion. Experiments show our method matches or exceeds state-of-the-art feed-forward reconstruction quality with representations at least 113x smaller than the strongest baseline. With test-time refinement, it achieves higher quality, smaller size, and faster optimization than all evaluated scene-specific baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #27</strong>: 提出前馈 4D 高斯泼溅方法 VAMANA4D，将未标定随手视频编码为平均约 4.3MB 的紧凑码流，兼顾快速重建与可存储流式传输。</p>
+<hr>
+<h3 id="paper-28">28. GaussTrace: Persistent 3D Trajectories for Dynamic Gaussian Reconstruction from Monocular Video</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.41651" rel="noopener noreferrer" target="_blank">2612.41651</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-3dgs, gaussian-splatting, 4d-gaussian-splatting, 3d-reconstruction, University of Science and Technology of China | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Guangli Hu; Yayun Xiao; Youcheng Cai</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing dynamic 3D scenes from casually captured monocular video requires temporally coherent motion under sparse, ambiguous observations, yet existing 4D Gaussian Splatting (4DGS) pipelines rely on fragmented preprocessing or expensive scene-specific optimization. We present GaussTrace, a framework built around persistent 3D trajectories that converts a single feed-forward 4D prediction into unified priors for dynamic Gaussian reconstruction. Trajectory-Basis Motion Modeling (TBMM) groups similar trajectory bases and learns shared translation corrections with local residuals, while Motion-Aware Routing and Temporal Coreset (MRTC) combines tri-state motion routing with motion-aware time selection to allocate motion freedom and focus refinement on representative observations. Progressive Gaussian Optimization (PGO) separates scene stabilization from motion refinement before jointly optimizing Gaussian attributes and motion corrections. Experiments on NVIDIA Dynamic Scenes, iPhone DyCheck, and DAVIS show strong reconstruction quality, sharper dynamic boundaries, and substantially more efficient optimization than representative monocular 4DGS systems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #28</strong>: 以持久 3D 轨迹为核心，将单次前馈 4D 预测转化为统一先验，实现单目视频动态高斯重建中连贯的运动建模与修复。</p>
+<hr>
+<h3 id="paper-29">29. HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44226" rel="noopener noreferrer" target="_blank">2612.44226</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-mv, novel-view-synthesis, 3d-reconstruction, pretraining, attention, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Xin Zhang; Anpei Chen; Jincheng Xiong; Pinxuan Dai; Zhanhua Zhang; Shuaiying Hou; Weiwei Xu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Westlake University; Geely</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-Forward Novel View Synthesis from unposed images has recently benefited from pretrained visual geometry models, which provide strong camera and dense geometry priors for Gaussian reconstruction. Nevertheless, the resulting Gaussian predictions can remain inconsistent across views, while errors in the estimated cameras often lead to ghosting and blurred details. We introduce HiFiNVS, a backbone-agnostic NVS framework that exploits predicted geometry not only for reconstruction, but also to establish explicit cross-view constraints for feature adaptation and camera refinement. Specifically, our Reprojection-Grounded Graph Attention constructs a patch graph by reprojecting 3D points across images and propagates information along geometrically grounded correspondence edges, thereby improving the cross-view consistency of Gaussian predictions. We further introduce a feed-forward camera refiner that updates the predicted cameras using rendering feedback from the initial Gaussian scene. Rerunning our reconstruction once with the refined cameras effectively suppresses rendering artifacts. HiFiNVS keeps the visual geometry backbone frozen and can be instantiated with DA3, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">π^3</annotation></semantics></math></span>, and VGGT. Across all three backbones, camera refinement improves both camera accuracy and rendering quality. Experiments on unposed-view benchmarks show that HiFiNVS achieves state-of-the-art NVS performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #29</strong>: 提出骨干无关的未标定图像新视角合成框架 HiFiNVS，利用预测几何建立显式跨视角约束进行特征适配与相机精化，减少鬼影与模糊。</p>
+<hr>
+<h3 id="paper-30">30. CRISP-SLAM: Calibration-Free Rotation-Consistent Feed-Forward-Guided Monocular SLAM for Kilometer-Scale Driving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.44390" rel="noopener noreferrer" target="_blank">2612.44390</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: AIGC-3D, recon-mv, slam, depth-estimation, calibration | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Guoqing Chen; Lingtong Zhong; Long Zhuang; Binbin Li</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward visual geometry foundation models enable monocular localization without camera calibration, yet still accumulate substantial trajectory drift over kilometer-scale driving routes. Across large-scale driving scenarios, orientation errors dominate this drift and contain a systematic rotational bias whereby predicted turns consistently under- or over-shoot true heading changes. Multi-view geometric estimation exhibits negligible bias under accurate intrinsics, but camera intrinsics are unknown and dense moving traffic severely degrades epipolar estimation. This paper presents CRISP-SLAM, a calibration-free, rotation-consistent monocular SLAM framework that constrains feed-forward visual geometry priors with multi-view geometric observations. Network depth first filters moving-vehicle tracks that violate static-scene parallax; dense geometric, static geometric, and neural rotation streams are then fused via median consensus to suppress traffic-induced outliers. A unified factor graph jointly optimizes keyframe poses, metric scales, shared camera intrinsics, and systematic network rotation bias. Because focal-length error and systematic rotational bias are locally coupled under planar motion, camera intrinsics are refined only when loop closures provide sufficient global geometric information. Evaluated across about 160 km of public benchmarks and real-world driving routes without prior calibration, CRISP-SLAM surpasses state-of-the-art geometric and feed-forward SLAM methods, reaching 2.17 m mean RMSE on KITTI and 8.62 m on KITTI-360--69% and 74% lower than the strongest competing baselines--while reducing geometric-mean error by 54% over the strongest baseline on 11 real-world driving routes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #30</strong>: 提出无标定、旋转一致的前馈引导单目 SLAM 系统 CRISP-SLAM，针对公里级驾驶场景缓解前馈几何模型的旋转偏差与轨迹漂移。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-29">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

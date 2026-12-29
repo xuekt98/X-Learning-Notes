@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-26 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-26">← Daily arXiv Digest</a><span>/</span><span>2026-10-26</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-26 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Why Full-Duplex Speech Models Collapse in Long Conversations</a>
+<a href="#paper-2">2. CounselPlex: A Stressor-Aware Full-Duplex Counseling Model</a>
+<a href="#paper-3">3. Uni-Stream: A Unified Streaming Speech Language Model for Speech Synthesis and Recognition</a>
+<a href="#paper-4">4. DIAL-S2ST: Learning Latency Control for Simultaneous Speech-to-Speech Translation</a>
+<a href="#paper-5">5. MusicTwins: Training Audio-Language Models to Listen like Their Persona</a>
+<a href="#paper-6">6. SURE-Tagger: Structured Speech Representations for Compositional Evaluation and Targeted Data Selection</a>
+<a href="#paper-7">7. RVG-Bench: A Benchmark for Reasoning-Driven Audio-Visual Temporal Grounding</a>
+<a href="#paper-8">8. Concentrated Causal Influence, Distributed Diagnostic Information: Cognitive Impairment Decisions in Large Audio-Language Models</a>
+<a href="#paper-9">9. CoupleFlow: Null-Calibrated Auditory Attention Decoding With Time-Locked Brain-Speech Coupling and Flow-Matching Likelihood Ratios</a>
+<a href="#paper-10">10. Sounding Surgical Instrument Localisation through Audio-Visual Correspondence</a></details></aside><article><h3 id="paper-1">1. Why Full-Duplex Speech Models Collapse in Long Conversations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32349" rel="noopener noreferrer" target="_blank">2610.32349</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, long-horizon, context-exhaustion, sliding-window, KV-eviction, real-time | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Yeonju Kim, Bella Godiva, Se Jin Park, Yong Man Ro</p>
+<p><strong>Affiliation</strong>: KAIST; Kyung Hee University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex speech models listen and speak at the same time, which makes them promising for natural, open-ended conversation. But can they sustain a coherent conversation for tens of minutes? Because they generate a token every frame, even while listening, they exhaust their context windows within minutes. Yet existing benchmarks evaluate only single turns or a few conversational rounds, too short to expose the long-horizon problem. We introduce the Full-Duplex Long-Horizon Benchmark (FD-LHB), which tests five recent full-duplex models on long replayed conversations and in live conversation with an LLM partner. Every evaluated model eventually either degrades or exhausts its context. Models that keep the full history often degrade before their context runs out, while sliding-window models still fall into repetition, silence, and gibberish. For sliding-window models, we identify two contributing mechanisms. Gibberish and silence are linked to Initialization-Anchor Eviction, where the sliding window discards the first KV entry. Repetition is also reinforced by the model&#39;s own recent outputs. Guided by this diagnosis, we apply two simple fixes: Initialization-Anchor Pinning (IAP) keeps that first entry, and Duplex Repetition Penalty (DRP) discourages echoing while guarding against prolonged silence. Together, they support the diagnosis and, without retraining, substantially reduce conversational collapse in replays of up to an hour while running in real time.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 「全双工模型能不能撑住几十分钟」——答案是全都崩，而且崩法各不相同；两个免训练补丁就能大幅缓解。</p>
+<hr>
+<h3 id="paper-2">2. CounselPlex: A Stressor-Aware Full-Duplex Counseling Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32702" rel="noopener noreferrer" target="_blank">2610.32702</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice, counseling, stress-tracking, PAD-injection, RoPE-augmentation, long-turn | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yeonju Kim, Bella Godiva, Yong Man Ro</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex speech models can listen and speak at the same time, enabling natural, low-latency interaction. In counseling, however, these models often focus on the latest utterance and lose track of the seeker&#39;s underlying problem. We call this failure Stressor Blindness. We propose CounselPlex, a stressor-aware full-duplex framework that uses two operations. CounselPlex updates a short stressor state during seeker silence and injects this state into &lt;PAD&gt; positions while listening. We also introduce RoPE Position Shift Augmentation (RPSA), which broadens positional coverage during training and improves performance at longer turn depths in our evaluation. LLM-judge evaluations show improved counseling quality and stressor grounding over strong baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把咨询者「没说出口的核心困扰」做成一个短状态，在对方静默时更新、听的时候注入到 &lt;PAD&gt; 位。</p>
+<hr>
+<h3 id="paper-3">3. Uni-Stream: A Unified Streaming Speech Language Model for Speech Synthesis and Recognition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32187" rel="noopener noreferrer" target="_blank">2610.32187</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: audio-LM, streaming-speech-LM, unified-ASR-TTS, interleaved-modal, two-stage-training, latent-analysis | <strong>Categories</strong>: cs.AI, eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Xuan Shi, Chang Zeng, Tiantian Feng, Ye Zhang, Jun Liu, Shih-Heng Wang, Lie Lu, Shrikanth Narayanan</p>
+<p><strong>Affiliation</strong>: University of Southern California; National Institute of Informatics; MIT; Dolby Laboratories</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified streaming speech language models aim to support speech recognition and synthesis within a single model, enabling real-time human-computer interaction. However, jointly supporting these two directions of speech-text conversion while preserving task-specific performance remains challenging. We propose Uni-Stream, a unified streaming speech language model built on compact pretrained speech models. Uni-Stream processes interleaved text and speech in a streaming format and achieves performance comparable to task-specific models through two-stage training. We also develop a data annotation pipeline for streaming training and will publicly release the generated transcriptions and word-level timestamps. We further examine Uni-Stream&#39;s representations across tasks and modalities and find that speech and text residence in distinct latent feature space even when trained in a unified model architecture, while representations within each modality become more task-dependent in later layers.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 一个模型同时做识别与合成，且解耦出「语音与文本住在不同隐空间」这一发现。</p>
+<hr>
+<h3 id="paper-4">4. DIAL-S2ST: Learning Latency Control for Simultaneous Speech-to-Speech Translation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32214" rel="noopener noreferrer" target="_blank">2610.32214</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, speech-to-speech, simultaneous-translation, latency-control, self-distillation, LoRA, single-model | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Jeongsoo Choi, Junseok Ahn, Joon Son Chung</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We propose DIAL-S2ST, a post-training method for learning inference-time latency control in simultaneous speech-to-speech translation models. Our approach reuses pretrained translation capabilities through self-distillation from lookahead predictions, while limiting the influence of large text distillation losses to account for the imitation gap. This provides supervision for earlier emission without paired target data or reward computation. To make the learned timing adjustable at inference, we jointly train a single LoRA adapter across scales with matched lookahead guidance. Experiments on French-to-English translation with Hibiki demonstrate that only 10 hours of source speech enable this adaptation, providing flexible latency control with a favorable quality-latency trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 一个 LoRA 同时给出多个时延档位，10 小时源语音就够——且完全不需要奖励计算。</p>
+<hr>
+<h3 id="paper-5">5. MusicTwins: Training Audio-Language Models to Listen like Their Persona</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32495" rel="noopener noreferrer" target="_blank">2610.32495</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, persona, music-perception, post-training, SFT-plus-RL, Audio-Flamingo, personalization | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Milan Liessens Dujardin, Kevin Miao</p>
+<p><strong>Affiliation</strong>: Bryel Labs UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>People differ in how they perceive music, what associations they make with it, what they like about it, and how they respond to it. Computational models intended to simulate people in environments that include music should account for these differences. Although LLMs have been shown to reproduce aspects of human behavior, whether audio-language models (ALMs) can reproduce a specific person&#39;s responses to textual and musical stimuli remains underexplored. We introduce MusicTwins, a framework that combines persona summaries, personal memory, and post-training to generate person-specific responses. We construct persona representations from human writings, capturing background, views, personality, writing style, and a musical profile, and post-train Audio Flamingo Next through supervised fine-tuning and reinforcement learning. Evaluation on ten held-out personas shows notable improvements for Audio Flamingo Next in persona fidelity, including personality, writing style, and responses to music, supporting MusicTwins as a foundation for training audio-language models to listen like their persona.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 让音频语言模型「像某个人一样听音乐」：人格摘要 + 个人记忆 + 后训练，三人称一致性显著提升。</p>
+<hr>
+<h3 id="paper-6">6. SURE-Tagger: Structured Speech Representations for Compositional Evaluation and Targeted Data Selection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32198" rel="noopener noreferrer" target="_blank">2610.32198</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, speech-captioning, structured-representation, abstention, data-selection, ASR-error-analysis | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Jing Peng, Huifei Wang, Weihan Chen, Shuo Gao, Bicheng Zhang, Junhao Du, Hanqi Li, Chaolei Liu, Wen Wen, Tao Liu, Xu Li, Yu Xi</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University X-LANCE Lab; AISpeech Ltd.; Shenzhen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech conveys linguistic content, speaker characteristics, temporal interactions, paralinguistic cues, and acoustic environments. While recent speech captioning models describe these dimensions in natural language, inconsistent attribute coverage and ambiguous omissions hinder systematic analysis across recordings. We introduce SURE-Tagger, a framework that constructs semi-structured speech representations with explicit attribute values, supplementary descriptions, and abstention under insufficient evidence. By integrating specialist observations through language-model reasoning, SURE-Tagger enables speech conditions to be consistently identified and jointly queried across datasets. We further introduce Tag-Bench, combining real recordings with controlled, agentically synthesized speech scenes and verified attribute annotations. On Tag-Bench, SURE-Tagger achieves the highest scores on 25 of 29 evaluated dimensions for real speech and 24 of 29 for synthetic speech, outperforming caption-based baselines across structural and descriptive attributes. Beyond annotation, we use these representations to construct cross-dataset evaluation subsets and reveal condition-specific ASR errors. Using a separate candidate pool, SURE-Tagger-guided selection reduces the overall ASR error rate of Qwen3-ASR-1.7B by 14.3% relative to the unadapted model under a one-hour fine-tuning budget, while caption-guided and random selection increase error in the same setting. These results demonstrate how structured speech representations can connect rich annotation, compositional evaluation, and targeted model improvement.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把语音描述从自由文本变成「带属性值、可弃权」的结构化标签，标注、评测、数据选择三件事一起解决。</p>
+<hr>
+<h3 id="paper-7">7. RVG-Bench: A Benchmark for Reasoning-Driven Audio-Visual Temporal Grounding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32268" rel="noopener noreferrer" target="_blank">2610.32268</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, audio-visual, temporal-grounding, reasoning, benchmark, test-time-scaling, mIoU | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Yue Feng, Boshen Xu, Zihao Yue, Xiaokun Liu, Miao Yang, Xin Tao, Pengfei Wan, Qin Jin</p>
+<p><strong>Affiliation</strong>: AIM3 Lab Renmin University of China; Kling AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing temporal video grounding (TVG) benchmarks primarily focus on localizing target video segments according to descriptive text queries of the visual content. However, real-world queries are more diverse and often require the model to first understand the user&#39;s intent before localization, such as finding visual evidence, identifying the cause of an event, or recalling a remembered moment, yet such queries remain largely overlooked. To mitigate this gap, we introduce RVG-Bench, a benchmark for reasoning-driven audio-visual temporal grounding, where every query is constructed such that the target segment can only be identified through reasoning about the query&#39;s underlying intent. We carefully construct the benchmark and rigorously verify its data quality to ensure models truly comprehend the audio-visual content. RVG-Bench comprises 1,255 videos and 1,890 query-interval pairs across eight reasoning types. We evaluate 22 models and find that the strongest, Qwen3.8-Omni-Flash, achieves only 49.6 mIoU. Through a series of controlled analyses, including oracle-grounding probes and test-time scaling experiments, we systematically examine where and why current models struggle, providing insights for future model development.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 要求先推理意图再定位片段的视听基准——最强的 Qwen3.8-Omni-Flash 也只有 49.6 mIoU。</p>
+<hr>
+<h3 id="paper-8">8. Concentrated Causal Influence, Distributed Diagnostic Information: Cognitive Impairment Decisions in Large Audio-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32061" rel="noopener noreferrer" target="_blank">2610.32061</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, mechanistic-interpretability, causal-ablation, cognitive-impairment, linear-readout, LALM | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Xiutian Zhao, Luqi Sun, Björn Schuller, Berrak Sisman</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University CLSP; Imperial College London GLAM</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large audio-language models (LALMs) can assess cognitive impairment (CI) from speech, yet their answers reveal neither which internal components control the decision nor how much CI information is accessible in their representations. We investigate both questions through CI-contrast neurons (CICNs), selected by class-contrastive activation frequency in decoder MLPs. Across eight open LALMs and two corpora (Pitt and PROCESS-2), we causally test CICNs against size- and layer-matched random masks and activity-matched controls. In three of the five models that meet our eligibility criteria, ablation of small CICN sets causes large, class-directed prediction shifts; speech-identified masks also control transcript-only decisions, and three of four primary Pitt masks retain specificity on PROCESS-2. Position-restricted interventions locate the influence before the final answer position, most strongly after the speech or transcript evidence under letter-labeled options, largely as a decision-direction shift. Beyond causal localization, supervised linear readouts of frozen CICN activations achieve 0.92--0.97 AUC within Pitt, versus 0.67--0.84 for the models&#39; direct answers. Matched random and all-neuron readouts reach comparable performance; top-ranked CICNs show only an exploratory advantage at very small unit budgets. These results distinguish concentrated causal control over output decisions from broadly distributed diagnostic information for CI detection in LALMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「决定答案的神经元」是少数几个，「含有诊断信息」的神经元却是散布的——两者必须分开评估。</p>
+<hr>
+<h3 id="paper-9">9. CoupleFlow: Null-Calibrated Auditory Attention Decoding With Time-Locked Brain-Speech Coupling and Flow-Matching Likelihood Ratios</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32950" rel="noopener noreferrer" target="_blank">2610.32950</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-LM, EEG, auditory-attention-decoding, flow-matching, PMI, null-calibration, MEG | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Ali Alavi, Donald S. Williamson</p>
+<p><strong>Affiliation</strong>: The Ohio State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Auditory attention decoding (AAD) seeks to identify the attended talker from brief noninvasive brain recordings by comparing neural responses with competing speech streams. Recent electroencephalography (EEG) decoders report nearly perfect accuracy from one second of data, yet we show that this performance fails to generalize to unseen speech because models exploit trial leakage, eye gaze, and acoustic cues instead of speech evoked neural activity. We introduce CoupleFlow, which decodes attention through temporal coupling between neural and acoustic embeddings. Its predictions remain at chance when the brain signal contains no informative coupling, preventing shortcuts based on speech content or talker identity. A conditional flow matching head implements a likelihood ratio decision rule based on pointwise mutual information between brain and speech. This rule is Bayes optimal when the recording depends only on the attended talker and removes preferences for speech that is likely a priori. We evaluate CoupleFlow with content disjoint splits recovered from the audio and null tests that distinguish genuine temporal coupling from trial recognition. Across nine EEG and magnetoencephalography (MEG) datasets processed through a common pipeline, spanning four languages, high density EEG recordings, listeners with hearing impairment, and a room with multiple talkers, CoupleFlow outperforms linear and deep baselines while all null tests remain at chance. Finally, we derive an evidence accumulation law that predicts accuracy across window lengths from a single parameter per dataset and predicts that parameter from the strength of neural speech tracking. This law identifies recording signal to noise ratio as a limit on decoding speed and reliability and estimates the window length required to reach a target accuracy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把「1 秒 EEG 就能近 100% 准确」的解码器打回原形：它们用的是试次泄漏与眼动，不是神经响应。</p>
+<hr>
+<h3 id="paper-10">10. Sounding Surgical Instrument Localisation through Audio-Visual Correspondence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32816" rel="noopener noreferrer" target="_blank">2610.32816</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: audio-LM, audio-visual-correspondence, surgical-instrument, weak-supervision, localization, single-microphone | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Dominic Behling, Jonas Hein, Matthias Seibold</p>
+<p><strong>Affiliation</strong>: University Hospital Zurich; Eberhard Karls Universitaet Tuebingen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Surgical scene understanding is a prerequisite for context-aware and intelligent systems in the operating room. Current methods rely mostly on visual data, while acoustic sensing has shown potential to provide complementary information on surgical activity. First approaches for the localisation of surgical activity relied on microphone arrays and acoustic beamforming. This work investigates whether the active instrument can be localized from a single microphone and a camera by learning the correspondence between the appearance and the sound of surgical instruments, without annotating its position. We adapt weakly supervised audio-visual localisation, which learns from the co-occurrence of image and sound, to the surgical setting. We record simulated surgical actions, sawing, drilling, and chiseling, and train the model on these recordings without any spatial annotation to produce a heatmap over the sounding tool. We extend the training objective by two terms: a silence term, which suppresses the output for silence and background noise, and a composite term, which trains the model to select the sounding one of two visible instruments. The model localizes the active instrument on an independent corpus recorded with a different camera and microphone, in which instrument positions were obtained by optical tracking. It separates tool activity from silence and background noise and can attribute sound correctly when two tools are present. Audio-visual correspondence learned from in-domain recordings connects the sound of a surgical action to the instrument that produces it, using a single microphone and a camera. This proof of concept introduces a novel paradigm that enables the detection and localisation of surgical activity without manual annotations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 一个麦克风 + 一台相机，无位置标注，就能判断手术台上「哪个器械在响」。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-26">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

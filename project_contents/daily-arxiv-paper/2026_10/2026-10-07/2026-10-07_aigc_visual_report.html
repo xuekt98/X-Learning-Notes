@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-07 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-07">← Daily arXiv Digest</a><span>/</span><span>2026-10-07</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-07 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. RefRoute: Decoupling Conditioning Cost from References via Compact Residual Conditioning and Spatial Routing</a>
+<a href="#paper-2">2. DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given</a>
+<a href="#paper-3">3. Two Halves are More than One: Phase-wise Velocity Distillation for Fast and High-Quality Image Generation</a>
+<a href="#paper-4">4. ALIVE: Interaction-Aligned Object Insertion for First-Frame-Guided Video Editing</a>
+<a href="#paper-5">5. Backend-Agnostic Sparse Attention for Fast High-Resolution Visual Generation</a>
+<a href="#paper-6">6. Diverse Motion Customization via Control-based Dynamic Optimization</a>
+<a href="#paper-7">7. Disentangling Dual Image References in Frequency Aware Diffusion Models for Personalized Generation</a>
+<a href="#paper-8">8. 4D-HOF: Hand-Object Flow Matching for Feed-Forward 4D Interaction Reconstruction</a>
+<a href="#paper-9">9. Post-Training Semantic Lifting for 3D Gaussian Splatting: Separating Detector, Lifting and Representation Error</a>
+<a href="#paper-10">10. Rethinking Visual Provenance: Detection and Watermarking Across Direct Visual Generation and LLM-Driven Code Rendering</a></details></aside><article><h3 id="paper-1">1. RefRoute: Decoupling Conditioning Cost from References via Compact Residual Conditioning and Spatial Routing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07720" rel="noopener noreferrer" target="_blank">2610.07720</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-edit | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Wanning He, Yuyao Zhang, Yu-Wing Tai</p>
+<p><strong>Affiliation</strong>: Dartmouth College</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-reference image generation requires preserving the appearance of multiple subjects while composing them into a coherent scene. However, existing diffusion transformers commonly encode references as dense visual token grids and jointly process them with global attention, making conditioning increasingly expensive as the number and resolution of references grow. We present RefRoute, a framework that addresses both reference representation cost and attention overhead through two complementary mechanisms. Compact residual conditioning combines low-resolution latent tokens with lightweight residual features extracted from full-resolution pixels, reducing reference token counts while retaining fine-grained appearance cues. Condition routing and attention routing align reference tokens with their assigned target regions and restrict cross-reference interactions, while allowing selective reference access beyond region boundaries for scene integration. We further introduce RefRoute-Data for training many-reference generation models and ManyRef100, a benchmark spanning human, object, and mixed compositions with 10-17 references. After many-reference fine-tuning, RefRoute achieves an overall Weighted-Ref-VIEScore of 36.06 on ManyRef100, compared with 8.88 for FLUX.2-Klein-9B. Separate inference-cost evaluations show substantially slower latency growth as the reference count increases: at 16 references, our 50-step and 4-step configurations achieve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18.3</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">18.3\times</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14.2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">14.2\times</annotation></semantics></math></span> speedups over their corresponding FLUX baselines, respectively. These results establish compact reference representations and spatially routed attention as an effective approach to scalable many-reference image generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批唯一同时攻击参考表示成本与注意力开销的工作，与 #5 的稀疏注意力形成同一问题的两种解法。</p>
+<hr>
+<h3 id="paper-2">2. DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07958" rel="noopener noreferrer" target="_blank">2610.07958</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Minhyeok Lee, Jungho Lee, Minseok Kang, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</p>
+<p><strong>Affiliation</strong>: 1Yonsei University | 2NAVER AI Lab | 3Korea Institute of Science and Technology (KIST)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene in a single forward pass, replacing per-scene optimization with a network trained across many scenes. Its quality, however, degrades sharply as the number of input images drops. The bottleneck is upstream of the reconstruction heads: from a few unposed views, the internal representation they read carries no evidence for unobserved regions, leaving holes, floaters, and blur. The common remedy supplies that evidence as pixels, synthesizing extra views with an image or video generator and re-encoding them, which is costly and not 3D-consistent by construction. We instead densify the evidence itself. We present DensiTok, a plug-in module for pretrained feed-forward 3DGS models that densifies their internal geometry tokens directly, making a frozen backbone behave as though it had observed many more views than it was given. DensiTok compresses those tokens into a compact latent space, completes the latents of the unobserved viewpoints in a single flow-matching step conditioned on camera geometry, and decodes them back into tokens that the original reconstruction heads. The same module design can be integrated into different pretrained predictors while keeping each backbone and its reconstruction heads frozen. Completion in a low-dimensional latent space requires no image synthesis or additional encoder passes. Across three pretrained backbones and two benchmarks, DensiTok consistently improves sparse-view reconstruction and recovers much of the gap to dense-view reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把少视图 3DGS 从重建头问题重新定义为表示问题，是本批 3D 线里诊断价值最高的一篇。</p>
+<hr>
+<h3 id="paper-3">3. Two Halves are More than One: Phase-wise Velocity Distillation for Fast and High-Quality Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08070" rel="noopener noreferrer" target="_blank">2610.08070</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Zhen Guo, Rongyuan Wu, Qiaosi Yi, Chenxi Xie, Xinyu Wei, Lei Zhang</p>
+<p><strong>Affiliation</strong>: 1Department of Computing, The Hong Kong Polytechnic University | 2OPPO Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent diffusion-based image generation backbones have grown substantially in scale, making the network inference cost increase rapidly. While diffusion distillation techniques can reduce the number of inference steps, high-quality image generation within a single full-backbone-forward compute budget remains challenging. Existing one-step methods typically allocate this budget to a single evaluation of a monolithic student. However, approximating the heterogeneous coarse-to-fine transport with a single monolithic mapping is difficult and often leads to over-smoothed outputs. To address this issue, we propose Phase-wise Velocity Distillation (PVD), which partitions the generation timeline into a coarse and a fine phase, and models the transition within each phase via the average velocity. A dedicated half-sized expert is assigned to each phase, decoupling structural composition from detail refinement while keeping the cumulative computation equivalent to one full-backbone forward pass. We show that the use of two half-sized phase-specific experts outperforms a single full-size monolithic student. On class-conditional image generation, PVD achieves an FID of 1.48 on ImageNet 256 x 256. On more complex text-to-image (T2I) tasks, PVD-distilled models (Stable Diffusion 3.5-Medium, FLUX.1-dev, Qwen-Image) produce results competitive with their multi-step teachers, significantly outperforming prior distillation methods. Moreover, across the evaluated T2I backbones, PVD reduces active parameters by 49.10-50.89% and peak VRAM by 45.76-48.36% compared to the corresponding teachers. Source code and distilled models are available at <a href="https://github.com/PolyU-VCLab/PVD" rel="noopener noreferrer" target="_blank">https://github.com/PolyU-VCLab/PVD</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把&#39;步数&#39;换成&#39;相位结构&#39;来分配蒸馏预算，是对单步生成路线的一个结构性改进。</p>
+<hr>
+<h3 id="paper-4">4. ALIVE: Interaction-Aligned Object Insertion for First-Frame-Guided Video Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08779" rel="noopener noreferrer" target="_blank">2610.08779</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video, AIGC-edit | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Zhenghong Zhou, Zhe Lin, Jiebo Luo, Yuqian Zhou</p>
+<p><strong>Affiliation</strong>: 2Adobe Research | University of Rochester.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current video editors can insert objects but often struggle to make them participate in interactions such as being picked up or manipulated. We introduce ALIVE, a framework that makes inserted objects &quot;alive&quot; through coherent interactions with the source video&#39;s contents, using an edited first frame and an instruction naming only the added object. We curate 35,800 editing pairs combining 3D-rendered, model-generated, and real-world videos with general editing pairs from ROSE. Each pair differs in the target object&#39;s presence while preserving the surrounding action, teaching editors coordinated object behavior and source preservation. We further train a vision-language model (VLM) to predict interaction guidance from the same inputs. We introduce the ALIVE-interaction benchmark to assess interaction fidelity, source preservation, and visual coherence using a unified VLM-based protocol, and evaluate on the general video object insertion benchmark. Without VLM guidance, ALIVE improves Overall over the strongest evaluated baseline by 43.9% and 4.4% on the two benchmarks, respectively. VLM-predicted guidance further improves the ALIVE-interaction score by 0.95 points without additional user inputs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 本批视频编辑线最强的一篇，且数据集规模与方法本身同等重要。</p>
+<hr>
+<h3 id="paper-5">5. Backend-Agnostic Sparse Attention for Fast High-Resolution Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08772" rel="noopener noreferrer" target="_blank">2610.08772</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Liao Ma, Jiayi Song, Yunfeng Wu, Songhua Liu, Peilin Zhao</p>
+<p><strong>Affiliation</strong>: 1School of Artificial Intelligence, Shanghai Jiao Tong University | 2School of Data Science, Fudan University | 3School of Computing and Data Science, The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Transformers (DiTs) have achieved strong performance in image and video generation, but the quadratic complexity of full attention makes high-resolution generation computationally expensive. Window attention offers an efficient alternative, yet existing methods face a practical trade-off: partitioned window attention typically achieves computational efficiency consistent with its theoretical complexity. However, isolated windows block cross-window interaction, often introducing visible grid-like artifacts in the generated results. Fine-grained sliding-window attention effectively restores interactions across neighboring windows and improves visual quality. However, its irregular computation patterns create a substantial gap between theoretical and practical speedups and require specialized kernels tailored to each hardware backend. To tackle these challenges, we propose BASA, a backend-agnostic sparse attention, which brings the best of both worlds: visual quality and practical acceleration. Specifically, BASA replaces visual self-attention with shifted local-window attention. By introducing a structured window-shifting scheme across DiT blocks, we allow tokens divided by window boundaries in one layer to communicate in the following layers, thereby achieving global information exchange and eliminating window-induced visual artifacts. Notably, our design introduces no additional irregular operators or customized kernels, making it readily deployable on existing attention backends and closing the gap between theoretical sparsity and practical acceleration. Experiments demonstrate that BASA achieves measured speedups exceeding 90% of the theoretical estimates on FLUX and delivers a 4.52<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> attention speedup on Wan while maintaining competitive generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把网格伪影明确归因于窗口间信息阻断，并给出后端无关实现，工程可用性高。</p>
+<hr>
+<h3 id="paper-6">6. Diverse Motion Customization via Control-based Dynamic Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07911" rel="noopener noreferrer" target="_blank">2610.07911</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Youngyoon Choi, Kihyun Kim, Jeongwoo Shin, Joonseok Lee</p>
+<p><strong>Affiliation</strong>: 1Seoul National University, 2AIM Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite recent advances in video generation, motion customization remains challenging due to content leakage, where appearance attributes from the reference video unintentionally propagate into the generated output. We identify this issue as a consequence of the generative process collapsing toward the reference video, which arises from formulating the learning objective as a direct regression on the reference. To address this, we propose Control-based Motion Customization (CMC), a principled training framework that is structurally robust to content leakage. Our key idea is to steer generative dynamics toward desired motion while avoiding collapse toward the reference video, which we formalize using Stochastic Optimal Control (SOC). Under this formulation, customized videos acquire the target motion yet remain within the pre-trained model&#39;s prompt-conditional distribution, where appearance is determined by the text prompt rather than the reference video. Furthermore, to improve efficiency, we tailor the SOC formulation to motion customization by eliminating the need for an explicit reward and introducing a timestep-adaptive motion cost that focuses only on early generative stages, accelerating training by 2.5 times. Extensive experiments demonstrate that CMC effectively mitigates content leakage and achieves competitive motion fidelity while preserving the diversity of the base model across diverse scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把内容泄漏诊断为目标设计失败而非条件化 bug，结论可直接指导重训。</p>
+<hr>
+<h3 id="paper-7">7. Disentangling Dual Image References in Frequency Aware Diffusion Models for Personalized Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.07684" rel="noopener noreferrer" target="_blank">2610.07684</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-edit | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Haipeng Liu, Yang Wang, Meng Wang</p>
+<p><strong>Affiliation</strong>: School of Computer Science and Information Engineering | Hefei University of Technology, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Personalized image generation aims to synthesize text-driven images conditioned on reference images, while mainly casting the generation as image customization for foreground and style transfer for background. Previous arts of diffusion models suffers from the text misalignment with background for image customization and foreground for style transfer during the denoising process. Such facts, as we observed, rooted from the entanglement among hybrid frequency bands during the denoising process. To address such salient limitation, in this paper, we study personalized generation based on dual references - customization and color and style reference - and propose a paradigm to disentangle these Dual image references within Frequency-aware Diffusion Models, dubbed Dual-FDM, to simultaneously tackle two crucial personalized image generation tasks: customization style transfer and color style transfer, by disentangling different frequency bands via mask strategy within frequency domain. For customization style transfer, we replace the mid-frequency band of the background in the style reference with that from the foreground of the customized reference. For color style transfer, we substitute the low-frequency band of the background in the style reference with that from both the foreground and background of the color reference. Both the substituted frequency bands are used as the key and value to reconstruct the query foreground and background of the denoised personalized image.Extensive experiments validate the superiority of Dual-FDM over the state-of-the-art diffusion models for personalized image generation. Our code can be accessed from <a href="https://github.com/htyjers/Dual-FDM" rel="noopener noreferrer" target="_blank">https://github.com/htyjers/Dual-FDM</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 用频带纠缠解释个性化生成中的文本错位，给出了一个正交于语义路由的组织原则。</p>
+<hr>
+<h3 id="paper-8">8. 4D-HOF: Hand-Object Flow Matching for Feed-Forward 4D Interaction Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08782" rel="noopener noreferrer" target="_blank">2610.08782</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.AI, cs.CV, cs.GR | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Shiqi Li, Sean Cho, Yijie Li, Fengzhi Guo, Bowen Wen, Cheng Zhang</p>
+<p><strong>Affiliation</strong>: 1Texas A&amp;M University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing methods for 4D hand-object reconstruction often rely on costly per-sequence optimization, while generative approaches typically synthesize interactions from random noise, which can lead to unstable interaction prediction. We introduce 4D-HOF, a feed-forward framework that reconstructs 4D hand-object interactions from coarse but informative estimates produced by vision foundation models. Concretely, we learn a conditional flow matching model that transports foundation-model-derived hand-object states toward an interaction manifold, allowing the model to correct errors in translation, rotation, and alignment in a feed-forward manner. A key advantage of our generative formulation is that it naturally enables test-time guidance within the transport process. Rather than applying a separate post-hoc optimization after reconstruction, we directly steer the evolving generative states using physical interaction constraints and observed 2D evidence, allowing the reconstruction to be refined as part of the generative process itself. By training the generative model on diverse datasets, 4D-HOF generalizes robustly to challenging in-the-wild scenarios. Experiments on out-of-domain benchmarks show that 4D-HOF achieves state-of-the-art performance, producing more stable and accurate 4D hand-object reconstructions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把基础模型的粗糙估计当作流匹配的源分布，是前馈重建与生成先验之间一个干净的接缝。</p>
+<hr>
+<h3 id="paper-9">9. Post-Training Semantic Lifting for 3D Gaussian Splatting: Separating Detector, Lifting and Representation Error</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08756" rel="noopener noreferrer" target="_blank">2610.08756</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Iván Verdugo Guerra, Ezequiel López Rubio, Jorge García González</p>
+<p><strong>Affiliation</strong>: University of Málaga</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The same Gaussian of a 3D Gaussian Splatting model is seen from many views, and these views do not always agree on the class it belongs to. The Gaussian may be occluded in some of them, and the confidence of the detector is not the same from one view to another. The ground truth, on the other hand, is given as an annotated mesh, because two training runs do not produce the same Gaussians. In this work, we propose a post-training lifting method that works with one target class at a time and combines the information coming from all the views. Target and non-target evidence are accumulated simultaneously, weighted by the visibility of each Gaussian in each view. After that, the Gaussians are filtered with two thresholds: a main threshold <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span> selects the high-confidence seeds, and a lower one <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">γβ</annotation></semantics></math></span> adds the connected components around them. For the evaluation, the labels are transferred from the Gaussians to the mesh vertices that are both visible and annotated. With this design, we can separate three sources of error: the 2D detector, the lifting and the transfer between representations. The thresholds and the transfer operator are chosen on seven Replica validation scenes, and the method is evaluated on ten held-out ScanNet++ scenes with the same values for every scene and class. The mean mIoU on the validation scenes was 0.93 with masks from the dataset annotations and 0.65 with YOLO masks, and on the ScanNet++ test scenes it was 0.80 and 0.54. Compared with thresholding the evidence per view, as a previous version of the method did, the fraction improves the test mIoU by 0.24 and makes it possible to use a single threshold for all the classes and scenes of both datasets. Finally, the error analysis shows that most of the remaining error comes from the detector.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 多视角证据聚合的可插拔后处理层，能加在任何 3DGS 上。</p>
+<hr>
+<h3 id="paper-10">10. Rethinking Visual Provenance: Detection and Watermarking Across Direct Visual Generation and LLM-Driven Code Rendering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.08137" rel="noopener noreferrer" target="_blank">2610.08137</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.CR, cs.CV | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Zheng Gao, Xiaoyu Li, Zhicheng Bao, Yang Song, Jiaojiao Jiang</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>AI systems create images and videos with image/video generation models or by writing code and graphics descriptions that are then rendered. These routes can produce similar visible artifacts but expose different representations, intervention points, and provenance evidence. We develop a production-centered framework that compares detection and watermarking across both routes. An explicit verification specification distinguishes passive inference, message recovery, and authenticated provenance. We organize image, video, source-code, and rendering-aware watermarks by production stage. We examine the different requirements of generated images and video, plots and SVG, programmable video, and agent-composed workflows. Documented Claude, OpenAI, and rendering-tool interfaces connect the framework to concrete systems. We pose ten scoped research questions on identifiability, observability, fair comparison across stages, recoverable payload, reconstruction, synchronization, composition, hybrid local contribution, and private production-event authentication. The result is a conceptual research agenda grounded in published methods, inspected interfaces, and elementary boundary examples. It reports no experiments and claims no new theorems; its appendix results are elementary calculations, and documentation and source inspection establish interfaces, not empirical robustness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 少数把&#39;代码渲染&#39;当作一等生成路径来做溯源设计的工作。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-07">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

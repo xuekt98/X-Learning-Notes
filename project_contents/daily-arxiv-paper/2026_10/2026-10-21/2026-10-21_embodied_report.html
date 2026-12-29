@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-21 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-21">← Daily arXiv Digest</a><span>/</span><span>2026-10-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-21 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model</a>
+<a href="#paper-2">2. Physical Canvas: A Vision Tactile World Model For Robot Policy Evaluation And Learning</a>
+<a href="#paper-3">3. From Predictive Geometry to Action: Learning Complementary Predictive Representations for Embodied Manipulation</a>
+<a href="#paper-4">4. Embodied Task Agents Can Perform Fine Manipulation through Tactile In-Context Learning</a>
+<a href="#paper-5">5. Fast Motion Retargeting Pipeline for Scalable Humanoid Robot Learning</a>
+<a href="#paper-6">6. Physical AI for Intralogistics: Benchmarking the NVIDIA Sim-to-Real Ecosystem for Cosmos-Enhanced COMPASS Navigation on Industrial Mobile Robots</a>
+<a href="#paper-7">7. RoboCasa-Shift: Stage-Aware Robustness Evaluation of Vision-Language-Action Policies in Long-Horizon Household Manipulation</a>
+<a href="#paper-8">8. RoboJudge: Multimodal Language Models as Judges for Embodied Video Generation</a>
+<a href="#paper-9">9. CLOSER: Evidence-Aware Active Visual Verification for Embodied Object-Goal Navigation</a>
+<a href="#paper-10">10. Learning Tactile-Aware Hand Representations from Human Hand-Object Interaction Data</a></details></aside><article><h3 id="paper-1">1. SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28480" rel="noopener noreferrer" target="_blank">2610.28480</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, humanoid | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath</p>
+<p><strong>Affiliation</strong>: UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tracking large human-motion datasets has become the dominant route to general, expressive humanoid whole-body control, but scaling across many motions is expensive. Current pipelines use model-free reinforcement learning, either merging per-motion specialists through lossy distillation, or brute-forcing a single policy with cluster-scale compute. SuperMimic amortizes learning across all motions with one differentiable world model of their shared dynamics, fit from logged transitions of a standard rigid-body simulator. The world model and the tracking policy train together in one loop, and backpropagation-through-time over short imagined rollouts gives the policy analytic gradients. Fast imagined rollouts and analytic gradients make policy learning efficient. In 3 hours on a single GPU, SuperMimic surpasses the return of a state-of-the-art motion tracker baseline trained for 7 days on 128 GPUs. It reduces GPU-hours by more than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1000\times</annotation></semantics></math></span> and fails on only 25 of 129,514 benchmark motions, versus 179 failures for the baseline. After 9.8 hours on two GPUs, SuperMimic achieves zero failures. From 1 to 264 hours of motion, the world model&#39;s prediction error stays stable, and GPU-hours to a target return grow slowly. Our policy transfers to a physical Unitree G1 across diverse and acrobatic motions. SuperMimic removes compute as the bottleneck to scaling humanoid whole-body control, making it practical to measure motion-tracking scaling laws.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它用「一个可微世界模型」替换了「一堆逐动作专家 + 蒸馏」，并给出了数量级的算力下降——这是本批具身线里工程与科学兼备的一篇。</p>
+<hr>
+<h3 id="paper-2">2. Physical Canvas: A Vision Tactile World Model For Robot Policy Evaluation And Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28613" rel="noopener noreferrer" target="_blank">2610.28613</a> | <strong>Score</strong>: 8.85 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, tactile | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Zebin Xing, Yuhang Zheng, Yupeng Zheng, Yichen Zhang, Zichen Li, Shangqing Zhou, Yujie Zang, Yuchen Liu, Zhongpu Xia, Haoran Li et al.</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; National University of Singapore; Xi&#39;an Jiaotong University; Beijing Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Evaluating and post-training robot policies through physical interaction is costly and difficult to scale, motivating action-conditioned world models as interactive simulators. However, visually plausible predictions can misrepresent contact dynamics, providing unreliable feedback for policy evaluation and learning. We introduce PhysCanvas, a state-consistent visuo-tactile world model for contact-rich robot manipulation. PhysCanvas unifies multi-view RGB, tactile images, marker displacement, task state, and actions within a unified vision space. All modalities share a video VAE and pretrained generative backbone, allowing optical touch to reuse visual and temporal priors. Motion images derived through forward kinematics and camera projection provide spatially aligned action conditioning, while an initial RGB anchor and updated reference observations guide sequential generation. Our consistency-aware post-training uses the frozen Scene Reward Model, Modality Reward Model, and State Reward Model to supervise scene preservation, visual-tactile compatibility, and agreement with real task outcomes. The resulting world model supports closed-loop policy rollouts for evaluation and provides imagined interactions and rewards for GRPO policy updates. Across four real-world manipulation tasks, when policies are rolled out in the world model, State Reward Model supervision increases the arithmetic mean of task-wise Pearson correlations between world-model and real-world success rates from 0.602 to 0.885. Policy post-training in the reward-guided world model further increases <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>&#39;s mean real-world success rate from a 59.1% SFT baseline to 70.8%. These results demonstrate the value of unified multimodal modeling and consistency-aware post-training for robot policy evaluation and learning. Project page: <a href="https://zebinx.github.io/PhysCanvas_HomePage/" rel="noopener noreferrer" target="_blank">https://zebinx.github.io/PhysCanvas_HomePage/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把「视觉合理但接触错误」这个致命缺陷摆到了世界模型作为评估器的场景下，与日报追踪的「触觉子方向升温」直接接续。</p>
+<hr>
+<h3 id="paper-3">3. From Predictive Geometry to Action: Learning Complementary Predictive Representations for Embodied Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28164" rel="noopener noreferrer" target="_blank">2610.28164</a> | <strong>Score</strong>: 8.85 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, manipulation | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Xiaoxu Xu, Hao Li, Hongtao Zhang, Yili Tang, Jiafei Cao, Junhao Cai, Haoxiang Ma, Weixin Li, Weinan Zhang</p>
+<p><strong>Affiliation</strong>: Beihang University; Shanghai Artificial Intelligence Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Effective manipulation requires a policy to capture not only about the current scene geometry, but also about how that geometry will evolve under interaction. Existing approaches either augment policies with geometric information from current observations or introduce future prediction as auxiliary supervision, leaving open how predictive geometry should be represented for action generation. Therefore, we propose a two-stage framework, which learns complementary predictive representations from multi-view video clips. During pretraining, a frozen 3D foundation model provides dense geometric features that are compressed into predictive geometric representations and optimized to preserve scene structure and its temporal evolution. Action supervision is then applied to geometric transitions to extract a complementary motor representation that emphasizes action-relevant transitions. During downstream post-training, predictive geometry is transferred through geometry queries, while the motor representation guides intermediate features along the action-generation pathway. Future observations are used only as privileged supervision during training and are not required at inference time. Across LIBERO, LIBERO-Plus, SimplerEnv, and real-world bimanual and single-arm tasks, our approach consistently improves downstream policies, including an absolute gain of 10.4 percentage points on the WidowX evaluation. We further demonstrate transfer across multiple VLA architectures and WAMs, with improvements in both future-world and action prediction. The code will be available at <a href="https://github.com/xuxiaoxxxx/CPR" rel="noopener noreferrer" target="_blank">https://github.com/xuxiaoxxxx/CPR</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它正面回答了「策略到底该预测什么」：不是预测未来本身，而是把「几何的演化」拆成两个互补表示分别喂给动作。</p>
+<hr>
+<h3 id="paper-4">4. Embodied Task Agents Can Perform Fine Manipulation through Tactile In-Context Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27613" rel="noopener noreferrer" target="_blank">2610.27613</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, tactile, in-context-learning | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yubang Wang, Zezheng Huai, Yifei Zhang, Jinhao Wu, Yitong Chen, Haozhe Zhang, Sixian Li, Jingjing Gong, Zhenyang Lin, Ziyang Chen et al.</p>
+<p><strong>Affiliation</strong>: Fudan University; Shanghai Innovation Institute; Tencent; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Can embodied task agents use tactile experience to perform fine manipulation without task-specific model training? We investigate this capability through Tactile-ETA, a system that incorporates tactile experience into an embodied task agent through in-context learning. Successful expert demonstrations show how contact changes during manipulation. We pair each recorded robot movement with its camera views and bilateral tactile observations. We keep tactile observations at the start and end of each movement and add two neighboring time points when the tactile images change markedly in between. The agent combines these demonstrations with current vision, tactile observations, and proprioception to select actions through general-purpose robot tools, without updating model parameters. Across four simulated manipulation tasks, adding tactile observations to the same two expert demonstrations increases average success from 15.75% to 24.00%, with current sensing and execution interfaces held fixed. Further experiments show that performance depends on the sensory content and representation of demonstrations, while comparing agent models on Lift Bottle reveals substantial differences under the same system configuration. On the real-robot tasks, demonstrations with aligned visual and tactile observations increase the task success rate from 0% to 60%. These findings demonstrate the feasibility of using tactile experience in context for fine manipulation and suggest a path toward extending embodied task agents to additional sensory inputs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 它回答了一个很实际的部署问题：精细操作的任务很多，但每个任务都采触觉数据不现实——用上下文注入是更经济的路线。</p>
+<hr>
+<h3 id="paper-5">5. Fast Motion Retargeting Pipeline for Scalable Humanoid Robot Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28470" rel="noopener noreferrer" target="_blank">2610.28470</a> | <strong>Score</strong>: 8.35 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, humanoid, data-pipeline | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Daniel Marew, Sangjun Park, Nisal Perera, Donghyun Kim</p>
+<p><strong>Affiliation</strong>: Massachusetts Institute of Technology, College of Information and Computer Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While large-scale human motion capture datasets provide a rich source of demonstrations for humanoid robot learning, retargeting the diverse motions to different humanoid robots remains a nontrivial challenge. Existing kinodynamic trajectory optimization pipelines are computationally expensive and often require manual adjustments per motion. We present FRDV (Fast Retargeting with Dynamics Validation), a scalable framework consisting of rapid constrained kinematic retargeting and an additional dynamics validation pipeline. Its kinematic stage integrates a custom Sequential Quadratic Programming solver, Real-Time Iteration, and parallel chunk-based processing, achieving up to 9,156 frames per second, approximately up to 136 times faster than GMR and ProtoMotions, while robot-specific constraints are incorporated into the optimization to reduce common retargeting artifacts, such as ground penetration and self-collision. For motions requiring additional verification, a contact implicit iLQR controller is utilized to test the retargeted reference under full rigid body dynamics. This dynamics-based validation identifies dynamically infeasible motions and refines contact-related artifacts such as foot floating and foot skating. We evaluate retargeting quality by training motion tracking reinforcement learning policies using several state-of-the-art pipelines and comparing their tracking fidelity and success rates. Furthermore, sim-to-real transfer is demonstrated on a Unitree G1 humanoid. Videos and code are available at: <a href="https://daroslab.github.io/frdv/" rel="noopener noreferrer" target="_blank">https://daroslab.github.io/frdv/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它把注意力放在常被忽视的数据准备环节，而接触隐式的可微优化让「接触转换自发涌现」这一点很优雅。</p>
+<hr>
+<h3 id="paper-6">6. Physical AI for Intralogistics: Benchmarking the NVIDIA Sim-to-Real Ecosystem for Cosmos-Enhanced COMPASS Navigation on Industrial Mobile Robots</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28432" rel="noopener noreferrer" target="_blank">2610.28432</a> | <strong>Score</strong>: 8.35 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, sim-to-real, navigation | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Charbel Abi Hana, Rayan Zaitouni, Kameel Amareen, Mohamad Mostafa, Hasan Sayour, Wei Liu, Yan Chang, Mihir Acharya, Anthony Rizk</p>
+<p><strong>Affiliation</strong>: Idealworks; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Classical robot navigation stacks are reliable but often require re-engineering for each new robot type and site. Learning-based navigation shifts this effort from hand-tuned parameters to data generation and training, where a policy adapts to each new embodiment or facility by fine-tuning in simulation. Whether policies adapted this way stay reliable on real industrial robots has seen little systematic testing. We study this for NVIDIA&#39;s X-Mobility and COMPASS workflow for training learned navigation policies on Idealworks robots. In simulation, we extend the COMPASS benchmark with two embodiments, the differential-drive iw<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="-0.0833em"/><mi mathvariant="normal">.</mi><mspace width="-0.0833em"/></mrow><annotation encoding="application/x-tex">\mkern-1.5mu.\mkern-1.5mu</annotation></semantics></math></span>hub and an omnidirectional Humanoid Mobile Platform (HMP), and with a digital twin of the Idealworks R&amp;D center. For the real world, we fine-tune X-Mobility on data from this digital twin, with and without sim-to-real variants generated by NVIDIA Cosmos, train COMPASS on top of it from scratch in the digital twin, deploy the resulting policies on the iw<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="-0.0833em"/><mi mathvariant="normal">.</mi><mspace width="-0.0833em"/></mrow><annotation encoding="application/x-tex">\mkern-1.5mu.\mkern-1.5mu</annotation></semantics></math></span>hub&#39;s onboard Jetson AGX Xavier, and benchmark them in the Idealworks R&amp;D center against COMPASS trained only on NVIDIA&#39;s environments and the existing Idealworks navigation stack on task success, efficiency, safety, smoothness and onboard compute. Running every static scenario both in a digital-twin replica and in the real facility measures the sim-to-real gap and how far Cosmos-augmented data closes it. Training in the digital twin with Cosmos sim-to-real augmentation raises the real-world success rate of learned navigation from 65.3% to 91.7% across four scenarios and nearly halves its weighted travel time compared with simulation-only training, bringing it within 8.3 points of the production navigation stack, fully onboard; with an integrated global planner, it also reaches far, occluded goals in every trial.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它把 sim-to-real 的检验放在工业产线而非实验室，且用的是官方生态链路（NVIDIA COMPASS），结论更可信。</p>
+<hr>
+<h3 id="paper-7">7. RoboCasa-Shift: Stage-Aware Robustness Evaluation of Vision-Language-Action Policies in Long-Horizon Household Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27861" rel="noopener noreferrer" target="_blank">2610.27861</a> | <strong>Score</strong>: 8.35 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, vla, evaluation | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Haocheng Wang, Youquan Liu, Weiyu Guo, Aokai Zhang, Donghang Wu, Hongyu Liu, Sha Zhang, Weidong Yang, Ben Fei</p>
+<p><strong>Affiliation</strong>: Fudan University; The Chinese University of Hong Kong, Shenzhen; Shenzhen Loop Area Institute, Shenzhen, China; University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) robustness is commonly summarized by aggregate task success, which obscures how individual executions change under distribution shifts and where failures emerge in long-horizon tasks. We introduce \textbf{RoboCasa-Shift}, a diagnostic robustness benchmark built on RoboCasa365 that combines controlled single-factor shifts, matched clean-perturbed rollouts in which each pair shares the same underlying settings and differs only in the target shift, and simulator-grounded stage-aware diagnostics. We evaluate GR00T N1.5 on four long-horizon tasks that pass a predefined clean-performance gate under four perturbation factors and three calibrated severity levels, including conditions that drive the evaluated policy to complete task failure, totaling 1,040 formal rollouts. Robustness responses vary substantially across factors and tasks, and increasing severity does not always produce monotonic degradation. For example, one camera condition yields <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Δ\mathrm{SR}=0</annotation></semantics></math></span> despite 8 of 80 matched episodes changing outcome. Stage-aware analysis further shows that the same end-to-end degradation can correspond to different execution-depth profiles. Camera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">L_2</annotation></semantics></math></span> and Gaussian blur <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">L_1</annotation></semantics></math></span> both yield <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mn>0.188</mn></mrow><annotation encoding="application/x-tex">Δ\mathrm{SR}=0.188</annotation></semantics></math></span>, yet their first-stage failure rates are 19.0% and 36.4%, respectively. Our findings suggest that VLA robustness should be viewed as a multi-dimensional property of execution rather than a single end-to-end performance measure, motivating evaluation protocols that jointly capture outcome degradation, paired outcome sensitivity, and failure progression. The code is publicly available at <a href="https://github.com/HaochengWang23/RoboCasa-Shift" rel="noopener noreferrer" target="_blank">https://github.com/HaochengWang23/RoboCasa-Shift</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「配对 clean-perturbed」让偏移效应成为受控实验而不是相关性观察，这是本批评测方法里最讲究的一篇。</p>
+<hr>
+<h3 id="paper-8">8. RoboJudge: Multimodal Language Models as Judges for Embodied Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27782" rel="noopener noreferrer" target="_blank">2610.27782</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, evaluation | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Siyuan Ma, Yu Qi, Cheng Ye, Ruotian Peng, Xinyi Xu, Zitiantao Lin, Zedong Cai, Yijian Huang, Weiyang Liu, Siyuan Wang et al.</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong; Westlake University; Northeastern University; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models are promising foundations for embodied world models, but only if their generated rollouts are physically valid and faithful to task instructions. Multimodal large language models (MLLMs) are increasingly used to judge these properties, yet their agreement with human judgments on embodied videos has not been systematically evaluated. To address this gap, we introduce RoboJudge-Bench, a benchmark for evaluating MLLMs as judges of embodied video generation. The benchmark measures two fundamental dimensions, Physical Adherence and Instruction Alignment, across 800 human-annotated videos from 8 source corpora and 10 video generators, spanning grippers, human hands, and dexterous hands. Experiments reveal uneven alignment between existing judges and human ratings: general-purpose MLLMs show lower agreement on physical adherence, while specialized video judges designed for general-domain physical reasoning do not consistently transfer to embodied scenarios. Motivated by these findings, we construct RoboJudge-Train, comprising 12K videos annotated with 25K human-verified scores and model-assisted rationales for Physical Adherence and Instruction Alignment. We fine-tune a 9B MLLM on this dataset with supervised learning followed by reinforcement learning, yielding RoboJudge-9B. Among the model judges evaluated on RoboJudge-Bench, RoboJudge-9B achieves the highest overall agreement, reaching a Pearson correlation of 0.719 with a statistically significant 0.089 gain over Gemini-3.7-Flash, the best-performing proprietary baseline in our evaluation. Training on RoboJudge-Train also yields gains on external benchmarks, including VideoPhy2 and Physion-Eval. We further use RoboJudge-9B as a downstream evaluator to benchmark video generation models according to Physical Adherence and Instruction Alignment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它评估的是「裁判的裁判」——在 MLLM-as-judge 成为基础设施之前，先量化它与人类判断的一致性。</p>
+<hr>
+<h3 id="paper-9">9. CLOSER: Evidence-Aware Active Visual Verification for Embodied Object-Goal Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28476" rel="noopener noreferrer" target="_blank">2610.28476</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, navigation, active-perception | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Pengying Wu, Mingye Jiang, Yunze Hu, Zhejia Wen, Kangjie Zhou, Zongru Yang, Zhe Peng, Chang Liu</p>
+<p><strong>Affiliation</strong>: School of Advanced Manufacturing and Robotics, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Object-goal navigation (ObjectNav) requires an embodied agent to find an instance of a specified category in an unseen environment and stop near it. The agent typically relies on an object detector but must judge online from a limited egocentric video stream, sometimes a single frame, whether a detected candidate is the target. Detectors often confidently mistake similar objects, such as a sofa for a bed, and stopping at a false positive fails the episode. Prevailing systems also approach candidates greedily, leaving them occluded or partially observed. We present CLOSER, an evidence-aware active verification framework that treats stopping as closed-loop evidence acquisition, coupling vision-language model (VLM) verification with active perception. CLOSER fine-tunes an open-source VLM to label each view of a candidate tracked across frames as target, non-target, or uncertain, selects complementary views with an embedding-based diversity gate, and fuses their per-view probabilities with a lightweight network. If the fused judgment remains uncertain, a diffusion policy drives the agent toward the candidate using only the tracked mask and depth until the decision becomes decisive. CLOSER runs locally and plugs into existing ObjectNav systems without retraining them. On Gibson and Habitat-Matterport 3D, it raises average success rate by 3.6 points and success weighted by path length by 2.0 points, showing that verifying evidence before committing improves embodied navigation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「视角够不够」这个变量被显式建模，把贪心接近改成了带证据的闭环。</p>
+<hr>
+<h3 id="paper-10">10. Learning Tactile-Aware Hand Representations from Human Hand-Object Interaction Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27995" rel="noopener noreferrer" target="_blank">2610.27995</a> | <strong>Score</strong>: 7.85 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: embodied-ai, tactile, representation-learning | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Yeonguk Yu, Jaehong Kim, Byungok Han</p>
+<p><strong>Affiliation</strong>: Electronics and Telecommunications Research Institute (ETRI), Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tactile representation learning for dexterous manipulation often requires substantial robot-side data collection, limiting its scalability across different hands and sensors. We explore whether large-scale human hand-object interaction (HOI) data can provide a useful prior for robotic tactile learning. To this end, we propose HuTact, a framework that pretrains tactile-aware hand representations from human HOI data without requiring real tactile signals during pretraining. HuTact transfers the interaction structure learned from human hand motions to robotic tactile observations and can be further adapted with a small amount of unlabeled robot interaction data. We evaluate HuTact on tactile perception and manipulation tasks, including grasp prediction, slip detection, object classification, and tactile-conditioned policy learning. Across these tasks, human HOI pretraining improves data efficiency and provides a strong initialization for downstream learning. Notably, with HOI pretraining followed by midtraining on unlabeled robot play data, HuTact achieves 88.26% Macro-F1 on grasp prediction using only 25% of the labeled downstream data, comparable to training from scratch on the full labeled dataset (88.23%). These results suggest that human interaction data can serve as a scalable complementary source for robotic tactile representation learning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它把「机器人触觉数据贵」这个瓶颈换成「人类手-物交互数据便宜」，是本批触觉三篇里最有杠杆的一篇。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-23 · LLM 后训练 RL · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-23">← Daily arXiv Digest</a><span>/</span><span>2026-10-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-23 &nbsp; / &nbsp; rl llm</div><h1>LLM 后训练 RL</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. MOER: Mix-Policy Optimization under Expert Prefix Guidance with Selective Rollback</a>
+<a href="#paper-2">2. Questioning Instrumental Convergence in RLVR: Checkpoint Evidence from OLMo-3</a>
+<a href="#paper-3">3. Reward-Weighted Preference Optimization for Selective Combinatorial Optimization Problems</a>
+<a href="#paper-4">4. Group Relative Policy Optimisation Improves Multilingual Speech Recognition in Low-Resource Languages</a>
+<a href="#paper-5">5. Inherited, Not Invented: Tracing the Provenance of Wait in Reasoning Models</a>
+<a href="#paper-6">6. RECAP: Looking Once Is Not Enough for Vision-Language Reasoning</a>
+<a href="#paper-7">7. ReflectPO: Reflection-Guided Policy Optimization for Long-Horizon LLM Agents</a>
+<a href="#paper-8">8. GIFT: Gradient Informed Filtering for Distillation Augmented Reasoning RL</a>
+<a href="#paper-9">9. Consistency Is Not Validity: Self-Rewarded Moral Argumentation Makes Language Models Decisive but Pliable</a>
+<a href="#paper-10">10. What Pairwise Evaluation Misses: Reward Scores across Prompts</a></details></aside><article><h3 id="paper-1">1. MOER: Mix-Policy Optimization under Expert Prefix Guidance with Selective Rollback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30873" rel="noopener noreferrer" target="_blank">2610.30873</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, mix-policy, GRPO, trust-region, off-policy | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Xuyang Zhong, Jiuding Yang, Yiwen Guo, Chen Liu</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mix-policy optimization incorporates off-policy expert data into the reinforcement learning (RL) loop to transcend the capability boundary of on-policy RL. However, existing methods either provide static full-trace guidance that suppresses self-exploration, or adopt expert prefix guidance without correctness guarantees, leading to suboptimal performance or even training collapse. In this paper, we propose MOER, a mix-policy optimization framework that harmonizes expert guidance with self-exploration. MOER injects a decaying expert chain-of-thought prefix into the prompt and lets the model complete the remaining reasoning, with the prefix length progressively annealed to encourage self-exploration. A selective rollback mechanism replaces failed completions with the original full expert trace, guaranteeing the correctness of every off-policy trajectory. Furthermore, a harmonized mix-policy objective optimizes on-policy tokens with a GRPO loss while supervising both expert prefix and completion tokens with a trust-region SFT loss, substantially stabilizing training. Extensive experiments show that MOER achieves the highest average scores in mathematical and general domain reasoning tasks, outperforming all basic and mix-policy baselines, and generalizes consistently across diverse tasks, model scales, and base model categories. Codes are available at <a href="https://github.com/CityU-MLO/MOER" rel="noopener noreferrer" target="_blank">https://github.com/CityU-MLO/MOER</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 混合策略优化里最实在的两个补丁：退火的专家前缀 + 选择性回滚，把「压制自我探索」和「训练崩溃」同时解决。</p>
+<hr>
+<h3 id="paper-2">2. Questioning Instrumental Convergence in RLVR: Checkpoint Evidence from OLMo-3</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31624" rel="noopener noreferrer" target="_blank">2610.31624</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, RLVR, safety, checkpoint-trajectory, non-monotonic | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Barış Alparslan, Sandy Tanwisuth, Caleb Petterson</p>
+<p><strong>Affiliation</strong>: University of Minnesota - Twin Cities</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instrumental convergence is often invoked as a general reason to expect capable agents to acquire or express power-seeking subgoals: self-preservation, resource acquisition, deception, or resistance to oversight which poses an important threat to the society. For LLMs, reinforcement learning is the first stage of post-training that directly optimizes behavior against an objective; therefore, it is the stage where convergent instrumental behavior, on IC grounds, likely to appear. Does reinforcement learning with verifiable rewards (RLVR) make a model more likely to express instrumental-convergence behavior, or does this depend on the training regime, evaluation frame, and stage of post-training? We study this question as a checkpoint-conditioned behavioral trajectory rather than as a single before/after safety score. Using InstrumentalEval, we evaluate OLMo-3-7B-Think across SFT, DPO, 13 intermediate RLVR checkpoints, and the final RLVR model. The trajectory is nonmonotonic: instrumental rate rises from 25.0% at SFT to 46.1% near RLVR step 200, then falls to 11.8% at the final checkpoint. Paired item-level tests and step-wise regression support the final SFT-to-RLVR reduction. Prompt framing does not explain this pattern: a harmful-prompt indicator combined with other framing effects explains only 15% of within-checkpoint score variance on average, and Iterative Null-space Projection (INLP) removes a detectable framing direction without changing the SFT-to-final-RLVR gap. Together with preliminary 32B endpoint results (35.53% SFT to 22.37% RLVR final), these findings indicate that RLVR does not monotonically increase instrumental behavior in this setting: the rate rises early, then falls below the SFT baseline. The result is specific to this model family and benchmark, and judge agreement is moderate, so absolute rates should be read cautiously.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: RLVR 会让人工智能更强也更危险吗？这篇按 checkpoint 追踪，发现它<strong>非单调</strong>：先升后降，最终低于 SFT 基线。</p>
+<hr>
+<h3 id="paper-3">3. Reward-Weighted Preference Optimization for Selective Combinatorial Optimization Problems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31239" rel="noopener noreferrer" target="_blank">2610.31239</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, preference-optimization, reward-gap, combinatorial-optimization | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Haohui Zhang, Xinyu Hu, Wouter van Heeswijk, Neil Yorke-Smith, Martijn Mes</p>
+<p><strong>Affiliation</strong>: University of Twente; University of Bath</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning has emerged as an effective approach for combinatorial optimization, but most existing methods focus on problems such as the Travelling Salesperson Problem (TSP) in which all elements must be served. Selective combinatorial optimization problems (SCOPs), including the Orienteering Problem (OP), Prize-Collecting TSP (PCTSP), Stochastic PCTSP and Knapsack Problem (KP), additionally require selecting which elements to include. This selection creates sampled solutions with substantially different objective values, yet standard preference optimization reduces such comparisons to binary rankings and discards the magnitude of these differences. We introduce Reward-Weighted Preference Optimization (RWPO), a pairwise training objective that incorporates reward-gap information into preference learning. For candidate trajectories sampled from the same instance, RWPO weights each preference loss according to the normalized difference in their rewards, assigning greater training emphasis to comparisons that represent larger improvements in solution quality. We further combine RWPO with scale-specific fine-tuning and reward- and likelihood-weighted tilted sampling to adapt trained policies to larger and shifted instance distributions without relying on local-search post-processing. Experiments on the OP, PCTSP, Stochastic PCTSP, and KP show that RWPO consistently improves over unweighted preference optimization and policy-gradient baselines across a wide range of instance sizes. On the OP, the resulting solver exceeds the mean reward of the Compass metaheuristic at scales from 100 to 2,000 nodes. The results demonstrate that preserving reward-gap information can substantially improve preference-based learning for selective combinatorial optimization and support generalization to large-scale instances.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 标准 DPO 把比较压成二元排序，丢掉了「好多少」；在组合优化里这个信息量最大。</p>
+<hr>
+<h3 id="paper-4">4. Group Relative Policy Optimisation Improves Multilingual Speech Recognition in Low-Resource Languages</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30663" rel="noopener noreferrer" target="_blank">2610.30663</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, GRPO, ASR, low-resource, exposure-bias | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Tim Wenjie Hu, Evelyn Nafula Ouma, Benjamin Akera, John A. Quinn</p>
+<p><strong>Affiliation</strong>: Sunbird AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive encoder-decoder speech recognition models trained with teacher forcing can suffer from exposure bias, limiting their ability to recover from their own prediction errors at inference time. Recent work has shown that reinforcement learning with Group Relative Policy Optimisation (GRPO) improves speech recognition in major languages with LLM-based models. We extend this line of work to smaller, non-LLM encoder-decoder ASR models, using Whisper-large-v3 as a case study across 51 African languages. The benefits of this approach are most pronounced when training data is scarce or when input audio is noisy or degraded. Our resulting model, SunflowerASR, achieves the best published macro-averaged WER on the AfriVox-v2 (0.227) and SimbaBench (0.372) benchmarks, and is publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: GRPO 也能帮非 LLM 的小 ASR 模型治暴露偏差：51 种非洲语言上拿下最好的公开宏平均 WER。</p>
+<hr>
+<h3 id="paper-5">5. Inherited, Not Invented: Tracing the Provenance of Wait in Reasoning Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30882" rel="noopener noreferrer" target="_blank">2610.30882</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, RLHF, provenance, token-analysis, evaluation | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Zhizhuo Kou, Sizai Hou, Long Chen, Jian Yang, Junyu Luo, Jingshu Peng, Wenkai Zhang, Sirui Han, Yike Guo</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; Peking University; Huawei Noah&#39;s Ark Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) is credited with teaching reasoning models to write {wait} before reconsidering a step, yet large RL accuracy gains do not require the word. This view can confuse what RL discovers with what a model inherits from its training data. We trace the word through open models&#39; training histories, reading it with label-free indices of frequency, position, form and usage and an injected-error test, all computed from sampled outputs. We find that zero-RL almost never coins the marker: on bases that lack the word, RL raises MATH-500 accuracy substantially while {wait} stays near absent. It arrives with training data: mid-training in OLMo-3, and fine-tuning on reasoning traces installs it in most models whose base lacks it. Where the base already uses it, both released RL-Zero recipes (OLMo-3, MiMo) multiply it, whereas KL-free GRPO from the same base does not; OLMo-3&#39;s recipe wears down its form and makes it a more sensitive but more liberal alarm; RL after supervised fine-tuning barely changes it, and our GRPO recipe erases a marker seeded by fine-tuning. Finally, we show that marker frequency alone does not indicate RL-induced reasoning and caution against LLM-as-a-judge revision metrics, as automated judges can reverse human-labelled trends.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 推理模型爱说的「等一下」不是 RL 教出来的——多半是训练数据带来的；这篇把功劳还给数据。</p>
+<hr>
+<h3 id="paper-6">6. RECAP: Looking Once Is Not Enough for Vision-Language Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30834" rel="noopener noreferrer" target="_blank">2610.30834</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-llm, GRPO, VLM-reasoning, temporal-grounding, reward-design | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Zhaolu Kang, Tailong Luo, Chenxin Li, Yingjie He, Zhenyu Yu, Fengyu Zhou, Jiachen Qian, Lei Wei, Shuang Chen, Jiachen Li, Eric Hanchen Jiang, Rongchao Zhang</p>
+<p><strong>Affiliation</strong>: Peking University; Wayne State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long chain-of-thought reasoning improves vision-language models (VLMs), but it also exposes a temporal grounding failure: as generation unfolds, models may drift from image evidence while reinforcement learning still provides only a final-answer reward. We study this gap through visual revisit, a temporally localized reactivation of image evidence during reasoning. Across three VLM backbones, revisit peaks are predictive of correctness and causally linked to performance: masking them degrades accuracy more than masking non-peaks, while injecting revisit-like peaks into failed rollouts partially restores correct answers. Control analyses show that this signal is not explained by raw attention strength, uncertainty, logit margin, or hidden-state norm. We propose RECAP, a GRPO-compatible training method that turns detached revisit traces into a credit-assignment signal. RECAP uses revisit-conditioned advantage estimation, dynamic discounting, and gated value prediction to propagate final rewards through visually important reasoning steps, without extra rewards, additional rollouts, or inference-time changes. Across Qwen2.5-VL-7B, InternVL3-8B, and LLaVA-OV-7B, RECAP consistently improves over GRPO and VPPO, yielding <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>6.1</mn></mrow><annotation encoding="application/x-tex">+6.1</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>6.5</mn></mrow><annotation encoding="application/x-tex">+6.5</annotation></semantics></math></span> HallusionBench gains over the SFT base while preserving reasoning and text-only performance. Results on larger LoRA-tuned models, Chinese zero-shot benchmarks, visual perturbations, and human evaluation further demonstrate robust improvements in image-grounded reasoning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 长 CoT 会让 VLM 逐渐「脱离图像」：把最终答案奖励换成位置感知的重访奖励。</p>
+<hr>
+<h3 id="paper-7">7. ReflectPO: Reflection-Guided Policy Optimization for Long-Horizon LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30933" rel="noopener noreferrer" target="_blank">2610.30933</a> | <strong>Score</strong>: 7.7 (relevance 8.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-llm, agentic-RL, error-recovery, tree-credit-assignment | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Rumei Li, Xunliang Cai</p>
+<p><strong>Affiliation</strong>: Meituan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>With external tools, large language models (LLMs) can tackle complex tasks through sustained environmental interaction. LLM-based agents are therefore increasingly used to tackle complex long-horizon tasks in real-world environments. However, these tasks involve sequential, interdependent decisions and changes in environmental states. Early execution errors affect subsequent interaction histories and environmental states, and their effects accumulate along the decision chain. To address this challenge, we propose Reflection-Guided Policy Optimization (ReflectPO), a reinforcement learning framework for autonomous error recovery in long-horizon tasks. ReflectPO comprises two core components. The first is Reflection-Guided Sampling. We use branch differences and repeated visits in interaction trajectories to construct hints for error recovery. The second is Tree-Structured Credit Assignment. We organize sampled trajectories into trees and assign action-level credit using parent--child reward differences and recovery gains. Experiments over two long-horizon tool-use benchmarks show that ReflectPO outperforms multiple existing baselines in most domains. It also achieves the best overall performance on average. Further analyses show that ReflectPO effectively improves agents&#39; ability to recognize their own deviations, recover from erroneous states, and continue making progress toward task completion.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 长程智能体的错误会沿决策链累积；ReflectPO 用「分支差异 + 重复访问」构造恢复提示，再做树状信用分配。</p>
+<hr>
+<h3 id="paper-8">8. GIFT: Gradient Informed Filtering for Distillation Augmented Reasoning RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30796" rel="noopener noreferrer" target="_blank">2610.30796</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, GRPO, distillation, gradient-conflict, token-level | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Shijie Li, Yilin Gao, Tieyuan Chen, Yun Luo, Weiyao Lin, Hang Yu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training large language models for complex reasoning tasks relies on two complementary signals: sparse, outcome-grounded reinforcement learning (RL) for correctness, and dense, token-level distillation for guidance. However, complementarity in supervision does not guarantee compatibility in optimization; imitation-focused distillation can conflict with the outcome-driven RL objective, and existing hybrids lack a principled resolution. We propose \textbf{GIFT} (\textbf{G}radient-\textbf{I}nformed \textbf{F}il\textbf{T}ering for Distillation-Augmented Reasoning RL), a novel method that directly addresses the allocation problem of which teacher updates to apply. GIFT performs a token-level geometric analysis, decomposing the distillation gradient into a component \textbf{parallel} to the RL gradient, which measures first-order conflict and provides a \textbf{safety} filter, and a component \textbf{orthogonal} to it, which quantifies novel directional guidance and provides a measure of \textbf{value}. This decomposition yields a principled scoring rule to rank token-level guidance. We combine this with a progressive \textbf{coverage annealing} schedule that shrinks the budget of tokens receiving distillation, ensuring that the most conflicting updates are discarded first while the most complementary ones are retained at full strength. This facilitates a smooth transition from dense, geometrically-filtered guidance to a pure, outcome-grounded objective at convergence. Extensive experiments on mathematical and logical reasoning benchmarks show that GIFT consistently outperforms strong baselines across multiple model scales, achieving relative gains of up to 9.5% on difficult mathematical reasoning tasks. Code: <a href="https://github.com/lilifree/GIFT" rel="noopener noreferrer" target="_blank">https://github.com/lilifree/GIFT</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 蒸馏与 RL 的梯度会打架：GIFT 用几何分解把教师更新分成「冲突」与「互补」两部分，再排序分配。</p>
+<hr>
+<h3 id="paper-9">9. Consistency Is Not Validity: Self-Rewarded Moral Argumentation Makes Language Models Decisive but Pliable</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30349" rel="noopener noreferrer" target="_blank">2610.30349</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, self-reward, moral-judgment, sycophancy, google-deepmind | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Marius De Kuthy Meurers, Aaron Parisi, Bernd Bohnet</p>
+<p><strong>Affiliation</strong>: Google DeepMind</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLMs are increasingly consulted for moral judgment. We aim to improve performance on such tasks by rewarding good arguments, on the premise that arguing well increases the likelihood of judging well. We train a reinforcement learning policy initialized from a state-of-the-art language model in a self-judged tournament with masked thinking: the generated arguments are judged pairwise on argument quality by the policy itself. As an empirical basis, we extract authentic dilemmas from classic novels, using a logic solver to verify that each constitutes a conflict. We show that our judge rates argument quality like human annotators, and the policy then adopts the language register that it rewards. Testing on the external benchmarks MoralChoice, ELEPHANT, and MORABLES, we find that the policy becomes more decisive and invariant to the order in which options are presented, but sycophancy and reframing remain a challenge to validity. Two ablation studies with synthetic dilemmas and unmasked thinking match the reordering gains, but show a weaker register shift and higher sycophancy. We conclude that consistency is not validity: consistency under reordering can be optimized without improving the moral judgment it is meant to signal.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 自裁判锦标赛训出的策略更果断，但作者自己给出结论：<strong>一致性不等于有效性</strong>。</p>
+<hr>
+<h3 id="paper-10">10. What Pairwise Evaluation Misses: Reward Scores across Prompts</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31090" rel="noopener noreferrer" target="_blank">2610.31090</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-llm, reward-model, evaluation, prompt-clustering, audit | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Mateusz Modrzejewski, Tomasz Radzikowski</p>
+<p><strong>Affiliation</strong>: Warsaw University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward models score responses for preference optimization, filtering and ranking, and pooling scores across prompts needs them to be comparable. Yet pairwise evaluation compares two responses to the same prompt, so any score component shared by a prompt&#39;s responses cancels and goes untested. We study this component by comparing between-prompt variation in model scores with the same variation in human ratings of the same responses. We propose a human-referenced audit, built from a between-prompt variance share, a sibling-rating regression and prompt substitutions, and apply it to eighteen released scorers and six matched training conditions. We find that scores cluster by prompt more than the ratings do: on HelpSteer2, six reward models have between-prompt shares of 0.34 to 0.64 against a human share near zero. Replacing the original prompt with a fixed instruction keeps substantial clustering but weakens agreement with prompt-level human ratings, so clustering alone does not show agreement with humans. Part of that variation is useful: subtracting prompt means lowers the helpfulness of globally selected responses, and scores stay sensitive to a wrong prompt even when training shuffles prompt means. We propose that reward evaluation check between-prompt variation, sensitivity to a wrong prompt and usefulness for selection separately.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 成对评测有个看不见的盲区：同一 prompt 的共享分量会被抵消掉，从而<strong>完全未经测试</strong>。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

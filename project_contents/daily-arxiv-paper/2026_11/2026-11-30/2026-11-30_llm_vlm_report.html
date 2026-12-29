@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-30 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-30">← Daily arXiv Digest</a><span>/</span><span>2026-11-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-30 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>20</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 20 篇</summary><a href="#paper-1">1. Building a Unified Inline Code Editing Model for GitHub Copilot</a>
+<a href="#paper-2">2. Partial Routing: Trace-Tuned Delegation for Resource-Efficient Agentic Workflows</a>
+<a href="#paper-3">3. RankCast: Phase-Aware Rank Balancing in MoE Serving</a>
+<a href="#paper-4">4. State Space Attention: Learning Context-Dependent Memory Retention</a>
+<a href="#paper-5">5. Looped Models are Fast Multi-Token Predictors</a>
+<a href="#paper-6">6. Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation</a>
+<a href="#paper-7">7. SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches</a>
+<a href="#paper-8">8. Scaling Laws for LLM Memory Sparsity</a>
+<a href="#paper-9">9. Temporal Weight Surgery: Repairing Video Grounding with LLM Editors</a>
+<a href="#paper-10">10. Searching Ultra-Long Videos with Decision Models</a>
+<a href="#paper-11">11. AVERT: Anomalous Value Erasure with Response Testing against Visual Prompt Injection</a>
+<a href="#paper-12">12. Counting Beyond Frames: Codec Motion Tells Frozen Diffusion VLMs How Many</a>
+<a href="#paper-13">13. Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a>
+<a href="#paper-14">14. Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair</a>
+<a href="#paper-15">15. Read Before You Use: Improving Visual Memory Utilization in Vision-Language Models</a>
+<a href="#paper-16">16. RelPRM: Grounding Visual Process Reward Models in Relational Evidence</a>
+<a href="#paper-17">17. DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models</a>
+<a href="#paper-18">18. Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</a>
+<a href="#paper-19">19. Find the Clue, Not the Scene: Rethinking Reasoning for Entity Recognition in Vision-Language Models</a>
+<a href="#paper-20">20. Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</a></details></aside><article><h3 id="paper-1">1. Building a Unified Inline Code Editing Model for GitHub Copilot</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33314" rel="noopener noreferrer" target="_blank">2611.33314</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, inline-code-editing, diff-patch-output, reinforcement-learning, github-copilot, Microsoft | <strong>Categories</strong>: cs.CL, cs.LG, cs.SE | <strong>Pages</strong>: 67</p>
+<p><strong>Authors</strong>: Microsoft CodeAI Team; Microsoft VS Code Team; Julia Gong; Benjamin Liggett; Shengjie Ma; Ulugbek Abdullaev; Zhehui Liao; Benjamin Steenhoek; Gaurav Mittal; Fuhui Fang; Satarupa Guha; Hang Zhao</p>
+<p><strong>Affiliation</strong>: Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>AI-assisted coding ranges from fully agentic coding to inline code suggestions in the editor. Inline suggestions require predicting a developer&#39;s most likely next edit from an editing session. The next edit may lie at the cursor, in nearby lines, or farther away, and one editing intent can span several of these. The preceding system queries separate completion, nearby edit, and long-distance edit models, each with its own output format, in a fixed sequence; it thus cannot express intents spanning distant locations in one response, can require several sequential model calls per suggestion, and prioritizes completion even when a correction would serve better. We present a unified model that predicts all three edit types in one output space: a sequence of anchored diff patches specifying locations, deleted lines, and added lines. This representation permits multiple edits per response, so the client can serve later edits from a cache without further model calls. We train this model in two phases, first unifying next edit and long-distance edit prediction, then adding code completion. We synthesize multi-edit supervision from single-edit data via model pseudolabeling and edit history playback. We use a binary LLM-graded reward, a patch validity taxonomy shared by data filtering, reward, and evaluation, and grader boosting for targeted failure modes. Phase 2 also adapts how the client processes and presents model outputs. In controlled online A/B experiments in GitHub Copilot, Phase 1 significantly reduces time to display by 6.77% and output tokens by 58.93% relative to the three-model baseline. In Phase 2, the 3-in-1 model and client adaptations reduce dismissed suggestions per user by 10.06% relative to the 2-in-1 model paired with the completion model. Throughout this report, we also share our methodology and learnings in evaluation, training, and end-to-end model and system design.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把补全、邻近编辑、远距离编辑三路模型合并成同一个 anchored diff patch 输出空间；Phase 1 在线 A/B 中显示时间降 6.77%、输出 token 降 58.93%，Phase 2 再让每用户被忽略建议降 10.06%，是本轮 llm_core 里少见的、带真实 IDE 落地数据的代码生成改造。</p>
+<hr>
+<h3 id="paper-2">2. Partial Routing: Trace-Tuned Delegation for Resource-Efficient Agentic Workflows</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33402" rel="noopener noreferrer" target="_blank">2611.33402</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, agent-routing, model-delegation, cost-efficiency, terminal-bench, University of Toronto | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Siddharth Arya; Kshitij Jain</p>
+<p><strong>Affiliation</strong>: University of Toronto; Georgian</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>AI models vary enormously in capability and price. Model routing exploits this by sending easier tasks to cheaper models. However, a single agentic task often combines easy and difficult subtasks, making one model choice for the entire task inefficient. We introduce partial routing, which guides a frontier lead model to delegate suitable subtasks to a cheaper worker model. From both models&#39; past runs, we identify recurring subtasks and measure each model&#39;s quality and cost on them. These measurements produce delegation guidance, with a parameter, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">δ</annotation></semantics></math></span>, controlling how much is delegated. The lead decides when and what to delegate during execution, without training either model. On held-out tasks from ViBench and Terminal-Bench 4.0, partial routing achieves higher mean task performance than the lead alone and task-level routing. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">δ= 0.75</annotation></semantics></math></span>, it raises the lead&#39;s ViBench score from 70.2 to 78.5 at 19% lower cost, and its Terminal-Bench pass rate from 54% to 61% at similar cost. Giving the lead only the subtask breakdown, without a worker, also reduces cost on both benchmarks and raises the Terminal-Bench pass rate. These results show that analysis of past runs can support more efficient planning and more effective delegation, with little cost and implementation overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 让前沿 lead 模型把子任务委派给更便宜的 worker，全程不训练任何模型；δ=0.75 时 lead 的 ViBench 得分从 70.2 提到 78.5 且成本降 19%，Terminal-Bench 通过率从 54% 提到 61%，是本 direction 里 agent 编排最扎实的一篇。</p>
+<hr>
+<h3 id="paper-3">3. RankCast: Phase-Aware Rank Balancing in MoE Serving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33542" rel="noopener noreferrer" target="_blank">2611.33542</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, moe-serving, expert-parallelism, load-balancing, inference-efficiency, University of Illinois at Urbana-Champaign | <strong>Categories</strong>: cs.AI, cs.DC, cs.LG | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Kaidi Fu; Xu-Hao Lu; Pingwei Sun; Jianchao Tan; Yuchen Xie; Xunliang Cai</p>
+<p><strong>Affiliation</strong>: University of Illinois at Urbana-Champaign; Meituan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern large language model (LLM) inference increasingly adopts disaggregated architectures that separate Prefill (P) and Decode (D) phases. Meanwhile, Expert Parallelism (EP) has been widely adopted in large Mixture-of-Experts (MoE) model serving. However, load imbalance still slows down MoE inference because each layer must wait for the busiest EP rank. The main source of latency differs between prefill and decode. Prefill is compute-bound, and its MoE layers&#39; latency is determined by the maximum token count of the busiest rank. At the same time, under moderate batch sizes, Decode is memory-bound, so the latency is dominated by the maximum active-expert count across ranks. To solve both problems under a unified framework, we present RankCast, a system that reduces rank-level maximum token counts during prefill and active-expert counts during decode. For every token, RankCast preserves the predicted Top-p experts and chooses the remaining k-p from its Top-L candidates (L &gt; k). In prefill, RankCast yields a price per rank that steers flexible assignments to less loaded ranks. In decode, RankCast closes experts on the busiest ranks while preserving the constraints for each token. Both paths are implemented and tested in the state-of-the-art inference frameworks SGLang and DeepEP. We overlap RankCast&#39;s kernels with model execution and reuse the existing DeepEP communication channel for metadata transmission. On Qwen3-235B-A22B with EP=8 and Qwen3.5-397B-A17B with EP=16, RankCast removes over 75% of the busiest rank&#39;s excess prefill load, improves prefill input throughput by up to 19%, and reduces decode time per output token by up to 10%. The quality cost is below one percentage point.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 针对 MoE 服务中每层都要等最忙 EP rank 的同步瓶颈，prefill 按 rank 价格重分配、decode 关掉最忙 rank 上的低价值专家，在 Qwen3-235B-A22B（EP=8）与 Qwen3.5-397B-A17B（EP=16）上消掉最忙 rank 超过 75% 的多余 prefill 负载。</p>
+<hr>
+<h3 id="paper-4">4. State Space Attention: Learning Context-Dependent Memory Retention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33625" rel="noopener noreferrer" target="_blank">2611.33625</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, long-context, bounded-memory, learned-retention, kv-cache, Statistics | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Ege Çakar; Cengiz Pehlevan</p>
+<p><strong>Affiliation</strong>: Department of Statistics, Harvard University; John A. Paulson School of Engineering and Applied Sciences, Harvard University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Standard attention&#39;s key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard attention. A learned scorer rescores every chunk against newly arriving context and the rest of memory. A fixed-context Transformer is then the special case that always keeps the most recent tokens. We train the scorer and reader jointly, either moving gradually from a differentiable soft weighting of memories to hard retention, or with hard retention from the start. To produce signal for the scorer, we generate supervised samples during training, a technique we call recovery. We compare SSA with recurrent models, bounded-memory attention methods, and full-attention Transformers across retrieval, variable tracking, multi-hop reasoning, and language modeling. On our retrieval and reasoning benchmarks, SSA matches or comes within a few points of full attention on most tasks, far outperforms a Transformer with the same readable budget on every long-context retrieval task we evaluate, and matches or outperforms one with about 4 times that budget, while using constant inference memory. The largest remaining gap to full attention at small language model scale is on RULER. SSA makes a fixed number of tokens useful over a longer context, and since it reads memory with standard attention, we propose that it can be stacked with KV cache eviction methods. We also pretrain and post-train 400M-parameter models and measure how SSA&#39;s training and inference costs scale with context length and model size. Together, these experiments examine the capabilities and limitations of learned memory retention for long-context sequence modeling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把线性增长的 KV cache 换成固定大小记忆加学出来的保留策略，在最长为可读预算 24 倍的上下文上仍与全注意力相当，长上下文线索检索上只差 1.3 分，并用 400M 参数模型在 15B token 上预训练后再做长上下文后训练。</p>
+<hr>
+<h3 id="paper-5">5. Looped Models are Fast Multi-Token Predictors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33896" rel="noopener noreferrer" target="_blank">2611.33896</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, speculative-decoding, looped-model, self-speculation, inference-speedup, EPFL | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Ayhan Suleymanzade; Sean McLeish; Sehoon Kim; Jinwoo Kim; Antoine Bosselut</p>
+<p><strong>Affiliation</strong>: EPFL; University of Maryland; KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Looped language models can adapt computation for predicting a token without a proportional rescaling in unique model parameters by adjusting the number of loops. This property has been used for self-speculative decoding, taking shallow loops as fast drafters and deep loops as verifiers, which is effective since drafting still uses full parameters. In this paper, we show that shallow loops can be also predictive of several future tokens and leverage this to drastically accelerate the inference of looped language models. To that end, we present Floodgates, a simple self-speculative decoding method that appends a block of mask tokens as a suffix and learns via low-rank adaptation to draft these tokens in parallel. Across seven models, five benchmarks, a range of batch sizes, and both greedy and sampled decoding, Floodgates is the fastest lossless decoding method in most cases, attaining up to 7.5x acceleration. Through analysis, we show that this speedup is enabled by all-depth training of looped models, with the shallow drafter&#39;s ability to leverage full-depth computation by conditioning on deep prefix cache evaluated during verification.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 让 looped 模型的浅层一次并行草拟多个未来 token，LoRA 只在草拟阶段生效因而无损；7 个模型、5 个基准上平均最高加速 5.1 倍，32-loop 模型配合弹性草拟最高 7.5 倍，是本轮投机解码方向里覆盖最完整的一篇。</p>
+<hr>
+<h3 id="paper-6">6. Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33973" rel="noopener noreferrer" target="_blank">2611.33973</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, weight-space-programming, model-editing, rtl-generation, agentic-framework, Bangladesh University of Engineering and | <strong>Categories</strong>: cs.AI, cs.AR, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Musa Tur Farazi; Md Nasir Uddin; Soumik Bhattacharjee; Tishna Sabrina; Chowdhury Mohammad Rakin Haider</p>
+<p><strong>Affiliation</strong>: Bangladesh University of Engineering and Technology (BUET); University of Asia Pacific</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open-weight large language models (LLMs) for register-transfer level (RTL) design are usually improved by fine-tuning on curated Verilog corpora, which needs large sets of verified designs and GPU training. We present Kolpona, an agentic framework that improves such models without gradient training. Its first component is neuron programming, a new form of weight-space programming (WSP) that writes single neurons in closed form into the weights to remove failure habits found on practice tasks, and keeps each edit only when testbench results on fresh tasks favour it. At inference time, tool-using agents propose designs, and a label-free selection stage delivers one design per task from the specification, the candidates and their simulations alone. On Qwen3.5-4B, edits to 16 neurons raise the VerilogEval v2 pass@1 of the model alone from 31.7% to 55.4%, and the full framework reaches 77.6%. On Qwen3.8-27B, Kolpona lifts pass@1 from 73.1% to 94.9% on VerilogEval v2 and from 66.0% to 92.0% on RTLLM v2.1 on a single 32 GB GPU, above every published system in our comparison. The RTL edits also carry over to Python and raise the pass@1 of the 4B model alone from 84.8% to 91.5% on HumanEval+ and from 67.7% to 77.5% on MBPP+.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用闭式公式往 MLP 里写单个神经元以抹掉失败习惯，改动不到 4B 模型 0.005% 的权重：Qwen3.5-4B 的 VerilogEval v2 pass@1 从 31.7% 提到 55.4%，全框架达 77.6%，全程不需要梯度训练。</p>
+<hr>
+<h3 id="paper-7">7. SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35534" rel="noopener noreferrer" target="_blank">2611.35534</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, speculative-decoding, cache-compression, pca-water-filling, training-throughput, NAVER Cloud | <strong>Categories</strong>: cs.CL, cs.DC, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Minsub Kim; Jaeeun Kil; Sungjae Lee; Jiwon Ryu; Jeongtae Lee; Hanbae Seo; Hoseung Kim; Sunghwan Shim; Jaegwang Lee; Hyunjoon Jeong; Junhee Yoo; Sunghyeon Woo</p>
+<p><strong>Affiliation</strong>: NAVER Cloud</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent speculative-decoding drafters such as EAGLE-3 and DFlash learn from the hidden states of the target model. Offline training computes and caches these hidden states once, and therefore needs 2-3x less GPU time than online training, which recomputes the hidden states at every step. For a standard training corpus, however, the BF16 cache takes 34-55 TB and does not fit on the local disk of an 8-GPU node. The cache can be compressed with methods developed for KV caches, but quantizers that spread bits equally across dimensions substantially shorten the acceptance length of the drafter. We trace this loss to two properties of the cache. First, as in a KV cache, 99% of the variance of target hidden states lies in 32% of the principal components, and compression must therefore allocate bits by variance. Second, unlike a KV cache, the cache is training data: the drafter learns without the low-variance components but receives the full hidden states at serving, causing a train-serve mismatch. Based on these observations, we propose SpecZip, a system for training drafters on a compressed cache. SpecZip compresses the cache with PCA and reverse water-filling (PCA-RWF), which allocates bits by variance without per-token scales and thus keeps more components at the same size, and can additionally project the removed components out of the first layer of the drafter. Because SpecZip decodes only the kept components on the GPU and overlaps the decoding with training, decompression adds almost no time to a training step. A 16x cache of 2.2-3.4 TB fits on a single node, and DFlash drafters trained on this cache retain 99-101% of the BF16 acceptance length across four targets, including a 122B Mixture-of-Experts (MoE) model. SpecZip thus enables offline training from a single local disk, with 1.95-3.25x higher training throughput than online training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 BF16 下 34–55 TB 的隐状态缓存压到 2.2–3.4 TB 塞进单节点，用 PCA 加反向注水按方差分配比特，DFlash 草拟器保留 BF16 接受长度的 99–101%，离线训练吞吐比在线训练高 1.95–3.25 倍。</p>
+<hr>
+<h3 id="paper-8">8. Scaling Laws for LLM Memory Sparsity</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.37471" rel="noopener noreferrer" target="_blank">2611.37471</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, scaling-law, product-key-memory, sparse-memory, moe-comparison, IDEAS Research Institute | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Maciej Stefaniak; Romain Lepert; Mart Van Baalen; Rob Hesselink; Paul N. Whatmough; Babak Ehteshami Bejnordi</p>
+<p><strong>Affiliation</strong>: IDEAS Research Institute; University of Warsaw; Qualcomm AI Research; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Sparse memory architectures offer a route to expanding language-model capacity while accessing only a small fraction of parameters per token. Their finer access granularity promises greater sparsity than conventional mixture-of-experts (MoE), but how memory capacity should scale with active computation and training data remains insufficiently understood. We study how architecture and sparsity should vary with parameter and training-compute budgets. We introduce scaling laws for Product Key Memory (PKM) that capture how active parameters, memory capacity, and training tokens jointly determine loss, using 421 measured training endpoints from 44 configurations spanning dense Transformers, PKM, token-indexed memory (STEM), and MoE, with total parameter capacities reaching 21.9B and training budgets reaching 128B tokens. The fitted laws reveal distinct regions of architectural advantage: PKM achieves the lowest predicted loss when capacity is abundant relative to compute, MoE is preferred in an intermediate regime, and dense Transformers become preferable when compute is abundant relative to capacity. Within PKM, increasing capacity at fixed compute favors greater sparsity, whereas increasing compute at fixed capacity favors more active parameters. Along a hardware-calibrated scaling path, PKM maintains lower predicted loss at higher optimal sparsity than MoE, permitting more training tokens and fewer operational FLOPs per token. A complementary roofline analysis estimates a 7.6x PKM token-throughput advantage over MoE in the modeled mobile inference setting. Together, these findings characterize when sparse memory offers advantages in predicted loss and execution efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用 421 个实测训练端点、44 组配置（参数容量最高 21.9B、训练预算最高 128B token）拟合出 PKM 的标度律，给出容量富余用 PKM、中间区间用 MoE、算力富余用 dense 的分区结论，移动端 roofline 估算比 MoE 有 7.6 倍吞吐优势。</p>
+<hr>
+<h3 id="paper-9">9. Temporal Weight Surgery: Repairing Video Grounding with LLM Editors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33339" rel="noopener noreferrer" target="_blank">2611.33339</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, temporal-grounding, weight-space-programming, model-diagnosis, video-vlm, Computer Science | <strong>Categories</strong>: cs.CL, cs.CV | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Ali Asgarov; Chris Thomas</p>
+<p><strong>Affiliation</strong>: Department of Computer Science, Virginia Tech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A surgeon first finds what is wrong, then fixes only that part. We use this idea for video grounding, where video-language models often find the right moment in a long video but write its time wrong. In Temporal Weight Surgery (TWS), a general-purpose LLM reads the model&#39;s weights and activations, finds where the error arises and repairs it there, without gradients. Separate sessions find the same cause, and this diagnosis of where and why the model fails is our main contribution. Three GPT-6 Astra sessions trace a dropped digit in TimeLens-8B to one MLP layer, and the largest edit gains 7.9 mIoU on 1,215 unseen questions and 18.3 on videos of 30 minutes or more. Two Claude Opus 5.5 sessions trace minutes written as seconds in Qwen3-VL-8B to the separator and gain 2.9 and 1.3. Before any edit, its answers often have the right minute and the wrong separator, and fixing only the separator lifts their mIoU from 13.1 to 19.2. Every improving edit beats a random edit of its size, and the edited models run as fast as before.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 让通用 LLM 直接读权重与激活、定位视频 grounding 写错时间的具体成因并做无梯度修补：TimeLens-8B 最大一次编辑在 1,215 条未见问题上加 7.89 mIoU，30 分钟以上长视频子集加 18.27，是本 direction 里最直接的 grounding 修复工作。</p>
+<hr>
+<h3 id="paper-10">10. Searching Ultra-Long Videos with Decision Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33368" rel="noopener noreferrer" target="_blank">2611.33368</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, long-video, decision-model, evidence-retrieval, video-qa, University of North Carolina at Chapel | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Ce Zhang; Baiqi Li; Seongsu Ha; Gedas Bertasius</p>
+<p><strong>Affiliation</strong>: University of North Carolina at Chapel Hill</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Understanding ultra-long videos requires retrieving sparse, query-relevant evidence from extensive video histories. Existing similarity-based retrieval methods are efficient, but they encode the question and the video content independently and thus often miss evidence whose relevance requires reasoning over both. Generative large language models (LLMs) can perform such reasoning, but they typically generate text over multiple rounds of search, which makes each query slow and costly. In this work, we introduce DeLoVi (Decision Models for Long Video), a framework that leverages pretrained decision models to retrieve evidence from ultra-long videos. Like an LLM, a decision model reads the question together with the candidate evidence, so it can reason over both. Unlike an LLM, it directly outputs a relevance score without generating text, which makes it fast and inexpensive. We first present DeLoVi-S, a simple method that generates captions for short video clips and uses a decision model to rank those captions by their relevance to a question. A generative LLM then answers the question using the top-ranked captions. Despite its simplicity, DeLoVi-S achieves state-of-the-art performance on three ultra-long video understanding benchmarks, EgoLifeQA, EgoMemReason, and MM-Lifelong, and generalizes effectively to long-video understanding benchmarks, VideoMME-L and LVBench. However, DeLoVi-S scores every caption for every question, so its cost grows linearly with video length. To reduce this cost, we propose an automated policy evolution framework that iteratively refines the memory construction and retrieval policies around a fixed pretrained decision model. The resulting method, DeLoVi-E, maintains comparable performance while reducing input tokens by 34x on average compared with DeLoVi-S. It also runs over 3x faster than the best prior method on EgoLifeQA while achieving higher accuracy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用预训练 decision model 同时读问题与候选片段、直接输出相关性分数来检索超长视频证据，DeLoVi-S 在 EgoLifeQA 上比最强前作 MERIT 高 4.0%，演进出 DeLoVi-E 后平均省 34 倍输入 token、比 MERIT 快 3.8 倍且准确率还高 1.0%。</p>
+<hr>
+<h3 id="paper-11">11. AVERT: Anomalous Value Erasure with Response Testing against Visual Prompt Injection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33532" rel="noopener noreferrer" target="_blank">2611.33532</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-prompt-injection, test-time-defense, value-subspace, vlm-safety, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Newt Hue-Nam K. Nguyen; Jui-Yu Ho; Wei-Han Chen; Pin-Yen Ting; Yangqiu Song; Shang-Tse Chen; Jun-Cheng Chen</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; National Taiwan University; University of British Columbia; New York University; Academia Sinica</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision Language Models (VLMs) are vulnerable to visual prompt injection, in which an adversarially perturbed image forces the model to respond with the attacker&#39;s chosen content, such as malicious tool calls, website links, or advertisements, sometimes regardless of the user&#39;s question. Existing defenses, such as diffusion-based purification and image-token masking, mitigate these attacks at a substantial cost to the model&#39;s utility on benign inputs. To address this challenge, we propose AVERT, which removes adversarial feature directions only when the model&#39;s answer depends on them. Our key procedures involve identifying anomalous value subspaces and detecting answer dependence. To identify the anomalous value subspace, we compare the statistics of each input&#39;s attention-head outputs with those of clean images and extract the directions along which the input deviates the most. We then project out these directions to remove the injected content. Because the same directions also carry benign visual information, we apply the removal only to answers that depend on them, namely answers whose likelihood collapses once the directions are removed or that are as likely under unrelated questions as under the user&#39;s question. Against white-box attacks on four VLMs (Qwen2-VL, Qwen2.5-VL, LLaVA, InternVL2.5) and four injection benchmarks, AVERT lowers average attack success from 86-90% to at most 0.6% while retaining at least 96% of undefended utility averaged over thirteen benchmarks. Its defense-utility F-score (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>D</mi><mi>U</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_{DU}</annotation></semantics></math></span>), the harmonic mean of attacks stopped and utility retained, is 98.0-99.1 and the highest among all compared defenses on every model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 测试期不重训模型、只在答案依赖异常方向时才抹除它：四个 VLM、四类注入基准上把平均攻击成功率从 86–90% 压到不超过 0.6%，同时在 13 个基准上保留至少 96% 的原始效用，防御-效用 F 分 98.0–99.1。</p>
+<hr>
+<h3 id="paper-12">12. Counting Beyond Frames: Codec Motion Tells Frozen Diffusion VLMs How Many</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34657" rel="noopener noreferrer" target="_blank">2611.34657</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, video-counting, codec-motion, diffusion-vlm, training-free, Peking University Shenzhen Graduate School | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Zhuoqin Li; Jiayu Ding; Ge Li</p>
+<p><strong>Affiliation</strong>: Peking University Shenzhen Graduate School, Peking University; Harbin Institute of Technology, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Counting how many times something happens is among the simplest questions about a video and among the hardest for video-language models, autoregressive and diffusion alike. The difficulty lies between the frames: a model samples only a few of them, while each repetition unfolds as movement in between. Video codecs already record this movement densely as block displacements, and codec-based video models use it to shape their visual input. We are the first to show that this motion provides direct evidence for the count: a candidate count is a testable motion hypothesis, and unwinding the cycles it implies measures how strongly the observed directions support it. We present CoDiCount, a unified training-free framework that turns this test into a count potential and applies it while a frozen diffusion vision-language model (dVLM) denoises its answer. At every denoising step, structured count messages map each option letter, or each grammar-valid edit of an open integer, to the count it expresses and reweight the model&#39;s own probabilities within that set. Consistent gains over the official decoders on MotionBench, TOMATO, and SVCBench demonstrate the broad generalization of CoDiCount across diffusion models, datasets, and diverse counting tasks. With CoDiCount, a 7B dVLM outperforms GPT-5.1 and Gemini-2.5-Pro on MotionBench, surpasses GPT-4o and much larger open models on TOMATO, and matches GPT-5.4 on SVCBench.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 把视频编解码器的运动矢量当作计数的直接证据，在冻结的 diffusion VLM 去噪过程中用计数消息重加权答案：MotionBench 上 Dream-VL 从 23.0% 提到 57.5%、LaViDa 从 23.2% 提到 55.2%，7B dVLM 反而超过 GPT-5.1 与 Gemini-2.5-Pro。</p>
+<hr>
+<h3 id="paper-13">13. Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35551" rel="noopener noreferrer" target="_blank">2611.35551</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-search, fine-grained-grounding, prefix-tuning, frozen-vlm, Google | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Feng Wang; Yaojie Liu; Zeeshan Hayder; Vu Minh Hieu Phan; Alan Yuille; Wen-Sheng Chu</p>
+<p><strong>Affiliation</strong>: Google; Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>To tackle fine-grained visual reasoning, such as the classic &quot;Where is Waldo?&quot;, recent Vision-Language Models (VLMs) adopt active visual search, which dynamically examines images in a multi-turn paradigm. Existing methods execute the search as a sequential chain of crop-and-zoom actions and reasoning across turns, resulting in an open-ended trajectory that requires costly full-backbone reinforcement learning (RL) and incurs high latency. In fact, modern VLMs can already reason over the global scene and locate regions of interest in a single turn, allowing them to be analyzed independently for fine local details rather than through step-by-step exploration. Building on this insight, we collapse open-ended search into a deterministic three-turn trajectory: the VLM first proposes a search policy and all candidate crops from the global view, next inspects each zoomed-in patch in parallel to produce local findings, and then aggregates them into a final answer. Fully leveraging the VLM&#39;s own capabilities, we can steer this search simply by learning as few as four prefix tokens via supervised fine-tuning while keeping the model completely frozen. Across five challenging fine-grained benchmarks, our method consistently outperforms both multi-turn RL methods and frontier proprietary models, surpassing Claude Opus 4.8 by 15.3% on WaldoBench and boosting Gemini 3.1 Pro by up to 50.4% when transferring proposed crops as a plug-and-play visual front-end.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把开放式多轮视觉搜索收敛成提议、并行放大检查、汇总这三轮固定轨迹，只用 4 个前缀 token 微调引导且骨干全程冻结，五个细粒度基准上超 Claude Opus 4.8 达 15.3%，把裁剪当插件前端还能给 Gemini 3.1 Pro 带来最高 50.4% 提升。</p>
+<hr>
+<h3 id="paper-14">14. Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.35651" rel="noopener noreferrer" target="_blank">2611.35651</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, verifiable-reward, code-repair, grpo, zero-advantage, teacher-free, School of Engineering | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Chenyu Zhou; Qiliang Jiang; Shuning Wu; Xu Zhou</p>
+<p><strong>Affiliation</strong>: School of Engineering, Institute of Science Tokyo; College of Control Science and Engineering, Zhejiang University; Department of Electrical and Computer Engineering, National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning for code repair pays one verifier call per proposal, yet a failed call reveals only that the program is wrong, not what it should have been. On HumanEval+ repair, over three quarters of GRPO updates have uniform rewards and no reward gradient. We introduce repair witnesses, which supervise each failed proposal with the nearest program in a bank of verified implementations under canonical token edit distance. Bootstrapping the bank from the model&#39;s own passing proposals needs no teacher or reference. One retrieval rule yields three operating points: offline (no online calls), online, and success-projected witnesses. Under equal online budgets, online witnesses learn faster and finish above GRPO in all 19 settings (five benchmarks, ten models, 1.7B to 32B), repairing 73% to 82% of held-out HumanEval+ bugs at low temperature, 37 to 58 points above GRPO. With a self-bootstrapped bank, construction included, Qwen3-14B reaches 94% on a hard repair task in 230 calls and matches GRPO&#39;s 1,600-call accuracy of 68% with 6.5 times less training GPU time. From a cold start on MBPP+ and LiveCodeBench, witnesses repair 52% and 47% of held-out bugs on functions that begin with a self-generated program, versus GRPO&#39;s 1% and 4% (78% against 7% on MBPP+ at 1,200 calls). On every HumanEval+ model, online witnesses write correct programs outside the bank more often than GRPO succeeds at all and beat GRPO even when it mixes a reference into every group. The nearest witness teaches faster than farther ones in every comparison, and the trained policies transfer to unseen functions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 在 HumanEval+ 修复上，78% 到 98% 的 GRPO 更新组内奖励全同、优势为零；该文把失败提议配给「已验证程序库」中按规范化 token 编辑距离最近的修复证人，Qwen3-14B 在 Hanoi-Hard 上用 230 次调用达 93.6%，而 GRPO 用 1,600 次调用只有 68.3%。</p>
+<hr>
+<h3 id="paper-15">15. Read Before You Use: Improving Visual Memory Utilization in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33687" rel="noopener noreferrer" target="_blank">2611.33687</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, multimodal-memory, vlm, grpo, read-probe, long-horizon-agent, IPAI | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Junseok Kim; Kyungmin Min; Kyomin Jung</p>
+<p><strong>Affiliation</strong>: IPAI, Seoul National University; Dept. of ECE, Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal memory enables long-horizon vision-language agents to preserve and retrieve past experiences. While prior research has focused on memory construction and retrieval, effectively using the provided memory remains a challenge for vision-language models (VLMs). We find that VLMs often fail to answer downstream questions even when sufficient multimodal evidence is provided. To investigate why VLMs struggle, we replace memory images with reference captions and observe substantial performance gains, suggesting difficulties in reading visual evidence directly. However, model-generated captions may omit critical information, limiting this approach in practice. These limitations motivate a closer examination of memory utilization, revealing failures in both evidence reading and downstream question answering. Building on this distinction, we propose \textbf{MemRU}, a two-stage training framework that improves evidence reading through supervised fine-tuning (Read SFT) and downstream evidence utilization through Group Relative Policy Optimization (Use GRPO). Experimental results demonstrate that our 8B model generalizes across three unseen multimodal memory systems, outperforming Qwen3-VL-32B and approaching GPT-5-mini.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 该文把「读出证据」与「用好证据」拆成两阶段：Read SFT 用 read probe 监督微调，Use GRPO 用问答奖励做组相对策略优化；8B 模型在三个未见记忆系统上的跨系统平均准确率由 53.8% 升到 60.5%，超过 Qwen3-VL-32B 的 59.4%。</p>
+<hr>
+<h3 id="paper-16">16. RelPRM: Grounding Visual Process Reward Models in Relational Evidence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33903" rel="noopener noreferrer" target="_blank">2611.33903</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, process-reward-model, visual-relation, multimodal-reasoning, self-distillation, consistency-training, Huazhong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Zhaoxing Zhang; Ziqiu Gui; Cheng Chen</p>
+<p><strong>Affiliation</strong>: Huazhong University of Science and Technology; Xiaohongshu</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual process reward models (PRMs) can detect calculation errors yet assign high scores to steps that misread visual relations. Supervision based on subsequent answer success does not directly establish whether a step&#39;s relational claim holds. To strengthen visual-relation verification, we first build an automated pipeline that programmatically verifies each claim and identifies the required objects, relations, and image regions. It produces RelProcessTrain and RelProcessBench (RPB), which tests whether scores respond appropriately to relational evidence through controlled image edits and step rephrasings. Building on this pipeline, we further introduce RelPRM, a visual-relation-oriented method for process reward modeling with two training mechanisms. Relation-evidence self-distillation constructs views preserving necessary objects, relations, and dependencies, reducing the burden of finding decisive evidence in complex scenes and transferring reliable evidence-assisted judgments to full images. Relation-evidence-driven consistency training encourages appropriate score changes when relation edits reverse a step&#39;s truth, stability under irrelevant edits, and similar score changes across paraphrases. At inference, RelPRM directly scores the current step using only the original image and reasoning context. RelPRM achieves 66.2% on VisualProcessBench (VPB) and 68.4% on RPB, gains of 4.2 and 9.9 percentage points over VisualPRM-8B. These results show that training for visual relations improves both relational verification and step assessment across broader multimodal reasoning tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 面向视觉过程的 PRM 用程序化可验证的关系真值训练：RelPRM-8B 在自建 RelProcessBench 上 68.4%、比 VisualPRM-8B 高 9.9 个百分点，在 VisualProcessBench 上 66.2%、高 4.2 个百分点，并把关系排序正确率从 64% 提到 82%。</p>
+<hr>
+<h3 id="paper-17">17. DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.33962" rel="noopener noreferrer" target="_blank">2611.33962</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, latent-reasoning, stochasticity, grpo, exploration, math-reasoning, [unverified] | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Xiaocheng Luo; Peng Xu; Zaifu Zhan; Xiangyu Duan</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent reasoning enables LLMs to operate in continuous embedding space, yet existing methods suffer from deterministic inference that precludes exploration of diverse reasoning paths. While recent approaches inject stochasticity to restore exploration, we identify two fundamental limitations: \textit{uniform stochasticity} across all steps is suboptimal, and unconstrained perturbations disrupt reasoning coherence. We propose Dynamic Stochasticity Control for Latent Reasoning (DLaR), a framework with two complementary mechanisms that operate at different temporal granularities within the GRPO reinforcement learning framework. At the token level, Adaptive Stochasticity Modulation (ASM) dynamically adjusts perturbation intensity at each latent step based on a confidence-entropy fusion signal, increasing exploration when the model is uncertain and preserving stability when confident. At the training level, Training-Aware Stochasticity Tuning (TAST) progressively decays the base stochasticity level following a curriculum schedule. Through this dual-level design, DLaR establishes a hierarchical exploration-exploitation strategy that operates at both token and training levels. Extensive experiments on four in-distribution and three out-of-distribution mathematical reasoning benchmarks demonstrate that DLaR achieves the highest average performance across model scales, reaching 27.9%/50.6% Pass@1/Pass@8 on Llama-3.2-1B and 46.8%/68.2% on Qwen2.5-1.5B. Code: \href{<a href="https://github.com/xiaocen-luo/DLaR}{https://github.com/xiaocen-luo/DLaR}" rel="noopener noreferrer" target="_blank">https://github.com/xiaocen-luo/DLaR}{https://github.com/xiaocen-luo/DLaR}</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 针对隐空间推理里「所有步统一加同一强度扰动」的缺陷，DLaR 在 GRPO 框架内用 ASM 做 token 级自适应扰动、用 TAST 做训练级课程衰减；Llama-3.2-1B 上平均 Pass@1/Pass@8 达 27.9%/50.6%，而 GRPO 只有 21.5%/46.8%。</p>
+<hr>
+<h3 id="paper-18">18. Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34363" rel="noopener noreferrer" target="_blank">2611.34363</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, reward-hacking, text-to-sql, grpo, reward-design, verifier-audit, Artificial Intelligence and Machine | <strong>Categories</strong>: cs.CL, cs.DB, cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Shreshth Rai; Rishii Kumar Singh; Aksh Aggarwal</p>
+<p><strong>Affiliation</strong>: Artificial Intelligence and Machine Learning Society (AIMS-DTU); Delhi Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form). On 1,302 synthetic audit questions, the strict form lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well. In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy (8.4% vs 11.7%), because the two rewards disagreed on only 5-7% of rollouts; on Spider it gained 1.6 points. One seed reverses both signs, so single-seed reward comparisons mislead. Code: <a href="https://github.com/RishiiGamer2201/counterfactual-sql-rewards" rel="noopener noreferrer" target="_blank">https://github.com/RishiiGamer2201/counterfactual-sql-rewards</a> ; data, models, demo: <a href="https://huggingface.co/counterfactual-sql" rel="noopener noreferrer" target="_blank">https://huggingface.co/counterfactual-sql</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 单库执行匹配的奖励会被「碰巧正确」的查询骗过：在 1,302 道审计题上，严格反事实库奖励把 buggy 查询全额支付率从 29.5% 压到 16.8%、把 reward hack 从 54.1% 压到 1.9%，同时 2,847 条正确查询一条都没被误拒。</p>
+<hr>
+<h3 id="paper-19">19. Find the Clue, Not the Scene: Rethinking Reasoning for Entity Recognition in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34681" rel="noopener noreferrer" target="_blank">2611.34681</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, entity-recognition, clue-reward, grpo, thinking-vlm, knowledge-vqa, IPAI | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Kyungmin Min; Soyeon Kim; Junseok Kim; Kyomin Jung</p>
+<p><strong>Affiliation</strong>: IPAI, Seoul National University; LG AI Research; Dept. of ECE, Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Answering a knowledge-based visual question requires first recognizing the entity in the image and then recalling knowledge about it. Thinking vision-language models (VLMs) reason for thousands of tokens before answering, yet it remains underexplored how well such thinking VLMs perform each of these two steps. We therefore analyze thinking VLMs on this task and make two key observations. (1) Recognition is the bottleneck, since 76.3% of errors across four models on ViQuAE stem from misrecognizing the entity, and 84.9% of these failures are resolved once the entity name is provided in the question. (2) Recognition is driven by entity-recall clues rather than by general descriptions of the image. An entity-recall clue is a distinctive visual detail that helps the model recall the entity, such as keys, a traditional attribute of Saint Peter. Based on these findings, we propose ClueRL, a reinforcement learning approach that extends Group Relative Policy Optimization (GRPO) with an advantage localized to the entity-recall clue in the thinking trace. Rather than injecting new entity knowledge, ClueRL changes how VLMs think: it leads them to attend more closely to visual details and spot these clues, helping them use the knowledge they already have. Consequently, it outperforms both GRPO and a perception-reward baseline on three entity recognition benchmarks. Moreover, this clue-seeking behavior generalizes beyond entity recognition, the only task used for training. Since recognition is the bottleneck, the gains carry over to knowledge-based visual question answering. They even extend to general multimodal reasoning, raising Qwen3.5-4B by 4.4 and 4.0 points on the ScienceQA and MMMU subsets of MMStar, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 先诊断再改训练：四个思考型 VLM 在 ViQuAE 上 76.3% 的错误源于认错实体、其中 84.9% 在题目里给出实体名后即被纠正；ClueRL 在 GRPO 优势之外只对线索片段加权，Qwen3.5-4B 实体识别总准确率从 32.6% 升到 34.5%。</p>
+<hr>
+<h3 id="paper-20">20. Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.34703" rel="noopener noreferrer" target="_blank">2611.34703</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, agent-rl, mixed-task-rl, rollout-scheduling, tri-buffer-sampling, continual-expansion, Institute of Automation | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Jiacheng Zhang; Qixing Zhou; Haiyang Wang; Qipeng Gu; Shuzhe Wu; Feiyang Pan; Lue Fan; Dandan Tu; Zhaoxiang Zhang</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; Huawei Technologies Co., Ltd</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mixed-task reinforcement learning (MixRL) directly trains a unified policy across domains to continually expand agent capabilities without training separate specialists or requiring an extra distillation stage. Despite its appeal, scaling MixRL poses significant challenges in achieving stable and efficient mixed-task learning, effectively allocating rollout compute, and supporting continual domain expansion. To address these challenges, we propose Maco-RL, an approach that effectively scales MixRL. Specifically, Maco-RL employs a quota-based scheduler for asynchronous rollouts across multiple task domains, thereby stabilizing training by balancing gradient contributions and mitigating off-policy effects. Along an orthogonal axis, Maco-RL further introduces Tri-Buffer Sampling (TBS) to allocate compute among samples with varying levels of mastery, promoting sustained frontier exploration while preserving acquired capabilities. Experiments on five benchmarks show Maco-RL raises Qwen3.5-27B&#39;s overall score from 43.6 to 54.2 and then to 60.1 with continual expansion, reaching the frontier held by Qwen3.8-27B, which is further pushed outward by +5.7. Maco-RL also outperforms single-task RL with less compute for policy updates. These results support MixRL as a practical and compute-efficient post-training approach with substantial potential to strengthen general agent capabilities.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 面向智能体的混合任务 RL：Maco-RL 用配额式调度器做跨任务异步 rollout，并用 Tri-Buffer Sampling 按 20%/60%/20% 分配前沿、强化、历史三缓冲；Qwen3.5-27B 的五基准总分由 43.6 升到 54.2，再经持续扩展到 60.1。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-02 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-02">← Daily arXiv Digest</a><span>/</span><span>2026-11-02</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-02 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Any Forcing: Any-Step Generality and One-Step Stability for Autoregressive Video Generation</a>
+<a href="#paper-2">2. MoETok: Sparse Expert Routing for 1D Visual Tokenizers</a>
+<a href="#paper-3">3. From Evaluation to Evolution: Benchmarking Image Editing and Evolving Image Models</a>
+<a href="#paper-4">4. VoxLution: Evolving Voxels for High-Fidelity 3D Scene Generation</a>
+<a href="#paper-5">5. GeoFlip: Benchmarking Geometry-Sensitive Physics in Video Generation</a>
+<a href="#paper-6">6. Coarse3D: Controllable and Faithful Sparse Structure Generation for Image-to-3D</a>
+<a href="#paper-7">7. RADI3N: GeometRic ImAge EDiting via ParametrIc 3D CoNtrol</a>
+<a href="#paper-8">8. Prior-Guided Single-Exposure HDR Novel View Synthesis via Base-Gain Representation</a>
+<a href="#paper-9">9. GenDSR: Transferring Representations from Video Generation Models for Dynamic Spatial Reasoning</a>
+<a href="#paper-10">10. PBSR: Pseudo-Burst Super-Resolution via Zero-Shot Novel View Synthesis</a></details></aside><article><h3 id="paper-1">1. Any Forcing: Any-Step Generality and One-Step Stability for Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42031" rel="noopener noreferrer" target="_blank">2610.42031</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, autoregressive-video, one-step-generation, adversarial-discriminator, long-video, kv-cache-memory, Xidian University, Xidian | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Jiahua Xu; Yijie Fang; Nannan Wang; Xunhao Lin; Li Cao; Lei Hao; Mingrui Zhu; Fei Gao; Xinbo Gao</p>
+<p><strong>Affiliation</strong>: Xidian University; Huawei</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video generation enables efficient inference through streaming prediction. However, existing methods are typically restricted to fixed sampling steps, limiting the flexibility to balance generation quality and efficiency, while one-step generation suffers from degraded visual quality and error accumulation over long sequences, leading to content drift and generation collapse. To address these issues, we propose Any Forcing, a unified framework for achieving Any-Step Generality and One-Step Stability. Specifically, we introduce a unified adversarial discriminator that jointly performs real-distribution alignment, inter-step consistency alignment, and first-frame quality enhancement, enabling flexible sampling while preserving one-step generation quality. Furthermore, we propose a training-free adaptive long-term memory selection mechanism that selects historical states based on global semantic relevance and local value contribution, while remapping their temporal positions to preserve temporal relationships within the memory cache, thereby enabling stable one-step long-video generation. Experiments demonstrate that Any Forcing achieves high-quality and stable one-step autoregressive video generation, achieving 20.9 FPS and 24.7 FPS for short and long video generation on a single H100 GPU, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把采样步数自由度与一步稳定性塞进同一个对抗判别器，一步长视频不再内容漂移。</p>
+<hr>
+<h3 id="paper-2">2. MoETok: Sparse Expert Routing for 1D Visual Tokenizers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41992" rel="noopener noreferrer" target="_blank">2610.41992</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, visual-tokenizer, mixture-of-experts, autoregressive-generation, query-role-analysis, unified-model, Huazhong University of Science and Technology, Huazhong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Jiahao Guo; Bao Tang; Haoxiang Cao; Jingfeng Yao; Bo Li; Wenyu Liu; Kun Gai; Changqian Yu; Xinggang Wang</p>
+<p><strong>Affiliation</strong>: Huazhong University of Science and Technology; South China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern visual tokenizers aim to preserve fine-grained visual details while learning high-level semantic representations for downstream generation and understanding. Query-based 1D visual tokenizers encode images into flexible latent sequences, yet how individual learnable queries gather and encode image information remains poorly understood. We reveal that these queries spontaneously develop complementary roles under semantic supervision: a small set of Content queries captures high-level semantic information, while a larger set of Detail queries preserves fine-grained visual details for reconstruction. To adapt token processing to these heterogeneous roles, we introduce MoETok, a 1D visual tokenizer that routes tokens through sparsely activated experts. Jointly optimized with reconstruction and semantic objectives, the router learns role-specialized processing paths adapted to each token&#39;s representation. Across model scales and token budgets, MoETok consistently improves reconstruction, semantic representation, and autoregressive generation over dense tokenizers under matched supervision and active computation. On ImageNet, it combines strong reconstruction and semantic representation with state-of-the-art class-conditional generation within the 1D tokenizer family. We further validate MoETok at scale in a unified autoregressive model jointly trained for understanding and generation with a next-token cross-entropy objective. The resulting model combines competitive visual understanding with state-of-the-art generation among unified discrete models, matching or surpassing diffusion-based models such as BAGEL and Qwen-Image on benchmarks including DPG-Bench (87.61), GenEval2 (40.04 GM), and WISE (0.49).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 先证明 1D token 的查询会分化成内容与细节两类角色，再用稀疏专家路由按角色分派算力。</p>
+<hr>
+<h3 id="paper-3">3. From Evaluation to Evolution: Benchmarking Image Editing and Evolving Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41210" rel="noopener noreferrer" target="_blank">2610.41210</a> | <strong>Score</strong>: 9.2 (relevance 9.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, image-editing-benchmark, checklist-evaluation, recursive-self-improvement, multi-agent, Sun Yat-sen University, Sun Yat-sen | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 58</p>
+<p><strong>Authors</strong>: Jun He; Canmiao Fu; Ying Zhang; Zhipeng Huang; Chenyu Mu; Yazhen Xie; Chen Li; Jing Lyu; Weijia Li; Xiang Zhang</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University; WeChat Vision, Tencent Inc.; Xidian University; Fudan University; Tsinghua Shenzhen International Graduate School</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world image editing requires coordinating multiple visual transformations with content preservation and reference constraints, yet aggregate scores can readily obscure unmet local requirements. Effective evaluation must therefore identify local failures and translate them into priorities for subsequent model improvement. We introduce WeGenEditBench, comprising 2,740 evaluation instances and 148 task types across single-image, text-intensive, and multi-reference editing. Pre-generated checklists shared across models decompose each request into atomic requirements; item-level deductions and visual evidence are established first and then summarized into scores for edit execution, preservation, visual quality, and task-specific correctness. To support the experience-acquisition component of recursive self-improvement (RSI), we develop WeGenEvoStudio, a unified multi-agent harness for RSI-oriented learning that integrates model-conditioned failure diagnosis, retrieval-grounded data construction, supervised adaptation, and re-evaluation. Among 15 evaluated configurations, GPT-Image-2 leads single-image editing with an Overall score of 4.076, while Seedream-5.0-Pro leads text-intensive editing at 4.291. Evolution experiments across four generation and editing benchmarks demonstrate substantial targeted gains: on their report-selected Top-5 single-image targets, FLUX.2 [dev] improves Overall from 1.083 to 3.517, while Qwen-Image-Edit-2511 gains 13.2%. Together, our benchmark and harness provide a foundation for developing more reliable image models through interpretable evaluation and feedback-driven learning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把图像编辑评测拆成逐条 checklist，再把失分项直接喂回多智能体流程驱动模型迭代。</p>
+<hr>
+<h3 id="paper-4">4. VoxLution: Evolving Voxels for High-Fidelity 3D Scene Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41501" rel="noopener noreferrer" target="_blank">2610.41501</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, 3d-scene-generation, sparse-voxel, autoregressive-cascade, super-resolution, Technical University of Munich, Technical | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Daoyi Gao; Xinyi Zhang; Alexey Bokhovkin; Lei Li; Angela Dai</p>
+<p><strong>Affiliation</strong>: Technical University of Munich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-resolution 3D indoor scene generation is crucial for immersive applications such as virtual reality, spatial computing, and robotics simulation. We introduce VoxLution, a coarse-to-fine transformer-based approach that generates high-fidelity indoor scenes with rich details, overcoming the overly smooth geometry typical of existing generative models. First, we generate a low-resolution spatial layout; then, based on this structural information, we progressively refine the scene geometry locally in chunks. Key to our approach is formulating 3D super-resolution as a sequence modeling problem over multi-resolution sparse voxel grids. To achieve this, we introduce a training-free, resolution-invariant tokenization scheme that compactly encodes the geometric information of eight octants into a single decimal number. We formulate the transformer sequence to include multiple resolutions, allowing the coarse layout to guide the generation of fine local details. To ensure coherence across local chunks, we incorporate adjacent chunk boundary information directly into the transformer sequencing. VoxLution achieves scene generation at a finer voxel resolution than existing baselines, demonstrating state-of-the-art performance on standard benchmarks with 59.6% lower FPD and 51.1% lower FID on 3D-FRONT, and 70.5% lower FPD and 73.8% lower FID on Scannet++.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把 3D 超分重写成多分辨率稀疏体素上的序列建模，室内场景能生到 1.5625 cm 体素。</p>
+<hr>
+<h3 id="paper-5">5. GeoFlip: Benchmarking Geometry-Sensitive Physics in Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.42002" rel="noopener noreferrer" target="_blank">2610.42002</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, video-generation-benchmark, physical-consistency, geometry-intervention, image-to-video, City University of New York, City | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yuqi Li; Junming Liu; Bowen Hu; Ruize Niu; Huiran Duan; Yingli Tian; Hao Wu</p>
+<p><strong>Affiliation</strong>: City University of New York; Sun Yat-sen University; The Chinese University of Hong Kong; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models synthesize realistic motion, but can they respond correctly to changes in initial geometry? We introduce GeoFlip, a video generation benchmark centered on physical outcome flips induced by geometry. With shared physical settings and textual prompts held fixed, GeoFlip applies controlled interventions to support extent, object placement, and mechanism configuration, constructing paired scenes with contrasting reference events, such as remaining stable versus falling or tipping. These pairs test whether models translate geometric differences in the first frame into correct physical evolution. The benchmark comprises 482 scene pairs and 964 reference videos across six physical categories, with reference outcomes established through procedural scene construction, physics simulation, and numerical validation and verification of physical events. We evaluate 16 models for image to video generation along three dimensions: event correctness, structural integrity, and similarity to reference videos. We examine evaluation consistency with independent vision language judges. On the 442 conditions shared by all models, the highest event correctness averaged across tasks is 27.98%, revealing substantial limitations in physical generation conditioned on geometry. Model strengths vary across physical mechanisms, and the three evaluation dimensions capture distinct capabilities. Typical failures include ignoring geometric changes, generating incorrect object motion, bending rigid objects, and introducing additional components. Rank correlations between judges reach 0.906 for event correctness and 0.929 for structural integrity. By combining controlled geometric interventions, verifiable physical references, and multidimensional evaluation, GeoFlip assesses progress from visual realism toward physical consistency conditioned on geometry.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 固定提示词只改首帧几何，看模型能否把几何变化翻译成正确的物理结局。</p>
+<hr>
+<h3 id="paper-6">6. Coarse3D: Controllable and Faithful Sparse Structure Generation for Image-to-3D</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41231" rel="noopener noreferrer" target="_blank">2610.41231</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, image-to-3d, sparse-voxel, diffusion-transformer, spatial-prior, Alibaba Group, Alibaba Group | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Gaige Wang; Bowen Pan; Hao Ren; Jiangjing Lyu; Chengfei Lyu</p>
+<p><strong>Affiliation</strong>: Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Coarse-to-fine 3D-native generation relies heavily on the first-stage sparse structure, which determines the global orientation and overall geometry for subsequent refinement. However, existing coarse generators suffer from two key limitations: their orientation is difficult to control due to ambiguous semantic canonicalization, and their structures are often inconsistent with input images due to weak 2D-3D grounding. We propose Coarse3D, a sparse-structure generation model that produces orientation-controllable and structurally faithful voxel geometry from arbitrary unposed images. Coarse3D introduces three designs: a first-frame anchored canonical space that aligns generation with the first input view while preserving object-centric normalization; a dual-tower DiT that couples generation with auxiliary feed-forward reconstruction to learn spatially grounded features; and spatial-prior guided attention that regularizes cross-attention with pixel-to-voxel correspondence. Coarse3D can directly replace the coarse stage of existing pipelines. Experiments show that it substantially improves sparse structure quality and consistently enhances final 3D generation, achieving state-of-the-art performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用首帧锚定的规范空间与像素-体素对应先验，直接治好粗阶段的方向失控与结构漂移。</p>
+<hr>
+<h3 id="paper-7">7. RADI3N: GeometRic ImAge EDiting via ParametrIc 3D CoNtrol</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.40973" rel="noopener noreferrer" target="_blank">2610.40973</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, image-editing, 3d-part-level, deformation, cross-attention, University of Surrey, University of Surrey | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Abdul Wasi; Akhil Gorugantu; Mahesh Bhosale; Anjan Dutta; Junsong Yuan; Sauradip Nag; David Doermann</p>
+<p><strong>Affiliation</strong>: University of Surrey; Simon Fraser University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent diffusion-based methods have substantially advanced image editing, yet parametric 3D control at the part level remains challenging. Existing approaches either operate on whole objects with manual rigging, or revert to 2D handles at the part level. They also struggle to model appearance and texture under large transformations, leading to unrealistic outputs in geometry-intensive edits. To address these limitations, we introduce RADI3N, a framework for semantically-grounded part-aware object manipulation with parametric 3D control. Our CS-ARAP deformation module suppresses rotation-field discontinuities at part boundaries via neighborhood covariance smoothing, producing structurally consistent deformations under complex part-level edits. We further introduce an inversion-free selective texture transfer mechanism that suppresses high-frequency positional biases and scales up low-frequency semantic cues within cross-image attention. This eliminates strict spatial bias and supports semantic matching, allowing source appearance to follow the edited part onto its new geometry. Experiments demonstrate that RADI3N achieves state-of-the-art performance in geometric fidelity, viewpoint consistency, and controllability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 3D 部件级形变与无反演纹理迁移合到一起，让编辑后的外观跟着部件的新几何走。</p>
+<hr>
+<h3 id="paper-8">8. Prior-Guided Single-Exposure HDR Novel View Synthesis via Base-Gain Representation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41011" rel="noopener noreferrer" target="_blank">2610.41011</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, novel-view-synthesis, hdr-reconstruction, gaussian-splatting, camera-response, University of Waterloo, University of Waterloo | <strong>Categories</strong>: cs.CV, cs.MM | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Armin Shafiee Sarvestani; Sheyang Tang; Jialu Xu; Zhou Wang</p>
+<p><strong>Affiliation</strong>: University of Waterloo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Single-exposure high dynamic range (HDR) novel view synthesis (NVS) recovers HDR scenes from low dynamic range (LDR) views captured at a single exposure and estimates camera response function (CRF) for LDR re-exposure. Without HDR ground-truth, using single-exposure LDR views as the sole source of direct supervision underconstrains HDR reconstruction and cannot ensure its faithful recovery, motivating the need for learned LDR-to-HDR reconstruction priors. Moreover, single-exposure LDR views supervise CRF only over a limited range, necessitating a learnable prior for reliable re-exposure beyond it. We propose PriorGS, a 3D Gaussian Splatting framework that addresses both challenges by (1) guiding HDR recovery with pseudo-HDR supervision from 2D single-exposure HDR reconstruction methods while anchoring it to input LDR views through a closed reconstruction loop; and (2) regularizing CRF modeling with a learnable prior that guarantees monotonicity and promotes plausible responses. Yet cross-view inconsistencies in independently generated pseudo-HDR targets impair scene reconstruction when HDR is encoded directly as Gaussian&#39;s color attribute. We therefore introduce a 3D base-gain HDR representation that factors HDR radiance into an LDR base and an overlaid 3D gain field, promoting robustness to such inconsistencies and enabling 3D HDR appearance editing. Extensive experiments demonstrate PriorGS&#39;s substantial superiority over baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用学到的 LDR 到 HDR 先验与可学习 CRF 先验补上单曝光重建缺的约束，再用 base-gain 抵抗伪 HDR 噪声。</p>
+<hr>
+<h3 id="paper-9">9. GenDSR: Transferring Representations from Video Generation Models for Dynamic Spatial Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41314" rel="noopener noreferrer" target="_blank">2610.41314</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, video-generation-model, vision-language-model, dynamic-spatial-reasoning, representation-transfer, Nanjing University, Nanjing | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Ke Yang; Zhenyu Zhang; Jun Li</p>
+<p><strong>Affiliation</strong>: Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dynamic spatial reasoning is essential for connecting visual intelligence to thephysical world, yet remains challenging for vision-language models (VLMs), which must preserve scene state while tracking how spatial relations evolve over time. Meanwhile, video generation models (VGMs), trained to synthesize temporally coherent world dynamics, offer a rich source of spatiotemporal representations. We present GenDSR, a framework that transfers intermediate representations from VGM into VLM for dynamic spatial reasoning. Rather than treating a VGM feature as a monolithic prior, GenDSR constructs two complementary branches: a raw branch preserving holistic generative context and a delta branch emphasizing temporal variation. Task-conditioned tokenwise gates then fuse both signals and inject the result into the native visual representation. On DSR-Bench, GenDSR achieves 67.2%, surpassing the previous best result and establishing a new state of the art.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把视频生成模型的中间特征拆成整体上下文与时序变化两支，注入 VLM 做动态空间推理。</p>
+<hr>
+<h3 id="paper-10">10. PBSR: Pseudo-Burst Super-Resolution via Zero-Shot Novel View Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.41258" rel="noopener noreferrer" target="_blank">2610.41258</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, AIGC-visual, super-resolution, burst-super-resolution, novel-view-synthesis, image-restoration, Toyota Technological Institute, Toyota Technological | <strong>Categories</strong>: cs.CV, eess.IV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yuki Kondo; Norimichi Ukita</p>
+<p><strong>Affiliation</strong>: Toyota Technological Institute; Frontier Research Center, Toyota Motor Corporation</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Burst super-resolution (BSR) achieves higher reconstruction fidelity than single-image super-resolution (SISR) by aggregating sub-pixel information from multiple frames. However, it requires a burst of frames captured under near-static conditions, and such frames are unavailable for single photographs or archival images. We propose Pseudo-Burst Super-Resolution (PBSR), which brings BSR-style reconstruction to the single-image input setting by synthesizing pseudo-burst frames via zero-shot novel view synthesis (NVS). PBSR first generates pseudo-burst frames with realistic parallax using a viewpoint sampling strategy calibrated to the pixel-shift distribution of real burst datasets. The frames are then processed by a BSR backbone equipped with a geometry-aware alignment module that reuses the NVS camera parameters and estimated depth. While the NVS stage is zero-shot, the backbone is fine-tuned with an artifact-aware adaptation so that it can exploit the synthesized frames despite their generative artifacts. Experiments on the BurstSR dataset show that PBSR consistently improves in PSNR, SSIM, and LPIPS over the single-frame baseline with the same reconstruction backbone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用零样本新视角合成造出伪连拍帧，把 burst 超分的能力搬到单图输入上。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-02">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

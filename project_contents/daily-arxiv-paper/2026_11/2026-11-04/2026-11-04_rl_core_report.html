@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-04 · 强化学习核心算法 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-04">← Daily arXiv Digest</a><span>/</span><span>2026-11-04</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-04 &nbsp; / &nbsp; rl core</div><h1>强化学习核心算法</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Finite-Sample Convergence in Networked Average Reward MARL: Decentralization Pitfalls and Entropy Remedies</a>
+<a href="#paper-2">2. Cooperative Multi-Agent Reinforcement Learning with Submodular Trajectory Rewards</a>
+<a href="#paper-3">3. Safeguarding Multi-Agent Reinforcement Learning for Connected and Automated Vehicles with Recursively Feasible Control Barrier Functions</a>
+<a href="#paper-4">4. Reconstructing Fraudulent Strategies in Online Payments via Interpretable Inverse Reinforcement Learning</a>
+<a href="#paper-5">5. Decision Transformer with Task-Aware Representations for Offline Meta-Reinforcement Learning</a>
+<a href="#paper-6">6. On the Feature Evolution of Temporal Difference Learning</a>
+<a href="#paper-7">7. Language Model Augmented Decision Transformer for Multi-Task Offline Reinforcement Learning</a>
+<a href="#paper-8">8. CANDO: Conservative Action-Noise Directional Optimization for Residual Reinforcement Learning</a>
+<a href="#paper-9">9. CRONOS: Benchmarking Non-Episodic Reinforcement Learning for Robotic Manipulation</a>
+<a href="#paper-10">10. D&amp;A: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models</a></details></aside><article><h3 id="paper-1">1. Finite-Sample Convergence in Networked Average Reward MARL: Decentralization Pitfalls and Entropy Remedies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04072" rel="noopener noreferrer" target="_blank">2611.04072</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, marl, average-reward, decentralized, entropy-regularization, California Institute of Technology | <strong>Categories</strong>: cs.LG, cs.MA | <strong>Pages</strong>: 95</p>
+<p><strong>Authors</strong>: Yizhou Zhang; Yashaswini Murthy; Laixi Shi; Adam Vierman</p>
+<p><strong>Affiliation</strong>: California Institute of Technology; The University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study the problem of average reward Multi-Agent Reinforcement Learning (MARL) where agents interact within a network. Each agent in the network conducts local updates with information within its <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>-hop neighborhood and collaboratively maximizes the overall reward of the entire network. We first provide impossibility results in achieving convergence to the global optimal joint policies in our setting. These impossibility results highlight the challenges of decentralized learning with local information in multi-agent systems, namely the issues of multiagency, where each agent independently optimizes its policy, and partial observability, where agents have limited visibility into the global state. Given these challenges which indicate that decentralized policy optimization can generally be certified only up to stationarity, we provide finite-sample convergence guarantees for a decentralized actor-critic algorithm with linear function approximation that converges to an approximate stationary point with small gradient norm. To overcome such impossibility results, we further show that adding fixed-state entropy regularization reshapes the objective landscape which leads to even stronger global convergence guarantees for our proposed actor-critic algorithm.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 网络化平均奖励 MARL 中每个智能体只能看到 k 跳邻域信息，论文先给出「分布式收敛到全局最优联合策略」的不可能性结果，把 multiagency 与部分可观测性两条障碍讲清楚；随后给出线性函数逼近下 actor-critic 的有限样本平稳性保证，并证明只要加入定态熵正则，就能把结论升级为更强的全局收敛保证。对做去中心化算法的工程团队，这是一份划定理论边界与必要条件的基准文献。</p>
+<hr>
+<h3 id="paper-2">2. Cooperative Multi-Agent Reinforcement Learning with Submodular Trajectory Rewards</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04774" rel="noopener noreferrer" target="_blank">2611.04774</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, marl, submodular-reward, greedy-approximation, trajectory-optimization, EPFL | <strong>Categories</strong>: cs.LG, cs.MA | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yasaman Zolfimoselo; Nikolas Geroliminis; Maryam Kamgarpour</p>
+<p><strong>Affiliation</strong>: EPFL, Switzerland</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study cooperative multi-agent reinforcement learning with decoupled dynamics and a monotone submodular reward function over joint trajectories. Due to the non-additive reward, an optimal policy may depend on the history of all agents. This dependence makes exact optimization exponential in the horizon and the number of agents. To overcome this challenge while retaining theoretical guarantees, we introduce pre-window curvature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">c_m</annotation></semantics></math></span>, which quantifies how states visited more than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> steps earlier reduce current marginal gains. Using this curvature to control the error from restricting the policy of each agent to depend only on its last <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m+1</annotation></semantics></math></span> states, we propose a greedy algorithm that exploits the decoupled dynamics to optimize local policies sequentially. For fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>, the algorithm achieves a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>m</mi></msub></mrow><mrow><mn>2</mn><mo>−</mo><msub><mi>c</mi><mi>m</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1-c_m}{2-c_m}</annotation></semantics></math></span> approximation guarantee up to estimation error, and its computation time is polynomial in the number of agents and the horizon. We recover the known <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>-factor approximation for time-additive rewards and obtain an approximation factor no smaller than the known total-curvature bound for a single agent. We formulate multi-agent traffic monitoring as an example of this framework and evaluate our algorithm on it.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 联合轨迹上的单调次模奖励让最优策略可能依赖所有智能体的完整历史，精确优化在时域和智能体数上是指数级的。论文引入 pre-window curvature c_m 控制「只看最近 m+1 步」的截断误差，给出 (1-c_m)/(2-c_m) 的近似保证且计算量对智能体数与时域多项式，并在多智能体交通监控任务上验证了记忆长度的收益。</p>
+<hr>
+<h3 id="paper-3">3. Safeguarding Multi-Agent Reinforcement Learning for Connected and Automated Vehicles with Recursively Feasible Control Barrier Functions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04957" rel="noopener noreferrer" target="_blank">2611.04957</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, control-barrier-function, safe-rl, autonomous-driving, marl, Computer Science | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Jianye Xu; Yousef Sayed; Bassam Alrifaee</p>
+<p><strong>Affiliation</strong>: Department of Computer Science, RWTH Aachen University, Germany</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-Agent Reinforcement Learning (MARL) shows promise in coordinating connected and automated vehicles but offers no safety guarantee. Although Control Barrier Functions (CBFs) can add this guarantee, their optimization problem can become infeasible in practice due to control bounds. Moreover, they often overapproximate vehicle and road geometry, which makes them conservative. This paper proposes the Backup-Horizon CBF (BH-CBF), which evaluates safety along a horizon until all vehicles stop. BH-CBF is recursively feasible under control bounds, and it considers the exact vehicle and road geometry. Based on BH-CBF, we derive a fully decentralized safety filter that only needs a single broadcast of vehicle states and routes per step and stays real-time in dense traffic. We use BH-CBF to safeguard a MARL policy over its life cycle: as a reward during pre-training, as a run-time filter at deployment, and as a filter in the training loop that keeps fine-tuning on unseen maps collision-free. In simulations on real-world maps of a roundabout and an intersection, BH-CBF avoids all collisions of unsafe MARL policies and keeps its safety guarantee at every step. Existing filters either collide, lose the guarantee, or fall back to full braking far more often. In recorded roundabout traffic with 1264 human-driven vehicles over 115 km, our safeguarded policies shorten the median travel time by 14% compared with the human drivers, without any collision.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: MARL 策略在网联车协同上没有安全保证，而 CBF 又常因控制界导致不可行、并因过度近似车辆与道路几何而保守。论文提出 Backup-Horizon CBF，把安全评估延伸到所有车辆停车的备份时域，在控制界下递归可行且只用精确几何，并给出每步只需一次状态与路径广播的完全去中心化实时安全滤波器。</p>
+<hr>
+<h3 id="paper-4">4. Reconstructing Fraudulent Strategies in Online Payments via Interpretable Inverse Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04819" rel="noopener noreferrer" target="_blank">2611.04819</a> | <strong>Score</strong>: 8.1 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: rl-core, inverse-rl, fraud-detection, data-augmentation, interpretability, Tongji University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Huilin He; Weiyu Han; Linbo Shao; Ruobing Zuo; Xiao Tan; Shuai Chen; Dawei Cheng</p>
+<p><strong>Affiliation</strong>: Tongji University; Ant International; East China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Payment fraud causes financial losses and undermines users&#39; trust in web payment services. Although fraud detection is a critical defense for payment security, complex and diverse fraudulent behaviors can still evade detection. Generating fraud samples for data augmentation can broaden detectors&#39; coverage of different fraud patterns. However, existing methods matching the distribution of transaction attributes alone do not ensure that generated sequences preserve the sequential relationships among transaction choices, payment feedback, and subsequent behavioral adjustments. To this end, we propose PaySeqGen, an interpretable inverse reinforcement learning framework that reconstructs fraud behavior policies from fraudsters&#39; observed payment trajectories. We design a mechanism for constructing candidate actions to support plausible payment sequence generation while enabling exploration. The framework also learns interpretable behavioral rewards that capture fraudsters&#39; preferences across different transaction contexts. By alternating between reward learning and policy optimization, the framework reconstructs policies that generate new fraud sequences for detector augmentation and learns interpretable rewards supporting sequential fraud-pattern analysis in real trajectories. Experiments in real-world payment scenarios at Ant International, a leading global digital payment provider, show that PaySeqGen outperforms state-of-the-art generative augmentation methods. Reward-based trajectory analysis also identifies fraud patterns of practical value, helping analyst locating suspicious segments and examine multistep fraud tactics. Evaluation in the deployed system of online payment further confirms its effectiveness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 支付欺诈的样本昂贵且难以覆盖新型模式，这篇用可解释 IRL 从真实欺诈轨迹反推欺诈者的策略，把生成样本直接变成检测器的训练资源。在蚂蚁国际线上支付真实场景中，PaySeqGen 在生产检测器 RT 上把 AUC 提升 0.393 个百分点、Recall@2 提升 1.621 个百分点，并优于全部生成类基线，同时给出可交给分析师使用的行为奖励。</p>
+<hr>
+<h3 id="paper-5">5. Decision Transformer with Task-Aware Representations for Offline Meta-Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04010" rel="noopener noreferrer" target="_blank">2611.04010</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, meta-rl, offline-rl, decision-transformer, language-grounding, State University of New York at Binghamton | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Xinbo Zhao; Yuhang Liu; Xin Zhang; Lei Le; Zhaohan Xi; Yingxue Zhang</p>
+<p><strong>Affiliation</strong>: State University of New York at Binghamton; San Diego State University; LinkedIn</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>To enable effective generalization in offline meta-RL, it is essential to accurately infer the underlying task through latent task representations, which provide a compact and transferable summary of task-specific characteristics for guiding policy generation. In this paper, we propose Contrastive Task-Aware Decision Transformer (CoTA-DT), a DT-based offline meta-RL framework that learns task representations by jointly integrating four complementary components: (i) contrastive learning from offline trajectories, (ii) alignment with natural-language task descriptions, (iii) one-step supervision via a task-conditioned world model, and (iv) long-term supervision via a task-conditioned Q function. The learned task representations are used as conditioning signals for a DT-based policy, enabling task-aware meta-policy learning. To further support generalization in both zero-shot and few-shot settings, we design a language-grounded, self-adaptive strategy that enables effective and reliable adaptation to unseen tasks. Notably, in CoTA-DT, the pretrained LLM serves as a shared backbone for language encoding, world modeling, Q-function estimation, and policy learning. This unified design facilitates parameter sharing, improving both efficiency and generalization. Extensive experiments across diverse offline meta-RL benchmarks demonstrate that CoTA-DT consistently outperforms prior methods, particularly in challenging zero-shot generalization scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 离线元 RL 的泛化瓶颈在任务表示，latent 必须能跨任务迁移并指导策略生成。CoTA-DT 把对比学习、自然语言任务描述对齐、任务条件世界模型的一步监督、任务条件 Q 函数的长时监督四合一训练同一任务表征，并用预训练 LLM 作为语言编码、世界模型、Q 估计与策略学习的共享骨干。最难的 Mixed 数据集零样本设置下四个基准全部最优，Meta-World 相对次优基线绝对提升 189.0。</p>
+<hr>
+<h3 id="paper-6">6. On the Feature Evolution of Temporal Difference Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04158" rel="noopener noreferrer" target="_blank">2611.04158</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, rl-theory, td-learning, representation-learning, regret-bound, University of North Carolina at Chapel | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 76</p>
+<p><strong>Authors</strong>: Shangzhe Li; Dechen Zhang; Difan Zou; Weitong Zhang</p>
+<p><strong>Affiliation</strong>: University of North Carolina at Chapel Hill; The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Temporal-difference (TD) learning trains neural representations using bootstrapped targets generated by evolving value estimates, yet how predictive features emerge and propagate under incomplete neural updates remains poorly understood. We investigate this problem using finite-width two-layer ReLU critics on a constructed family of smooth stochastic horizon-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> MDPs with unknown quadratic structure and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>-dimensional observations. We first show that an informative TD update acquires the quadratic Bellman signal and yields a representation admitting a bounded predictive readout. The simultaneous hidden-weight and head update achieves a strict finite-sample prediction-risk improvement over matched head-only SGD, with a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(d+1)</annotation></semantics></math></span>-fold larger population quadratic response. We then establish that an imperfect learned continuation can already provide informative supervision to an earlier zero-reward stage. By tracking coupled neural updates with one SGD step per target copy, without requiring intermediate Bellman regressions to be solved, we obtain a uniform prediction-error transient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">[</mo><mo>−</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mi>K</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>H</mi><mi>d</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\exp[-Ω(K/(Hd))]</annotation></semantics></math></span>, up to action-independent shifts and explicit sampling and finite-width errors. On the constructed signed-action MDP family whose total reward is bounded by 1, we show that an exploration-then-commit algorithm can achieve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><msup><mi>d</mi><mn>3</mn></msup><msup><mi>H</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widetilde{O}(d^3H^{1/3}T^{2/3})</annotation></semantics></math></span> regret over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> episodes, using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mover accent="true"><mi>O</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mi>H</mi><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K=\widetilde{O}(Hd)</annotation></semantics></math></span> global updates. Our analysis connects bootstrapped feature acquisition, concurrent neural refinement, and finite-budget policy performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: TD 学习的自举目标如何长出预测特征一直缺严格刻画，这篇在有限宽两层 ReLU critic 与已知二次结构的随机时域 MDP 族上，把「一次有信息的 TD 更新」「有限样本预测风险改善」「explore-then-commit 遗憾上界」串成完整链条，首次把自举式特征获取与有限预算下的策略性能连起来。</p>
+<hr>
+<h3 id="paper-7">7. Language Model Augmented Decision Transformer for Multi-Task Offline Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04031" rel="noopener noreferrer" target="_blank">2611.04031</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, offline-rl, multi-task, llm-augmentation, decision-transformer, State University of New York at Binghamton | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Xinbo Zhao; Yuhang Liu; Xin Zhang; Lei Le; Zhaohan Xi; Yu Yang; Yingxue Zhang</p>
+<p><strong>Affiliation</strong>: State University of New York at Binghamton; San Diego State University; Lehigh University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Offline multi-task reinforcement learning (MTRL) aims to learn a unified policy from heterogeneous offline datasets that generalizes across tasks. However, existing offline MTRL methods often struggle with two fundamental issues: severe per-task data scarcity and limited cross-task generalization. In this paper, we propose Language-Model Augmented Decision Transformer (LaMA-DT), a unified sequence-modeling framework that leverages a single large language model (LLM) for both trajectory augmentation and multi-task policy learning. LaMA-DT uses natural-language task descriptions to guide task-aligned trajectory augmentation through a set of supervised generation and alignment objectives, and incorporates a scoring-and-filtering mechanism to retain high-quality augmented trajectories. The same LLM is then repurposed as a language-conditioned Decision Transformer and fine-tuned on a mixture of real and augmented data. Experiments on Meta-World and MuJoCo multi-task benchmarks demonstrate that LaMA-DT consistently outperforms competitive baselines, particularly in low-data regimes, showing that language-guided data augmentation substantially improves cross-task generalization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 离线多任务 RL 的两大痛点是单任务数据稀缺与跨任务泛化弱，LaMA-DT 让同一个 LLM 既做任务对齐的轨迹增强、又做语言条件的多任务 Decision Transformer 学习，并用似然打分过滤保证增强质量。在 Meta-World 与 MuJoCo 上相对最强基线平均提升 5.5% 与 6.8%，且低数据与次优数据区间收益最大。</p>
+<hr>
+<h3 id="paper-8">8. CANDO: Conservative Action-Noise Directional Optimization for Residual Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04543" rel="noopener noreferrer" target="_blank">2611.04543</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, residual-rl, generative-policy, offline-conservative, sample-efficiency, School of Data Science | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zeyu Gao; Chengkai Hou; Chaoyue Li; Zhuangzhe Wu; Jiaming Liu; Yao Mu; Peng Jia; Li Zhang; Shanghang Zhang</p>
+<p><strong>Affiliation</strong>: School of Data Science, Fudan University; Shanghai Innovation Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained generative policies provide strong behavior priors for robot control, but adapting them efficiently with online reinforcement learning remains difficult. A central challenge is how to improve a frozen generative policy without destroying the structure learned from offline demonstrations. Noise-space residual methods address this by modifying the policy&#39;s input noise, but existing noise-space methods typically regulate adaptation through fixed latent feasible regions, which may exclude valuable noise edits. In contrast, action-space residual methods are more sample-efficient, but their efficiency can still be further improved. We propose Conservative Noise Directional Optimization (CNDO), a noise-space residual RL method that improves a frozen generative policy by learning state- and noise-conditioned directions around Gaussian latent samples. CNDO removes predefined latent feasible regions and instead regulates noise-space adaptation through the soft conservative constraint, which consists of conservative value estimation and gated execution. We further introduce Conservative Action-Noise Directional Optimization (CANDO), which adds an action-space residual, combining structured latent-space improvement with local action correction. Experiments show that, once CNDO narrows the gap between noise-space and action-space residual learning, CANDO further improves over single-space optimization, achieving 76.1 NAUC and a 91.4% final success rate, surpassing the best single-space results by 6.6 NAUC and 4.1% success rate. More demos and info are available on <a href="https://cando-rl.github.io/" rel="noopener noreferrer" target="_blank">https://cando-rl.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 冻结的生成式策略要在不破坏预训练结构的前提下被在线 RL 适配，噪声空间残差方法靠固定隐空间可行域约束、动作空间残差更省样本但仍有差距。CNDO 去掉预定义可行域、改用保守价值估计加门控执行的软约束，缩小噪声与动作空间的差距后，CANDO 叠加动作空间残差取得 76.1 NAUC 与 91.4% 最终成功率，比最优单空间方法高 6.6 NAUC 与 4.1 个百分点。</p>
+<hr>
+<h3 id="paper-9">9. CRONOS: Benchmarking Non-Episodic Reinforcement Learning for Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05080" rel="noopener noreferrer" target="_blank">2611.05080</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, non-episodic-rl, vision-language-action, benchmark, reset-efficiency, Computer Science and Information | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Po-Yi Wu; Djengo Cyun-Jyun Fang; Dian Cheng; Tsung-Wei Ke</p>
+<p><strong>Affiliation</strong>: Department of Computer Science and Information Engineering, National Taiwan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) is promising for adapting robot policies to unstructured real-world environments. However, standard RL pipelines rely on episodic training with frequent scene resets, which is impractical for real-world deployment due to the need for substantial human intervention. While prior work has studied non-episodic RL in relatively small policies trained from scratch, its behavior when fine-tuning modern large-scale pre-trained vision-language-action (VLA) models remains underexplored. In this work, we introduce CRONOS, a simulation benchmark for RL fine-tuning of VLAs under non-episodic scene resets. CRONOS leverages high-fidelity physics simulators and adopts shared-scene multi-task settings. Using CRONOS, we show that naively fine-tuning pre-trained policies fails in non-episodic settings due to shifts in object configurations and end-effector poses; however, these challenges can be mitigated through targeted reset allocation and by addressing biases in pre-trained models. Moreover, we find that non-episodic training enhances long-horizon manipulation and improves generalization to previously unseen object configurations and task sequences. Project page: <a href="https://embodiedai-ntu.github.io/cronos/" rel="noopener noreferrer" target="_blank">https://embodiedai-ntu.github.io/cronos/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 真实机器人 RL 依赖频繁重置场景，而这在部署时不现实；CRONOS 首次把非情节式场景重置下的 VLA 微调做成系统基准，结论既不悲观也不乐观：朴素微调会崩，但把「不可恢复场景」强制重置就能救回来，而且非情节式训练反而提升长程操作与对未见物体配置的泛化。</p>
+<hr>
+<h3 id="paper-10">10. D&amp;A: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03622" rel="noopener noreferrer" target="_blank">2611.03622</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-core, vlm-reward, zero-shot, confirmation-bias, prompt-only, University of Washington | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG, cs.RO, eess.SY | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Marius Memmel; Shawn Yin; Urvi Rutia; Angad Wadhwa; Eldon Li; Gavin Angeloff; Ankit Goyal; Jesse Zhang; Dieter Fox; Fabio Ramos; Anqi Li; Abhishek Gupta</p>
+<p><strong>Affiliation</strong>: University of Washington; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language Models (VLMs) hold promise for zero-shot video task-progress estimation in robot learning, yet existing frameworks frequently suffer from confirmation bias, hallucinating progress in failed executions due to implicit success assumptions or relative temporal ranking designs. Naive prompting of frontier models collapses into a binary success detector that fails to capture nuanced, non-linear progress and failures. While post-training approaches can mitigate this through explicit training, they demand expensive real-world robotics data and require computationally intensive post-training for every individual base model. To resolve these limitations, we introduce D&amp;A (Describe &amp; Assess): our approach decouples progress estimation into an objective, task-grounded textual description of scene dynamics followed by an assessment phase using explicit rubrics. By compelling the VLM to synthesize an explicit, text-based definition of absolute success before scoring, the framework anchors evaluations to an external, global criterion rather than the video&#39;s internal timeline. Empirical results demonstrate that our method calibrates zero-shot estimates and mitigates confirmation bias, providing fine-grained, partial progress metrics that accurately penalize failed executions while correctly interpolating successful runs. Being purely prompt-based, D&amp;A generalizes across tasks, embodiments, and benchmarks---matching or surpassing post-trained reward models---and its reward estimates enable efficient downstream reinforcement learning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 直接提示前沿 VLM 做视频任务进度估计会退化成二元成功检测，并在失败轨迹上幻觉进度。D&amp;A 把进度估计拆成「客观描述场景动态」与「按显式 rubric 评估」两步，纯提示实现、零额外训练，在 D&amp;A-Bench、RBM-EVAL-OOD 与 RoboRewardBench 上匹配或超过后训练奖励模型，并能直接驱动下游真实机器人 RL。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-04">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

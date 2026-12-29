@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-13 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-13">← Daily arXiv Digest</a><span>/</span><span>2026-11-13</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-13 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>20</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 20 篇</summary><a href="#paper-1">1. ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue</a>
+<a href="#paper-2">2. Early Signals, Strong Decisions: Prefix-Guided Sampling for Parallel Test-Time Scaling</a>
+<a href="#paper-3">3. Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs</a>
+<a href="#paper-4">4. Effective Teacher Support for Reasoning Distillation</a>
+<a href="#paper-5">5. Probabilistic State Space Enumeration in Neural Network Computation</a>
+<a href="#paper-6">6. Differential Backpack Language Models: Sense Inhibition via Signed Contextualization Weights</a>
+<a href="#paper-7">7. Fewer Expert Transfers Without Changing Routing: Expert Eviction for MoE Offloading</a>
+<a href="#paper-8">8. Mach2: Scientific Discovery Platform with Deterministic Execution Constraints</a>
+<a href="#paper-9">9. MIGRO: A Decoupled and Portable Long-Term Memory System for Language Models</a>
+<a href="#paper-10">10. SAME: Semantic Watermark Embedding for Open-Source Large Pretrained Models</a>
+<a href="#paper-11">11. Video-as-Experience: Learning Computer Use via Audio-Visual Understanding</a>
+<a href="#paper-12">12. Emergent Vision-Shaped Thinking in Text-Only Reasoning through Multimodal Training</a>
+<a href="#paper-13">13. AROMA: Adaptive Representation-Oriented Multimodal Actuation for Vision-Language Model Control</a>
+<a href="#paper-14">14. Recognizing Events Is Not Enough: Why Streaming VLMs Struggle in Compositional Instruction Triggering</a>
+<a href="#paper-15">15. DiFiT: Distribution-Fidelity-guided Visual Token Pruning for Multimodal Large Language Models</a>
+<a href="#paper-16">16. Breaking Bad: &quot;Going Badly&quot; Activations Drive Reward Hacking</a>
+<a href="#paper-17">17. Rethinking &quot;RL Generalizes, SFT Memorizes&quot;: The Role of SFT Data</a>
+<a href="#paper-18">18. SimRec: Learning to Search, Ask, and Recommend from Simulated Interaction</a>
+<a href="#paper-19">19. Towards Better Legal Reasoning LLMs: Signal Balancing and Reward Scheduling</a>
+<a href="#paper-20">20. Is Jev a Good Multilingual Judge?</a></details></aside><article><h3 id="paper-1">1. ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14925" rel="noopener noreferrer" target="_blank">2611.14925</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, multi-turn-dialogue, tool-use, agent-benchmark, user-simulator, University of California | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Milad Gholami; Brendan King; Jeffrey Flanigan</p>
+<p><strong>Affiliation</strong>: University of California, Santa Cruz</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tool-using language models are increasingly deployed in conversational settings, yet most large-scale tool-use benchmarks focus on isolated requests. We introduce ToolTurns, a benchmark of 2,620 problems spanning 1,827 tools and 11,004 API endpoints across 47 categories. Each dialogue begins with an intentionally underspecified request and continues through two context-dependent follow-ups, testing clarification, tool use, and retention of conversational context. We also introduce an open-source user simulator that reveals withheld context through dialogue and generates follow-up requests, with a checker--fixer pipeline for improving its turns. Across nine language models, the best agent resolves 69.6% of individual requests but completes only 39.8% of full dialogues. Under this evaluation protocol, every evaluated model receives lower success scores on follow-up requests than on the initial request, and dialogue-quality rubric scores and task success can rank models very differently. Paired turn-level evaluation shows that the checker--fixer reduces detected dialogue defects, and blind human evaluation favors the revised turns. ToolTurns provides a testbed for evaluating whether agents sustain task success across multi-turn dialogue with tools.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把工具调用从单轮请求拉到多轮对话：2620 个问题覆盖 1827 个工具与 11004 个 API 端点、47 个类别，九个模型中最好者单轮解决率 69.6%，整段对话完成率却只有 39.8%，这个落差是它排在本方向首位的原因。</p>
+<hr>
+<h3 id="paper-2">2. Early Signals, Strong Decisions: Prefix-Guided Sampling for Parallel Test-Time Scaling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14965" rel="noopener noreferrer" target="_blank">2611.14965</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, test-time-scaling, confidence-scoring, token-efficiency, parallel-sampling, MIT CSAIL | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jie Ren; Jonathan Rosenfeld; Neil Thompson</p>
+<p><strong>Affiliation</strong>: MIT CSAIL, MIT FutureTech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Parallel test-time scaling (TTS) has been shown to enhance reasoning in large language models by generating and aggregating multiple independent reasoning paths. Internal confidence scores can further improve this process by identifying paths of varying quality. However, existing methods remain computationally inefficient, as low-quality paths are fully expanded before being evaluated. In this work, we aim to improve the use of internal confidence signals for better model performance and computational efficiency. We begin by offering a new perspective on the role of confidence in aggregation, showing that it is most impactful for questions near the decision boundary. Notably, when amplified by multi-sample aggregation, even small confidence signals derived from short prefixes can meaningfully influence outcomes in these boundary cases. Building on this insight, we introduce Prefix-Guided Sampling (PreG), a method that reallocates computation by first generating short prefixes, ranking them using internal confidence scores, and then completing only the most promising candidates. This strategy reduces token usage while maintaining gains in path quality. We provide theoretical analysis demonstrating that, under a fixed compute budget, PreG strengthens the effective signal by widening the decision boundary margin. Empirically, our method consistently outperforms standard parallel TTS approaches across benchmarks, while significantly improving token efficiency and reducing overall computation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 先出短前缀打分再决定展开哪条推理路径：前缀约占完整路径 22% 的 token，却能恢复全路径打分 53% 的精度增益；60 组配置里 54 组比原并行 TTS 省 token，BRUMO 上最高省约 80%，因此进入本方向前三。</p>
+<hr>
+<h3 id="paper-3">3. Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15029" rel="noopener noreferrer" target="_blank">2611.15029</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, diffusion-llm, long-context, position-encoding, training-free, International Institute of Information | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Gaurav Sarkar; Syed Affan Daimi</p>
+<p><strong>Affiliation</strong>: International Institute of Information Technology, Hyderabad</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion large language models (dLLMs) generate by iteratively unmasking tokens with bidirectional attention, but rotary position embeddings (RoPE) still confine them to a fixed pretraining window. Existing training-free extrapolation, notably LongLLaDA, copies NTK-based RoPE scaling from autoregressive (AR) models and applies one static, length-only transform at every position and denoising step. That transplant ignores a signal unique to dLLMs: the evolving mask pattern of the partially decoded sequence. We propose Mask-Pattern Position Augmentation (MPPA). MPPA linearly interpolates indices into the pretrained window, then adds a per-position, per-step offset from cumulative mask density. The offset restores rotary phase resolution that interpolation collapses, and it shrinks as tokens are committed, so late steps see near-clean interpolated geometry. On LLaDA-8B-Instruct at twice its 4096-token window, MPPA reduces perplexity from 19.51 under standard decoding to 3.12 at 8192 tokens, below the in-window figure, with 100% passkey retrieval and unchanged needle-in-a-haystack accuracy. These preliminary <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math></span> results motivate mask-conditioned position engineering as a diffusion-native path to long-context generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把 dLLM 独有的 mask 模式用作位置信号：在 LLaDA-8B-Instruct 上把上下文拉到 8192 token，困惑度从标准解码的 19.51 降到 3.12，低于 4096 窗口内的水平，passkey 检索仍是 100%，是本批最干净的长上下文外推。</p>
+<hr>
+<h3 id="paper-4">4. Effective Teacher Support for Reasoning Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14850" rel="noopener noreferrer" target="_blank">2611.14850</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, knowledge-distillation, teacher-support, vocabulary-sparsification, training-efficiency, NVIDIA | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Lavinia Ghita; Dhruv Desai</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Forward-KL language-model distillation normally computes dense teacher and student scores over the full vocabulary at every supervised position, making training and stored teacher targets expensive. We instead distill from the teacher&#39;s highest-probability vocabulary fraction, renormalizing the retained mass as we sweep support from 100% to 0.01%. Our main study distills Qwen3 4B -&gt; 1.7B. We confirm the broader support-reduction finding on larger Qwen3 8B -&gt; 4B and Nemotron Nano 12B -&gt; 9B pairs and under answer-only supervision. We evaluate generation primarily on MMLU-Pro and secondarily on GPQA-Diamond. Across the Qwen3 settings, retaining 0.01% of the vocabulary causes no observed MMLU-Pro degradation relative to full-vocabulary distillation, although disagreement with the complete teacher distribution increases. Nemotron Nano matches full-vocabulary MMLU-Pro at 0.1%, but smaller fractions fail to emit the closing reasoning tag, showing that the reliable cutoff depends on the model family. At 0.01% support, caching the retained next-token scores from the teacher forward pass cuts training step time by 38%, while restricting student output computation to those tokens cuts peak memory by 24%; neither causes observed MMLU-Pro degradation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 只蒸馏教师最高概率的词表片段就能不损精度：Qwen3 4B 到 1.7B 保留 0.01% 词表时 MMLU-Pro 相对全词表蒸馏无观测下降，训练步时降 38%、峰值显存降 24%，是推理蒸馏里少见的只减成本不掉点。</p>
+<hr>
+<h3 id="paper-5">5. Probabilistic State Space Enumeration in Neural Network Computation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15062" rel="noopener noreferrer" target="_blank">2611.15062</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, norder-ii, mlp-sparsification, transformer-inference, probabilistic-state-space, channel-grouping, ElohaX | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Victor O. K. Li; Yang Han; Jacqueline C. K. Lam</p>
+<p><strong>Affiliation</strong>: ElohaX Ltd.; The Hong Kong University of Science and Technology (Guangzhou); The Chinese University of Hong Kong; CASBS, Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deep neural networks typically realize dense computation by propagating information through all intermediate channels, while many approximation methods rank and retain individual computational components. We ask whether dense neural computation can instead be represented exactly as an expectation over a combinatorial state space, and approximated by evaluating only its most probable configurations. We introduce a novel probabilistic state-space framework for Transformer MLPs. The framework partitions the intermediate dimension into channel groups, defines an input-dependent distribution over binary inclusion states, and uses importance-corrected masked outputs such that the full expectation exactly recovers the dense MLP output. The key algorithmic novelty is NORDER-II, which enumerates complete joint states in decreasing probability without constructing or sorting the exponentially large state space. Truncating this ordering yields an anytime approximation governed by cumulative probability mass and a state budget. On Llama-3.2-1B and Gemma-2-2B, NORDER-II at a state budget of B=2048 achieves 92.4% and 93.8% MLP-output approximation accuracy, compared with 76.9% and 79.8% for Channel Top-k. When the first, middle, and last MLP layers are approximated jointly, WikiText-2 perplexity remains within 0.06% and 0.54% of dense inference. Relative to expected-count Grouped Top-k, NORDER-II yields 82.6% to 126.4% relative accuracy gains with only 0.18% to 0.19% additional local analytic FLOPs. These results establish the significance of joint-state structure beyond atomic salience and point to a new paradigm for neural computation: dense layers can be viewed as structured probabilistic inference over combinatorial computational states. This framework opens a path toward adaptive, probability-mass-controlled computation in pretrained neural networks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把稠密 MLP 计算改写成可由期望精确恢复的组合状态空间，NORDER-II 在状态预算 B=2048 时于 Llama-3.2-1B / Gemma-2-2B 上取得 92.4% / 93.8% 的 MLP 输出逼近精度，远高于 Channel Top-k 同预算下的 76.9% / 79.8%；首/中/末三层 MLP 联合近似后 WikiText-2 困惑度仅比稠密推理高 0.06% 与 0.54%，是可直接落地的推理加速路径。</p>
+<hr>
+<h3 id="paper-6">6. Differential Backpack Language Models: Sense Inhibition via Signed Contextualization Weights</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15642" rel="noopener noreferrer" target="_blank">2611.15642</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, backpack, differential-attention, interpretability, sense-vectors, signed-weights, University of Ioannina | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Konstantinos Skianis; Giannis Nikolentzos; Polykarpos Meladianos; Michalis Vazirgiannis</p>
+<p><strong>Affiliation</strong>: University of Ioannina; University of Peloponnese</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Backpack language models predict with a strictly linear combination of non-contextual per-word sense vectors, weighted by non-negative contextualization scores. We show that non-negativity conflates two properties: the linear readout, which carries the interpretability, and the conic combination, which merely restricts it. We relax the latter by computing the sense weights with differential attention, a difference of two softmax maps with a learned per-sense gain, so context can actively inhibit a sense; we call the result a differential Backpack. At equal parameters on WikiText-103 this cuts the Backpack&#39;s perplexity gap to a Transformer by 31%, improves over the softmax Backpack at every sense count, persists with a shrinking margin up to 350M parameters on OpenWebText, and is localized at the sense layer by ablations and controls. The learned inhibition is directly interpretable (a financial context drives the river sense of bank to -0.50), and the preserved per-sense attribution predicts counterfactual removals exactly. We tested a number of combination rules, showing the linear interface is nearly free. Making the readout nonlinear gains only 0.43 perplexity points while invalidating two thirds of the decomposition. The differential Backpack&#39;s senses are also better representations, improving zero-shot sentence similarity by up to 33%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用两个 softmax 之差把 Backpack 的义项权重从非负放松为有符号，使语境能主动抑制某个义项；约 70M 等参量、20k 步训练下 WikiText-103 精确验证困惑度从 24.60 降到 23.52，与同深度 Transformer 的差距从 +3.51 收窄到 +2.43（31%），额外代价只有 0.5M 参数（占 70M 模型的 0.8%）与 6% 前向 FLOPs。</p>
+<hr>
+<h3 id="paper-7">7. Fewer Expert Transfers Without Changing Routing: Expert Eviction for MoE Offloading</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15842" rel="noopener noreferrer" target="_blank">2611.15842</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, moe-offloading, expert-cache, belady-eviction, cpu-gpu-transfer, inference-serving, CarbonForge | <strong>Categories</strong>: cs.DC, cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Pierre-Luc Bacon; Diego Calanzone; Jean-Maxime Larouche</p>
+<p><strong>Affiliation</strong>: CarbonForge; Mila; Université de Montréal</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A mixture-of-experts (MoE) language model uses only a few experts per token, so a server can keep most expert weights in CPU memory and copy an expert to the GPU when the router requests it. Recent methods train the router to keep the same experts for several tokens, and treat fewer routing switches as a proxy for fewer copies. We measure the trade-off directly, in a harness that performs and times real CPU-to-GPU copies for OLMoE-1B-7B. On an L40S GPU, every tested policy that holds an expert set fixed and decodes faster than the least-recently-used (LRU) cache increases next-token loss by at least 0.067 nats. A change that leaves every routing decision intact does better: when the cache must evict an expert, evict the one whose next use lies farthest in the future. This rule copies 2.1x fewer experts than LRU at no loss in quality and is within 3.5% of the fewest copies possible. It needs future requests; the next sixteen tokens of demand recover 96% of its reduction, whereas a rule based on counts of past requests recovers 27%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在真实 CPU→GPU 拷贝的 OLMoE-1B-7B 实测中，把「下一次使用最晚」的专家优先淘汰，可让稳态每 token 拷贝数从 LRU 的 9.6 降到 4.6（2.1×）且不改动任何路由决策，NLL 增量为 0，解码吞吐从 38.3 提升到 42.5 tok/s（全 64 专家常驻为 49.0 tok/s），是对现有「靠训练路由器减少切换」路线的一次直接证伪。</p>
+<hr>
+<h3 id="paper-8">8. Mach2: Scientific Discovery Platform with Deterministic Execution Constraints</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14777" rel="noopener noreferrer" target="_blank">2611.14777</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, agent-harness, rule-gated-execution, multi-agent-orchestration, agent-packages, provenance, Aerospace Engineering | <strong>Categories</strong>: cs.AI, cs.SE, physics.app-ph | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Vansh Sharma; Venkat Raman</p>
+<p><strong>Affiliation</strong>: Department of Aerospace Engineering, University of Michigan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language-model agents can formulate workflows and invoke specialized tools, yet compliance with natural-language operating rules is not guaranteed by prompting alone. Mach2 addresses this limitation by coupling Eigen orchestration to deterministic, lint-like checks of tool requests, source changes, acceptance tests, and artifact contracts. Domain requirements are represented as executable predicates: mandatory failures prevent advancement of the checked operation, while diagnostic findings are retained for correction or review. User-specified test-driven development (TDD), CodeGrapher&#39;s abstract-syntax-tree analysis, and history-guided evolutionary search provide complementary verification and optimization mechanisms. Mach2 also generates task-specific agent packages for execution through independently selected endpoints. The originating harness validates returned artifacts against declared interfaces and evidence requirements without assuming continuous supervision of the remote run. Model-internal-knowledge (MIK) dependencies are recorded separately from source-grounded and test-supported findings. This paper formalizes the rule-gated execution model and the agent-package lifecycle, and proposes measurable criteria for evaluating rule compliance, engineering validity, and cross-endpoint task continuity.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出把自然语言操作规则翻译成 lint 式可执行谓词、由规则门控决定是否放行的 agent 执行模型。全文没有实验数据表，贡献是规范性的：明确 3 个可验证边界（本地动作、候选产物、外部包返回）、4 个检查点（工具调用前、代码修改后、包构造中、结果导入时），Table 1 列出 6 类执行组件及其配套检查，Table 2 在 7 个维度上与 OpenCode、DeepSeek Harness 对比。</p>
+<hr>
+<h3 id="paper-9">9. MIGRO: A Decoupled and Portable Long-Term Memory System for Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15315" rel="noopener noreferrer" target="_blank">2611.15315</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, long-term-memory, model-handoff, reversible-encoding, retrieval, portable-state, Fudan University | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Mingxi Zou; Yinghui Xu; Jiaxiang Chen; Langzhang Liang; Wei Zhu; Peng Ye; Runkai Zhao; Ruoxi Jiang; Sijin Chen; Song Wang; Zhuo Wang; Lizhen Qu</p>
+<p><strong>Affiliation</strong>: Fudan University; Shanghai Academy of AI for Science (SAIS); Shanghai AI Laboratory; Yunnan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Language models evolve, but the observations, revisions, and context accumulated through user interactions should remain usable. Each new model must be able to retrieve past evidence, track revisions, and add new observations. We present MIGRO, a decoupled long-term memory system that treats experience as a persistent state shared across successive language models. MIGRO follows a simple principle: preserve historical evidence exactly, organize it approximately, and decide what to retrieve only when the question is known. We call this asymmetric fidelity with deferred selectivity. A shared semantic index supports retrieval, while exact records retain observations and their historical relationships. Because models differ in vocabulary and tokenization, host-specific interfaces convert selected evidence into inputs the receiving model can use. Reversible encoding reduces archival storage while enabling exact recovery. The shared state and its access interfaces let successive hosts read and extend the accumulated experience. On matched LoCoMo states, MIGRO scores 7.3% higher and uses 99.3% less private memory than the strongest quality baseline. After handoff, continued writing retains 99.9% of full-history rebuilding quality by extending the inherited state. On million-token BEAM histories, MIGRO uses 57.5% less private storage on average than the most compact baseline. MIGRO combines high answer quality, continued memory growth across hosts, and low storage cost. Code is available at <a href="https://github.com/zOUMINGXI/MIGRO" rel="noopener noreferrer" target="_blank">https://github.com/zOUMINGXI/MIGRO</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把长期记忆做成与模型解耦、可跨代共享的持久经验状态：LoCoMo 上得分 54.13，强于最强基线 Mem0 的 52.12，且私有内存少用 99.3%；在 BEAM 百万 token 历史上私有存储平均比最紧凑基线少 57.5%，模型交接后继续写入仍保留全历史重建质量的 99.9%，直接解决换模型即丢记忆的痛点。</p>
+<hr>
+<h3 id="paper-10">10. SAME: Semantic Watermark Embedding for Open-Source Large Pretrained Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15771" rel="noopener noreferrer" target="_blank">2611.15771</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, model-watermark, private-vocabulary, ownership-verification, semantic-alignment, lpm-protection, University of Oxford | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Xinyao Song; Jialiang Shen; Hui Kang; Huajie Chen; Ruiqi Liu; Jiyang Zheng; Huaxi Huang; Zhenliang Lu; Chris Russell; Runqi Lin</p>
+<p><strong>Affiliation</strong>: University of Oxford; East China Normal University; The University of Sydney; City University of Macau</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open-source large pretrained models (LPMs) have become increasingly valuable assets for model development and downstream applications, but their accessibility also facilitates unauthorised copying and modification. To protect their intellectual property (IP), existing approaches typically embed tailored trigger-response patterns as watermarks for ownership verification. However, such trigger designs need to be tailored to task-specific data that constrain their transferability across downstream tasks, and are not durable under subsequent benign fine-tuning. To address these limitations, we propose SemAntic waterMark Embedding (SAME), which introduces a semantically meaningful private vocabulary that enables flexible composition of adaptive and persistent watermarks. Specifically, SAME introduces a fixed private vocabulary that assigns each native token a private embedding counterpart, while aligning the semantic expressiveness of the two vocabularies within the model&#39;s representation space. This alignment allows private tokens to be flexibly composed into semantic triggers that elicit meaningful responses, enabling adaptive watermarks beyond predefined trigger-response pairs. By grounding the private vocabulary in the model&#39;s native semantics, SAME couples the watermark with its evolving semantic capabilities, allowing this connection to be preserved throughout downstream fine-tuning. Extensive experiments demonstrate that SAME provides reliable and robust watermarks across LPMs of varying scales and architectures, enabling effective ownership verification for IP protection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用与原生词表逐 token 对齐的固定私有词表承载水印，只在 Alpaca 上注入一次即可跨任务复用：SST-2、AG News、MMLU、BoolQ、Alpaca、Dolly、Math、CodeAlpaca、AdvBench 九个下游集的固定触发检出率全部为 100.00%，而 BadEdit 在 MMLU 上只剩 10.87%、VPI 在 AdvBench 上只剩 47.50%，持久性与可迁移性都明显更强。</p>
+<hr>
+<h3 id="paper-11">11. Video-as-Experience: Learning Computer Use via Audio-Visual Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18747" rel="noopener noreferrer" target="_blank">2611.18747</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, computer-use-agent, audio-visual-understanding, video-learning, self-verification, grpo, University of Cambridge | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Guangzhi Sun; Zhonghao Zhai; Yixuan Li; Chao Zhang</p>
+<p><strong>Affiliation</strong>: University of Cambridge; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal large language models (LLMs) have enabled capable computer-use agents that perceive graphical user interfaces, reason over instructions, and execute actions. However, existing approaches to learning from video demonstrations typically convert videos into screenshot-based action trajectories, rather than directly leveraging their rich audio-visual information. We introduce VEX (Video as EXperience), a framework that uses audio-visual understanding to unify learning from external demonstrations and reflecting on an agent&#39;s own behavior. Following a watch-act-rewatch paradigm, the agent extracts procedural guidance from tutorial videos containing visual demonstrations and spoken explanations, executes tasks, and verifies its progress by rewatching its execution as video. We instantiate VEX with video-SALMONN-VEX, a 9B-scale audio-visual computer-use agent built on the video-SALMONN 2 architecture with a Qwen3.5-9B backbone. We further introduce Action-Grounded Guide Optimization (AGGO), a reinforcement learning method that optimizes video-derived guidance for downstream action prediction, and augment AgentNet, OSWorld, and CUA-Gym with over 24K real-world tutorial videos. Experiments on OSWorld and a complementary subset of CUA-Gym demonstrate consistent improvements, with video-SALMONN-VEX achieving a 22% relative increase in task success over its Qwen3.5 backbone on OSWorld. Moreover, its generated guidance improves Gemini-3.5-flash by 10% relatively on OSWorld. These results highlight the potential of audio-visual understanding as a unified interface for procedural learning and self-verification in computer-use agents.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 让 9B 级音视频模型直接看教程视频学操作、再回看自己的执行录像做自检：OSWorld-Verified 总体成功率 49.99%，相对 Qwen3.5-9B 的 41.15% 提升 22%，CUA-Gym 220 任务子集上 26.26% 对 18.33% 提升 43%；去掉音频模态则分别掉到 46.42% 与 24.16%，说明口头讲解才是教程的关键信息。</p>
+<hr>
+<h3 id="paper-12">12. Emergent Vision-Shaped Thinking in Text-Only Reasoning through Multimodal Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14942" rel="noopener noreferrer" target="_blank">2611.14942</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, causal-ablation, multimodal-training, spatial-reasoning, hidden-state, Nanyang Technological University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 42</p>
+<p><strong>Authors</strong>: Qi Zhang; Bohan Wang; Qianru Sun; Hanwang Zhang</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Singapore Management University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Does multimodal training shape how a language model thinks, even when the input is text only? We test this with targeted causal ablations across 10 multimodal configurations from 6 model families, with matched text-only backbones and cross-family transfer controls. We contrast spatial-imagery tasks that invite mental scene construction with symbol-manipulation tasks solvable by symbolic rules alone. We identify a vision-language axis in hidden-state space and ablate its projection at inference. In Chameleon-7B, this ablation drops accuracy on BIG-Bench Hard (BBH) navigate by 27.6 pp while leaving boolean expressions intact (+5.6 pp), a 33.2 pp double dissociation. The effect is direction-specific and layer-localized, extends to mental-simulation tasks such as mental rotation, paper folding, and perspective taking, and is not explained by task difficulty, reasoning depth, or sequential update load. Together, these results reveal emergent vision-shaped thinking (EVT): text-only reasoning that causally recruits representations introduced or strengthened by vision-language training, without assuming an image-like internal format. The measured effect is spatially concentrated at 7-8B and broadens to non-spatial visual attribute binding in the tested 32B configuration. In dual-path unified models (BAGEL, Janus-Pro), the causal handle localizes to the generation pathway as a compact one-dimensional carrier. The understanding pathway also encodes spatial information in a higher-rank, probe-decodable form, but is not the causal handle. To separate decodability from causal use, we analyze concentration, alignment, and semantic location. These diagnostics explain why behavior, probing, and intervention can diverge. Multimodal training thus reshapes the geometry of text-only reasoning, not just how visual input is processed.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 用因果消融回答多模态训练会不会改变纯文本推理：10 组多模态配置、6 个模型家族，Chameleon-7B 上砍掉视觉-语言轴后 BIG-Bench Hard 的 navigate 掉 27.6 个点，而布尔表达式反涨 5.6 个点，形成 33.2 个点的双重分离。</p>
+<hr>
+<h3 id="paper-13">13. AROMA: Adaptive Representation-Oriented Multimodal Actuation for Vision-Language Model Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15041" rel="noopener noreferrer" target="_blank">2611.15041</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, mechanistic-interpretability, activation-steering, cross-attention, frozen-vlm, University of Toronto | <strong>Categories</strong>: cs.CL, cs.CV, cs.LG | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Zhaoning Zhang</p>
+<p><strong>Affiliation</strong>: University of Toronto</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mechanistic localization does not by itself yield usable control: causal sensitivity may occupy little activation energy, an accurate local direction may fail at finite scale, and a reachable numeral target may be wrong. We introduce AROMA (Adaptive Representation-Oriented Multimodal Actuation), a frozen-VLM control framework separating where to intervene, which geometry and gain to use, how to reach a target, which target to pursue, and when to act. In Llama-3.2-11B-Vision-Instruct, four dimensions of a causally validated cross-attention head explain 89.82% of cardinality sensitivity but only 9.52% of median activation energy; magnitude-normalized causal subspace actuation converts this mismatch into finite control, improving exact-count accuracy on untouched procedural data by +8.00 pp. Iterative Minimal-Effort Actuation (MEA) reaches 81.25% of oracle targets versus 15.18% for a frozen direction under matched step budgets. With target and gate frozen before evaluation, targeted MEA improves the previous frozen policy from 34.444% to 38.730% on a new natural Stage-2 cohort (N=630; paired p=4.63e-7) and yields 65.741% versus 65.153% over all 7,992 examples while editing only 63 inputs. Prospective routing, replication across heads and models, and comparisons with attribution-steering baselines further characterize each stage, separating localization, actuation, reachability, target quality, and selective deployment as distinct control problems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 指出定位到因果头不等于能控制：Llama-3.2-11B-Vision-Instruct 里一个交叉注意力头的 4 个维度解释了 89.82% 的计数敏感性却只占 9.52% 的激活能量，归一化子空间驱动把未改动程序化数据上的精确计数准确率提高 8.00 个点。</p>
+<hr>
+<h3 id="paper-14">14. Recognizing Events Is Not Enough: Why Streaming VLMs Struggle in Compositional Instruction Triggering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18743" rel="noopener noreferrer" target="_blank">2611.18743</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, streaming-vlm, compositional-triggering, scenario-memory, notification-timing, on-device, Hong Kong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Yehua Huang; Penglei Sun; Xiang Li; Jinhao Zhou; Jiawen Wen; Qingqing Xiao; Zihan Yang; Wenqi Wang; Haolan Chen; Yu Xu; Xiaowen Chu</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou); Tsinghua University; Tencent; The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recognizing individual events does not guarantee correct execution of compositional instructions in streaming video. For example, given the request &quot;Notify me when the pot boils after someone turns on the stove and leaves the kitchen&quot;, existing models may recognize the individual events yet notify too early or miss the intended moment, failing to track how their temporal conditions are satisfied over time. To evaluate this gap, we introduce CoTriggerBench, which composes annotated video events into temporally constrained instructions and verifies notification timing and silence through executable event plans and source-event replay. To address this challenge, we propose a real-time VLM agent, TEMPI. TEMPI decomposes instructions into atomic event queries and temporal constraints, and uses Scenario Memory to continuously maintain task progress as event evidence arrives, allowing earlier observations to support subsequent decisions beyond the detector&#39;s visual window. Even when no notification is required, relevant events continue to update the scenario state. On CoTriggerBench, TEMPI achieves 44.4% instruction-level success, outperforming the strongest closed-source and fine-tuned open-source VLM baselines by 15.6 (Qwen3.8-Omni-Flash-Realtime) and 18.1 (MOSS-VL-Realtime) percentage points, respectively. To support efficient on-device streaming inference, we further optimize the streaming inference pipeline by overlapping partial visual encoding and LLM prefix prefill with frame arrival. On an 8 GB RTX 5060, our optimized detector implementation achieves a 4.90<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 针对「能识别事件却不能正确执行组合指令」的缺口，把指令拆成原子事件查询并用 Scenario Memory 持续记账：CoTriggerBench 448 条指令、96 段视频上严格成功率 44.4%，比最强闭源基线 Qwen3.8-Omni-Flash-Realtime 的 28.8% 高 15.6 个百分点，比同数据微调的 MOSS-VL-Realtime 高 18.1 个百分点。</p>
+<hr>
+<h3 id="paper-15">15. DiFiT: Distribution-Fidelity-guided Visual Token Pruning for Multimodal Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15069" rel="noopener noreferrer" target="_blank">2611.15069</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-token-pruning, distribution-fidelity, inference-efficiency, multimodal-llm, differentiable-topk, School of Artificial Intelligence | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Jingyuan Zhang; Nihao Niu; Xinyang Lv; Beibei Han; Xiaoyun Wang; Yanning Hou; Ke Xu</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence, Anhui University; College of Intelligence Science and Technology, National University of Defense Technology; State Key Laboratory of Opto-Electronic Information Acquisition and Protection Technology, Anhui University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual token pruning reduces the inference cost of multimodal large language models, but answer accuracy only partly reflects its effect. Pruning can change the probabilities of alternative response tokens even when greedy answers remain correct and unchanged. We compare full and pruned response distributions under shared reference prefixes. Average predictive drift grows with compression on fixed correctly answered samples. Separate analyses associate larger drift with more confidence-decision disagreements and sampling failures. We propose DiFiT (Distribution-Fidelity-guided Token pruning) to learn discrete selection from reference answers and full-token response distributions. Dual-View Distillation matches probabilities across the vocabulary, while answer supervision supports task quality. A learned scorer and differentiable Top-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> learn which visual evidence to retain. A multi-budget mask objective supports different retention ratios through one shared ranking over a frozen model. On Qwen2.5-VL-7B, DiFiT reduces sampling-induced negative flips by 30.3% relative to FastV at 10% retention on four-task greedy-correct controls. It preserves 98.74% of baseline performance on MME at 30% retention.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 指出视觉 token 剪枝的真正代价不在贪心答案而在响应分布漂移：Qwen2.5-VL-7B 上保留 10% 视觉 token 时八项基准平均保留 89.36%（FastV 77.96%、VisionSelector 86.55%），相对 FastV 把采样导致的负向翻转减少 30.3%，保留 30% 时 MME 保持基线 2342.15 的 98.74%，适合作为 MLLM 推理压缩的落地方案。</p>
+<hr>
+<h3 id="paper-16">16. Breaking Bad: &quot;Going Badly&quot; Activations Drive Reward Hacking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14996" rel="noopener noreferrer" target="_blank">2611.14996</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, reward-hacking, steering-vector, internal-state, interpretability, activation-probe, ERA:Cambridge (UK AI Safety Institute) | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Natalia Fischl-Lanzoni; Punya Syon Pandey; Merlin Stein; David Demitri Africa</p>
+<p><strong>Affiliation</strong>: ERA:Cambridge (UK AI Safety Institute); AI Security Institute (Singapore); Resolution</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humans often cheat when a task is going badly and a goal feels out of reach. We explore and validate an analogous idea in language models: they exhibit a similar internal pressure state that precedes reward hacking. Using everyday stories (crucially, without any hacking examples), we extract a task badness direction that rises as failures accumulate across three models we study (Qwen3.6-27B, GPT-OSS-20B, and Gemma-4-31B). On impossible or difficult coding tasks, task badness rises over the turns leading up to a hack. Further, subtracting the direction a moderate amount reduces cheating in Qwen, more than steering against desperation or task impossibility. Subtracting task badness by an even larger amount blinds the agent to its own failures, causing it to interpret failing tests as passing. However, the relationship to hacking differs across models: in GPT-OSS, the state separates hacking runs from honest solves but not honest failures. Our results suggest monitoring and mitigation strategies based on tracking this state of task badness. Further, as agents are set on more difficult and long-horizon tasks, states like this may push them toward illegible and obscured chain-of-thought, so oversight will be needed on internal representations such as this.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 本批 relevance 10 / quality 9，总分 9.7，为 llm_vlm_rl 方向最高分。论文用 1,774 条覆盖 50 个日常任务的叙事（不含任何 hack 样本）提取 task badness 方向，在 Qwen3.6-27B 上以 α=−0.25 负向 steering 把 ImpossibleBench 作弊率从 97% 降到 39%，优于 desperation 的 64%、task impossible 的 80% 与 nostalgia 的 83%，并跨 Qwen3.6-27B / GPT-OSS-20B / Gemma-4-31B 三个模型验证。</p>
+<hr>
+<h3 id="paper-17">17. Rethinking &quot;RL Generalizes, SFT Memorizes&quot;: The Role of SFT Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14912" rel="noopener noreferrer" target="_blank">2611.14912</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, sft-data, rlvr, generalization, long-tail-methods, rollout-budget, National University of Singapore | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Yunlong Hou; Fengzhuo Zhang; Yuan Cheng; Jiachun Pan; Xingyao Li; Zhuoran Yang</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Yale University; Cisco Foundation AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models trained with Reinforcement Learning (RL) with verifiable rewards exhibit strong reasoning ability and broad generalization, whereas models trained with Supervised Fine-Tuning (SFT) are often viewed as more prone to memorization and limited transfer. This paper rethinks this distinction through the lens of SFT training data on widely used Qwen2.5 and Qwen3 series models. First, we study the role of data source and show that it is critical: a carefully mixed SFT dataset substantially outperforms data generated solely by a larger model. Second, we study the role of data scale and show that matching the number of correct rollouts between SFT and RL greatly improves SFT generalization, while matching the total rollout budget enables SFT to generalize as well as RL. Combining these two factors further enables SFT to generalize even better than RL. Third, by using LLM annotations to characterize the solution methods in training rollouts, we show that larger datasets cover more tail methods and that these tail methods provide generalizable reasoning signals. Finally, we support these empirical findings theoretically by analyzing the training dynamics of shallow transformers under both RL and SFT.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: rel 9 / qual 8，总分 8.7 排本方向第二。核心发现是“RL 泛化、SFT 记忆”的差距主要由 SFT 数据而非算法造成：把 SFT 数据量对齐到 RL 的 rollout 预算（约 138,000 条 prompt-rollout 对，含约 39,000 条正确 rollout 与约 98,000 条错误 rollout）后 SFT 泛化与 GRPO 训练的 RL 打平，再用 90% RL-tuned + 10% Qwen3-14B 混合则反超 RL。</p>
+<hr>
+<h3 id="paper-18">18. SimRec: Learning to Search, Ask, and Recommend from Simulated Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15426" rel="noopener noreferrer" target="_blank">2611.15426</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, multi-turn-agent-rl, task-anchored-user-simulator, tool-integrated-recommendation, trajectory-reward, grpo, Zhejiang University | <strong>Categories</strong>: cs.AI, cs.CL, cs.IR | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yaxin Zhang; Xingyu Wu; Yuchen Yan; Yuqin Dai; Hong Zhao; Lixing Shen; Zhan Chen; Jian Shao; Yongliang Shen</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Tsinghua University; Hikvision Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>LLM-based recommendation agents can search catalogs, inspect products, ask users, and revise rejected recommendations. However, these behaviors are often governed by hand-designed workflows, while existing training methods optimize isolated components such as query rewriting or list ranking rather than the interaction policy as a whole. We present SimRec, a reinforcement learning framework that trains the full interaction policy of a tool-integrated recommendation agent. SimRec introduces two components. A task-anchored user simulator provides feedback on every recommendation: conditioned on the current task need rather than on user profile, and it can be an external LLM or the recommender itself under self-play. A task-aligned reward optimizes the whole trajectory with GRPO, crediting natural retrieval quality and valid tool use alongside the final hit, with training-only target injection to handle sparse hits over large catalogs. On ESCI and Amazon C4, SimRec improves the NDCG@100 of a Qwen3-4B agent from 32.23% to 35.42% and from 22.94% to 24.72%}, outperforming training-free agents on far larger backbones and task-aligned baselines on NDCG. Analysis shows that the trained agent verifies candidates, uses preferences, and recovers from rejected recommendations far more often than its untrained counterpart. Our code is available at <a href="https://github.com/ZJU-REAL/SimRec" rel="noopener noreferrer" target="_blank">https://github.com/ZJU-REAL/SimRec</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 把推荐代理的完整交互策略当成可训练对象：ESCI 上 Qwen3-4B 的 NDCG@100 从 32.23% 提升到 35.42%，Amazon C4 从 22.94% 提升到 24.72%，首次推荐被拒后的恢复率从 1.93% 升到 4.34%。</p>
+<hr>
+<h3 id="paper-19">19. Towards Better Legal Reasoning LLMs: Signal Balancing and Reward Scheduling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15346" rel="noopener noreferrer" target="_blank">2611.15346</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, legal-reasoning, reward-signal-lifecycle, reward-hacking, length-normalized-sft, grpo, Zhejiang University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yinghao Hu; Qian Xiao; Yuting Huang; Kaisong Song; Yiquan Wu; Ang Li; Junjie Cao; Jun Lin; Kun Kuang; Fei Wu</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Alibaba Group; Northeastern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In the legal domain, LLMs can improve reliability and interpretability by generating explicit reasoning traces. However, training LLMs to produce high-quality reasoning traces remains challenging. Existing supervised fine-tuning methods struggle when reasoning traces are significantly longer than final answers, as the learning signal for the answer becomes diluted. Meanwhile, reinforcement learning methods such as Group Relative Policy Optimization also have several limitations, including costly reward design, performance plateaus, and reward hacking. We therefore propose a two-stage training framework. In Stage I, JurisCoT-SFT employs a length-normalized dual objective to balance learning signals between reasoning traces and final answers. In Stage II, Lifecycle-Aware Backtrackable Policy Optimization dynamically evaluates and retires auxiliary reward signals based on their impact on final evaluation objectives, enabling efficient reward utilization. Our framework substantially improves legal reasoning performance on relevant tasks selected from multiple legal benchmarks, including ChJGBench, LawBench, and LegalBench. Experimental results demonstrate consistent improvements in both reasoning trace quality and final answer accuracy, while our models remain competitive with larger models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 两阶段训练法律推理模型：先用长度归一化双目标 SFT 平衡推理链与最终答案的学习信号，再用 LABPO 自动激活、评估并退役辅助奖励；Qwen3-8B 在 ChJGBench 平均分从 0.6406 提升到 0.7786，高于 Gemini-3-Pro-Preview 的 0.7470。</p>
+<hr>
+<h3 id="paper-20">20. Is Jev a Good Multilingual Judge?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14861" rel="noopener noreferrer" target="_blank">2611.14861</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, multilingual-judge, llm-as-judge, reward-modeling, cross-lingual-consistency, cost-efficiency, Heidelberg Institute for Theoretical | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Wei Liu; Yi Fan; Xiyan Fu</p>
+<p><strong>Affiliation</strong>: Heidelberg Institute for Theoretical Studies; Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative large language models are widely used for multilingual text evaluation, yet whether decision models that directly output judgment probabilities can serve as multilingual judges has received limited attention. We evaluate Jev against generative LLM judges on four multilingual benchmarks with human annotations, covering up to 47 language varieties and three evaluation formats: binary decisions, pairwise comparisons, and graded ratings. At approximately <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>31</mn></mrow><annotation encoding="application/x-tex">1/31</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>61</mn></mrow><annotation encoding="application/x-tex">1/61</annotation></semantics></math></span> of GPT-6.1&#39;s evaluation cost, Jev is competitive on most multilingual judging tasks, but falls behind GPT-6.1 on knowledge-intensive answer verification. Further analysis shows that Jev is more likely to accept incorrect answers in low-resource languages than in English and that its probability outputs help identify errors across tasks. Based on these findings, we offer recommendations on evaluation instructions, confidence-based selection, and model routing, providing empirical guidance for using Jev as a multilingual judge.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: rel 7 / qual 8，总分 7.3 排本方向第三。在 4 个多语基准、最多 47 个语言变体、共 43,484 个样本上，Jev 每千样本成本仅 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.026</mn><mtext>–</mtext></mrow><annotation encoding="application/x-tex">0.026–</annotation></semantics></math></span>0.082，是 GPT-6.1（<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.820</mn><mtext>–</mtext></mrow><annotation encoding="application/x-tex">0.820–</annotation></semantics></math></span>5.010）的 1/31 到 1/61；但知识密集的答案核验 BAcc 89.6 比 GPT-6.1 的 96.1 低 6.5 个百分点，且低资源语言误接受更多，属成本换准确率的务实权衡。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-13">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

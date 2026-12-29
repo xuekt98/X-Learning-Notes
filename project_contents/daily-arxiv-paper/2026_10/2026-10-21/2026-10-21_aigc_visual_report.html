@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-21 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-21">← Daily arXiv Digest</a><span>/</span><span>2026-10-21</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-21 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Learning the 4D World through Point Trajectory Forecasting</a>
+<a href="#paper-2">2. Continual Concept Personalization in Diffusion Models via Residual-Space Adaptation</a>
+<a href="#paper-3">3. StreamEval: Evaluating Interactive Streaming Video Generation Models</a>
+<a href="#paper-4">4. Recast the Past: Stable Long Video Generation with Full Context Memory</a>
+<a href="#paper-5">5. Dancing Diffusion: Learning Continuous Programs for Image Generation and Editing</a>
+<a href="#paper-6">6. Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V</a>
+<a href="#paper-7">7. SplatFlux: Feed-Forward 4D Gaussian Reconstruction and Generation from Video Latents</a>
+<a href="#paper-8">8. Beyond the Prompt: Recovering Hidden Concepts in Text-to-Image Models</a>
+<a href="#paper-9">9. Offline Makes Online Better: Calibrated Cache Compression for Video Generation</a>
+<a href="#paper-10">10. MoDDiT: Simple Token Routing in Diffusion Transformers</a></details></aside><article><h3 id="paper-1">1. Learning the 4D World through Point Trajectory Forecasting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28594" rel="noopener noreferrer" target="_blank">2610.28594</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, world-model | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Byungwoo Jeon, Sunghwan Hong, Dohyeon Kim, Jonghoon Lee, Jungwoo Park, Inhee Lee, Doosan Baek, Jinil Kim, Taehyun Lim, Hanbyul Joo et al.</p>
+<p><strong>Affiliation</strong>: KAIST; Seoul National University; New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reliable multi-view forecasting requires videos from different cameras to describe the same evolving 3D scene. To this end, we introduce Video-Point Model (VPM), a world model that conditions on multi-view video histories and a language instruction to jointly forecast future videos from arbitrary viewpoints and the 3D trajectories of persistent scene points. We extend a pretrained world model with camera-conditioned multi-view processing that integrates complementary observations across cameras, and add a trajectory head that predicts how physical points move through time. Each trajectory tracks a single point across all views, and supervising these trajectories alongside video generation therefore anchors appearance changes in every camera to a shared description of 3D motion. To support training and evaluation, we build VPM-Data, a simulation corpus pairing synchronized multi-view videos with persistent point trajectories, and VP-WorldBench, a forecasting benchmark spanning simulated and real environments. We further extend VPM to robot control by adding robot actions as a token modality in the generator. Action tokens share the point-supervised backbone and are denoised jointly with future videos, thereby grounding the policy in the same 3D-aware representation. On VP-WorldBench and existing 4D generation benchmarks, point supervision improves both video fidelity and 3D motion accuracy over a video-only counterpart, and in simulated and real-robot experiments, it also raises the manipulation success of the action-enabled model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批唯一同时给出多视角视频预测与 3D 点轨迹联合监督的代表作，把「几何一致性」从后处理变成了训练目标。</p>
+<hr>
+<h3 id="paper-2">2. Continual Concept Personalization in Diffusion Models via Residual-Space Adaptation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28567" rel="noopener noreferrer" target="_blank">2610.28567</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-image, personalization | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Yuzhi Liu, Enis Simsar, Giulia Lanzillotta, Thomas Hofmann</p>
+<p><strong>Affiliation</strong>: ETH Zurich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image personalization aims to equip pretrained diffusion models with the ability to learn user-specific concepts from only a few reference images. Existing methods, however, typically train each concept independently or assume that all concepts are available simultaneously. In practical applications, concepts often arrive sequentially, requiring models to continually learn new subjects, objects, or styles while minimizing interference with previously acquired concepts. We address this continual concept personalization setting by extending residual-space adaptation to the stochastic adaptation process of pretrained diffusion models. Our work achieves the highest concept fidelity among competing continual personalization methods while maintaining near-zero forgetting. Beyond these empirical gains, the learned residual-space dynamics reveal where adaptation capacity is concentrated within the diffusion model. Restricting adaptation to the identified layers by our method preserves nearly the same performance while reducing the number of trainable parameters by up to 72%, demonstrating that residual-space dynamics can identify the layers that contribute most to continual concept personalization and directly guide more parameter-efficient adaptation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 持续学习设定被明确写出来——概念是顺序到达的，这比大多数「一次训 N 个概念」的工作更贴近真实部署。</p>
+<hr>
+<h3 id="paper-3">3. StreamEval: Evaluating Interactive Streaming Video Generation Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28402" rel="noopener noreferrer" target="_blank">2610.28402</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-video, benchmark | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: StreamEval Team</p>
+<p><strong>Affiliation</strong>: Tsinghua University; NVIDIA; CMU; UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As streaming video generation advances, enabling real-time interaction with generated video is becoming increasingly important. We introduce StreamEval, a unified benchmark for interactive streaming video generation spanning five tasks: avatar dialogue, avatar performance, world generation, instruction editing, and reference editing. StreamEval comprises 300 scripted test cases lasting 15-300s, each specifying initial assets, incrementally arriving multimodal requests, and explicit requirements for state changes and content preservation. Performance is assessed along four evaluation dimensions: task execution, state consistency, visual fidelity, and audiovisual coordination, instantiated through ten task-specific metrics on a 0-100 scale. Evaluating 37 distinct models across 300 test cases, we find that high visual quality and identity retention do not necessarily coincide with reliable request execution or sustained state consistency. In particular, request execution remains challenging: the highest task-specific scores are 36.90 for Following among seven avatar-performance models, 25.93 for Following in text-conditioned world generation, and 15.00 for Edit Success among three reported reference-editing models. These findings identify reliable request execution under timing and preservation constraints as a central challenge for advancing omni-modal real-time interactive systems. The leaderboard is available at <a href="https://streameval.ai" rel="noopener noreferrer" target="_blank">https://streameval.ai</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 它证明交互式视频生成的主要瓶颈不是画质——37 个模型里「看起来好」和「听得懂指令、状态不漂」是两件事。</p>
+<hr>
+<h3 id="paper-4">4. Recast the Past: Stable Long Video Generation with Full Context Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27986" rel="noopener noreferrer" target="_blank">2610.27986</a> | <strong>Score</strong>: 8.9 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-video, long-video, memory | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Yukuo Ma, Cong Liu, Junke Wang, Junqi Liu, Haibin Huang, Zuxuan Wu, Xuelong Li</p>
+<p><strong>Affiliation</strong>: Fudan University; Institute of Artificial Intelligence (TeleAI), China Telecom</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon video generation requires retaining an ever-expanding history, but conditioning on its growing token sequence is costly. Existing methods restrict or compress historical context, potentially losing information needed for future generation. This work proposes ReCam, which groups local spatiotemporal blocks of historical latents into vectors and projects them directly into the high-dimensional hidden space of a Diffusion Transformer. The model learns to use the resulting memory tokens through native self-attention, reducing token count while retaining block-level access to the full history. To mitigate temporal drift during autoregressive rollout, we further introduce dual-pointer denoising with separate noise schedules for recent context and target frames. Among the evaluated methods, ReCam achieves the highest VBench-Long overall score of 80.1 and competitive static-scene revisitation performance on R2M-Bench. It also leads on all four consistency metrics for off-screen subject reappearance, including clothing consistency of 4.09 versus 3.03 for the best baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「粗读不需要粗表示」这一句把长视频的记忆开销问题重新定义了。</p>
+<hr>
+<h3 id="paper-5">5. Dancing Diffusion: Learning Continuous Programs for Image Generation and Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28003" rel="noopener noreferrer" target="_blank">2610.28003</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-edit, diffusion | <strong>Categories</strong>: cs.AI, cs.GR | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Cui Enhe, Jinyue Yang, Bojian Yin, Guoqi Li</p>
+<p><strong>Affiliation</strong>: Renmin University of China; Institute of Automation, Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models generate samples through a multi-step denoising trajectory, yet condition every step on the same instruction, so the trajectory cannot be addressed at the level of individual operations. We introduce Dancing Diffusion, which assigns each span of timesteps a dedicated continuous condition block and thereby turns conditioning into a latent program. A compiler maps text features into this program, and a fixed pretrained generator executes its blocks over successive sampling intervals. The trajectory can then dance, keeping its executed history while its continuation is redirected. A shared prefix is executed once and reused, and a later operation is rewritten while content fixed by earlier operations is preserved. The compiler is trained through the images it produces, with visual feedback on both the requested change and the retained content. On SANA, reusing an executed prefix preserves markedly more of the scene than regenerating from noise at a similar strength of edit, learned conditions preserve more background than native prompt switching from the same saved state, and the learned program improves generation quality over native SANA. Later branches weaken the edit, which leaves semantic control over individual operations limited. By converting a single-instruction trajectory into a program of addressable operations, Dancing Diffusion lays a foundation for structured intermediate computation in diffusion models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 它把条件从「全程恒定」变成了「沿轨迹分布的程序」，这是一次真正的建模升级而非工程改进。</p>
+<hr>
+<h3 id="paper-6">6. Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28416" rel="noopener noreferrer" target="_blank">2610.28416</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-video, benchmark, code-generation | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Zhenghan Chen, Zekai Shao, Xin Lin, Leting Cheng, Siming Chen</p>
+<p><strong>Affiliation</strong>: Fudan University; Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Code-based video generation offers fine-grained control, targeted editing, and component reuse compared with direct video generation. This approach requires multimodal large language models (MLLMs) to translate visual and temporal requirements into executable programs that produce complete videos. However, existing code-based benchmarks primarily target specialized tasks, leaving complete video creation across diverse creative categories and input modalities insufficiently evaluated. We introduce Code2Video-Compass, a general-purpose benchmark for code-based video generation across text-to-video (T2V), image-to-video (I2V), and video-to-video (V2V) settings. Code2Video-Compass comprises 2,104 tasks spanning 10 categories, 24 subtypes, and three complexity dimensions covering construction, dynamic animation, and state dependency. It combines tasks curated from textual instructions and visual references with corresponding T2V, I2V, and V2V tasks derived from complete professional and user-created videos. We propose a dual-level evaluation framework combining 12 objective metrics and five subjective metrics. Objective evaluation covers operational performance, video quality, text-video alignment, and reference fidelity, while subjective evaluation uses an MLLM judge to evaluate instruction following and holistic video quality. Extensive evaluation of 15 recent proprietary and open-weight MLLMs from nine families reveals that even leading models face challenges in reliably generating high-quality complete videos aligned with textual and visual requirements, with performance generally declining as construction, dynamic animation, and state-dependency complexity increases. We anticipate that Code2Video-Compass will advance reliable, coherent, and controllable code-based video generation and inspire broader progress in programmatic visual creation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 它给出了一个成体系的双层评测（12 客观 + 5 主观），并且已经跑过 15 个模型。</p>
+<hr>
+<h3 id="paper-7">7. SplatFlux: Feed-Forward 4D Gaussian Reconstruction and Generation from Video Latents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28257" rel="noopener noreferrer" target="_blank">2610.28257</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-3D, 4D-generation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Runmin Zhang, Binglin Ren, Zhu Yu, Fudong Wang, Jiangke Lin, Yichun Shentu, Si-Yuan Cao, Yi Yuan, Hui-Liang Shen</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>This work presents SplatFlux, a feed-forward latent-to-4DGS framework for both video-based 4D reconstruction and conditional 4D generation. Our key observation is that observed videos and conditionally generated content can be represented in the same pretrained video latent space, allowing both tasks to be formulated as latent-to-4DGS decoding. To construct compact and temporally coherent 4D scenes, SplatFlux introduces a static-dynamic decoupled 4D Gaussian representation that explicitly predicts dynamic probabilities for Gaussian primitives. This representation separates static scene structures from moving regions, enabling complete 4D scene construction in a feed-forward manner through static aggregation and dynamic motion interpolation. To learn static-dynamic decomposition and dynamic Gaussian motion without costly annotations, we further develop an auxiliary distillation strategy that provides pseudo dynamic masks and optical-flow cues. Extensive experiments across 3D and 4D reconstruction and generation demonstrate that SplatFlux achieves state-of-the-art performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 重建与生成被统一成同一个解码问题，且明确指出了静态-动态解耦必须是显式的而非隐式的。</p>
+<hr>
+<h3 id="paper-8">8. Beyond the Prompt: Recovering Hidden Concepts in Text-to-Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.27473" rel="noopener noreferrer" target="_blank">2610.27473</a> | <strong>Score</strong>: 8.35 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-image, safety, audit | <strong>Categories</strong>: cs.AI, cs.CR, cs.LG | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Zhengfeng Zheng, Minghong Fang</p>
+<p><strong>Affiliation</strong>: University of Louisville</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image models can generate visual concepts that their prompts never mention, and recent work shows that such associations can be implanted so that ordinary prompts trigger them. Auditing this behavior requires recovering the description that a prompt omits. Existing prompt optimizers are not well suited to this task. Gradient-based methods require backward access to the scoring encoder. Discrete evolutionary search treats semantically unrelated tokens as equally close. Language-model-guided search requires one inference call per candidate, which limits exploration. This paper presents EmbGA, an embedding-space genetic algorithm that recovers concepts present in a set of images but absent from the prompt that generated them. EmbGA keeps the population structure of genetic search but applies its operators in the token embedding space. Crossover interpolates between parent embeddings, and mutation moves an embedding toward a randomly drawn vocabulary embedding. Each offspring is then projected back to discrete tokens before scoring, so every evaluated candidate is a valid token sequence. We evaluate EmbGA on two benchmarks against six optimizers under two exploration budgets. EmbGA achieves the highest alignment when the exploration budget is large, recovers the most grounded tokens on natural images, and runs much faster than language-model-guided search.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 它把「隐藏概念」从一个比喻变成了一个可复现的恢复任务，并给出了可核查的标注体系。</p>
+<hr>
+<h3 id="paper-9">9. Offline Makes Online Better: Calibrated Cache Compression for Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28192" rel="noopener noreferrer" target="_blank">2610.28192</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-video, efficiency, cache | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Zhen Wang, Ning Lai, Qingtao Yu</p>
+<p><strong>Affiliation</strong>: Australian National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Token merging is an effective approach to reducing KV-cache memory consumption in autoregressive video generation by clustering temporally redundant tokens and retaining only a small set of representatives. Existing methods, however, typically apply a uniform merging ratio across all attention layers and heads. We observe that different layers and heads exhibit substantially different yet jointly correlated sensitivities to token merging, and that these sensitivity patterns remain consistent across prompts. Based on this observation, we introduce CALM, a Calibrated Allocation for Layer-Head Merging that uses offline calibration to improve online cache compression. Exhaustively evaluating all possible layer-head allocations is prohibitively expensive. To enable efficient calibration, we show that attention-output error strongly correlates with end-to-end video quality and can therefore serve as a lightweight proxy for allocation risk assessment. We evaluate different allocation strategies using this proxy and construct a fixed layer-head risk map offline. Given a cache budget at inference time, CALM uses dynamic programming to determine the best allocation of merging ratios. Experiments across three different autoregressive video models demonstrate that CALM consistently outperforms uniform token merging under the same memory budget, by reducing the LPIPS to original videos by around 21% with higher video-quality scores.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 它把一个常见的工程拍脑袋（统一比例）替换成了一个可离线标定的分配问题，并给出了代理指标。</p>
+<hr>
+<h3 id="paper-10">10. MoDDiT: Simple Token Routing in Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.28086" rel="noopener noreferrer" target="_blank">2610.28086</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-image, efficiency, architecture | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jarek Liesen, Matthew T. Jackson, Benjamin Ellis, Shimon Whiteson, Jakob N. Foerster</p>
+<p><strong>Affiliation</strong>: University of Oxford</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-time video generation, interactive world models, and on-device image synthesis are almost a reality. Diffusion Transformers (DiT) achieve excellent sample quality, shifting the bottleneck to the throughput of the models themselves. Natural images are inherently sparse, as large portions of an image are often background, contribute little to the scene content, and are easy to denoise. DiTs fail to exploit this sparsity, as they process image tokens statically and uniformly. We propose MoDDiT, a simple architecture modification that learns to route tokens through both MLP and self-attention operations. By routing tokens through both blocks independently, MoDDiT allows for dynamic compute allocation in MLPs that varies across tokens, images, and denoising timesteps. Using MoDDiT to train image generation models from scratch significantly reduces computational costs of training and inference, processing as few as 12.5% of the tokens. By increasing sparsity and model depth, MoDDiT reduces costs and improves generation performance over unrouted baselines. The learned allocation is interpretable, revealing how computation varies with visual content and noise level. We also use MoDDiT to train video generation models, where allocation correlates with motion, and to distill a dense bidirectional video model into a sparse autoregressive student.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 它把「图像是稀疏的」这个一直没人写进 DiT 架构的先验，落成了可学习的 token 路由。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-21">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

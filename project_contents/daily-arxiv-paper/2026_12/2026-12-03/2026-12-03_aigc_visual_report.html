@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-03 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-03">← Daily arXiv Digest</a><span>/</span><span>2026-12-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-03 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?</a>
+<a href="#paper-2">2. CrossSwitch: Can Video Generators Combine Evidence Split Across Videos?</a>
+<a href="#paper-3">3. The Latent Clock: Predicting and Repairing Collision Failure in Video Generation</a>
+<a href="#paper-4">4. EnLA: Enriching Linear Attention for Diffusion Transformers</a>
+<a href="#paper-5">5. PhysQ2QBench: Trustworthy Evaluation of Physical Consistency in Video Generation from Qualitative to Quantitative</a>
+<a href="#paper-6">6. LiveSeed: Attention Entropy Knows Which Seeds to Keep</a>
+<a href="#paper-7">7. Video-PiD: One-Step High Resolution Streaming Pixel Diffusion Renderer for Video World Models</a>
+<a href="#paper-8">8. Vistral: Streaming Egocentric Video Generation Grounded in Exocentric 3D</a>
+<a href="#paper-9">9. CHARM: Compressible Hilbert Order Autoregressive Model for Image Generation</a>
+<a href="#paper-10">10. GeoDYN: 4D Geometry-Grounded Video Diffusion for Dynamic View Synthesis</a>
+<a href="#paper-11">11. SparkStreamer: A unified acceleration framework for streaming audio-visual generation</a>
+<a href="#paper-12">12. Native Autoregressive Few-step Video Diffusion Model</a>
+<a href="#paper-13">13. Reusable Latent Reward Interfaces for Diffusion Alignment</a>
+<a href="#paper-14">14. CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</a>
+<a href="#paper-15">15. DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</a></details></aside><article><h3 id="paper-1">1. Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.38456" rel="noopener noreferrer" target="_blank">2611.38456</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, subject-driven, video-evaluation, generalization, benchmark, University of North Carolina at Chapel | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zun Wang; Kenan Deng; Daniel Blackburn; Linlin Lu; Junbang Liang; Yu Lou; Mohit Bansal; Shan Yang</p>
+<p><strong>Affiliation</strong>: University of North Carolina at Chapel Hill; Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Subject-driven video generation aims to produce videos that incorporate user-provided reference subjects. Current evaluation uses free generation followed by reference-similarity scoring, which rewards a shortcut: models can score highly by reproducing visible cues from the references while avoiding transformations that would test whether the subject is truly preserved beyond the conditioning input. We design anchored evaluation: controlled settings in which generation is anchored to held-out targets of the same subject. Each probe withholds target content from the model&#39;s conditioning, so success requires using the references to infer unseen content, rather than copy-pasting what was given. We instantiate two probes. (1) Viewpoint control specifies target geometry via depth-based warping, leaving occluded regions that the model must complete using subject appearance from the references. (2) Degradation-recovery corrupts held-out videos showing the subject in real-world contexts that differ from the references, then recovers them conditioned on those references; recovery requires cross-context generalization of identity and inference of state dynamics. Both probes need only lightweight changes to the inference loop of flow-matching models, require no retraining, and generalize across architectures. Across seven strong models, rankings shift sharply: VACE-14B ranks first conventionally, but Phantom-14B, ranked last, leads under anchored evaluation. Moreover, conventional scores strongly correlate with the gain from providing ground-truth references (Pearson r = 0.91), suggesting they largely measure copying ability. Human comparisons further show that anchored scores align much better with human judgments than conventional scores. Analysis reveals distinct failure modes: copy-paste models drift at unseen viewpoints, and no model adaptively balances copying and generalization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本轮 aigc_generation 最高分论文：指出自由生成加参考相似度的传统主体驱动视频评测奖励复制粘贴，anchored 评测下 7 个模型排名大改（VACE-14B 常规第一 0.739、Phantom-14B 常规末位 0.633 却居首），且常规分与提供真值参考的增益相关系数达 0.91。</p>
+<hr>
+<h3 id="paper-2">2. CrossSwitch: Can Video Generators Combine Evidence Split Across Videos?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.39078" rel="noopener noreferrer" target="_blank">2611.39078</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, cross-video-reasoning, video-generation, shortcut-diagnosis, training-data, New York University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Sara Ghazanfari; Farshad Khorrami; Prashanth Krishnamurthy; Siddharth Garg</p>
+<p><strong>Affiliation</strong>: New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>CrossSwitch tests cross-video reasoning in generation: producing a view whose attributes require evidence split across two input videos. Existing generation benchmarks do not directly test this dependence. In our controlled task, one video reveals two cubes&#39; colored patches, another identifies the acting cube, and the output must show the actor&#39;s correct patch. Paired interventions test correspondence through shared positions (layout) or simultaneous observations (synchrony). A two-video adaptation of AnyView learns synchrony late under ordinary training. A diagnostic probe shows that diffusion and flow-matching models copy an incorrect answer planted in the noisy input despite conflicting videos. The task then lets us test answer removal through noisy-input swap, midpoint erasure and recoloring. Combined with Min-SNR, noisy-input swap reaches 80.3% paired accuracy after 10,000 updates on fresh scenes at 256 pixels, versus 58.9% for a learning-rate-tuned baseline. Gains hold at a shared learning rate, where midpoint and recoloring perform similarly with Min-SNR. Longer training narrows the swap&#39;s advantage. Two blind raters support the combination, but human checks reveal method-dependent scorer errors. Noisy-input swap also improves a real-video test requiring both inputs. CrossSwitch thus enables measurement and diagnosis of cross-video reasoning in generation; answer removal and loss reweighting speed learning by the automatic score, while copying&#39;s causal role remains unresolved.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 方法论最独特的一篇：构造跨视频证据组合任务，并诊断出扩散与流匹配模型会照抄噪声输入里预埋的错误答案；配合 noisy-input swap 后 10,000 次更新达到 80.3% 成对准确率，对比调过学习率的基线只有 58.9%。</p>
+<hr>
+<h3 id="paper-3">3. The Latent Clock: Predicting and Repairing Collision Failure in Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.39271" rel="noopener noreferrer" target="_blank">2611.39271</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-tokenizer, collision-failure, physical-consistency, temporal-compression, Xi&#39;an Jiaotong-Liverpool University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Taoran Fu; Ziqian Wang; Haoyang Wu; Huanyao Zhang; Ji Jiang; Jiepeng Zhou; Long Bai; Qinghua Zhao</p>
+<p><strong>Affiliation</strong>: Xi&#39;an Jiaotong-Liverpool University; Beijing Institute of Technology; Huazhong University of Science and Technology; Peking University; The Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent video generation models apply temporal compression, which encodes each group of consecutive frames into a single latent representation. Wan2.2-TI2V-5B and LTX-Video, two such models, fail to generate an accurate collision in all 224 test cases of a falling ball. To study collision failure, we build LatentClock-Bench, about 120,000 simulated videos of a ball hitting the ground, a wall, or another ball, each with a known collision time, ball speed, and ball size. For our models trained on LatentClock-Bench, collision failure rises with the distance that the ball moves within one group relative to the ball size, a distance that grows with the ball speed and the number of frames per group. Collision failure also varies with where the collision falls within a group and repeats one group later. When existing models encode and decode these videos, up to 58.3% of collisions fail, and 64% of all failed collisions have a wrong speed after the collision. Based on these findings, we propose Adaptive Latent Clock (ALC), which keeps the number of frames per group fixed, concentrates frames around each collision time to shorten this distance, and supervises the speed after the collision in encoder and decoder training. Experiments show that collision failure falls from 28.1% to 4.8% on LatentClock-Bench and from 121 to 30 of 152 videos regenerated by LTX-Video.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 视频生成时序压缩失效的定量诊断：Wan2.2-TI2V-5B 与 LTX-Video 在 224 个落球用例上全部生不出正确碰撞，作者用约 12 万条 MuJoCo 仿真视频定位到单帧组内位移与球尺寸之比，ALC 把碰撞失败率从 28.1% 压到 4.8%。</p>
+<hr>
+<h3 id="paper-4">4. EnLA: Enriching Linear Attention for Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40678" rel="noopener noreferrer" target="_blank">2611.40678</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, linear-attention, diffusion-transformer, efficient-attention, image-generation, BII | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Soumya Banerjee; Vinay Kumar Verma; Xiang Cheng; Ricardo Henao; Lawrence Carin</p>
+<p><strong>Affiliation</strong>: BII, A*STAR; Department of Electrical and Computer Engineering, Duke University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion transformers generate high-quality images, but the quadratic cost of softmax attention makes long token sequences expensive. Linear attention removes this cost by summing the key-value outer products of all tokens into one shared state per head, which every query then reads; this uniform aggregation, however, degrades generation quality. We propose EnLA, which enriches the keys and values before they are aggregated. A lightweight spatial mixer network (SMN), built from pointwise and depthwise convolutions, mixes features across attention heads and across neighboring spatial positions, and outputs signed residual corrections to the kernel-transformed keys and to the values. Queries and the key-based normalization are left unchanged, so the operator remains linear in the number of tokens. On ImageNet-1K class-conditional generation, EnLA improves FID over vanilla linear attention, LiT, and softmax attention at every DiT scale from S/2 to XL/2 (e.g., 18.40 vs. 22.03 and 19.68 for linear and softmax attention on DiT-XL/2 without guidance). EnLA also improves FID when finetuning a pretrained SANA text-to-image model on three datasets, and improves ImageNet-1K classification accuracy on DeiT backbones. An analysis of the trained model shows that the key corrections account for most of the change in the attention readout.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 线性注意力在 DiT 上质量掉得厉害（DiT-S/2 的 FID 从 softmax 的 68.55 升到 84.65），EnLA 在聚合前用空间混合网络给键值打带符号残差修正，DiT-XL/2 无引导 FID 做到 18.40，优于线性注意力的 22.03 与 softmax 的 19.68，且算子对 token 数仍保持线性。</p>
+<hr>
+<h3 id="paper-5">5. PhysQ2QBench: Trustworthy Evaluation of Physical Consistency in Video Generation from Qualitative to Quantitative</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.40807" rel="noopener noreferrer" target="_blank">2611.40807</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, physical-consistency, video-benchmark, quantitative-eval, world-model, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yakun Cui; Bocheng Zeng; Wangchenhui Wu; Hang Du; Baijia Yu; Tiantian Geng; Chenye Wang; Yuyao Zhang; Sirui Han</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; Shenlan Lab; Beijing University of Posts and Telecommunications; Zhongguancun Laboratory; University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generators serve as world models and supply training data for embodied agents. A falling ball can look convincing even when it accelerates at the wrong rate. When qualitative and quantitative tests use different scenes, it is hard to separate errors in the physics from differences in scene difficulty. PhysQ2QBench tests physical consistency at five levels on the same controlled scenes, from qualitative behavior to numerical agreement. Its 594 inputs support 1,231 evaluation samples across 23 tasks in six physics families, including optics, electromagnetism and thermal physics, with a separate acoustic extension. We validate evaluators on matched examples, checking qualitative judgments against public annotations or simulator states and depth estimates against independent 3D trajectories. We derive dimensionless targets from physical laws without filmed references. Ratios cancel a common image scale, but motion in depth can change that scale across frames. Our depth correction reduces depth-ratio error from 12.5% to 4.6% on motion-capture data. In generated videos, correction changes quantitative scores more on tracks with larger depth excursions. The two proprietary models lead the six open-weight models on all three qualitative levels (mean L0 scores of 3.41 versus 2.53 out of 5). Between-instance scores fall below within-instance scores in 42 of 48 model--family comparisons. For MiniMax-H3 and Seedance 2.5, mean agreement rises from the early to the middle window for each of four laws. Six of the eight curves then decline, including all four for uniform motion and constant acceleration. Objects in the same scene respond more similarly than the law predicts in 77.2% of MiniMax-H3 videos and 73.7% of Seedance 2.5 videos. MiniMax-H3 retains less of the predicted contrast (median 0.168 versus 0.330).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 视频生成物理一致性的分层评测基准：594 个输入支撑 1,231 个评测样本，覆盖 23 个任务与 6 个物理族，L0 到 L4 五级从定性走到定量；深度比误差经校正从 12.5% 降到 4.6%，两个闭源模型 L0 均分 3.41，明显高于 6 个开源权重模型的 2.53。</p>
+<hr>
+<h3 id="paper-6">6. LiveSeed: Attention Entropy Knows Which Seeds to Keep</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.00114" rel="noopener noreferrer" target="_blank">2612.00114</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, attention-entropy, seed-selection, inference-efficiency, text-to-image, SketchX | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Alex J. McDermott; Silpa Vadakkeeveetil Sreelatha; Anjan Dutta; Yi-Zhe Song</p>
+<p><strong>Affiliation</strong>: SketchX; People-Centred AI, University of Surrey</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Picking the best of several seeds is the simplest way to spend more compute on a text-to-image diffusion model, but also wasteful: every candidate is completed, then judged by an evaluator. Early-pruning methods still need a judge: a reward model on decoded previews, a trained probe, or subject tokens extracted by a language model. We show that the generator already carries its own quality signal. The entropy of its self-attention (U-Nets, Hunyuan-DiT) or joint attention (MMDiTs), read during the first denoising steps, predicts how people will rate the finished image. On 800 expert-rated images, it correlates with image quality at Spearman 0.40 and 0.38 (SDXL, SD3.5-Medium), above seven tested post-hoc evaluators (&lt;= 0.23), without decoding, auxiliary networks, or prompt annotation. LiveSeed turns this reading into a live selector: the N seeds of a prompt run as one batch, are scored at one or two early exits, and only the survivors are completed. Two findings shape the design: seed ranking requires within-prompt calibration rather than cross-prompt rating prediction, and the signal reflects emerging layout coherence rather than object presence. Under ABSS&#39;s protocol, with competing methods rerun on identical seeds across six backbones, LiveSeed-Max outperforms ABSS in 42 of 54 held-out comparisons and is never significantly worse. Selecting one of ten seeds costs 1.4-2.2x the time of one image, versus 10-14x for completing and scoring all ten. A crowd study of 28,800 ratings and 3,003 expert-ranked prompts further supports improved human preference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把多种子择优的成本降下来：直接读生成器自身自注意力与联合注意力的熵，在 800 张专家评分图上与画质相关系数达 0.40（SDXL）和 0.38（SD3.5-Medium），高于 7 个事后评测器的 0.23 以内水平；十个种子里选一个只需 1.4 到 2.2 倍单图时间而非 10 到 14 倍。</p>
+<hr>
+<h3 id="paper-7">7. Video-PiD: One-Step High Resolution Streaming Pixel Diffusion Renderer for Video World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.01206" rel="noopener noreferrer" target="_blank">2612.01206</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, pixel-space-rendering, video-world-model, one-step-diffusion, streaming, University of Science and Technology of | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Xijun Wang; Yizhen Zhang; Zanwei Zhou; Yuchi Xu; Liangyu Yuan; Yicheng Ji; Wenbo Su; Xin Li; Zhibo Chen; Bo Zheng</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Alibaba Group; Shanghai Jiao Tong University; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interactive video world models require high-fidelity, temporally coherent visual feedback under tight latency constraints, yet low-resolution latents and accelerated sampling degrade visual quality. Standard backends decode latents with a native VAE before applying separate video refinement, incurring sequential overhead. We present Video-PiD, a streaming pixel-space diffusion renderer that directly maps generative latents to high-resolution, temporally coherent video in one forward pass per chunk, unifying decoding, upsampling, and detail synthesis. A visual transformer organizes spatiotemporal context while a parallel causal pixel branch synthesizes fine detail, using block-causal attention and bounded state for continuous output. Lightweight conditioning interfaces allow this shared renderer to support diverse upstream generators with different latent representations. To build this rendering prior from scratch without pretrained video backbones, we use a perturbation-conditioned progressive curriculum across spatial, temporal, and multi-resolution stages. We then adapt this prior to generated output distributions using generated inputs paired with enhanced pseudo-HQ targets, mitigating synthesis blur, visual hallucinations, and autoregressive flicker. Finally, spatial and temporal adversarial post-training enables one-step rendering with fine visual detail and temporal coherence. At 2560 x 1440 on GenRender-300, Video-PiD improves all four perceptual quality metrics across five video generators while achieving a 2.06-2.09x speedup and reducing peak GPU memory by 8.1-11.2% over native VAE decoding followed by FlashVSR Plus Turbo.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 视频世界模型的高分辨率渲染后端：把解码、上采样与细节合成统一成每个 chunk 一次前向的像素空间扩散渲染，2560×1440 下四项感知指标全面提升，五个生成器上 MUSIQ 提升 1.9 到 3.4 分，相对原生 VAE 加 FlashVSR Plus Turbo 提速 2.06 到 2.09 倍、峰值显存降 8.1% 到 11.2%。</p>
+<hr>
+<h3 id="paper-8">8. Vistral: Streaming Egocentric Video Generation Grounded in Exocentric 3D</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03175" rel="noopener noreferrer" target="_blank">2612.03175</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, egocentric-video, 3d-grounding, autoregressive-generation, scene-consistency, Eindhoven University of Technology | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Yunyi Chen; Yang Gao; Wuyang Li; Yu-Cheng Chou; Xingrui Wang; Jiahao Wang; Jinghao Zheng; Shengze Jiang; Alexandre Alahi</p>
+<p><strong>Affiliation</strong>: Eindhoven University of Technology; EPFL; Johns Hopkins University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models often synthesize visually plausible yet scene-inconsistent content, hallucinating unobserved regions from learned priors. Over long autoregressive roll-outs, these hallucinations compound and cause the generated video to drift away from the actual environment. A simultaneous third-person exocentric video provides an independent observation of the physical scene that can ground first-person egocentric generation in reality. However, bridging the extreme viewpoint gap between third- and first-person cameras while maintaining this grounding over long horizons remains challenging. We present Vistral, a reality-grounded streaming exo-to-ego video generator. Given an initial egocentric frame and a target camera trajectory, Vistral lifts the exocentric video into a cached 3D point cloud once and renders it into each target egocentric view chunk by chunk. These rendered observations are injected into the history pathway of a frozen autoregressive video diffusion model at the temporal positions of the frames being denoised. Because every chunk is re-rendered directly from the observed 3D scene rather than prior generated frames, the grounding signal does not depend on the generated history, reducing long-horizon drift. On Ego-Exo4D, Vistral achieves the best image fidelity (PSNR, SSIM, LPIPS and CLIP-I) on both seen and unseen clips. Over 30-second roll-outs, it reduces FID by 32.4% (from 102.3 to 69.2) relative to autoregressive EgoX and depth error by 31% relative to the strongest baseline, and, compared with the same Helios backbone without exocentric input, it reduces FID by 21% and 3D point-tracking error by 53%. With the exocentric geometry cached, it generates a 30-second clip in 1.7 minutes on a single H100 GPU.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把同时拍摄的第三人称视频一次性抬成缓存点云，再逐 chunk 重渲染注入冻结的 Helios 自回归扩散历史，30 秒 rollout 的 FID 相对自回归 EgoX 从 102.3 降到 69.2（降 32.4%），深度误差降 31%，同骨干接入第三人称几何还可把 3D 点跟踪误差压低 53%。</p>
+<hr>
+<h3 id="paper-9">9. CHARM: Compressible Hilbert Order Autoregressive Model for Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03308" rel="noopener noreferrer" target="_blank">2612.03308</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-image-generation, hilbert-order, kv-cache-compression, throughput, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Enhan Zhao; Jingxing Gao; Sen Ye; Yuanrui Zhang; Wei Wu; Di He</p>
+<p><strong>Affiliation</strong>: Peking University; Ant International, Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In this paper, we present CHARM, a Compressible Hilbert Order AutoRegressive Model that jointly considers spatial locality and inference efficiency in generation-order design. CHARM adopts the Hilbert order, a recursively constructed traversal that keeps contiguous intervals in the generation sequence spatially concentrated. By introducing the notion of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span>-Hölder locality, we prove that the Hilbert order achieves the optimal exponent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">β=1/2</annotation></semantics></math></span>, which in turn guarantees high local-context coverage. In contrast, raster and diagonal zigzag orders admit only the trivial exponent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">β=0</annotation></semantics></math></span>, leaving their worst-case local-context coverage without any non-trivial guarantee. We further show that the Hilbert order naturally induces meaningful spatial blocks for compression. To show this, we introduce a power-of-four partition for any sequence whose intervals always correspond to square regions at multiple scales under Hilbert order. Using learned summary tokens to represent each such region with a single KV cache entry, CHARM reduces the attention computation to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^2\log n)</annotation></semantics></math></span> and KV cache space to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(\log n)</annotation></semantics></math></span>. On class-conditional ImageNet generation, our recursively compressed 1.5B model achieves 1.64 FID at 256 resolution and 1.87 FID at 512 resolution. Across model scales and resolutions, CHARM improves throughput by up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19.75</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">19.75\times</annotation></semantics></math></span> over matched uncompressed baselines, achieving a favorable balance between generation quality and efficiency. Additional experiments show that the same design extends to continuous-latent autoregression.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 从生成顺序入手做效率：证明 Hilbert 序的 β-Hölder 局部性指数最优为 1/2，而 raster 与对角 zigzag 只有平凡的 0；据此用学习到的摘要 token 把方形区域压成单个 KV 条目，1.5B 模型在 ImageNet 256 与 512 上 FID 为 1.64 与 1.87，吞吐最高提升 19.75 倍。</p>
+<hr>
+<h3 id="paper-10">10. GeoDYN: 4D Geometry-Grounded Video Diffusion for Dynamic View Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03356" rel="noopener noreferrer" target="_blank">2612.03356</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 4d-gaussian, feature-transport, dynamic-view-synthesis, geometry-prior, KAIST | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Minjun Kang; Inkyu Shin; Myungchul Kim; Seungho Han; In So Kweon; Kuk-Jin Yoon</p>
+<p><strong>Affiliation</strong>: KAIST; Luma AI; Hanyang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dynamic novel view synthesis requires both geometric consistency with the observed video and the ability to synthesize unobserved regions. Existing geometry-conditioned generative methods render a reconstructed 4D prior into the target view and encode the resulting incomplete view as a condition, so its holes and rendering artifacts spread into the latent features of the video diffusion backbone. We therefore argue that how the prior is delivered can matter as much as backbone scale, and introduce GeoDYN, which uses a 4D Gaussian prior to transport source-video features, rather than rendered appearance, to target cameras and scene times at multiple DiT blocks of the backbone. Each GeoDYN block refines the transported features and fuses them adaptively, reducing geometry guidance in weak-prior regions, where the geometry prior covers little of the target view. With the same 1.3B backbone, geometry prior, and training datasets, GeoDYN reduces LPIPS by 34% and FID by 48% relative to a pixel-rendering baseline on the Cam<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span>Time benchmark, with a weak-prior PSNR gain more than twice the strong-prior gain (2.7 versus 1.2 dB). With a 14B backbone and 3.4<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> less training data than a 14B pixel-rendering baseline, GeoDYN achieves the lowest FID on two monocular benchmarks and outperforms that baseline in fidelity across spatial and temporal control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 论证几何先验的投递方式和骨干规模同样重要：GeoDYN 用 4D 高斯传输源视频特征而非渲染外观，1.3B 骨干在 Cam×Time 上相对像素渲染基线 LPIPS 降 34%、FID 降 48%，弱先验区 PSNR 增益 2.7 dB 是强先验区 1.2 dB 的两倍多；14B 版本还少用 3.4 倍训练数据。</p>
+<hr>
+<h3 id="paper-11">11. SparkStreamer: A unified acceleration framework for streaming audio-visual generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04263" rel="noopener noreferrer" target="_blank">2612.04263</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, streaming-generation, quantization, sparse-attention, consumer-gpu, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yuxi Liu; Zhengyang Huang; Haiming Sun; Shikun Ruan; Tengxu Sun; Tianle Liu; Baole Ai; Ang Wang; Haoyu Li; Jiamang Wang; Lin Qu; Yixiang Cai</p>
+<p><strong>Affiliation</strong>: Peking University, Melon Group; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>MiniMax-H3, a 33B diffusion model, generates video with stereo sound at a quality smaller models cannot match, but it renders whole clips offline, and its weights do not fit on a consumer card. SparkStreamer is a unified acceleration framework for streaming audio-visual generation: it turns the frozen H3 into a model that generates video and stereo sound chunk by chunk (0.7 s of 24 fps video per 5-latent chunk, 4 denoising steps), from text, a first frame and a camera trajectory, for 20 s video generation. Sparse attention and MXFP8 quantization enter the pipeline as training stages, each placed where streaming makes it learnable, so the released model is the accelerated model. A 20 s rollout generates 22.0x faster than native H3 on four H200 GPUs (33.0 s DiT, 14.6 fps); on four consumer RTX 5090 GPUs without NVLink, a 20 s rollout of the Stage-5 model finishes end to end in 96.62 s (23.3x faster than 50-step native H3 at 2,250 s) with constant per-chunk latency, and a single RTX 5090 runs this full 33B audio-visual model, finishing a 6.6 s request in 126.7 s within 29.1 GiB.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 把 33B 的 MiniMax-H3 塞进消费级卡并流式出带立体声的视频：七阶段训练把稀疏注意力与 MXFP8 量化按流式才学得动的位置插入，四张 RTX 5090 上 20 秒 rollout 端到端 96.62 秒（比 50 步原生 H3 的 2250 秒快 23.3 倍），单卡 6.6 秒请求在 29.1 GiB 内 126.7 秒完成。</p>
+<hr>
+<h3 id="paper-12">12. Native Autoregressive Few-step Video Diffusion Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.04334" rel="noopener noreferrer" target="_blank">2612.04334</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-video, few-step-distillation, kv-cache, video-generation, HKU MMlab | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Haoyu Wu; Weiyang Jin; Sijin Chen; Jun-hao Zhuang; Yaowei Li; Zihan Su; Songchun Zhang; Yuming Li; Zeyue Xue; Xihui Liu</p>
+<p><strong>Affiliation</strong>: HKU MMlab; Joy Future Academy, JD</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring an additional ODE-init stage to bridge the gap between bidirectional and AR models, yielding suboptimal performance. Our method introduces (1) multi-step autoregressive video pretraining with an independent KV writer and Decoupled Muon optimizer for faster convergence and better performance; and (2) Causal Score Distillation (CSD) that removes the need for a bidirectional score model in few-step distillation. For image-to-video generation on UCF-101, our NAR consistently outperforms the bidirectional model by 21.5% and bidirectional-teacher-forcing training by 24.2% in FVD. Evaluated on VBench text-to-video generation, our NAR outperforms Wan2.1-1.3B and MAGI-1-4.5B, and is comparable to Causal Forcing. To the best of our knowledge, we present the first complete native autoregressive video pipeline from pretraining to few-step distillation, achieving high-quality, few-step video generators.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 给出不依赖双向预训练的原生自回归视频流程：多步 AR 预训练用独立 KV 写入器与 Decoupled Muon 解决梯度冲突，再用 Causal Score Distillation 去掉蒸馏对双向 score 模型的依赖，UCF-101 上 FVD 相对双向模型低 21.5%、相对双向教师强制低 24.2%，VBench 上 2B 多步模型总分 84.70。</p>
+<hr>
+<h3 id="paper-13">13. Reusable Latent Reward Interfaces for Diffusion Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.02052" rel="noopener noreferrer" target="_blank">2612.02052</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, latent-reward, reward-model, diffusion-alignment, best-of-n, Beijing University of Posts and | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yuwei Zhang; Chubin Chen; Hao Chen; Zongyan Zhang; Yonggang Qi</p>
+<p><strong>Affiliation</strong>: Beijing University of Posts and Telecommunications; Tsinghua University; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward-based alignment has become a key technique for improving diffusion and flow models. Existing reward models, however, operate on decoded images and recent latent reward models remain tightly coupled to specific generators, requiring repeated large-scale preference training for each diffusion architecture. Consequently, latent reward evaluation has yet to become a reusable infrastructure for alignment. In this work, we target a reusable latent reward interface consisting of LATENT CRITIC and LATENT BRIDGE. LATENT CRITIC predicts human preference directly from noisy diffusion latents using features extracted from a frozen diffusion backbone, enabling decoding-free reward evaluation at arbitrary noise levels with a single forward pass. LATENT BRIDGE further aligns heterogeneous latent spaces to a shared canonical representation without additional preference annotations or retraining of the critic. Together, they amortize the cost of latent reward modeling across both architectures and alignment pipelines, replacing repeated large-scale preference training with inexpensive annotation-free latent adaptation. Experiments on multiple diffusion backbones demonstrate that the proposed framework enables a single frozen critic to be reused across heterogeneous generators for both post-training and inference-time alignment, while achieving up to 1.36 times faster post-training and 1.77 times faster inference without sacrificing alignment quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把潜空间奖励模型做成可复用基础设施：一个冻结 critic 在任意噪声级直接读噪声潜变量打分，配 Latent Bridge 把异构潜空间对齐到共享规范表示，无需再为每个生成器重做大规模偏好训练；后训练提速 1.36 倍，Best-of-N 推理提速 1.44 到 1.77 倍。</p>
+<hr>
+<h3 id="paper-14">14. CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.02452" rel="noopener noreferrer" target="_blank">2612.02452</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, rl-post-training, consistency-reward, world-model, long-horizon, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Junyuan Xiao; Yawen Shao; Siyu Ren; Xin Zhou; Jingqi Tian; Cheng Chen; Kepan Nan; Chen Zhao; Zhennan Chen; Zhehan Kan; Yanlin Liu; FengJiao Chen</p>
+<p><strong>Affiliation</strong>: Tsinghua University; University of Science and Technology of China; Meituan; Huazhong University of Science and Technology; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interactive video world models often struggle to preserve scene identity and geometry across viewpoint changes and extended exploration. We present CohereWorld, a reinforcement learning post-training framework that introduces two complementary rewards for spatial and long-horizon consistency. The Cross-Action Branch Consistency Reward aligns jointly visible scene content across noise-matched action branches from a shared history, while the Long-Horizon Loop Consistency Reward evaluates scene recovery at pose-matched revisits along closed camera trajectories. Both rewards combine semantic and geometric feedback, with cross-action supervision additionally anchoring information preservation to the last history observation. Together with action-following and visual-quality feedback, they form a three-level reward framework. Stagewise reward training progresses from action-and-quality warm-up to cross-action training and then loop training, with no reward evaluation or optimization at inference. We further introduce CohereBench and the accompanying CohereData to support consistency training and evaluate cross-action scene preservation and single- and repeated-loop consistency over short, medium, and long horizons. Experiments demonstrate leading cross-action and loop consistency on CohereBench and improved subject and background consistency on VBench. Systematic ablations validate the benefits of our consistency rewards and stagewise training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 交互式世界模型空间与长时序一致性的 RL 后训练：跨动作分支一致性奖励加上闭环轨迹长时程一致性奖励，配 CohereBench 在 125、253、381 帧三档时长上评测，381 帧时跨周期相位一致性从 0.9027 升到 0.9199、动作准确率从 33.84% 升到 47.80%。</p>
+<hr>
+<h3 id="paper-15">15. DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.03900" rel="noopener noreferrer" target="_blank">2612.03900</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, online-rl, few-step-diffusion, distribution-matching, video-rl, Zhejiang University | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 49</p>
+<p><strong>Authors</strong>: Zhenglin Cheng; Peng Sun; Jun Xie; Jiacheng Liu; Jiaming Liu; Jiaqi Wang; Tao Lin</p>
+<p><strong>Affiliation</strong>: Zhejiang University; SII; Westlake University; Tencent; MBZUAI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step RL methods still rely on pretrained teachers, composite training objectives, reward gradients or learned proxies, or explicit policy likelihoods. To eliminate these dependencies, we introduce DiffusionPOND, an online RL framework for few-step generators based solely on distribution matching over rollouts from the evolving policy. Using black-box rewards, DiffusionPOND ranks rollouts into positive and negative distributions and matches a mixture of the online and negative distributions to the positive target, pulling the generator toward high-reward outputs while pushing it away from low-reward ones. In text-to-image RL at four function evaluations (NFE = 4) on SD3.5-M-Turbo, DiffusionPOND leads few-step baselines on six of seven metrics and ranks among the top two methods on five of seven metrics against 40-step RL baselines. In text-to-video RL at NFE = 4 on Wan2.1, DiffusionPOND outperforms both multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and scales to 14B to improve Gemini-judged test-set video quality by 20.1% over the four-step initialization and 10.9% over the 50-step base model. Scaling further to 33B MiniMax-H3 for joint audio-video RL at NFE = 6, DiffusionPOND effectively reinforces the Pika initialization and achieves competitive performance among open-source few-step H3 models. Beyond bidirectional generators, DiffusionPOND also directly reinforces autoregressive video models, providing a simple and scalable RL framework across few-step generative paradigms. Project page: <a href="https://zhenglin-cheng.com/diffusion_pond" rel="noopener noreferrer" target="_blank">https://zhenglin-cheng.com/diffusion_pond</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 少步扩散模型的在线 RL：只用黑盒奖励把 rollout 分成正负分布并做分布匹配，不需要教师模型、组合目标、奖励梯度或显式似然；NFE=4 时在 7 项图像指标中 6 项领先少步基线，Wan2.1 1.3B 上 VBench 总分 84.25，14B 上 Gemini 判分质量较四步初始化提升 20.1%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

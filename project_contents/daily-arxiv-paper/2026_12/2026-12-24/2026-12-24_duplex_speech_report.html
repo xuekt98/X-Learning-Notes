@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-24 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-24">← Daily arXiv Digest</a><span>/</span><span>2026-12-24</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-24 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>9</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 9 篇</summary><a href="#paper-1">1. VOX: Language Models Speak in Waveforms</a>
+<a href="#paper-2">2. LiveAct: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework</a>
+<a href="#paper-3">3. DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use</a>
+<a href="#paper-4">4. Bandera: A Cascaded Multimodal Full-Duplex System with Audio-Visual Turn-Taking</a>
+<a href="#paper-5">5. NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents</a>
+<a href="#paper-6">6. ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation</a>
+<a href="#paper-7">7. Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</a>
+<a href="#paper-8">8. dots.scribe Technical Report</a>
+<a href="#paper-9">9. End-to-end Streaming Speaker-Attributed ASR for Continuous Audio</a></details></aside><article><h3 id="paper-1">1. VOX: Language Models Speak in Waveforms</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38633" rel="noopener noreferrer" target="_blank">2612.38633</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, raw-waveform-tts, llm-tts, zero-shot-tts, chunk-autoregression, Independent Researcher | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Albert Du; Yanqing Liu</p>
+<p><strong>Affiliation</strong>: Independent Researcher; Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Across generative modalities, a foundational question is re-emerging: must generative models rely on lossy tokenizers and separate decoders, or can they operate directly in raw signal space? While pixel-space vision models (e.g., JiT, PixelDiT) show that large-patch x-prediction with hierarchical refinement eliminates VAEs, zero-shot TTS still relies heavily on discrete codecs, continuous codec latents, or mel-spectrograms with external vocoders. First-generation raw-waveform TTS models such as WavTTS (160 samples at 16 kHz) and BareWave (768 samples at 24 kHz) use from-scratch non-autoregressive DiTs that require upfront duration estimates, lack KV-caching, and are incompatible with causal autoregressive multimodal LLMs. We present VOX, a single-stage framework enabling a pretrained text LLM (Qwen3-4B) to speak directly in raw 24 kHz waveforms at a 1,024-sample patch scale (24 Hz), with no discrete audio vocabulary, duration predictor, or standalone vocoder. VOX unifies inter-chunk causal autoregression (KV-cache across 2-second chunks and dynamic stopping) with intra-chunk bidirectional x-prediction flow matching. To overcome the Three Walls of large-patch raw-waveform LMs (the semantic-phase gap, frequency-resolution bottleneck, and speaker-context entanglement), VOX introduces time-frequency decoupling: (1) a dual-resolution hierarchy (24 Hz Semantic Backbone to 96 Hz Harmonic Refiner) separates semantic planning from fine harmonic synthesis; and (2) Acoustic Grounding with early-time WavLM REPA anchors phonetic formation, while late-time speaker supervision and decoupled speaker conditioning preserve speaker identity without compromising intelligibility or fidelity. Trained on 100K hours of Emilia speech, VOX achieves 2.59% WER, 0.66 SIM-O, and 3.89 UTMOS at 32 NFE on Seed-TTS-Eval (EN) in 24 kHz raw waveform space, establishing the first AR Waveform Space benchmark.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把预训练文本 LLM（Qwen3-4B）直接改造成 24 kHz 原始波形 TTS，以 1,024 采样点 patch（24 Hz）为粒度、2 秒块做 KV-cache 自回归，无需离散音频词表、时长预测器或声码器；在 Seed-TTS-Eval (EN) 上报告 2.59% WER、0.66 SIM-O、3.89 UTMOS。</p>
+<hr>
+<h3 id="paper-2">2. LiveAct: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32383" rel="noopener noreferrer" target="_blank">2612.32383</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, full-duplex, agentic-speech, speech-to-speech, barge-in, Institute of Computing Technology | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Shoutao Guo; Mengyu Bu; Yan Zhou; Yun Hong; Yang Feng</p>
+<p><strong>Affiliation</strong>: Institute of Computing Technology, Chinese Academy of Sciences; Key Laboratory of AI Safety, Chinese Academy of Sciences; University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end full-duplex speech models continuously process incoming audio and autonomously decide when to listen and speak, enabling more natural interaction than turn-based cascades. However, full-duplex dialogue demands second-level immediacy, whereas agentic tasks require long-horizon reasoning, schema binding, and variable-latency tool execution. Existing approaches either embed tools inside monolithic acoustic models, which scales poorly under spoken disfluency, or train collaborative architectures with tens of thousands of hours of supervised fine-tuning and costly reinforcement learning. We propose LiveAct, a lightweight agentic full-duplex framework that decouples floor control from asynchronous tool execution while utilizing only 1,082 hours of speech. LiveAct combines a minimalist 1s-clock delegation interface, a two-stage distractor-aware training strategy, and a non-blocking harness with optional causal speech recognition grounding and instant mid-turn barge-in abort. Across multiple benchmarks spanning duplex agentic evaluation, full-duplex interaction, and spoken dialogue, LiveAct achieves frontier open-source performance, matches or surpasses leading proprietary real-time systems in several aspects, and preserves general spoken intelligence with sub-second steady-state speaking latency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把全双工楼层控制与异步工具执行解耦：在 MiniCPM-o 4.5（8B）上仅用 1,082 小时语音数据、训练 1.32% 参数，用 1s 时钟委托接口和两阶段 distractor-aware 训练衔接非阻塞 agentic harness，并支持即时 barge-in 中断。</p>
+<hr>
+<h3 id="paper-3">3. DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32416" rel="noopener noreferrer" target="_blank">2612.32416</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, benchmark, full-duplex, voice-agent, computer-use, Institute of Software | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jingduo Pan; Kaidi Yang; Junfang Wang; Xinxin Song; Yinan Shi; Xiangyu Wang; Yawei Jueluo; Yuxiao Cheng; Zhao Yang</p>
+<p><strong>Affiliation</strong>: Institute of Software, Chinese Academy of Sciences; Institute of Computing Technology, Chinese Academy of Sciences; Huazhong University of Science and Technology; Tsinghua University; CyboPal Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in full-duplex speech models and computer-use agents have opened up new possibilities for continuous human-agent interaction. Through speech, users can guide, correct, or redirect agents while they perform computer tasks. However, existing benchmarks provide limited insight into how reliably agents adapt their ongoing actions to user speech. We introduce DuplexCUA-Bench, a bilingual benchmark for evaluating full-duplex voice agents across 15 Web and 14 native macOS applications. The 14 item types fall into six groups (baseline, disfluent opening, goal change, same goal, side talk or background, and stop). The benchmark comprises 421 Web items per language (English and Chinese) and 274 English macOS items, each with recorded and synthesized speech. We control the timing of speech playback, align speech events with element-level GUI actions, and verify the resulting application states programmatically. This framework lets us assess task success, action adjustment, responsiveness, interaction selectivity, and autonomy. We evaluated nine systems. On English Web tasks with human recordings, GPT-Realtime 2.1 and GPT-Live 1.1 (Astra) achieved similar overall pass rates (45.6% and 46.6%), yet differed sharply in their responses to stop requests, passing 26 and 4 of 30 tasks, respectively. When users spoke to someone else, GPT-Realtime 2.1 completed 5.0% (1/20) of the tasks it had passed without interruption, compared with 52.6% (10/19) for Gemini 4 Live. Because Skydive replies only in text and does not expose tool calls, we evaluated it separately on 589 of the 695 English tasks in the main evaluation. It passed 462 tasks (78.4%), with pass rates of 74.1% on the Web and 85.0% on macOS. These results show why speech and action should be evaluated together.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 面向 computer-use 的全双工语音 agent 双语基准：覆盖 15 个 Web 与 14 个 macOS 原生应用、14 种 item 类型分 6 组，含 421 条/语言 Web 题与 274 条英文 macOS 题，并在 9 个系统上同时评估任务成功与对口语插话的响应。</p>
+<hr>
+<h3 id="paper-4">4. Bandera: A Cascaded Multimodal Full-Duplex System with Audio-Visual Turn-Taking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37717" rel="noopener noreferrer" target="_blank">2612.37717</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, full-duplex, multimodal, turn-taking, cascaded-system, University of Massachusetts Amherst | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zeyuan Yang; Jiaben Chen; Yuncong Yang; Haoyu Zhen</p>
+<p><strong>Affiliation</strong>: University of Massachusetts Amherst</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>During a shared activity, an AI assistant may need to interrupt its own explanation, speak up after a prolonged silence, or remain quiet despite changes in the surrounding scene. Making these decisions requires understanding both the user&#39;s intent and the evolving visual context. We present Bandera, a cascaded multimodal full-duplex system that decouples reasoning from real-time turn-taking. A vision-language model interprets user requests and specifies what visual events to monitor, while a separate turn-taking model continuously processes audio and video to determine when to speak, wait, or interrupt. External ASR and TTS modules handle spoken interaction, allowing us to upgrade each component independently. This design enables existing vision-language models to participate in full-duplex interaction without additional training of the underlying reasoning model. On AV-DuplexBench, Bandera achieves an overall interaction score of 70.4 with Qwen3.8-27B, outperforming GPT-Realtime-2.1 by 17.7 points. Through controlled experiments, we investigate how visual guidance, temporal context, and dialogue history affect interaction decisions. Our results demonstrate the potential of modular architectures for real-time multimodal interaction and highlight the remaining challenges in determining when an assistant should intervene.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把多模态全双工拆成「VLM 决定看什么、独立 turn-taking 模型决定何时说/打断、外部 ASR/TTS 处理语音」，无需微调底层 VLM；在 AV-DuplexBench 上用 Qwen3.8-27B 取得 70.4 总分，超过 GPT-Realtime-2.1 17.7 分。</p>
+<hr>
+<h3 id="paper-5">5. NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39541" rel="noopener noreferrer" target="_blank">2612.39541</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, benchmark, voice-agent, contact-center, full-duplex, chinese, [unverified] | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: NextDuplex Team; Zheqian Chen; Jiaqiang Hong; Zhicheng Huang; Xinghua Jiang; Yuanyang Jin; Dongsen Liu; Qing Sun; Sitao Tan; Chenye Wang; Zetian Wang; Xi Wu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Telephone customer-service agents operate over narrowband channels with background bystander speech, mid-utterance pauses, overlapping turns, and strict real-time latency budgets. Isolated module tests miss real-time cross-module interactions, while adaptive multi-turn simulations diverge once two agents respond differently, preventing matched turn-level comparisons. We present NextDuplex, a three-tier benchmark for Chinese contact-center voice agents. Tier P1 benchmarks nine standalone tasks spanning target-speaker voice activity detection (VAD), automatic speech recognition (ASR), causal stereo turn control, audio and reference-text knowledge-base (KB) retrieval, text-based tool calling, and post-call form extraction and disposition classification. Tier P2 uses 300 fixed-prefix, two-track audio probes across Pause &amp; Turn-End, Overlap &amp; Barge-In, and Tool &amp; KB Grounding suites under a unified 1.5 s real-time telephony budget to compare live decisions under identical context. Tier P3 evaluates 120 multi-turn episodes (five domains x six archetypes x four controlled stress variants) in a three-view sandbox pairing an empirical caller simulator, a virtual user phone, and four-gate verification (State, Safety, Stream, and Speech gates) across cascaded (P1-P3), end-to-end speech (P2-P3), and specialized full-duplex voice agents. Across 30+ P1 models and 3,240 live P2/P3 trials, we release de-identified P1 splits and standardized, oracle-verified P2/P3 suites that expose the telephony latency-reliability-duplex trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 面向中文呼叫中心语音 agent 的三层基准：Tier P1 跑 9 个单模块任务（30+ 模型）、Tier P2 用 300 条固定前缀双轨音频探针在 1.5 s 实时预算下比较、Tier P3 含 120 个多轮 episode，共完成 3,240 次在线 P2/P3 试验。</p>
+<hr>
+<h3 id="paper-6">6. ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38581" rel="noopener noreferrer" target="_blank">2612.38581</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, reward-model, speech-expressiveness, grpo, tts, Tsinghua University | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Runchuan Ye; Weiqin Li; Haoxu Wang; Bajian Xiang; Jiawei Jin; Cheng Wen; Han Zhao; Xiangang Li; Zhiyong Wu</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Alibaba Token Foundry, Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) post-training can effectively align text-to-speech with human preferences, yet extending it to speech expressiveness leaves two open questions: can we automatically construct expressiveness preferences to augment human annotations, thereby training a reliable judge, and can we deploy such a judge as a reward model to guide RL post-training? To answer both questions, we introduce \textbf{ExpCritic}, a human-aligned expressiveness judge trained via \textbf{bidirectional synthetic preference augmentation}. We first design a bidirectional synthesis pipeline that resynthesizes flat utterances into expressive ones and vice versa while preserving text and timbre, forming clean contrastive pairs without extra labeling. Augmenting human annotations with these synthetic pairs, we fine-tune an audio large language model via pairwise modeling, reaching 82.25% AUC (+7.14% over the best baseline) on \textsc{ExpCritic-Eval} and generalizing well across related perceptual tasks. Finally, deploying ExpCritic as a reward model for GRPO in CosyVoice 3 yields 59.2%--76.5% human expressiveness win rates on SeedTTS-Eval while keeping content accuracy and speaker timbre comparable. Our code, checkpoints, and demo are available at <a href="https://github.com/QwenAudio/FunResearch/tree/main/ExpCritic" rel="noopener noreferrer" target="_blank">https://github.com/QwenAudio/FunResearch/tree/main/ExpCritic</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 针对 TTS 表现力偏好：用双向合成（平淡↔有表现力、保留文本与音色）自动造对比对并与人工标注混合，微调音频 LLM 做 pairwise 判定，在 ExpCritic-Eval 达 82.25% AUC（+7.14）；再作 GRPO 奖励模型在 CosyVoice 3 上取得 59.2%–76.5% 人类表现力胜率。</p>
+<hr>
+<h3 id="paper-7">7. Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38649" rel="noopener noreferrer" target="_blank">2612.38649</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, agentic-asr, tool-use, reinforcement-learning, entity-recognition, Alibaba Token Hub | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Yuezhang Peng; Hao-Xiang Xu; Yuxin Liu; Yunchong Xiao; Jiajun He; Wupeng Wang; Peixin Chen; Zhifu Gao; Xie Chen; Xiangang Li</p>
+<p><strong>Affiliation</strong>: Alibaba Token Hub, Alibaba Group; University of Science and Technology of China; Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models have advanced automatic speech recognition (ASR), improving multilingual and dialectal recognition and contextual understanding. However, despite accurately transcribing most of an utterance, ASR systems still struggle with emerging and long-tail entities owing to static parametric knowledge and limited coverage of prebuilt hotword retrieval resources. This paper introduces Search-Augmented Agentic ASR (Search-ASR), which trains speech agents to autonomously query Web search engines using acoustic cues and utterance context, retrieve candidate names and semantic information, and combine this evidence with the audio to produce transcriptions. We further develop a multi-stage post-training framework and a multi-agent data synthesis system that establish search capabilities through supervised finetuning and reinforcement learning while reducing redundant searches and unnecessary rewriting. Experiments on English and Chinese entity-focused ASR benchmarks show that Search-ASR outperforms all evaluated open-source baselines and remains competitive with evaluated closed-source systems. Compared with its initialization model, Qwen3-Omni, Search-ASR reduces English word error rate and Chinese character error rate by 53.1% and 25.5%, while improving entity recall in both languages.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 Web 搜索作为 ASR 语音 agent 的可调用工具：基于 Qwen3-Omni 走冷启动 SFT → search RL → rejection-sampling SFT → mixed-data RL 四阶段后训练，相对初始化模型英文 WER 降 53.1%、中文 CER 降 25.5%。</p>
+<hr>
+<h3 id="paper-8">8. dots.scribe Technical Report</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37240" rel="noopener noreferrer" target="_blank">2612.37240</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, speaker-attributed-asr, moe, gspo, overlap-speech, [unverified] | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Yufeng Ma; Jing Peng; Junfeng Tian; Da Zheng; Bohan Li; Hankun Wang; Shi Lian; Changtao Li; Chiyang Zeng; Yun Xing; Yun Tian; La Mi</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world multi-party speech transcription requires jointly determining who spoke, what was said, and when across natural conversations with frequent speaker turns, heavy overlapping speech, and varying durations. We present dots<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">.</annotation></semantics></math></span>scribe, a unified end-to-end bilingual (English and Chinese) speaker-attributed ASR (SA-ASR) model fine-tuned from Qwen3-Omni-30B-A3B-Instruct, coupling a 0.65B audio tower with a 30B-parameter (3B active) Mixture-of-Experts (MoE) language model. Primarily targeting 2-8 speaker conversations, dots<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">.</annotation></semantics></math></span>scribe processes recordings in a single inference pass without sliding windows and extrapolates to 12+ speakers and an estimated 25-30 minutes within its 64K token context. We introduce interleaved decimal timestamps for accurate temporal grounding without vocabulary expansion, and post-train the MoE language model with GSPO-token stabilized by Rollout Routing Replay (R3) and truncated importance correction (IcePOP). To expose overlap avoidance in evaluation, we pair standard transcription and diarization metrics with frame-level overlap F1 (ovF1) and Sustained Overlap Recall at 0.6 s (SOR@0.6s). Evaluated single-pass on the official blind CHiME-8 NOTSOFAR-1 single-channel test set, dots<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">.</annotation></semantics></math></span>scribe reaches 23.25% tcpWER@5s and 5.43% DER@0.25s. Across six standardized bilingual meeting splits covering short (&lt;=60 s) and long (~10 min) sessions on AMI, AliMeeting, and AISHELL-4, it achieves state-of-the-art joint transcription and diarization accuracy over open-weight and proprietary baselines. On a human-annotated out-of-domain test set spanning 18 conversational scenarios, it achieves the lowest diarization error and lowest English cpWER. Across every evaluated suite, dots<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">.</annotation></semantics></math></span>scribe obtains the highest suite-level ovF1 and overlap recall, demonstrating reliable resolution of heavy overlapping speech.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 端到端双语说话人归属 ASR（SA-ASR）：0.65B 音频塔接 30B（3B 激活）MoE，从 Qwen3-Omni-30B-A3B-Instruct 微调，用 GSPO-token 强化后训练并以 R3 与 IcePOP 稳定，单次前向处理 64K 上下文、主要面向 2–8 人对话。</p>
+<hr>
+<h3 id="paper-9">9. End-to-end Streaming Speaker-Attributed ASR for Continuous Audio</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38703" rel="noopener noreferrer" target="_blank">2612.38703</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, streaming-asr, speaker-attributed-asr, dpo, long-form-audio, Amazon AGI | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Abhinav Jain; Soumyajit Mitra; Prabhat Pandey; Mohamed Rizwan Khan; K V Vijay Girish</p>
+<p><strong>Affiliation</strong>: Amazon AGI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speaker-attributed automatic speech recognition (SA-ASR) on continuous audio must answer &quot;who spoke what and when&quot; as the audio arrives: transcribing overlapping speech, attributing every word to a speaker, and keeping those speaker labels consistent over recordings with no fixed end, all at low latency. Most existing SA-ASR systems assume offline processing of short, pre-segmented audio, and streaming systems either do not scale to long recordings or sacrifice accuracy. We present SPARC, an end-to-end streaming SA-ASR framework that consumes audio in fixed chunks whose length exposes a controllable accuracy-latency trade-off. A sliding context window with online enrollment keeps speaker labels consistent over recordings of arbitrary length, using no external speaker model, clustering, or offline reconciliation. We train it on a large-scale synthetic multi-speaker corpus with multi-task training, and refine it with direct preference optimization on its own continuous-inference outputs. On full-length AMI recordings, SPARC at low latency more than halves the cpWER of the previous end-to-end streaming system (31.9% on IHM-Mix, 44.7% on SDM), and it sets a new short-form state of the art on utterance-group AMI: 12.3% and 17.9%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 流式说话人归属 ASR：固定 chunk 输入暴露精度—延迟取舍，滑动上下文窗口加在线 speaker enrollment 维持说话人标签一致（不用外部说话人模型或聚类），并用自身连续推理输出做 DPO 精修；低延迟下把前一流式系统 cpWER 减半以上（IHM-Mix 31.9%、SDM 44.7%）。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-24">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

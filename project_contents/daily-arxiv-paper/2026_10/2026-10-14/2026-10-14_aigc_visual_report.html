@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-14 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-14">← Daily arXiv Digest</a><span>/</span><span>2026-10-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-14 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Demiurge: Forging Navigable 4D Worlds via Autoregressive Video Rerendering</a>
+<a href="#paper-2">2. Simplifying and Improving On-Policy Distillation for Few-Step Diffusion</a>
+<a href="#paper-3">3. Frequency-Step Cache: Separating Synchronization and Repair for Efficient Autoregressive Video Diffusion</a>
+<a href="#paper-4">4. Prospective Forcing: Learning to Look Ahead for Autoregressive Long Video Diffusion</a>
+<a href="#paper-5">5. Adversarial Gradient Forcing for Robust Few-Step Autoregressive Video Generation</a>
+<a href="#paper-6">6. TempoKV: Predictive KV Cache Quantization for Autoregressive Video Generation</a>
+<a href="#paper-7">7. TGuide: Faster Autoregressive Video Diffusion via Historical Trajectory Guidance</a>
+<a href="#paper-8">8. FrameFold: Response-Guided KV Cache Consolidation for Autoregressive Long Video Generation</a>
+<a href="#paper-9">9. Competition Domains Matter: Selective Head Globalization for Training-Free Sparse Attention in Video Diffusion Transformers</a>
+<a href="#paper-10">10. Look Back to Move Forward: Learning to Revisit for Agentic Compositional Image Generation</a></details></aside><article><h3 id="paper-1">1. Demiurge: Forging Navigable 4D Worlds via Autoregressive Video Rerendering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14685" rel="noopener noreferrer" target="_blank">2610.14685</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video, world-model | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 52</p>
+<p><strong>Authors</strong>: Hanxin Zhu, Jianqi Ma, Cong Wang, Zhihao Hu, Junyao Gao, Tianyu He, Junyan Lin, Jiayin Xiao, Jiateng Shou, Sen Liang, Weidong Zhang, Zhibo Chen</p>
+<p><strong>Affiliation</strong>: 4Tongji University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in video diffusion enable novel-view video synthesis from a single input video, supporting world modeling, embodied intelligence, and robotic simulation. However, existing methods process camera trajectories independently, lacking the cross-trajectory consistency needed for coherent, navigable 4D worlds. We introduce Demiurge, an autoregressive video rerendering pipeline built on a dynamic 4D point-cloud memory cache. It promotes cross-trajectory consistency through four components: (1) an appearance video diffusion model that synthesizes photorealistic novel-view videos conditioned on the 4D memory; (2) a memory-consistent video depth completion model that aligns known-region depths with cached geometry and completes missing regions, mitigating scale ambiguity and discontinuities during memory updates; (3) memory-aware dual-stream warping that provides high-fidelity visual guidance and occlusion cues for novel-view synthesis; and (4) geometry-aware video refinement that enhances perceptual quality. Extensive experiments demonstrate state-of-the-art performance and three key capabilities: coherent spatiotemporal lattice construction over dense multi-view trajectories; large-parallax video rerendering under challenging camera motions, including 180-degree rotations with no input-view overlap; and geometry-faithful outputs that can be directly optimized into high-quality 3D Gaussian Splatting representations with minimal artifacts. Project page: <a href="https://hanxinzhu-lab.github.io/demiurge_project_page/" rel="noopener noreferrer" target="_blank">https://hanxinzhu-lab.github.io/demiurge_project_page/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批相关性最高的一篇，且直接连接 AIGC 视频与世界模型两个用户核心兴趣。</p>
+<hr>
+<h3 id="paper-2">2. Simplifying and Improving On-Policy Distillation for Few-Step Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.18472" rel="noopener noreferrer" target="_blank">2610.18472</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.CV, cs.LG, eess.IV | <strong>Pages</strong>: 59</p>
+<p><strong>Authors</strong>: Jiawei Zhang, Ziyu Wan, Nanye Ma, Long Zhao, Dong Chen, Hongyu Liu, Qifeng Chen, Dongdong Chen</p>
+<p><strong>Affiliation</strong>: Microsoft Research | 1Microsoft Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step distillation reduces the sampling cost of diffusion and flow models, but existing approaches often require auxiliary score models or specialized architectures. We show that simple on-policy velocity regression already provides a strong foundation for 4-NFE generation. To represent teacher velocity variation within each coarse transition, we introduce Pivot, a training-only residual proxy that separates local corrections from the student&#39;s interval-mean prediction. We further repel the student from weaker teacher predictions, providing a lightweight mechanism for avoiding undesirable modes. The resulting framework, Simplified Matching Distillation (SMD), remains entirely regression-based, requires neither online score estimation nor adversarial training, and leaves the deployed generator unchanged. We evaluate SMD on image generation and editing, 3D generation, video synthesis, and joint audio--video generation, scaling to 33 billion parameters. At 4-NFE, SMD outperforms strong few-step baselines and surpasses multi-step teachers on several benchmarks. It also supports cross-model, multi-teacher, and causal-video distillation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「去掉辅助模型与专用架构」是一个高杠杆的简化，且直接给出 4-NFE 的基线。</p>
+<hr>
+<h3 id="paper-3">3. Frequency-Step Cache: Separating Synchronization and Repair for Efficient Autoregressive Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.15922" rel="noopener noreferrer" target="_blank">2610.15922</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Kerry Xu, Param Misra, Zachary Stenglein, Athri Karunamurthy, Fanjiang Ye, Yuke Wang</p>
+<p><strong>Affiliation</strong>: Rice University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive (AR) video generation enables long-horizon synthesis but requires repeated forward passes through large diffusion transformers. Training-free caching reduces this cost by reusing intermediate computation, yet existing controllers often couple two decisions: when to synchronize the cache exactly and how much computation to repair between synchronizations. We introduce Frequency-Step Cache (FSC), which separates these roles. FSC schedules exact full-computation anchors on a dense-to-sparse trajectory, while a lightweight latent-space risk based on frequency-resolved drift and token age controls inter-anchor repair through whole-step replay, selective token recomputation, or full repair. On SkyReels-V2, whole-step reuse provides most of the acceleration, while selective token computation is most effective as fidelity repair. A controlled ablation shows that using one reactive signal for both synchronization and repair reduces fidelity at matched latency, with the same separation advantage observed on FramePack and Matrix-Game. Across multiple autoregressive video backbones, FSC improves speed-quality trade-offs. On SkyReels-V2, FSC-Speed reaches 2.36x speedup versus MotionCache&#39;s 2.275x while improving SSIM by 0.019 and PSNR by 0.5 dB. At MotionCache-matched speed, FSC-Quality improves SSIM by 0.031 and PSNR by 1.0 dB and lowers LPIPS by 0.024. Without retuning, FSC-Quality transfers to SkyReels-V2 14B at 2.12x speedup versus 1.79x for MotionCache.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把一个耦合决策拆成两个，是本批 AR 视频缓存集群里方法论最清晰的一篇。</p>
+<hr>
+<h3 id="paper-4">4. Prospective Forcing: Learning to Look Ahead for Autoregressive Long Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14654" rel="noopener noreferrer" target="_blank">2610.14654</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Yifan Shen, Yewei Xia, Gongxu Luo, Peiyuan Zhu, Boyang Sun, Zhenhao Chen, Guangyi Liu, Guangyi Chen, Kun Zhang</p>
+<p><strong>Affiliation</strong>: 1Mohamed bin Zayed University of AI | 2Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video generators synthesize long videos through chunk-wise rollouts, yet they are typically trained to predict only the immediate future. This limited prediction horizon makes it challenging to maintain video quality over extended rollouts. To address this problem, we introduce Prospective Forcing, a multi-head prediction framework that injects long-range predictive signals into autoregressive video representations. Built on a rolling-window generator, Prospective Forcing attaches lightweight, offset-specific heads that share the same conditioning information and independently predict chunks at different future temporal offsets. By extending supervision beyond the next chunk, these heads encourage the shared history representation to retain information useful for longer-horizon prediction, supporting temporally consistent generation. At inference time, we accelerate sampling by using accepted future-chunk predictions to skip full-window backbone executions. We equip the head with learnable embeddings to generate multiple candidates for the next chunk, and a learned verifier either selects a candidate or rejects all and falls back to standard autoregressive generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「只训练预测紧邻未来」是自回归视频的一个结构性局限，与本项目日报追踪的长期记忆问题同源。</p>
+<hr>
+<h3 id="paper-5">5. Adversarial Gradient Forcing for Robust Few-Step Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14553" rel="noopener noreferrer" target="_blank">2610.14553</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Chenxi Xia, Yixuan Xu, Shan Liu, Jiapeng Wang, Maohua Li, Hanlin Tang, Kan Liu, Tao Lan, Weiyi Lu, Xinggao Liu</p>
+<p><strong>Affiliation</strong>: 1Zhejiang University, 2Alibaba Group, 3Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video generation models generate videos sequentially, with each new block conditioned on previously generated blocks. By training on the model&#39;s own rollouts, Self Forcing and its follow-up methods substantially mitigate exposure bias caused by the mismatch between training- and inference-time history distributions. However, these models still suffer from error accumulation during long-horizon generation. We identify a key underlying limitation: the model remains highly sensitive to errors in its generated history, allowing small deviations to be amplified through subsequent generations. We refer to this underexplored problem as the local history robustness gap. To address this gap, we introduce Adversarial Gradient Forcing (AGF), a framework designed to improve the robustness of few-step autoregressive video models to perturbations and accumulated errors in their own generated histories. AGF uses distribution matching gradients from future block predictions to select adversarial perturbations of self-generated histories. It then jointly trains the generator on the original and perturbed histories to improve the robustness of future generation. Extensive experiments show that AGF achieves the highest VBench Total score on 60-second video generation and the best visual quality on four-minute video generation. Notably, AGF achieves such long-horizon robustness while requiring only 5-second rollouts for training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 接续 10-08 日报 SGF+ 的梯度冲突线索，把暴露偏差的残余部分再往前推了一步。</p>
+<hr>
+<h3 id="paper-6">6. TempoKV: Predictive KV Cache Quantization for Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.15324" rel="noopener noreferrer" target="_blank">2610.15324</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Jiahui Hu, Weile Mo, Peiliang Cai, Jiacheng Liu, Jinkui Ren, Xiantao Zhang, Xiaobing Tu, Linfeng Zhang</p>
+<p><strong>Affiliation</strong>: 1 Shanghai Jiao Tong University | 2 South China University of Technology | 3 Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive (AR) video diffusion models enable streaming generation of long videos but suffer from significant memory overhead due to the rapidly growing KV cache. Existing KV cache quantization methods are primarily designed for LLMs and transfer poorly to video models, where activations exhibit different statistics and strong spatiotemporal redundancy. We observe that the video KV cache is largely predictable over time, with a clear asymmetry. Keys are highly predictable from their temporal history, while values depend primarily on the current key and need a short history of preceding values. Based on these observations, we propose \textbf{\method}, a training-free predictive KV cache quantization framework for AR video generation. \method predicts keys and values according to their distinct dependencies and stores only the residuals at low precision. Both predictors are lightweight, calibrated once offline by linear regression on a small set of BF16 samples, and remain fixed across prompts and generation runs. Experiments on Self-Forcing, Causal Forcing, and LongCat-Video-13B show that \method consistently achieves higher generation quality than existing KV cache quantization methods at comparable or higher compression ratios, reaching up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.71</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6.71\times</annotation></semantics></math></span> KV cache compression with the best overall quality--efficiency tradeoff. Our code will be released on GitHub.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「LLM 的 KV 方法迁移到视频无效」是一个具体的定量起点，不是泛泛而谈。</p>
+<hr>
+<h3 id="paper-7">7. TGuide: Faster Autoregressive Video Diffusion via Historical Trajectory Guidance</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14657" rel="noopener noreferrer" target="_blank">2610.14657</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Zhuo Chen, Bin Zou, Fanyue Wei, Lixin Duan, Angela Yao, Wen Li</p>
+<p><strong>Affiliation</strong>: 3National University of Singapore | For example, on an NVIDIA A100 GPU, 4-step Self Forcing requires 32.9 seconds of denoising to</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Can autoregressive video diffusion be accelerated further when only four denoising steps remain? Existing feature caching approaches struggle in this regime, as large feature changes between denoising timesteps undermine both direct reuse and lightweight predictors. We observe that features across video chunks remain strongly correlated at matching denoising timesteps, offering a complementary source of guidance. Building on this insight, we introduce TGuide, a framework that accelerates autoregressive video diffusion through a lightweight Anchor-Transport-Correct (ATC) predictor guided by historical sampling trajectories. Our ATC combines two complementary references: the current chunk&#39;s preceding-step features preserve its spatial structure, while the previous chunk&#39;s same-timestep features provide information at the target denoising stage. By integrating these references through spatial retrieval and adaptive correction, ATC improves velocity prediction accuracy despite the large gaps between denoising steps. To mitigate error accumulation across both denoising steps and video chunks, we train the predictor on its own autoregressive rollouts, allowing it to adapt to states shaped by its own earlier predictions. An optional confidence-aware scheduler further adjusts the quality-efficiency trade-off. Experiments on Self Forcing, Causal Forcing, and HY-WorldPlay show that TGuide preserves generation quality while achieving denoising speedups of up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.89</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.89\times</annotation></semantics></math></span> over the original 4-step generators. On Self Forcing, TGuide generalizes from 81-frame training videos to 333-frame generation, approximately four times the training length, while exceeding the original model&#39;s VBench score.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 明确限定「四步以内」这个区间，是本批唯一针对极少步场景的缓存工作。</p>
+<hr>
+<h3 id="paper-8">8. FrameFold: Response-Guided KV Cache Consolidation for Autoregressive Long Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14568" rel="noopener noreferrer" target="_blank">2610.14568</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Muyu Liu, Mingming Liu, Hong Gu, Yuyao Zhang, Qin Lu</p>
+<p><strong>Affiliation</strong>: 1ShanghaiTech University | 2vivo BlueImage Lab, vivo Mobile Communication Co., Ltd., China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In autoregressive video generation, retaining all historical key-value (KV) states increases memory usage and per-step attention costs as videos grow longer. A fixed cache budget bounds these costs but raises the challenge of preserving historical content that supports consistent, high-quality generation. Existing methods control cache size through history selection or consolidation, yet deciding what to retain and how to limit the loss of useful content remains a shared challenge. Our analysis shows that spatial queries depend on different historical content and that higher current attention coverage does not necessarily yield better long-video quality. We introduce FrameFold, a training-free KV cache consolidation method that compares the content retrieved by the same recent historical queries before and after merging to guide both representative construction and merge selection. Exploiting temporal redundancy between adjacent historical entries, FrameFold merges their KV states into shared representatives while retaining complete spatial grids. It fits value-merging coefficients in closed form by matching conditional attention responses, then selects the merge with the lowest remaining response distortion. Under matched KV cache budgets, experiments on Self Forcing and Causal Forcing at 30 and 60 seconds and on LongLive at 120 seconds demonstrate improved consistency and visual quality. Continuous eight-minute Self Forcing rollouts further show less quality degradation than the baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「固定预算下保留什么」被表述为由响应引导，而非由历史长度决定。</p>
+<hr>
+<h3 id="paper-9">9. Competition Domains Matter: Selective Head Globalization for Training-Free Sparse Attention in Video Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.14672" rel="noopener noreferrer" target="_blank">2610.14672</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Tiantian Liu, Meng Wan, Zhiqiang Liang, Jue Wang, Ningming Nie, Yangang Wang</p>
+<p><strong>Affiliation</strong>: University of Chinese Academy of Sciences, Beijing, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training-free sparse attention is a practical route to efficient video diffusion transformer inference, yet existing methods typically fix the competition domain at each query row for every attention head. Prior work primarily addresses how to estimate token-level importance within this fixed domain; whether the domain itself should adapt to head heterogeneity remains under-specified. We introduce EG-Sparse, a training-free framework that routes low-entropy heads to a grouped cross-head pool while retaining per-row local selection for high-entropy heads, using only scores already materialized by the sparse pipeline. A controlled diagnostic fixes the ranking score and varies only the competition rule: grouped cross-head selection reduces low-entropy-head reconstruction error by 9.8%, whereas forcing high-entropy heads into an all-head global pool increases it by 7.9%. Across four configurations, EG-Sparse achieves higher video quality while reducing attention density and GPU denoising latency compared with strong training-free sparse-attention baselines. Mechanism ablations further show that selective domain adaptation outperforms uniform, random, and fixed domain-assignment policies. These results support competition-domain adaptation as a distinct design axis within centroid-guided training-free sparse attention.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「域是否也应自适应」是一个被默认固定的设计，与 10-12 日报的 GeZo-SAC（评论家聚合规则处处相同）同构。</p>
+<hr>
+<h3 id="paper-10">10. Look Back to Move Forward: Learning to Revisit for Agentic Compositional Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16224" rel="noopener noreferrer" target="_blank">2610.16224</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-image, AIGC-edit | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 50</p>
+<p><strong>Authors</strong>: Zixu Wang, Xiaoran Zhao, Yahui Liu, Feng-ao Wang, Junhao Xiao, You Shu, Bing Liu, Yiting Liu, Songlei Jian, Zhiliang Tian, Dongsheng Li</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image models have made remarkable progress in visual fidelity and instruction following, yet complex compositional generation remains challenging. Existing agentic approaches address this limitation through iterative generation and editing, adapting their actions based on interaction history. However, they typically fix the continuation state (i.e., the image from which refinement proceeds) to the latest image. Since iterative editing is not necessarily monotonic, the agent may continue refining from the latest image even when it has already degraded. In this work, we introduce GenRevisit, an agentic framework that extends action selection to joint continuation-state and action selection. The agent can not only use interaction history to adjust editing instructions but also select an image candidate to edit, jointly deciding where to continue from and how to refine. We train GenRevisit with SFT followed by agentic reinforcement learning. To address the coarse credit assignment of final outcome reward in GRPO, which assigns the same trajectory-level advantage to all actions, we further propose Normalized Action Credit Assignment (NACA) to redistribute positive advantage according to each action&#39;s contribution to reducing the remaining objective. On GenEval2, GenRevisit achieves GM scores of 84.3 and 74.4 with Qwen-Image-2512 and Z-Image-Turbo, surpassing the strongest baselines using the same generators by 12.7 and 10.9 points respectively. GenRevisit achieves state-of-the-art performance on GenEval, GenEval++, and GenEval2 among baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「固定续写状态」是 agentic 编辑路线的一个未检验前提。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

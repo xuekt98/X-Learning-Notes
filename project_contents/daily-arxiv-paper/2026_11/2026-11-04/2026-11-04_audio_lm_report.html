@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-04 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-04">← Daily arXiv Digest</a><span>/</span><span>2026-11-04</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-04 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. VeriSpoof: Beyond Real or Fake with One Audio LLM</a>
+<a href="#paper-2">2. ReListen: Training-Free Evidence Localization in Hour-Long Audio with Frozen Audio Language Models</a>
+<a href="#paper-3">3. Do Multi-Turn Conversational Capabilities Carry Over from Text to Speech? A Parallel Multilingual Benchmark</a>
+<a href="#paper-4">4. Confidence-Aware Aggregation for Multimodal Audio Reasoning</a>
+<a href="#paper-5">5. The Right Source Is Not Enough: Understanding History Interference in Speech-LLM Memory</a>
+<a href="#paper-6">6. SciPhi-Chat: Training a Spatial Audio Agent for Question Answering, Dialogue, and Tool Use</a>
+<a href="#paper-7">7. PianoBench: Evaluating Musical Perception and Reasoning in Language Models</a>
+<a href="#paper-8">8. ufakzeka-kulak: Building and Evaluating a 31.6M-Parameter Turkish Speech Recognizer from Scratch</a>
+<a href="#paper-9">9. Clean-anchored excess-emission control for CTC adaptation under competing speech</a>
+<a href="#paper-10">10. Attendance-guided speaker enrollment across meetings</a></details></aside><article><h3 id="paper-1">1. VeriSpoof: Beyond Real or Fake with One Audio LLM</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04634" rel="noopener noreferrer" target="_blank">2611.04634</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, deepfake-detection, audio-language-model, generator-attribution, rationale-grounding, University of Melbourne | <strong>Categories</strong>: cs.CR, cs.SD, eess.AS | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Yang Xiao; Ting Dang</p>
+<p><strong>Affiliation</strong>: The University of Melbourne</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A speech deepfake detector estimates whether a recording is synthetic, but a forensic analyst also asks which system produced it, whether recordings share a source, and what evidence supports each conclusion. We present VeriSpoof, an audio language model that unifies five tasks with shared weights: deepfake detection, generator attribution (generator, acoustic model and vocoder), recording-condition analysis, synthesized-span localisation, and source verification. Each decision is supported by grounded rationales whose statements can be independently verified. Answers are scored by sentence likelihood, allowing detection and source verification to be thresholded without separate heads. Rationale statements can be checked against waveform measurements, span labels, or generator metadata. Counterfactual examples train decisions to follow the stated evidence. Across the 14 Speech-DF-Arena test sets, VeriSpoof-Plus achieves 2.14% pooled EER, ranking third of 28 systems and first among open-weight systems. VeriSpoof-Base, trained only on official training splits of eight corpora, achieves 4.43% EER, less than half that of the next open-weight detector. With the same weights, VeriSpoof-Plus verifies whether recordings from generators unseen in training share a source at 6.2% EER. Controlled studies show that the audio representation governs detection, the LLM governs recording comparison, and source supervision is necessary for neural-codec fakes. Statement-checkable rationales catch partial fakes missed by one-step answers (99.6% vs. 78.4% on PartialEdit) and determine decisions under edits unseen in training (99.5%). Training updates only 29.7M of 2.85B parameters, fitting a single 24 GB GPU with gradient checkpointing. We release both models, inference code, a demo, and VeriSpoof-Bench, the evaluation suite covering these questions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 墨尔本大学把深伪检测、生成器归因、录音条件分析、合成片段定位、源验证五类取证任务压进同一套权重，在 14 个 Speech-DF-Arena 测试集上 pooled EER 2.14%，28 个系统里第 3、开源第 1；训练只更新 2.85B 参数中的 29.7M，单张 24GB 显卡即可完成。最值得看的是它让每个结论都带可逐句核查的理由，PartialEdit 局部伪造上 99.6% 对 78.4% 的差距说明判定依据确实是理由里陈述的证据，而不是数据集记忆。</p>
+<hr>
+<h3 id="paper-2">2. ReListen: Training-Free Evidence Localization in Hour-Long Audio with Frozen Audio Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04480" rel="noopener noreferrer" target="_blank">2611.04480</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, audio-lm, evidence-localization, training-free, long-audio, Microsoft | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Ming-Hao Hsu; Shujie Liu; Yuxuan Hu; Yuxiang Wang; Yingda Shen; Jinyu Li; Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: Microsoft; Microsoft Research Asia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio language models are meant to answer questions from the audio itself, but an hour-long recording rarely fits in their context, and the answer often depends on a few seconds of it. Transcribing the recording first makes it fit but discards sounds and voices, while systems that return to the audio must be trained for this behavior. We propose ReListen, a training-free method in which a frozen audio language model finds its own evidence before answering. In a Jev-style scan, the model scores each 20-second window by the probability that it helps answer the question, and it then answers from the highest-scoring minute. This minute overlaps the annotated evidence far more often than transcript retrieval, for 88.5% of VoiceGiraffe questions. Without any change, the same scan also grounds events on LAT-Bench as well as a model trained for temporal grounding. Answering from it matches or exceeds hearing the whole recording with a small fraction of the audio, and on VoiceGiraffe it exceeds a transcript of the whole recording by 9.2 points. The selected evidence is also worth hearing rather than reading. Given the same excerpts, reading their transcript matches listening on speech content, but listening is clearly more accurate on questions about sounds and voices. Moreover, ReListen answers faster than every transcript-based system, and its memory stays constant even for recordings too long to hear whole on one GPU. Therefore, a frozen audio language model can search hour-long recordings by itself, without a transcript or additional training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 微软提出免训练方案：冻结的音频语言模型按 20 秒窗口给自己打分挑证据，再从选中的那一分钟作答，VoiceGiraffe 上 88.5% 的问题所选分钟覆盖标注证据，比用整段转写文本检索高 9.2 分，且内存恒定、速度快过所有基于转写的系统。对「一小时录音 + 冻结模型」这类算力受限的落地场景，这套接口可以直接用。</p>
+<hr>
+<h3 id="paper-3">3. Do Multi-Turn Conversational Capabilities Carry Over from Text to Speech? A Parallel Multilingual Benchmark</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04390" rel="noopener noreferrer" target="_blank">2611.04390</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, spoken-dialogue, benchmark, multilingual, evaluation, College of Computer Science | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Jiaming Zhou; Pei Zhang; Shiwan Zhao; Zhijun Wang; Baosong Yang; Yong Qin</p>
+<p><strong>Affiliation</strong>: College of Computer Science, Nankai University; Alibaba Token Hub, Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Successful multi-turn voice interaction requires models to retain information from earlier turns, follow persistent instructions, and track revisions to conversational state. These abilities are usually evaluated from transcripts, leaving open whether successes demonstrated from text carry over when the same turns are spoken, and whether this transfer is consistent across languages. We introduce Omnilingua-AudioMC, a strictly parallel multilingual extension of Audio MultiChallenge, to study this question. The benchmark contains 354 conversations and 1,404 rubric items across ten languages, with content, turn structure, cross-turn dependencies, and evaluation criteria aligned across transcript and speech conditions. Across six speech-language models, the shift from reference transcripts to direct speech input is strongly model- and language-dependent: models with similar transcript performance can diverge substantially under speech, and their relative strengths across languages can change. Paired rubric-level analysis shows that aggregate transcript-speech gaps can obscure which conversational requirements are preserved, because losses of transcript-demonstrated successes can be offset by gains on other items. Replacing preceding user turns, the current turn, or both with model-generated transcripts localizes recoverable degradation: for the two models with the largest gaps, history substitution yields a larger macro-level improvement than current-turn substitution in all ten languages, while the strongest direct-speech model gains little from either. These results show that transcript performance is an unreliable proxy for multilingual spoken conversational ability and identify the representation of preceding spoken context as an important source of recoverable degradation. Our code is publicly available at <a href="https://github.com/QwenLM/Omnilingua-Bench/tree/main/Omnilingua-AudioMC" rel="noopener noreferrer" target="_blank">https://github.com/QwenLM/Omnilingua-Bench/tree/main/Omnilingua-AudioMC</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 南开大学与阿里 Token Hub 给出严格平行的多语种多轮语音对话基准：354 段对话、1404 个评分项、10 种语言、六个语音语言模型。核心结论是文本上的多轮能力不可靠地迁移到语音，且聚合分数会掩盖到底丢了哪些能力——「替换历史轮次」与「替换当前轮次」的对照实验把退化定位到了可恢复的来源上。</p>
+<hr>
+<h3 id="paper-4">4. Confidence-Aware Aggregation for Multimodal Audio Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04580" rel="noopener noreferrer" target="_blank">2611.04580</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, audio-reasoning, self-consistency, calibration, inference-time, LTCI | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Michel Olvera; Paraskevas Stamatiadis; Ga{ë}l Richard</p>
+<p><strong>Affiliation</strong>: LTCI, Télécom Paris, Institut Polytechnique de Paris, France</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large Audio Language Models (LALMs) enable generative reasoning over complex acoustic scenes but often exhibit prediction instability. We show that this variability can serve as a reliability metric via inference-time self-consistency and confidence-aware aggregation. Using a log-probability--based scoring framework, candidate answers are weighted by model likelihoods, leveraging reasoning diversity and self-certainty without additional training. Experiments on four LALMs, including Qwen3-Omni and Audio Flamingo 3, demonstrate that confidence-aware aggregation improves accuracy and calibration, with additive methods like Borda voting outperforming classical Majority Vote, especially under high disagreement. This approach transforms LALM variability into a source of reliability for scalable and robust multimodal audio understanding. Project code is available at <a href="https://github.com/michelolzam/lalm-self-consistency" rel="noopener noreferrer" target="_blank">https://github.com/michelolzam/lalm-self-consistency</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 巴黎电信学院把 LALM 的预测波动本身当成可靠性信号：推理时按对数概率给候选答案加权，在包含 Qwen3-Omni 与 Audio Flamingo 3 的四个模型上同时提升准确率与校准，高分歧场景下 Borda 这类加性聚合明显优于经典 Majority Vote。免训练、可插在现有音频大模型输出层之上，是给 LALM 落地做低成本加固的现成手段。</p>
+<hr>
+<h3 id="paper-5">5. The Right Source Is Not Enough: Understanding History Interference in Speech-LLM Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05124" rel="noopener noreferrer" target="_blank">2611.05124</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, speech-lm, memory-interference, causal-analysis, multi-turn, Beijing Institute of Technology | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: HongJin Song; Weiqiao Shan; Runwu Shi; Yifei Wu; Yujin Wang; Jiale Luo; Jiasheng Kuang; Xinyu Yang; Zhaoqi Cui; Chuizheng Kong; Ziyu Wu; Guowu Tan</p>
+<p><strong>Affiliation</strong>: Beijing Institute of Technology; Northeastern University, China; Institute of Science Tokyo; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech large language models retain audio history to support multi-turn conversations. Yet remembering an event does not ensure that its information is used only when relevant. We investigate why irrelevant historical audio changes answers even when the queried event remains represented. Controlled experiments on MOSS-Audio and MiMo-Audio show that historical values direct errors toward specific competing answers, beyond a generic effect of context length. Causal interventions distinguish two paths. In open-ended question answering, most history-value errors disappear when subsequent computation cannot directly access the irrelevant source. In multiple-choice answering, many errors persist: early historical influence is carried by question-candidate states even after direct source access is blocked. Low-dimensional interventions further separate source-role information from answer-value information. Their effects peak at different depths, and changing the source-role signal does not eliminate the causal influence of competing values. On naturally occurring errors, strengthening the queried role and counteracting the historical value each improve answers; their joint intervention gives the greatest recovery. These findings support a failure of downstream evidence use beyond source identification alone: source-role information can influence a decision without exclusively controlling which historical values affect it. Reliable conversational memory therefore requires not only retention and retrieval, but also control over how retained information enters answer computation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 北京理工大学、东北大学、东京科学大学与蚂蚁的研究指出语音大模型的记忆问题不是「记不住」而是「用错了」：历史里的具体数值会把答案导向特定的竞争答案，这在多选题里即使屏蔽直接访问也无法消除。对做多轮语音对话记忆模块的人，这篇给出的是可操作的干预点——把来源角色信息与答案值信息分开对待。</p>
+<hr>
+<h3 id="paper-6">6. SciPhi-Chat: Training a Spatial Audio Agent for Question Answering, Dialogue, and Tool Use</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04114" rel="noopener noreferrer" target="_blank">2611.04114</a> | <strong>Score</strong>: 8.1 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: audio-lm, spatial-audio, ambisonics, tool-use, benchmark, Microsoft Research | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Gijs Wijngaard; Hannes Gamper; Sebastian Braun</p>
+<p><strong>Affiliation</strong>: Microsoft Research, Redmond, WA, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spatial audio question answering requires associating sound identities with locations and reasoning about their relations. This paper introduces SciPhi-Chat, a spatial audio agent that answers questions, conducts multi-turn dialogue, and calls tools on first-order ambisonic recordings. The accompanying MASU benchmark contains 12,000 samples across 42 task categories, the widest task coverage of any spatial model, with real recordings and simulated audio scenes. SciPhi-Chat achieves a score of 44.9%, 7.4 percentage points above the previous state-of-the-art. On the external ASA-Bench, SciPhi-Chat achieves 74.5% azimuth and 60.0% elevation accuracy, the highest among locally evaluated models. Removing reasoning supervision reduces ASA-Bench accuracy by 17.4 percentage points. All materials will be released via <a href="https://github.com/microsoft/sciphi-chat" rel="noopener noreferrer" target="_blank">https://github.com/microsoft/sciphi-chat</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 微软研究院的空间音频智能体在包含 12,000 样本、42 个任务类别的 MASU 基准上得分 44.9%，比先前 SOTA 高 7.4 个百分点，在外部 ASA-Bench 上方位角 74.5%、仰角 60.0% 均为本地评测最高；去掉推理监督直接掉 17.4 个百分点，说明空间推理能力是被显式训练出来的，而不是架构自带。</p>
+<hr>
+<h3 id="paper-7">7. PianoBench: Evaluating Musical Perception and Reasoning in Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03839" rel="noopener noreferrer" target="_blank">2611.03839</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: audio-lm, music-understanding, benchmark, multimodal, reasoning, Queen Mary University of London | <strong>Categories</strong>: cs.AI, cs.LG, cs.SD | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Louis Bradshaw; Irmak Bukey; Daniel Chenyu Lin; John Thickstun; Chris Donahue</p>
+<p><strong>Affiliation</strong>: Queen Mary University of London; Carnegie Mellon University; Cornell University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal language models continue to improve on broad music understanding benchmarks, but which musical features can they perceive and reason about? We investigate this question by introducing PianoBench, a benchmark that tasks language models with reasoning about musical performances across congruent acoustic and symbolic input representations. PianoBench is derived from our new multimodal, training-scale dataset comprising more than 20,000 hours of interleaved transcripts of music and spoken musical commentary from instructional piano videos. Open-weight audio-language models achieve at most 52.8% accuracy on PianoBench, and at best only modestly outperform their accuracy on a no-audio control. In contrast, frontier models using chain of thought achieve up to 93.2% accuracy when provided transcripts of music as text, exposing a gap between perceiving musical features from audio and reasoning about musical events when they are given explicitly. We then test whether mid-training on interleaved musical instruction can improve question answering without chain of thought, raising Qwen 3.5 9B Base&#39;s zero-shot accuracy on PianoBench with music transcripts from 42.8% to 56.0% after instruction tuning. These experiments suggest that instructional videos may represent an overlooked source of multimodal supervision for music. Available: <a href="https://gclef-cmu.org/pianobench" rel="noopener noreferrer" target="_blank">https://gclef-cmu.org/pianobench</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 伦敦玛丽女王学院、CMU 与康奈尔推出 PianoBench 与两万多小时的 PianoTalk 数据：开源音频语言模型最高只有 52.8% 准确率、几乎不超过无音频对照，而拿到音乐转写文本的前沿模型用思维链可达 93.2%——这把「听不出来」和「不会推理」两件事彻底分开，对做音频基础模型的人是很明确的诊断。</p>
+<hr>
+<h3 id="paper-8">8. ufakzeka-kulak: Building and Evaluating a 31.6M-Parameter Turkish Speech Recognizer from Scratch</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03605" rel="noopener noreferrer" target="_blank">2611.03605</a> | <strong>Score</strong>: 7.8 (relevance 8.0 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, turkish-asr, low-resource, tdt-transducer, open-weights, ufak AI | <strong>Categories</strong>: cs.CL, eess.AS | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Sait Furkan Teke</p>
+<p><strong>Affiliation</strong>: ufak AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>ufakzeka-kulak is an open Turkish speech-to-text model of 31.6M parameters, a FastConformer encoder with a token-and-duration transducer (TDT) and a CTC head, trained from scratch and released under Apache-2.0. It writes cased, punctuated Turkish with numbers as words. Its 4,977 training hours come from sources whose licences allow commercial use; 281 hours are human-transcribed, and for the other 4,696 the training text is an uploader subtitle or a machine transcript, kept only where a second, independent reading of the audio agrees with it. The recipe, checkpoint, labelling and export choices were made on development data, and the test sets were scored once, in a release gate fixed before training. With greedy TDT decoding the normalised word error rate (WER) is 0.0921 (95 percent interval 0.0792 to 0.1055) on FLEURS Turkish test and 0.0916 (0.0873 to 0.0958) on Common Voice 27.0 Turkish test, lower than Whisper base and Whisper small on both sets with paired intervals wholly below zero; Whisper large-v3 (greedy) scores 0.0604 and 0.0767. On conversational speech the WER is 0.3807. We also report punctuation and casing, degraded audio, and how closely each shipped export reproduces the trained model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 一个 31.6M 参数的土耳其语 ASR 从零训起并以 Apache-2.0 发布：FLEURS 土耳其测试集 WER 0.0921、Common Voice 27.0 上 0.0916，都显著低于 Whisper base 与 small，而训练数据里 4696 小时是「第二次独立听读与字幕一致才保留」的自动标注。这套数据筛选流程比任何架构改动都更值得小语种团队复用。</p>
+<hr>
+<h3 id="paper-9">9. Clean-anchored excess-emission control for CTC adaptation under competing speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03900" rel="noopener noreferrer" target="_blank">2611.03900</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, robust-asr, ctc, excess-emission, adaptation, Missouri University of Science and | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yuanbo Zhou; Junjie Xiong</p>
+<p><strong>Affiliation</strong>: Missouri University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Competing speech can cause excess emissions in a connectionist temporal classification (CTC) recognizer. We penalize the amount by which the noisy student&#39;s expected collapsed token count exceeds a frozen teacher&#39;s count on the paired clean utterance. The one-sided objective caches one scalar per utterance and adds no inference module. With 147,456 trainable parameters in wav2vec 2.0, it improves competing-speech word error rate (WER) over matched CTC-only adaptation across three development seeds. On a locked LibriSpeech test, speech-interference WER falls from 45.198% to 44.323%, while clean WER changes by 0.004 percentage points. Unseen VCTK interferers yield a 0.307-point improvement. Ablations favor collapsed-count control over frame-mass regularization. Longer training increases the speech gain but worsens noise and music performance, identifying an insertion-deletion tradeoff rather than uniform robustness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 密苏里理工用「噪声学生的塌缩 token 数不得超过干净教师」这一单边目标来压 CTC 的多余发射，只训 147,456 个参数、在 wav2vec 2.0 上就把语音干扰 WER 从 45.198% 压到 44.323%，干净 WER 只动了 0.004 个百分点。收益不大但方向干净，是加性正则的一个廉价替代方案。</p>
+<hr>
+<h3 id="paper-10">10. Attendance-guided speaker enrollment across meetings</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04394" rel="noopener noreferrer" target="_blank">2611.04394</a> | <strong>Score</strong>: 7.5 (relevance 7.5 x 0.7 + quality 7.5 x 0.3) | <strong>Tags</strong>: audio-lm, speaker-enrollment, meeting-audio, benchmark, abstention, NAVER Cloud | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Minjae Lee; Hee-Soo Heo; Youngki Kwon; Bong-Jin Lee</p>
+<p><strong>Affiliation</strong>: NAVER Cloud Corporation, South Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speaker-aware applications rely on enrolled voice profiles, yet collecting enrollment speech from every participant is impractical. Meeting archives provide an alternative source of enrollment speech, comprising recordings of recurring participants paired with expected attendance lists. We investigate whether expected attendance lists can be cross-referenced with diarized anonymous speaker clusters to identify reliable enrollment speech for recurring participants. The resulting task, multi-participant automatic enrollment, must accommodate two types of attendance noise: a listed participant may not speak, and a speaker may be unlisted. To this end, we introduce a benchmark for the task: a synthetic corpus calibrated to an in-house meeting corpus, paired with a contamination-sensitive evaluation protocol. The reference method we introduce scores cross-session cluster chains against expected-attendance patterns and abstains when the evidence is insufficient. We quantify the reference method&#39;s benchmark performance as a trade-off between enrollment success and contamination. Applying synthetic-development thresholds unchanged to real meetings exposes a synthetic-to-real gap that remains an open challenge. We will release the benchmark generator and evaluation code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: NAVER Cloud 把会议归档变成注册语音的来源：用预期出席名单去交叉引用匿名说话人聚类。但作者自己承认，把合成数据上调好的阈值原样用到真实会议会暴露明显的合成-真实差距——这篇的价值更多在于把问题定义清楚，并把「必须能弃权」写进了基线方法本身。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-04">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

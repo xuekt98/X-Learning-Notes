@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-25 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-25">← Daily arXiv Digest</a><span>/</span><span>2026-11-25</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-25 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>17</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 17 篇</summary><a href="#paper-1">1. HorizonFlow: Few-Step Video Distillation in 600 Iterations</a>
+<a href="#paper-2">2. Mass Forcing: On-Policy Mass-Aware Distillation for Autoregressive Video Generation</a>
+<a href="#paper-3">3. Constrained Diffusion from Binary Evaluations via Learned Doob h-Functions</a>
+<a href="#paper-4">4. Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling</a>
+<a href="#paper-5">5. DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers</a>
+<a href="#paper-6">6. Demystifying Classifier-Free Guidance for Auto-Regressive Image Generation</a>
+<a href="#paper-7">7. Hindsight Forcing: Learning Better History from the Future in Autoregressive Video Diffusion</a>
+<a href="#paper-8">8. Beyond Prompt Imitation: Capability-Aware Video Generation with Smaller Models</a>
+<a href="#paper-9">9. Budgeted Safety Verification for Streaming Video Generation</a>
+<a href="#paper-10">10. Scalable Beckmann Maps Improve One-step Generation</a>
+<a href="#paper-11">11. TOGO: Take One Image Editor, Get One Video Editor for Free</a>
+<a href="#paper-12">12. LiveMirror: Real-Time Diffusion Virtual Try-On on a Consumer GPU and Its Self-Supervised Adaptation to Indian Ethnic Wear</a>
+<a href="#paper-13">13. Borrow the Style, Follow the Prompt: Progressive Reference-Guided Stylization</a>
+<a href="#paper-14">14. ReCoRain: Reliability-Coupled Content and Noise Conditioning for Event-Guided Video Deraining</a>
+<a href="#paper-15">15. DeFlowCritic: Dense Latent Reward Alignment for Text-to-Image Flow Matching Models</a>
+<a href="#paper-16">16. Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching</a>
+<a href="#paper-17">17. Preserving Pretrained CFG Structure in RL for Diffusion Models with Conditional Contrast Regularization</a></details></aside><article><h3 id="paper-1">1. HorizonFlow: Few-Step Video Distillation in 600 Iterations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.29431" rel="noopener noreferrer" target="_blank">2611.29431</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, video-distillation, few-step-generation, dmd, motion-consistency, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Xianglong Guo; Haobo Xu; Zanyi Wang; Zhen Lei; Chang Yu</p>
+<p><strong>Affiliation</strong>: Nanjing University; Tsinghua University; University of California, San Diego; Institute of Automation, Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution matching distillation (DMD) enables fast video generation by distilling a multi-step teacher into a few-step student. However, DMD-based methods often suffer from unnatural motion and costly training. We trace these limitations to the DMD gradient, which jointly optimizes appearance, layout, and motion without distinguishing their learning dynamics. Its static component, which carries appearance and layout, has a much higher signal-to-noise ratio than its motion component. As a result, per-frame quality converges within a few hundred iterations, whereas motion lags far behind. Beyond being noisy, the gradient also lacks two signals. (1) Video VAEs encode several frames into one latent frame (four in Wan2.1), and the gradient provides little guidance for spreading motion over these frames, causing periodic stutter. (2) DMD does not constrain the final sampling step to preserve the layout set by earlier steps, so objects merge and drift once the video moves. We propose HorizonFlow, which decouples the correction of motion from that of layout. It keeps the DMD loss and only shifts its regression target, with one training-only correction in the motion component and one in the orthogonal layout component. Chunk Evenness addresses (1) by spreading the motion of each latent chunk evenly over its frames, and Semantic Commitment addresses (2) by anchoring the coarse layout to the teacher&#39;s completion of the student&#39;s last step. In only 600 iterations, HorizonFlow distills Wan2.1-T2V-1.3B into a 4-step model using 8.4k training samples, 4.6-304<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> fewer than prior work. On VBench, HorizonFlow outperforms all released few-step Wan2.1-T2V-1.3B models. The same recipe transfers to Cosmos-Predict2.5-2B, where our student outperforms NVIDIA&#39;s distilled model. Code: <a href="https://github.com/XIANGLONGGUO/HorizonFlow-repo" rel="noopener noreferrer" target="_blank">https://github.com/XIANGLONGGUO/HorizonFlow-repo</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 只花 600 次迭代就把 Wan2.1-T2V-1.3B 蒸馏成 4 步模型，训练样本只要 8.4k（比 DMD 少 11 倍、比 rCM 少 304 倍），VBench 总分仍达 85.64；关键在于把 DMD 梯度里最慢的运动分量单独纠偏。</p>
+<hr>
+<h3 id="paper-2">2. Mass Forcing: On-Policy Mass-Aware Distillation for Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.29618" rel="noopener noreferrer" target="_blank">2611.29618</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, dmd, on-policy-distillation, video-generation, mode-collapse, City University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Yiyu Li; Fei Wei; Yong Wang; Zaiquan Yang; Gerhard Petrus Hancke; Xiangxiang Chu; Rynson W. H. Lau</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong; AMAP, Alibaba Group; City University of Hong Kong (Dongguan)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution Matching Distillation (DMD) has emerged as a promising paradigm for real-time video synthesis, distilling pretrained diffusion models into few-step autoregressive generators. However, its reverse-KL objective is mode-seeking and can collapse the student&#39;s conditional video distribution onto a narrow subset of modes, leading to reduced sample diversity, diminished temporal dynamics, and color oversaturation. Existing methods mitigate this issue mainly via coverage-oriented student initialization, but we observe that such coverage is transient: across three initializations, the fraction of dynamic videos drops sharply during subsequent DMD training, indicating that the mode-seeking objective, not the initialization, drives this degradation. We propose Mass Forcing, a probability-mass-aware framework that moves on-policy DMD supervision from whole videos to individual states. Each update branches several continuations from a shared student-generated prefix, making the student&#39;s probability mass at that state measurable against the teacher. First, Mass Forcing estimates relative teacher-to-student density ratios among these continuations through latent-space score integration and uses them to rebalance conditional DMD updates, amplifying rollouts underrepresented relative to the teacher. Second, since mismatched mode probabilities do not necessarily induce strong local score corrections, it aligns generated rollout sets with a reweighted reference distribution defined by the same mass estimates, providing cross-rollout supervision. Experiments on MovieGen and VBench show that Mass Forcing improves video fidelity and sustains temporal dynamics throughout training, achieving the highest Total scores among compared methods and a Dynamic Degree of 83% after 1,000 generator updates, versus 12-32% for the baselines, with no additional inference-time overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 DMD 的逆向 KL 监督从整段视频下沉到单个状态：从同一学生前缀分叉 K=4 条 rollout，用潜空间打分积分估计师生概率质量比；训练 1,000 次生成器更新后 Dynamic Degree 仍有 83%，基线只剩 12–32%。</p>
+<hr>
+<h3 id="paper-3">3. Constrained Diffusion from Binary Evaluations via Learned Doob h-Functions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.29779" rel="noopener noreferrer" target="_blank">2611.29779</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, constrained-generation, classifier-guidance, doob-h-transform, binary-feedback, University of Pennsylvania | <strong>Categories</strong>: cs.LG, stat.ML | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Ssaumya Kammal Jaiswal; Mahfuza Farooque</p>
+<p><strong>Affiliation</strong>: University of Pennsylvania; Pennsylvania State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Conditional generation under constraints that can only be checked on a finished sample, such as a molecular property filter, remains challenging for diffusion models: most guidance methods require differentiable measurement operators, paired conditional data, or rollouts of the base model at every step. We present a framework grounded in the Doob <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>-transform that reduces conditional generation to learning a single function, the probability that a noisy sample denoises into the constraint set. We learn this function from binary clean-sample evaluations alone, by squared-error regression on forward-noised labels; the base model is frozen, one lightweight head is trained per constraint, and noisy-state classifier guidance arises as a special case. The exact guidance step fades where the constraint signal provably vanishes and carries a factor of the inverse probability across samples, which normalized guidance discards: with the schedule and mean step size held fixed, equalizing the step costs 17.0 to 18.5 points of constraint satisfaction on CIFAR-10 at comparable FID, across independently trained estimators. Guidance is more than 50<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> cheaper per satisfying sample than rejection sampling at a 1.7% base rate, raises a Lipinski-type property filter on QM9 from 54.3% to 96.8%, and lifts satisfaction on Stable Diffusion 1.5 from 7.2% to 60.0% at one sixteenth of the cost of derivative-free selection, which reaches 9.0%. These results demonstrate that binary evaluations of clean samples are sufficient supervision for constrained generation across pixel, latent, and molecular diffusion.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 只需干净样本的二值评测就能训出一个 h 函数：基座扩散模型冻结、每个约束只训一个轻量头；QM9 上类 Lipinski 性质过滤的通过率从 54.3% 提到 96.8%，Stable Diffusion 1.5 上从 7.2% 提到 60.0%。</p>
+<hr>
+<h3 id="paper-4">4. Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30728" rel="noopener noreferrer" target="_blank">2611.30728</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, seed-fidelity, few-step-sampling, flow-matching, training-free, City University of New York | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Huiran Duan; Weilun Feng; Yuqi Li; Yingli Tian</p>
+<p><strong>Affiliation</strong>: The City University of New York; Institute of Computing Technology, Chinese Academy of Sciences; University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step samplers make large text-to-image flow models fast, but from the same noise they no longer generate the image of the standard 50-step sampler. Subjects, attributes and layout change, not just fine detail. We trace this loss of seed fidelity to the start of sampling. The coarse part of the initial noise decides coarse structure first, while the noise level is still above 0.9. Few-step samplers cross this range in their first steps, which account for 25-52% of their distance to the 50-step reference. Because this decision is coarse, a half-resolution run from the same coarse noise can make nearly the same decision at a third of the cost. We therefore propose Decide-then-Render (DtR), a training-free sampler that decides the composition in a few low-resolution steps, rebuilds the full-resolution state with the seed&#39;s own noise and renders the details. On 4 large models, DtR runs 11-25<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster than the reference sampler. At each speed-up, it is closer to the reference and rated higher by ImageReward than every compared sampler, including few-step schedules calibrated per budget and published multi-resolution samplers. On FLUX.1-dev, it remains the most faithful sampler down to about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math></span>, ahead of caching accelerators. A user study on this model found DtR&#39;s samples closer to the reference in 86% of pairwise trials. DtR transfers to a held-out model and to video, and distilled models can serve as its renderers. Project link: <a href="https://duanhuiran.github.io/DtR" rel="noopener noreferrer" target="_blank">https://duanhuiran.github.io/DtR</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 发现构图在噪声水平仍高于 0.9 时就被初始噪声的粗频率段决定，而少步采样器恰在这几步丢掉与 50 步参考 25–52% 的差距；DtR 用半分辨率先决策再全分辨率渲染，在 4 个大模型上快 11–25 倍。</p>
+<hr>
+<h3 id="paper-5">5. DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30844" rel="noopener noreferrer" target="_blank">2611.30844</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, mixture-of-experts, recurrent-depth, diffusion-transformer, parameter-efficiency, [unverified] | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Lernie Li; Yuanliu Liu; Pengfei Xiong; Wei Zhang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math></span>, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 用权重共享的循环层加深网络、用稀疏专家分配参数容量，把深度与参数解耦：ImageNet 256×256 上同等参数与算力下 FID 相对 DiT 降 11–24%、相对 DiT-MoE 降 36–56%，文本生成 GenEval 0.714 超过 FLUX.1 的 0.673，激活参数却只有 1.05B。</p>
+<hr>
+<h3 id="paper-6">6. Demystifying Classifier-Free Guidance for Auto-Regressive Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.29002" rel="noopener noreferrer" target="_blank">2611.29002</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-generation, classifier-free-guidance, attention-reuse, texture, Yale University | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 62</p>
+<p><strong>Authors</strong>: Zhiling Zhou; Jiachun Pan; Fengzhuo Zhang; Dirk Bergemann; Zhuoran Yang</p>
+<p><strong>Affiliation</strong>: Yale University; National University of Singapore; Cisco Foundation AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Classifier-free guidance (CFG) has been widely adopted in autoregressive (AR) models for high-quality image generation. Despite its strong empirical performance, its mechanism in AR models remains unclear. This paper demystifies the mechanism of CFG through both empirical and theoretical studies. By examining the top-ranked semantics of different components in CFG, we show that texture information is primarily encoded in the difference between the conditional and unconditional logits, whereas both logits share previous-token repetition as their leading semantics. This strong repetition semantics obscures the desired texture information, causing greedy decoding from the conditional logits alone to produce nearly pure-color images. Through a training-dynamics analysis of shallow transformers, we prove that this shared repetition semantics does not arise from limitations or failures of pretraining, but instead originates from the texture sparsity of images. We further show that CFG improves generation quality by rectifying this repetition bias during inference. Motivated by the shared semantics between conditional and unconditional logits, we propose Attention Weight Reuse (AttnReuse), which reuses intermediate attention computations from the conditional-logit forward pass to accelerate the unconditional-logit computation. AttnReuse reduces about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">25\%</annotation></semantics></math></span> of attention computation with little performance degradation across different models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把 CFG 的条件与无条件 logit 拆开分析后指出：纹理只存在于二者之差里，而两者共同的主导语义是重复上一 token；据此提出的 AttnReuse 复用条件前向的注意力计算，少约 25% 的注意力算力而性能几乎不掉。</p>
+<hr>
+<h3 id="paper-7">7. Hindsight Forcing: Learning Better History from the Future in Autoregressive Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27074" rel="noopener noreferrer" target="_blank">2611.27074</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, autoregressive-video, gradient-credit, straight-through, streaming-generation, City University of Hong Kong | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Haonan An; Yihang Tao; Yu Guo; Renlong Chen; Jiasheng Zhang; Yuguang Fang</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong; Philo AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step autoregressive video diffusion enables real-time streaming generation, with each generated chunk serving as historical context for subsequent generation. To avoid the memory explosion of backpropagation through time, previous self-rollout methods typically truncate cross-chunk gradients or detach historical latents. As a result, earlier denoising computations receive no downstream feedback through the generated history on how to synthesize frames that facilitate subsequent generation, leading to visual drift and structural collapse as rollouts extend. To address this limitation, we propose Hindsight Forcing, which allows historical chunks to learn directly from future outcomes by decoupling forward generation from backward credit assignment via a latent straight-through bridge. In the forward pass, each chunk completes a full multi-step rollout to update the KV cache. In the backward pass, the bridge routes gradients from future losses back to a single selected denoising step per historical chunk, training both the context writer and historical denoiser on shared parameters without retaining the full trajectory graph. Remarkably, Hindsight Forcing requires no additional model parameters, architecture modifications, or separate trajectory replay. Extensive experiments on VBench demonstrate that Hindsight Forcing outperforms existing baselines in overall visual quality and dynamic motion, while ablation studies validate the benefit of supervising historical denoising. Code is available at <a href="https://github.com/haonanAN309/Hindsight-Forcing" rel="noopener noreferrer" target="_blank">https://github.com/haonanAN309/Hindsight-Forcing</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 让历史 chunk 经一条 latent 直通桥直接接收未来 chunk 的梯度，不加参数也不改架构：VBench 总分 85.74、Quality 86.89，Dynamic Degree 从 Causal Forcing 的 73.33 提到 92.22。</p>
+<hr>
+<h3 id="paper-8">8. Beyond Prompt Imitation: Capability-Aware Video Generation with Smaller Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27252" rel="noopener noreferrer" target="_blank">2611.27252</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, control-ladder, headroom-analysis, video-generation, budgeted-selection, University of New South Wales | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Ziqi Ding; Yuxin Cao; Kai Ye; Yaobo Yang; Wei Song</p>
+<p><strong>Affiliation</strong>: University of New South Wales; National University of Singapore; The University of Hong Kong; Griffith University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inference-time methods that lift a small open video generator toward a proprietary one are compared through preference scores, which never say how much of the gap to a target video they close. We introduce the oracle control ladder, which hands a fixed student progressively richer information from a target clip and reads the closure of each fidelity metric at each rung as an empirical headroom reference for the methods that must synthesize that information. On 954 clips of the principal student, a dense caption reproduces little of the appearance and almost none of the motion of a target, a first frame closes half of the appearance gap and a tenth of the motion gap, a depth video closes three quarters of the motion gap and leaves color untouched, and the two together close 64 to 94% of every fidelity gap across four teachers, while a second student agrees on the rungs that it accepts. An item response model forecasts which rung closes which clip with held-out AUC of 0.76 to 0.95 on the fidelity criteria and serves as the prior of a budgeted selection policy. When controls are free, a fixed dense-control rung is hard to improve upon, and once controls are priced the policy lies above the fixed-rung frontier at matched cost and survives critics that ruin critic-driven search.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用神谕控制阶梯给固定学生模型逐级喂信息，量出每级控制能闭合多少保真度差距：954 个片段上首帧闭合约一半外观差距、深度视频闭合约四分之三运动差距，两者合用则在四个教师上闭合 64–94% 的差距。</p>
+<hr>
+<h3 id="paper-9">9. Budgeted Safety Verification for Streaming Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27268" rel="noopener noreferrer" target="_blank">2611.27268</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, streaming-video, safety-verification, cascade-filter, exposure-metric, National University of Singapore | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Yuxin Cao; Ziqi Ding; Jiayu Zhang; Xianglin Yang; Wei Song; Jin Song Dong</p>
+<p><strong>Affiliation</strong>: National University of Singapore; University of New South Wales; The University of Hong Kong; Griffith University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A streamed video generator releases each chunk the moment that it is produced, so a safety decision that waits for the finished clip arrives after the harm has been seen. We measure a guardrail by exposure, the harmful frames a viewer is shown, and ask where a fixed moderation budget should be spent. The accurate detector reads decoded frames with a video language model and is too expensive for every chunk, so our guard reads hidden states the generator has computed already and spends a cheap score on deciding when to call it. On 599 streams from a distilled causal generator the undefended model shows 46.25 harmful frames of 81. The video model on every chunk leaves 0.91 frames at 80.1 scored per benign stream, and the same model triggered by our guard leaves 2.35 at 5.3. Spending that budget at random leaves 37.20 frames, so the gain is in the ordering, and a frame detector in the same role gives up almost six, so the judging stage must read the chunk as a clip. The ordering is worth more as the stream lengthens, and the guard carries to a second system. An independent guardrail model agrees with our oracle at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0.74</mn></mrow><annotation encoding="application/x-tex">κ=0.74</annotation></semantics></math></span>, and a blinded audit by 50 participants puts its precision at 96.1% and recall at 82.8%. Warning. This paper contains examples of generated content that some readers may find disturbing or offensive in nature.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把流式视频的安全决策改成按预算排序的停止问题：在 599 条流上未防护模型放出 46.25 个有害帧，逐块调用视频模型只留 0.91 帧，本文的级联守卫留 2.35 帧且每条良性流只打分 5.3 帧。</p>
+<hr>
+<h3 id="paper-10">10. Scalable Beckmann Maps Improve One-step Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.28286" rel="noopener noreferrer" target="_blank">2611.28286</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, one-step-generation, beckmann-transport, classifier-free-guidance, autonomous-flow, Harvard University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Ulrik Unneberg; Shiyi Wang; Lee Cheuk-Kit; Felix Berg; Boris Kozinsky; Yilun Du; Michael S. Albergo; Eric Vanden-Eijnden</p>
+<p><strong>Affiliation</strong>: Harvard University; Imperial College London; New York University; Capital Fund Management</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Beckmann Transport Models (BTM) learn one-step generative maps end-to-end from data, without a teacher, a distillation stage, or pretrained features. We introduce Scalable Beckmann Maps (SBM), which bring to BTM the two ingredients behind the quality of modern multistep generators: classifier-free guidance (CFG) and a training recipe that scales, while keeping sampling at a single network evaluation. CFG combines conditional and unconditional velocity or score predictions, which a Beckmann map does not have. Our guidance rests on one observation: the BTM current is a positive multiple of an autonomous denoising field, to which CFG applies as it does to a velocity. With exact denoisers this gives guided BTM. In practice we substitute the map&#39;s own conditional and null predictions for the denoisers, which requires no additional network and introduces a bias that we characterize. We show that the guided update is consistent with a guided conservation equation, and that guidance can move the boundaries between basins, sending more noise to the modes a condition favors. Trained from scratch in the latent of a representation autoencoder, SBM reaches a one-step FID of 1.6 on ImageNet 256x256 without a teacher or a feature loss, outperforming the Improved-MeanFlow baseline with 3.2x fewer FLOPs. In text-to-image generation it reaches a GenEval score of 0.86 with one network evaluation. As a world model, where we train without guidance, the recipe alone outperforms DriftWorld on all five metrics of two robot-manipulation benchmarks, with 1.9-2.8x less training compute and no pretrained auxiliary feature encoder.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把现代多步生成器的两个关键配方补进 Beckmann 传输模型，同时采样仍只做一次网络前向：ImageNet 256×256 上一步 FID 1.6、比 Improved-MeanFlow 少 3.2 倍 FLOPs，文本生成一步网络评估就拿到 GenEval 0.86。</p>
+<hr>
+<h3 id="paper-11">11. TOGO: Take One Image Editor, Get One Video Editor for Free</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.28397" rel="noopener noreferrer" target="_blank">2611.28397</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, training-free, video-editing, velocity-guidance, image-editor-transfer, University of Chicago | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Yixuan Luo; Jose Caballero; Yanjing Li</p>
+<p><strong>Affiliation</strong>: University of Chicago; Epic Games; Northeastern University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-based image editors are trained on millions of edit pairs and follow instructions far more reliably than current video editors. We show that this ability can be transferred to video editing without any training. Our key observation is that a growing number of image editors and video generators share the same latent space. Their velocity fields can therefore be combined at sampling time: the difference between the editor&#39;s velocity under the instruction and under a neutral prompt, which we call the \emph{edit velocity}, can be added to the sampler of a video model. Added naively, however, it blurs the video, alters the background and flickers. An analysis of the edit velocity explains why. It is small and reliable only at coarse scales and high noise levels, not concentrated on the edited object, and uncorrelated across frames. From these properties, we derive a simple guidance operator that amplifies the edit velocity and restricts it in noise level, space, and time. The video model then turns the incoherent per-frame signal into a temporally coherent edit. Our method, TOGO, combines Qwen-Image-Edit with the Wan2.1 video model without training or fine-tuning. On FiVE-Bench, it raises the edit success rate from 47.0% (the same video model without the editor) to 65.6%, above the best published method (59.2%). At the same time, it maintains the background PSNR and obtains the best LPIPS and SSIM of all methods. Because the video editor is assembled at inference time, it can be upgraded to any newer image editor that shares the latent space with no cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 当图像编辑器与视频模型共享潜空间时，编辑器在指令与中性提示下的速度差可直接加到视频采样器上，无需任何训练：FiVE-Bench 编辑成功率从 47.0% 提到 65.6%，比最强已发表方法高 6.4 个点，并拿到最好的 LPIPS 与 SSIM。</p>
+<hr>
+<h3 id="paper-12">12. LiveMirror: Real-Time Diffusion Virtual Try-On on a Consumer GPU and Its Self-Supervised Adaptation to Indian Ethnic Wear</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30461" rel="noopener noreferrer" target="_blank">2611.30461</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, virtual-try-on, real-time-diffusion, consumer-gpu, self-supervised-adaptation, School of Electronics Engineering | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Jigyansha Jeevan Rout; Sukanta Kumar Sabut</p>
+<p><strong>Affiliation</strong>: School of Electronics Engineering, KIIT Deemed to be University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion virtual try-on (VTO) models produce convincing garment transfers from a single product photograph, but at hundreds of milliseconds to seconds per image every deployment today is offline or falls back to AR mirrors that need a rigged 3D asset per product. We present LiveMirror, a live-camera try-on mirror that renders a flat garment photograph onto a moving person with a diffusion model on one 16 GB consumer GPU. Its core is asynchronous keyframe try-on: generation never blocks the display, every displayed frame is an optical-flow warp of the latest generated keyframe, and keyframes are replaced only through a cross-fade. The display runs at camera rate (25 FPS at 720p) while a new try-on arrives every 370-490 ms; we measure the residual flicker, give a stage-by-stage latency budget, and report which accelerations (step count, consistency LoRA, tiny decoder, compilation) keep garment prints intact. We then show that the same GPU fixes the model&#39;s biggest cultural blind spot: try-on models trained on VITON-HD and DressCode render a knee-length kurta or sherwani as a torso-length top or a dress over bare legs. A thigh-covering mask, self-supervised pairs built automatically from 24.9k on-model e-commerce photographs, and 3.2 GPU-hours of attention-only fine-tuning of CatVTON halve the perceptual error on ethnic wear (LPIPS 0.137 to 0.077 on IndoFashion, 0.135 to 0.073 on Atlas; 200 held-out pairs per source) with no regression on Western tops. A two-pass hem-aware mask then removes the remaining failure, recoloured trousers below the hem, on all but 3-4% of pairs at no training cost; in the mirror the hem comes from the previous keyframe for free. The adapted model beats FASHN VTON 1.5 on every aggregate ethnic-wear metric at about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">20\times</annotation></semantics></math></span> lower inference cost, and its weights drop straight into the mirror.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 在单张 16GB 消费级 GPU 上用异步关键帧试穿把显示帧率与生成延迟解耦：720p 下稳定 25 FPS、新试穿每 370–490 ms 一次；再用 24.9k 自监督电商照片做 3.2 GPU 小时仅注意力微调，民族服装 LPIPS 从 0.137 降到 0.077。</p>
+<hr>
+<h3 id="paper-13">13. Borrow the Style, Follow the Prompt: Progressive Reference-Guided Stylization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27360" rel="noopener noreferrer" target="_blank">2611.27360</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, style-transfer, reference-conditioning, content-suppression, progressive-training, Sun Yat-sen University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yu Lin; Zi-Jun Wang; Zhilin Zhao</p>
+<p><strong>Affiliation</strong>: Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reference-guided text-to-image stylization transfers visual appearance to content specified by text, but the reference subjects and backgrounds can interfere with what the generated image depicts. Suppressing this unwanted information can also discard transferable texture and material cues, creating a tension between content control and faithful preservation of the reference style. Accordingly, we propose ProStyle, which learns a content-suppressed style prior through cross-content supervision on same-style pairs with different subjects and backgrounds and injects it with weak conditioning at auxiliary layers to strengthen style expression. Building on this prior, a complementary pathway learns residual corrections from full reference patch features with the content-suppressed style pathway frozen, before both pathways undergo joint refinement under the same objective. For cross-content learning and evaluation, we introduce ReConStyle, which provides 134K training pairs, two test settings, and object-level measures of target-content fidelity and reference-object overlap alongside style similarity and text alignment. ProStyle outperforms all compared SD1.5-based baselines and achieves the best average rank of 1.86 across four automatic and three human-evaluation criteria on ReConStyle-Full. In the user study, it substantially outperforms the baselines in text alignment and combined suitability, with selection rates of 84.36% and 50.90%, respectively. On the external Style-Rank benchmark, it also achieves the highest CLIP-Text and ImageReward scores.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 参考图会连带引入主体与背景，靠同风格不同主体的 134K 跨内容配对学一个内容抑制的风格先验，再渐进拟合全参考残差；在 ReConStyle-Full 上四项自动加三项人工标准的平均排名最好为 1.86。</p>
+<hr>
+<h3 id="paper-14">14. ReCoRain: Reliability-Coupled Content and Noise Conditioning for Event-Guided Video Deraining</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.28717" rel="noopener noreferrer" target="_blank">2611.28717</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-restoration, event-guided, flow-matching, reliability-gating, Harbin Institute of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Runzhe Li; Zhaocheng Yu; Binbin Song; Kui Jiang; Junjun Jiang; Xianming Liu</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Event-guided video deraining depends on reliable cross-frame correspondences, yet events generated by scene motion, rain, and sensor noise can provide ambiguous matching evidence. In diffusion-based restoration, an incorrect match can transfer unrelated content and correlate initial noise between unrelated scene locations. We propose ReCoRain, an event-guided residual video diffusion framework that couples temporal content transfer and noise correlation through a common assessment of correspondence reliability. This assessment combines RGB appearance, interval-event evidence, and forward-backward motion consistency. The content path aggregates neighboring features according to alignment reliability, while the noise path uses composed backward motion fields and their associated reliability estimates to regulate initial-noise sharing across the latent sequence. We use the same conditional noise construction during residual flow-matching training and inference, incorporating temporal noise coordination into the learned restoration process. Temporal supervision matches motion-compensated inter-frame differences in restored and clean videos under the same teacher-estimated flow and visibility mask, accommodating legitimate appearance changes. ReCoRain achieves 32.09 dB PSNR on NTURain-Syn and 28.73 dB on RainSynLight25. Enabling reliability gates in both paths reduces warping error by 33.0% relative to disabling both gates.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 事件信号来自场景运动、雨滴与传感器噪声，不能只凭事件活跃度判断对应可靠性；ReCoRain 用 RGB 外观、事件证据与前后向运动一致性共同评估，NTURain-Syn 上 32.09 dB，比最强基线高 1.61 dB。</p>
+<hr>
+<h3 id="paper-15">15. DeFlowCritic: Dense Latent Reward Alignment for Text-to-Image Flow Matching Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.28265" rel="noopener noreferrer" target="_blank">2611.28265</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, dense-reward, latent-critic, flow-matching, geneval, Inria | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Zeeshan Khan; Xin Yu; Shizhe Chen; Cordelia Schmid</p>
+<p><strong>Affiliation</strong>: Inria; École normale supérieure; CNRS; PSL Research University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Online reinforcement learning (RL) has emerged as a powerful paradigm for aligning text-to-image flow matching models with complex user intent. However, existing methods typically rely on sparse rewards computed only from final decoded images. This delays credit assignment across the denoising trajectory and makes training computationally expensive. Moreover, simply combining multiple rewards does not reliably produce a Pareto trade-off, where gains in compositional accuracy often degrade aesthetic quality. In this work, we propose DeFlowCritic, an efficient online RL framework based on Dense Latent Reward Alignment. Unlike prior work, our method provides dense supervision on intermediate latents, enabling early-stage guidance for the denoising trajectory. To achieve this, we introduce an internal critic that evaluates noisy latents using features extracted directly from the diffusion model, a representation inherently better suited for latent-space reward estimation than standard image encoders. We construct a high-quality reward-modeling dataset with continuous scores for critic training, capturing compositional correctness on high-quality reference images. The resulting dense reward enables efficient online RL training and inference-time scaling. Experiments show that our method achieves a superior balance between prompt faithfulness and visual quality on GenEval2 and T2I-CompBench++ benchmarks. The approach also generalizes across text-to-image flow matching models, including SD3.5-Medium, SD3.5-Large, and FLUX.1-dev.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 在线 RL 的稀疏奖励把信用分配拖到轨迹末尾；DeFlowCritic 用扩散模型自身特征训一个内部 critic 给中间潜变量打分，GenEval2 上 HPSv3 从 Flow-GRPO 的 7.13 提到 8.07，训练还快约 10 倍。</p>
+<hr>
+<h3 id="paper-16">16. Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30986" rel="noopener noreferrer" target="_blank">2611.30986</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, forward-diffusion-rl, baseline-invariance, trajectory-matching, geneval, Hong Kong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yihong Luo</p>
+<p><strong>Affiliation</strong>: Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Forward diffusion reinforcement learning (RL)---enabling deterministic ODE sampling without trajectory backpropagation---has grown increasingly popular for efficiently aligning diffusion models. However, we reveal that existing methods essentially rely on signed reward-weighted regression (RWR), regressing the \emph{trainable policy} velocity onto rollouts from a \emph{behavior distribution}. Unbiased baseline subtraction implicitly assumes that the policy velocity equals the behavior marginal velocity---an idealized assumption violated under classifier-free guidance (CFG) rollouts, offline/off-policy updates, and imperfect online self-consistency. This \emph{behavior--policy mismatch} breaks baseline invariance and injects \emph{baseline-induced gradient drift}, destabilizing training. To resolve this issue, we propose \textbf{I}nstantaneous \textbf{T}rajectory \textbf{D}istribution \textbf{M}atching (\textbf{iTDM}), taking the infinitesimal limit of Trajectory Distribution Matching toward a time-local reward-guided target via the posterior-score identity to yield a sample-level gradient anchored at the behavior velocity without learning an additional reward-tilted target score. Tracking this velocity with an online auxiliary denoiser guarantees exact baseline invariance at the auxiliary optimum, effectively suppressing baseline drift across both online and offline RL. Extensive experiments across compositional generation, text rendering, and preference alignment show that iTDM achieves state-of-the-art in-domain and out-of-domain performance. Notably, on the challenging GenEval2 benchmark, iTDM converges nearly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3\times</annotation></semantics></math></span> faster than competing methods while scaling smoothly to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.87</mn></mrow><annotation encoding="application/x-tex">0.87</annotation></semantics></math></span> without collapse. Code is available at <a href="https://github.com/Luo-Yihong/iTDM" rel="noopener noreferrer" target="_blank">https://github.com/Luo-Yihong/iTDM</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 指出前向扩散 RL 本质是带符号的奖励加权回归，其无偏基线假设「策略速度等于行为边缘速度」在 CFG rollout、离线更新与在线自洽误差下都不成立；iTDM 取轨迹分布匹配的瞬时极限，GenEval2 上收敛近 3 倍更快且能稳定涨到 0.87。</p>
+<hr>
+<h3 id="paper-17">17. Preserving Pretrained CFG Structure in RL for Diffusion Models with Conditional Contrast Regularization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.27288" rel="noopener noreferrer" target="_blank">2611.27288</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_rl</code> | <strong>Tags</strong>: AIGC-visual, reward-hacking, cfg-prior, diffusion-rl, quality-tradeoff, Huazhong University of Science and | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Yunfei Zheng; Xiaolong Wang; Dandan Zheng; Xianjun Deng; Shenghao Liu; Wei Xiang; Yuqian Li; Laurence Tianruo Yang</p>
+<p><strong>Affiliation</strong>: Huazhong University of Science and Technology; Ant Group; Central China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning (RL) has become an important component in the post-training of diffusion models. In practice, however, standard RL often improves the target reward without reliably preserving holistic generation quality, leading to unstable reward-quality trade-offs that we view as a form of reward hacking. Since Classifier-Free Guidance (CFG) is known to improve visual clarity, prompt alignment, and perceptual quality in generation, we investigate whether its underlying structure can serve as a useful prior during RL. We present a unified geometric view that interprets both CFG and RL as correction vectors in a common prediction space, and identify the projection of the RL-induced correction onto the pretrained CFG correction as a useful diagnostic of quality-related structural preservation. Geometric analysis and rotation intervention further show that the pretrained CFG direction carries information useful for generation quality that reward-driven RL updates do not necessarily preserve. Based on this insight, we propose Conditional Contrast Regularization (CCR), which uses the frozen reference model&#39;s conditional contrast as a local structural prior during RL. Experiments across multiple reward settings and backbones show that CCR more consistently preserves generation quality while maintaining competitive reward, yielding a better reward-quality trade-off than standard RL and generic regularization methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 把 CFG 与 RL 统一看成同一预测空间里的修正向量，发现 RL 学到的修正与预训练 CFG 修正平均夹角约 93.5 度、几乎正交；用冻结参考模型的条件对比作局部结构先验，GenEval 奖励设定下 Laplacian 方差从 208 提到 841。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-25">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

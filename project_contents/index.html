@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习笔记 · 目录</title>
+  <style>
+    :root {
+      --paper: #f5f9ff;
+      --ink: #162e50;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --accent: #145bb5;
+      --serif: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 88%); margin: 0 auto; }
+    header, .toolbar, #notes a, .heading { display: flex; align-items: center; }
+    header {
+      justify-content: space-between;
+      padding: clamp(32px, 7vh, 84px) 1% 30px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--accent);
+      font: bold 13px Georgia, serif;
+      letter-spacing: .23em;
+    }
+    .kicker::before { content: ""; width: 36px; height: 2px; background: currentColor; }
+    h1, h2 { font-family: var(--serif); margin: 0; line-height: 1.3; }
+    h1 { margin: 15px 0 0 -.04em; font-size: clamp(40px, 6vw, 72px); letter-spacing: .08em; }
+    .illustration { width: 36%; max-width: 320px; height: auto; color: #1e4370; }
+    .toolbar {
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .heading { gap: 12px; }
+    .heading svg { color: var(--accent); }
+    h2 { font-size: 24px; letter-spacing: .06em; }
+    #count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .search { position: relative; display: flex; align-items: center; color: var(--muted); }
+    .search svg { position: absolute; left: 13px; pointer-events: none; }
+    input {
+      width: 276px;
+      padding: 10px 36px 10px 40px;
+      border: 1px solid #aec7e5;
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    input::placeholder { color: #5c708c; }
+    kbd {
+      position: absolute;
+      right: 12px;
+      padding: 0 6px;
+      font: 13px/19px monospace;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    input:focus + kbd, input:not(:placeholder-shown) + kbd { display: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    #notes, #notes ul { list-style: none; margin: 0; padding: 0; }
+    #notes a {
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 6px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+    #notes a::after { content: "→"; color: var(--accent); }
+    #notes a:hover, #notes a:focus-visible { color: var(--accent); background: #e4f0ff; }
+    #notes span { flex: 1; font: bold 20px/1.6 var(--serif); }
+    #notes small { max-width: 35%; color: var(--muted); }
+    #notes details { border-bottom: 1px solid var(--rule); }
+    #notes summary {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 6px;
+      font-size: 16px;
+      list-style: none;
+    }
+    #notes summary::-webkit-details-marker { display: none; }
+    #notes summary:hover, #notes summary:focus-visible { background: #e4f0ff; }
+    #notes summary a { padding: 18px 0; border: 0; }
+    #notes summary a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    #notes summary a::after { content: none; }
+    #notes summary small { margin-left: auto; flex-shrink: 0; }
+    #notes summary svg { flex: none; }
+    #notes details[open] summary svg { transform: rotate(180deg); }
+    #notes ul a { padding: 6px 6px 16px 46px; position: relative; }
+    #notes ul li:last-child a { border-bottom: 0; }
+    #notes ul a::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: -2px;
+      bottom: calc(50% + 5px);
+      width: 19px;
+      border: solid #82a9d7;
+      border-width: 0 0 1.5px 1.5px;
+      border-bottom-left-radius: 5px;
+    }
+    #notes ul span { font-size: 19px; font-weight: bold; }
+    .empty { text-align: center; padding: clamp(54px, 10vh, 110px) 0; }
+    .empty p { margin: 10px 0 6px; font: bold 21px/1.6 var(--serif); letter-spacing: .04em; }
+    summary, button { cursor: pointer; font: inherit; font-size: 14px; color: var(--accent); }
+    summary { width: fit-content; margin: auto; }
+    button { background: none; border: 0; padding: 4px 10px; text-decoration: underline; }
+    .help { max-width: 570px; margin: 20px auto 0; text-align: left; color: var(--muted); font-size: 14px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #e7f1ff; padding: 14px; color: var(--ink); }
+    footer { display: flex; align-items: center; gap: 16px; padding: 12px 0 36px; color: #769dcd; }
+    footer::before, footer::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+    @media (max-width: 620px) {
+      header { padding: 36px 0 24px; }
+      .kicker { font-size: 10px; letter-spacing: .16em; gap: 8px; }
+      .kicker::before { width: 18px; }
+      h1 { font-size: 10vw; margin-top: 10px; }
+      h2 { font-size: 22px; }
+      .illustration { width: 43%; }
+      .toolbar { flex-direction: column; align-items: stretch; padding: 20px 0; }
+      input { width: 100%; font-size: 16px; }
+      #notes ul a { padding-left: 31px; gap: 10px; }
+      #notes ul a::before { left: 10px; width: 13px; }
+      kbd { display: none; }
+      .empty { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="kicker" lang="en">LEARNING NOTES</div>
+        <h1>学习笔记</h1>
+      </div>
+      <svg class="illustration" viewBox="0 0 340 206" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4">
+            <path d="M0 4 4 0" stroke-width=".6"/>
+          </pattern>
+          <g id="leaf">
+            <path d="M0 0Q-5-21 13-36Q15-12 0 0Z" fill="#84b6e6"/>
+            <path d="M0 0 10-29M4-11l6-7M5-15l-1-8" stroke-width="1"/>
+          </g>
+        </defs>
+        <circle cx="187" cy="88" r="73" fill="#d9eaff" stroke="none"/>
+        <path d="M15 181h308m-281 5h52m7 0h127m12 0h47M76 191h75m33 0h29" stroke-width="1"/>
+        <path d="M231 165Q240 88 293 37M250 99Q279 77 308 79M267 66Q254 54 255 34M237 130Q270 110 285 112"/>
+        <use href="#leaf" transform="translate(289 42) rotate(11)"/>
+        <use href="#leaf" transform="translate(275 58) rotate(57) scale(.85)"/>
+        <use href="#leaf" transform="translate(257 49) rotate(-24)"/>
+        <use href="#leaf" transform="translate(257 86) rotate(-48) scale(.8)"/>
+        <use href="#leaf" transform="translate(290 80) rotate(48)"/>
+        <use href="#leaf" transform="translate(272 86) rotate(88) scale(.76)"/>
+        <use href="#leaf" transform="translate(270 113) rotate(64)"/>
+        <use href="#leaf" transform="translate(251 123) rotate(97) scale(.7)"/>
+        <g fill="#fbfdff">
+          <path d="M71 145h197q-6 14-1 30H70Z"/>
+          <path d="M270 146H72c-15 0-15 29 0 29h198v5H69c-23 0-23-39 0-39h201Z" fill="#649bdc"/>
+          <path d="M81 151h178M72 154h61m7 0h108m-170 5h181M99 165h165m-190 5h173" stroke-width=".7"/>
+          <path d="M43 111h184v26H43q6-12 0-26Z"/>
+          <path d="M40 111v-5h185c22 0 22 35 0 35H40v-5h184c14 0 14-25 0-25Z" fill="#98c9f9"/>
+          <path d="M51 116h161M73 120h151m-169 5h81m7 0h81M49 131h166" stroke-width=".75"/>
+          <path d="M87 122h16v36l-8-7-8 7Z" fill="#246bcb"/>
+          <g transform="rotate(-5 75 105)">
+            <path d="M83 77h167q-5 11 0 24H83Z"/>
+            <path d="M251 77H85c-16 0-16 24 0 24h166v5H83c-24 0-24-34 0-34h168Z" fill="#417fc5"/>
+            <path d="M90 82h150M80 86h127m8 0h28M94 91h152m-167 6h154" stroke-width=".7"/>
+            <path d="M83 77h167l-2 8H79Z" fill="url(#hatch)" stroke="none"/>
+            <g fill="none" stroke-width="2.4">
+              <path d="m96 49 46-17q5-2 10 3m43 13 29-13q9-3 12 4M92 48l7 2m40 1q8-7 16 0m39 0 6-3"/>
+              <ellipse cx="119" cy="55" rx="21" ry="16" transform="rotate(10 119 55)"/>
+              <ellipse cx="175" cy="55" rx="21" ry="16" transform="rotate(-10 175 55)"/>
+            </g>
+            <path d="m106 55 7-8m-4 11 10-11m43 9 8-9m-5 12 6-6" stroke-width=".9"/>
+          </g>
+        </g>
+      </svg>
+    </header>
+
+    <section aria-labelledby="directory">
+      <div class="toolbar">
+        <div class="heading">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/>
+          </svg>
+          <h2 id="directory">笔记目录</h2>
+          <span id="count" role="status"></span>
+        </div>
+        <label class="search" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" aria-label="搜索标题或分类" placeholder="搜索标题或分类" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+      </div>
+      <ul id="notes">
+        <li><a href="./daily-arxiv-paper/index.html"><span>Daily arXiv Digest</span><small>论文日报</small></a></li>
+        <li>
+          <details open>
+            <summary>
+              <a href="./roadmap/index.html"><span>AI Learning Roadmap</span></a>
+              <small>人工智能学习总纲</small>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="m3 6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <ul>
+              <li><a href="./roadmap/mathematical_foundations/index.html"><span>Mathematical Foundations</span><small>数学基础</small></a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="./deep_generative_models/index.html"><span>Deep Generative Models</span><small>深度生成模型</small></a></li>
+        <!-- 在此处添加笔记链接，每篇一行。示例：
+        <li><a href="./第一篇笔记.html"><span>第一篇笔记</span><small>阅读</small></a></li>
+        -->
+      </ul>
+      <div class="empty" id="empty" hidden>
+        <svg width="76" height="58" viewBox="0 0 76 58" fill="none" stroke="#517fb2" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M38 52Q22 46 5 49V14l5-1m28 39q16-6 33-3V14l-5-1" fill="#c3dfff"/>
+          <path d="M38 49Q25 41 10 44V8q16-2 28 6Q50 6 66 8v36q-15-3-28 5Z" fill="#ffffff"/>
+          <path d="M38 14v35m-21-32q7 0 14 3m-14 4q7 0 14 3m-14 4 8 1m20-5q7-3 14-3m-14 10q7-3 14-3" stroke-width="1.2"/>
+          <path d="M49 9v13l4-4 4 3V8Z" fill="#3178ce" stroke="#145bb5"/>
+        </svg>
+        <p>还没有收录笔记</p>
+        <details>
+          <summary>如何添加第一篇笔记？</summary>
+          <div class="help">
+            把笔记保存为 <code>第一篇笔记.html</code>，与本页放在同一目录。用文本编辑器打开 <code>index.html</code>，在 <code>&lt;ul id="notes"&gt;</code> 下方添加以下一行，保存后刷新页面。
+            <pre>&lt;li&gt;&lt;a href="./第一篇笔记.html"&gt;&lt;span&gt;第一篇笔记&lt;/span&gt;&lt;small&gt;阅读&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;</pre>
+            可自行修改文件名、标题和分类。
+          </div>
+        </details>
+      </div>
+      <div class="empty" id="no-results" hidden>
+        <p>没有找到匹配的笔记</p>
+        <button type="button">清空搜索</button>
+      </div>
+    </section>
+    <footer aria-hidden="true">◆</footer>
+  </main>
+
+  <script>
+    const groups = document.querySelectorAll('#notes > li');
+    const notes = document.querySelectorAll('#notes summary, #notes li > a');
+    const beforeSearch = new Map();
+    const search = document.querySelector('input');
+    const noResults = document.querySelector('#no-results');
+
+    function filterNotes() {
+      const query = search.value.trim().toLowerCase();
+      const matches = [...notes].filter(note => note.textContent.toLowerCase().includes(query));
+      for (const group of groups) {
+        group.hidden = !matches.some(note => group.contains(note));
+        const folder = group.querySelector('details');
+        if (!folder) continue;
+        if (query) {
+          if (!beforeSearch.has(folder)) beforeSearch.set(folder, folder.open);
+          folder.open = !group.hidden;
+        } else if (beforeSearch.has(folder)) {
+          folder.open = beforeSearch.get(folder);
+          beforeSearch.delete(folder);
+        }
+        const showAll = matches.includes(folder.querySelector('summary'));
+        for (const child of group.querySelectorAll('ul > li')) {
+          child.hidden = !showAll && !matches.some(link => child.contains(link));
+        }
+      }
+      document.querySelector('#count').textContent = query
+        ? `匹配 ${matches.length} / ${notes.length} 项` : `${notes.length} 项`;
+      document.querySelector('#empty').hidden = notes.length > 0;
+      noResults.hidden = !notes.length || matches.length > 0;
+    }
+
+    document.querySelector('.search').hidden = false;
+    search.addEventListener('input', filterNotes);
+    noResults.querySelector('button').addEventListener('click', () => {
+      search.value = '';
+      filterNotes();
+      search.focus();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+    filterNotes();
+  </script>
+</body>
+</html>

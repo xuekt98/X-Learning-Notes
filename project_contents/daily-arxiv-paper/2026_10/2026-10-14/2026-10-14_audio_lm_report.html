@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-14 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-14">← Daily arXiv Digest</a><span>/</span><span>2026-10-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-14 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Full-duplex Spoken Language Modeling with Discrete Diffusion</a>
+<a href="#paper-2">2. DuplexAct: How Interactive Are Frontier Full-Duplex Spoken Language Models?</a>
+<a href="#paper-3">3. D2: High-Capability Full-Duplex Spoken Language Models from Half-Duplex Backbones</a>
+<a href="#paper-4">4. Distilling Text LMs into Speech-to-Speech LMs by Matching Internal Text Predictions</a>
+<a href="#paper-5">5. PhonoVoxtLM: Exploring Single-Codebook Phonological Tokens for Speech Understanding and Generation</a>
+<a href="#paper-6">6. What Matters in Preference Post-Training of Continuous Autoregressive Speech Language Models</a>
+<a href="#paper-7">7. Collapse, Repair, and Drift: Dissecting Fine Tuning Dynamics in Speech Language Models</a>
+<a href="#paper-8">8. What Do Deepfake Audio Detectors Hear? From Self-Supervised Models to Audio LLMs</a>
+<a href="#paper-9">9. When Does an ASR Error Matter? Task-Role Diagnostics for Tool-Using Voice Agents</a>
+<a href="#paper-10">10. RefTAG: Reflection-aware Temporal Audio Grounding in Large Audio Language Models</a></details></aside><article><h3 id="paper-1">1. Full-duplex Spoken Language Modeling with Discrete Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17780" rel="noopener noreferrer" target="_blank">2610.17780</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Chen Chen, Pin-Jui Ku, Ankita Pasad, Ante Jukić, Zhehuai Chen, Boris Ginsburg</p>
+<p><strong>Affiliation</strong>: NVIDIA GB300 GPU. More decoding speed results on different GPUs are provided at Appendix A. | a pretrained speech encoder (NVIDIA, 2025) to a text DLM (DiffusionGemma Team et al., 2026),</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce Diffuplex, a full-duplex spoken language model based on discrete diffusion that achieves an unprecedented balance between linguistic intelligence and response efficiency. With thinking mode, Diffuplex delivers 13.0 tokens per forward pass, reaching an average of 1872 tokens per second and substantially surpassing the frontier autoregressive (AR) models in decoding speed. Without thinking, Diffuplex matches the first-audio latency of existing full-duplex models while achieving markedly stronger linguistic intelligence. This capability is enabled by separating when to say from what to say at the training level, rather than compressing both into a single autoregressive timeline. During inference, Diffuplex continuously tracks the user speech through an AR interaction policy, while independently generating and refining response content through parallel diffusion. Consequently, semantic computation is no longer bounded by the perception audio frame rate, allowing intelligence and responsiveness to improve simultaneously. Taken together, these results establish a new paradigm for spoken agents that can sustain real-time dialogue while devoting parallel computation to intelligent response generation. Training code and checkpoints will be avaliable soon.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批相关性最高的一篇：给全双工语音助手给出了具体可比的效率数字，且方向与本项目日报追踪的流/扩散替代自回归路线一致。</p>
+<hr>
+<h3 id="paper-2">2. DuplexAct: How Interactive Are Frontier Full-Duplex Spoken Language Models?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17738" rel="noopener noreferrer" target="_blank">2610.17738</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Jiaheng Dong, Shihong Tan, Gongping Huang, Jean Honorio, Abhirup Ghosh, Ting Dang</p>
+<p><strong>Affiliation</strong>: 1The University of Melbourne | 3Wuhan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end (E2E) full-duplex spoken language models (FD-SLMs) enable simutanous listening and speaking continously, requiring models to take appropriate interaction actions as conversations unfold. However, existing benchmarks lack a structured action-level formulation, often evaluate action occurrence rather than success, and provide limited coverage of diverse real-world conversations. We introduce DuplexAct, a benchmark for evaluating interaction action taking in E2E FD-SLMs. DuplexAct defines a three-level action taxonomy spanning eight interaction actions and 24 corresponding interaction conditions. We further characterize successful action-taking through immediate execution and subsequent follow-through, and develop action-specific evaluation metrics for both. DuplexAct contains 4,691 test instances spanning casual conversation, meetings, customer service, and interviews, including 2,531 instances derived from real-world conversational recordings. Together, DuplexAct provides a structured and real-world-grounded framework for systematically assessing how E2E FD-SLMs participate in ongoing spoken interaction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 这是我在 10-09 日报里提出的问题的直接回应：当时判断「以全双工模型为主体的评测协议都不可靠」。</p>
+<hr>
+<h3 id="paper-3">3. D2: High-Capability Full-Duplex Spoken Language Models from Half-Duplex Backbones</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17124" rel="noopener noreferrer" target="_blank">2610.17124</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: duplex-voice | <strong>Categories</strong>: cs.AI, cs.CL, eess.AS | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Cheng-Kuang Chang, Alexander H. Liu, Brian Kingsbury, Hilde Kuehne, Rogerio Feris, Samuel Thomas, James Glass, Kai-Wei Chang</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex spoken language models (FD-SLMs) support simultaneous listening and speaking, but often lag behind half-duplex spoken language models (HD-SLMs) in general capabilities. We propose Dialogue-to-Duplex (D2), a framework that converts pretrained HD-SLMs into high-capability FD-SLMs at fine temporal granularity. D2 adapts the original audio encoder to streaming through decoder-free representation distillation and learns full-duplex interaction through supervised fine-tuning. We systematically study the effects of chunk size on full-duplex interaction, general capabilities, and inference computation. We apply D2 to two distinct HD-SLM architectures, Qwen3-Omni and LLaMA-Omni 2. At a 12.5Hz update rate, Qwen3-Omni-D2 achieves 99.2% turn-taking success with 521-ms latency, 99.5% interruption success, and a state-of-the-art VoiceBench score of 70.1.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「从半双工转全双工」而不是「从零训练全双工」，是一条成本低得多的路线。</p>
+<hr>
+<h3 id="paper-4">4. Distilling Text LMs into Speech-to-Speech LMs by Matching Internal Text Predictions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17461" rel="noopener noreferrer" target="_blank">2610.17461</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Ju-Chieh Chou, Jiawei Zhou, Karen Livescu</p>
+<p><strong>Affiliation</strong>: 2 Stony Brook University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text language models (LMs) acquire broad linguistic and factual capabilities through large-scale pretraining, while comparable capabilities remain difficult to learn from speech alone. Recent work has shown that knowledge distillation from pretrained text LMs offers a promising way to transfer their linguistic and factual capabilities to speech models. However, existing distillation approaches have largely focused on speech-input, text-output models. This idea has yet to be explored for {\it speech-to-speech} models, which operate on both speech input and speech output. In this work we introduce a speech-to-speech pretraining method that creates an internal text interface for knowledge transfer while preserving the speech-only input and output. The model first consumes speech context without its transcription, switches to text prediction, and then uses the predicted text to lead future speech generation word by word. It also provides an interface for knowledge distillation: the internal text predictions can be directly distilled from the base text LM. To the best of our knowledge, this is the first application of text LM distillation to a speech-to-speech LM. Under matched training conditions, the proposed sequence construction substantially improves the generative perplexity of spoken continuations over speech-only and interleaved speech-text models, approaching the performance of a text-leading inner-monologue model with external ASR prompt transcription. More importantly, distillation improves factual performance under both text and speech evaluation, indicating better retention of knowledge from the base text language model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 从文本 LM 借知识到 S2S 模型，是语音 LM 能力问题的上游解法。</p>
+<hr>
+<h3 id="paper-5">5. PhonoVoxtLM: Exploring Single-Codebook Phonological Tokens for Speech Understanding and Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.18469" rel="noopener noreferrer" target="_blank">2610.18469</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Mingrui Liang, Kentaro Onda, Shinji Watanabe</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University | The University of Tokyo | Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We investigate how speech token representations can support both understanding and generation within a unified speech language model. We present PhonoVoxtLM, built on the existing VoxtLM framework using phonological tokens designed to retain linguistic content and prosodic information. The existing tokenizer is jointly trained for speech recognition and resynthesis. Its single-codebook units serve as both speech inputs and generation targets, without additional speech-token prediction modules. Experiments show improvements over HuBERT-based baselines across understanding and generation under different training-data scales. Further comparisons with WavLM-based tokens reveal trade-offs between recognition and synthesis, highlighting the importance of evaluating shared representations across both capabilities. We further extend the framework to spoken question answering through fine-tuning with replay. The adapted model improves answering performance over similarly adapted HuBERT baselines while retaining advantages on the original speech tasks. Our findings support single-codebook representations designed for both content and prosody as a practical choice for unified multitask speech modeling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 单码本音系 token 是语音表示里一个长期存在但少被认真设计的选择。</p>
+<hr>
+<h3 id="paper-6">6. What Matters in Preference Post-Training of Continuous Autoregressive Speech Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16276" rel="noopener noreferrer" target="_blank">2610.16276</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM, rlhf | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yingda Shen, Yao Qian, Dekun Chen, Yufei Liu, Junan Zhang, Chong Jing, Han Wang, Yuxiang Wang, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: † The Chinese University of Hong Kong, Shenzhen | ⋆Microsoft Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous autoregressive speech language models combine an autoregressive (AR) backbone with a diffusion or flow-matching head. Preference post-training requires choosing how to construct pairs and which modules to update. Controlled interventions show that a perturbed acoustic patch changes subsequent backbone states, yet larger representation changes do not necessarily reduce speech quality. We construct preference pairs through noise or inference-configuration perturbations and formulate a preference update based on reference-relative flow-matching errors. Updating the backbone with a fixed head yields stronger reward improvements than head-only adaptation in our evaluated setting. Across flow-time and module ablations, the lowest training loss does not consistently produce the best speech. These findings support preference post-training that considers both acoustic sampling and autoregressive conditioning, with training choices validated on generated utterances.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「更大的变化不等于更差」这个反直觉结果，直接关系到该更新哪些模块。</p>
+<hr>
+<h3 id="paper-7">7. Collapse, Repair, and Drift: Dissecting Fine Tuning Dynamics in Speech Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.18192" rel="noopener noreferrer" target="_blank">2610.18192</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yichi Wang, Wangjin Zhou, Yizhou Zhang, Xin Gu, Wei Tan, Yi Zhao, Gong Zhi</p>
+<p><strong>Affiliation</strong>: 1Department of Intelligence Science and Technology, Kyoto University | 2Communication University of China | 3Xiaowei, WXG, Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Supervised fine tuning (SFT) is commonly monitored through training and evaluation loss, but loss does not fully characterize how model functionality evolves along the same trajectory. We study this gap through dialect adaptation of Qwen3-ASR, MiMo-Audio, and FireRed-LLM across learning rates from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math></span>. Character error rate (CER) reveals pronounced transient collapse and recovery whose severity and temporal structure are only weakly reflected by loss. Bidirectional layer patching reveals strong cross checkpoint functional incompatibility during recoverable collapse, with model dependent depth profiles that reorganize during recovery. Pairwise gradient similarity alone does not reliably indicate optimization stability, whereas raw gradient spectral analysis provides a clearer structural distinction between stable and unstable optimization: successfully converged runs approach a broad and temporally stable spectral energy distribution, while failed runs remain spectrally concentrated or exhibit persistent fluctuations. Finally, AdamW update transfer bypasses pronounced early collapse, yet substantial Mandarin degradation still emerges later in training. These results motivate three separable SFT dynamics: collapse, repair, and drift, and show that transient collapse is not necessary for persistent source domain degradation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「损失看不出的功能演化」是一个被广泛默认但很少被量化的问题。</p>
+<hr>
+<h3 id="paper-8">8. What Do Deepfake Audio Detectors Hear? From Self-Supervised Models to Audio LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17617" rel="noopener noreferrer" target="_blank">2610.17617</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Wanying Ge, Xin Wang, Junichi Yamagishi</p>
+<p><strong>Affiliation</strong>: National Institute of Informatics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world audio recordings for deepfake detection rarely consist solely of speech; they often are mixtures of speech and background events that themselves may also be synthetic. When processing these mixtures, it remains unclear whether detectors attend to the speech or the background event, and where their spectral evidence lies. We study this on the CompSpoof V2 database, whose mixtures pair independently real-or-fake speech and event components. Our results show that all systems detect fake events more accurately than fake speech. However, this performance gap is largely driven by poor generalization to an unseen fake speech domain, rather than a true difference in difficulty. Furthermore, sub-band probing reveals that the front-end encoder dictates where a countermeasure focuses its frequency evidence. To enable reliable deployment in real-world scenarios, future countermeasures should address out-of-domain generalization failures and carefully select front-end encoders aligned with their target acoustic evidence. Our source code and checkpoints are released at <a href="https://github.com/nii-yamagishilab/AntiDeepfake-AudioLLM" rel="noopener noreferrer" target="_blank">https://github.com/nii-yamagishilab/AntiDeepfake-AudioLLM</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 本批审计主题的又一例，且对象是深伪检测器——一个已被广泛部署的安全组件。</p>
+<hr>
+<h3 id="paper-9">9. When Does an ASR Error Matter? Task-Role Diagnostics for Tool-Using Voice Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.17619" rel="noopener noreferrer" target="_blank">2610.17619</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Xiaolong Wang, Shijie Su, Naqi Xiong</p>
+<p><strong>Affiliation</strong>: Leibniz University Hannover, Hannover, Germany</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In cascaded voice agents, ASR errors can have markedly different downstream consequences: a small transcription error may leave a tool call unchanged or alter its intent or arguments. Conventional word error rate (WER), however, does not capture these differences. We introduce SpeechEvalX, a paired diagnostic protocol that evaluates how task roles affected by ASR errors influence structured tool calls. Controlled edits are matched by source utterance, edit count, and operation, while task-role labels are compared with lexical severity, BERT cosine distance, Semantic-WER, and binary criticality. Across 594 source utterances, joint call accuracy falls from 82.3% with reference transcripts to 71.9-74.9% across three ASR front ends. Number and negation edits cause 21.9-25.7 percentage-point losses, versus 1.4-2.9 points for control edits. Detailed task-role labels improve source-grouped ROC-AUC from 0.73 to 0.78 over binary criticality, showing that downstream impact depends strongly on the task role affected.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把 WER 换成「任务角色」视角，是一个具体且立即可用的评测替换方案。</p>
+<hr>
+<h3 id="paper-10">10. RefTAG: Reflection-aware Temporal Audio Grounding in Large Audio Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16217" rel="noopener noreferrer" target="_blank">2610.16217</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yuhang Dai, Xin Shu, Zhennan Lin, Mingchen Shao, Chengyou Wang, Xiangang Li, Jianwei Yu, Lei Xie</p>
+<p><strong>Affiliation</strong>: Northwestern Polytechnical University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Temporal audio grounding requires locating every occurrence of a queried target, making both occurrence counts and interval boundaries essential. We propose RefTAG, a post-training framework for verifiable temporal self-correction. Its Reflection Chain-of-Thought (Re-CoT) protocol combines draft intervals, discrete count and boundary actions, and revised intervals in one response. Supervised fine-tuning on these trajectories (Re-CoT-SFT) teaches the protocol; reinforcement learning (RL) jointly rewards final localization and revision outcomes. Across 8,228 queries, Re-CoT-SFT improves query-weighted mIoU over final-answer SFT by 1.74 percentage points. RL further improves TAG-Bench multi-target mIoU by 0.40 points and R@0.5 by 0.86 points. The final model achieves 38.50% TAG-Bench mIoU and 51.01% mean mIoU across three datasets, outperforming the evaluated open-source MOSS-Audio and FireRedAudio models and the commercial Gemini-3.1-Pro on both measures. These results demonstrate that explicitly coupling count- and boundary-aware revision with joint reward optimization provides an effective and verifiable path to temporal audio grounding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「定位每一次出现」把计数问题引入了定位任务，而计数恰好是本批多处诊断出的薄弱环节。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

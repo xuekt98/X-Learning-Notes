@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-28 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-28">← Daily arXiv Digest</a><span>/</span><span>2026-10-28</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-28 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. FrameForge: Harnessing Priors of Video Foundation Models for Unified Image Generation</a>
+<a href="#paper-2">2. MoI-Bench: A Benchmark for Image Generation and Editing on Mobile Devices</a>
+<a href="#paper-3">3. SpeeDiff: Scalable Pixel-Anchored End-to-End Latent Diffusion Model</a>
+<a href="#paper-4">4. Repurposing Video Diffusion Transformers for Cross-View Temporal Object Correspondence</a>
+<a href="#paper-5">5. A First-Step Bias Restores Lost Diversity in Diffusion Model Distillation</a>
+<a href="#paper-6">6. GraftRay: Physically Based Mesh Insertion into Gaussian Splatting Scenes via Path Tracing</a>
+<a href="#paper-7">7. Haste Makes Waste? Towards Safe Few-Step Text-to-Image Models</a>
+<a href="#paper-8">8. Know, then Draw: A New Learning Paradigm for Visual Generation</a>
+<a href="#paper-9">9. LociArt: A Unified Paradigm for Free-Style Local Video Stylization</a>
+<a href="#paper-10">10. ReferStream: Interactive Subject Injection for Streaming Video Generation</a></details></aside><article><h3 id="paper-1">1. FrameForge: Harnessing Priors of Video Foundation Models for Unified Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36545" rel="noopener noreferrer" target="_blank">2610.36545</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, image-generation, video-foundation-model, MoTE, RoPE, subject-driven | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yijing Lin; Zhendong Mao; Mengqi Huang; Yuxin Wang; Yongdong Zhang</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; FrameX.AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified conditional image generation requires a single model to preserve different aspects of a visual input while producing a target image that follows textual guidance. Pretrained video models provide a promising foundation by encoding visual transformations across time, yet existing approaches typically assign the condition and target to fixed temporal positions. We observe that condition-target relationships vary substantially across generation tasks, while video models naturally encode visual transformations at different temporal scales. This motivates us to model conditional generation through input-adaptive virtual temporal relations. We propose FrameForge, which captures two complementary aspects of such relations. Mixture of Temporal Experts (MoTE) models how far the target lies from the condition by dynamically selecting temporal RoPE experts with different virtual intervals. Chain of Temporal Reasoning (CoTR) models how the condition is transformed into the target through a latent intermediate state, with a reasoning-bottleneck attention mask encouraging information propagation through this pathway. Experiments on DreamBench, COCO2017, and GEdit-Bench show that FrameForge achieves superior performance in subject-driven generation, canny-to-image generation, and image editing among the compared methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把「条件→目标」重写为虚拟时间关系，用视频模型自带的时序先验统一多种条件生成任务。</p>
+<hr>
+<h3 id="paper-2">2. MoI-Bench: A Benchmark for Image Generation and Editing on Mobile Devices</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37599" rel="noopener noreferrer" target="_blank">2610.37599</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, benchmark, mobile-deployment, image-editing, capability-map | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Kailai Feng; Haoxiang Rao; Yuxiang Wei; Bo Chen; Junsong Li; Yang Pan; Chengkun Cai; Jagmohan Chauhan</p>
+<p><strong>Affiliation</strong>: University College London; Nanjing University; The Hong Kong Polytechnic University; East China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Developing on-device image models requires considering practical user needs, task types and device resource constraints. However, existing benchmarks provide limited guidance on identifying capability gaps between on-device models and server-side models. We introduce MoI-Bench, a benchmark grounded in mobile user needs, comprising 64 subtasks and 1150 samples. It defines 16 operations, such as removal and replacement, and eight visual target categories covering content such as portraits and text. These form two orthogonal axes whose applicable combinations define specific tasks, such as removing facial makeup. To better guide model improvement, we further propose MoI-Eval, which introduces task-specific criteria covering instruction following, visual quality and detail preservation. We further construct sample-level evaluation questions and aggregate their scores into overall quality and capability profiles along the operation, target and criteria axes. We evaluate representative on-device and server-side models and measure mobile deployment costs. Results show that this decoupled Operation x Target design provides finer-grained guidance for improving compact models. For example, it highlights the need to prioritize specific capability gaps (e.g., text-replacement) over broad application-level goals (e.g., improving text editing). Unlike conventional benchmarks that rank models using a single score, we introduce a two-dimensional Quality-Deployability capability map to assess models for practical mobile use. The map shows that current on-device models can achieve efficient generation or editing but expanding their task coverage deserves greater attention than further improving deployment efficiency. Further progress requires improving editing quality, particularly identity preservation and text rendering, while broadening task coverage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 移动端图像生成评测不该只给一个分数，而应把「质量」与「可部署性」分成两个维度看。</p>
+<hr>
+<h3 id="paper-3">3. SpeeDiff: Scalable Pixel-Anchored End-to-End Latent Diffusion Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36419" rel="noopener noreferrer" target="_blank">2610.36419</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, latent-diffusion, end-to-end, VAE, TPR-loss, scaling | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Bingliang Zhang; Wenda Chu; Yizhuo Li; Linjie Yang; Yisong Yue; Katherine L. Bouman; Yang Song; Qiushan Guo</p>
+<p><strong>Affiliation</strong>: ByteDance Seed; California Institute of Technology; Meta</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Scalable Pixel-anchored End-to-end Diffusion (SpeeDiff), a latent diffusion method that jointly trains the VAE and the diffusion model from scratch. In principle, joint training allows the diffusion loss gradient to directly guide the VAE encoder, encouraging the formation of a generation-friendly latent space and potentially yielding faster convergence than the conventional two-stage approach with a pretrained frozen VAE. However, a naive end-to-end implementation severely degrades performance, as unrestricted backpropagation of the diffusion loss leads to latent space collapse. Our main technical contribution is a simple yet effective Tweedie Pixel Reconstruction (TPR) loss, which provides additional pixel-level feedback by decoding a predicted clean latent from an intermediate noisy state using Tweedie&#39;s formula, thereby alleviating collapse. Furthermore, our method enables jointly scaling a fully transformer-based architecture and enhances representation alignment within the end-to-end framework. Our SpeeDiff-XL model achieves over 140x and 61x faster training compared to Vanilla SiT and REPA, respectively, while attaining an FID of 1.50 without guidance on ImageNet 256x256 generation. With a more efficient 32x compressed VAE, our model further reaches an FID of 1.53 without guidance on ImageNet 512x512 generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把 VAE 和扩散模型端到端联合训练，并用 Tweedie 像素重建挡住潜空间坍缩。</p>
+<hr>
+<h3 id="paper-4">4. Repurposing Video Diffusion Transformers for Cross-View Temporal Object Correspondence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37633" rel="noopener noreferrer" target="_blank">2610.37633</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, video-diffusion, DiT, correspondence, cross-view, temporal-tracking | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Siyoon Jin; Dahyun Chung; Honggyu An; Sangbeom Lim; Wonjin Nam; Jaewoo Jung; WonJun Moon; Seungryong Kim</p>
+<p><strong>Affiliation</strong>: KAIST AI; Korea University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cross-view object correspondence identifies the same object across views. However, existing methods often rely on frame-wise matching or sequential tracking, which can propagate correspondence errors under appearance changes or occlusions. Therefore, we introduce cross-view temporal object correspondence, which requires preserving object identity across both views and time from a query mask. To address this, we propose XTrack, a unified framework which repurposes a pretrained video DiT with semantic and spatiotemporal priors for RGB-to-mask latent transport, jointly modeling cross-view matching and temporal tracking. However, naive video DiTs do not guarantee accurate cross-view grounding and often attend to semantically similar yet incorrect objects across views. Thus, we introduce focal cross-view attention alignment, hard negative conditioning, and local context crop strategies to ensure reliable grounding. Finally, beyond these architectural enhancements, we also tackle the lack of dense annotation by introducing a pseudo-label curation pipeline that converts sparse Ego-Exo4D annotations into dense supervision to enable effective video-level training. Our results demonstrate the effectiveness of XTrack as a unified framework, ensuring robust temporal consistency and identity preservation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把预训练视频 DiT 当成通用跨视角时序对应先验，用 RGB→掩码 的潜变量传输同时做匹配与跟踪。</p>
+<hr>
+<h3 id="paper-5">5. A First-Step Bias Restores Lost Diversity in Diffusion Model Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37110" rel="noopener noreferrer" target="_blank">2610.37110</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, diffusion-distillation, few-step, diversity, bias-adapter | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Wenwu Tang; Dong Wang; Yun Cheng; Olga Saukh</p>
+<p><strong>Affiliation</strong>: Graz University of Technology; Complexity Science Hub Austria</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution-matching distillation enables high-quality image generation in only a few denoising steps. However, distilled student models often map different initial noise samples to similar outputs under the same prompt. To locate where diversity is lost, we compare the teacher and student along the sampling trajectory. The largest measured reduction in the response to different initial noises occurs during the first, high-noise step. When we replace the first step with the teacher&#39;s corresponding trajectory and leave the final three student steps unchanged, most of the output diversity returns. This suggests that the first step is a key point for restoring diversity. Motivated by this finding, we introduce \emph{ReSeed}, a post-distillation method that adds a seed-response bias adapter only to the first student step and aligns its velocity with the teacher&#39;s first-interval secant velocity. All student weights and later denoising steps remain unchanged. We evaluate ReSeed on three text-to-image models (SD3-Medium, SD3.5-Medium, and FLUX.1-dev) and one text-to-video model (Wan2.1-T2V-1.3B). For a distilled 4-step FLUX.1-dev model, \emph{ReSeed} requires only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.00196</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.00196\%</annotation></semantics></math></span> additional trainable parameters relative to the base model and is trained on 8,000 prompt--noise pairs, while keeping the distilled student fully frozen and requiring no target images, perceptual losses, or adversarial losses. It improves DINO diversity by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48.3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">48.3\%</annotation></semantics></math></span> while maintaining competitive visual quality. These results show that substantial diversity can be recovered through a lightweight, data-efficient tuning of only the first denoising step, without finetuning the full student model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 少步蒸馏丢的多样性几乎全发生在第一个去噪步，只修这一步就够。</p>
+<hr>
+<h3 id="paper-6">6. GraftRay: Physically Based Mesh Insertion into Gaussian Splatting Scenes via Path Tracing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37036" rel="noopener noreferrer" target="_blank">2610.37036</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, 3DGS, scene-composition, path-tracing, relighting, content-creation | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jinxin Ai; Matthias Niessner</p>
+<p><strong>Affiliation</strong>: Technical University of Munich</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Inserting virtual objects into scenes reconstructed via 2D or 3D Gaussian Splatting (2DGS/3DGS) is a key capability for content creation, AR, and synthetic data generation. However, realistic insertion requires the object to be seamlessly lit by the scene and, conversely, to cast physically plausible shadows onto it. Existing approaches either harmonize appearance in image space, sacrificing multi-view consistency, or approximate scene illumination with an environment map at the insertion point, which cannot represent near-field area lights such as windows and lamps that dominate indoor lighting. To address this, we present GraftRay, a unified method for physically consistent insertion of mesh objects into indoor scenes represented by either 2D or 3D Gaussians. We recover scene materials and surface normals with diffusion-based priors, and explicitly model spatially-extended emitters, solving their radiance in closed form. A hybrid renderer then jointly path-traces the scene Gaussians and inserted meshes, producing view-consistent shading, interreflections, and soft shadows. On FIPT, GraftRay sets a new state of the art, outperforming recent baselines such as ComGS and EAG-PT in rendering fidelity and shadow accuracy, while maintaining highly competitive rendering efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 往 3D 高斯场景里插物体，不能靠贴图调和，得让物体真正被场景的光照到并投出影子。</p>
+<hr>
+<h3 id="paper-7">7. Haste Makes Waste? Towards Safe Few-Step Text-to-Image Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36665" rel="noopener noreferrer" target="_blank">2610.36665</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, few-step, concept-erasure, safety, T2I, distillation | <strong>Categories</strong>: cs.CR, cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Lior Ziv; Mahmood Sharif</p>
+<p><strong>Affiliation</strong>: Tel Aviv University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While few-step distilled text-to-image models have gained traction due to their fast generation times, the speed-up implications on their unsafe generation rates remain unknown. We uncover an inherent tension between speed and safety: few-step models are often more unsafe than their teachers, and reducing the number of inference steps consistently raises unsafe generation rates. We further find that acceleration makes unsafe concepts harder to erase in few-step models, with existing concept-erasure methods markedly less effective than in teachers. We offer a mechanistic diagnosis for why erasure methods fail on few-step models, finding that the fragility of few-step models&#39; generation process and the way generation guidance is usually distilled into those models may hinder established concept-erasure methods. To address the speed-safety trade-off, we propose DICE (Distillation-Integrated Concept Erasure), a post-distillation erasure method tailored for few-step models. DICE aligns both its latent construction and its generation-preservation loss with the distillation method that produced the model, keeping erasure faithful to few-step models. DICE demonstrates strong results in our evaluation. For example, on FLUX Schnell, DICE reduces unsafe-generation rate to 0.046 (vs. at least 0.161 for prior erasure methods we test), while mostly preserving benign generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 少步模型不是「更快」，而是「更不安全」，而且更难被抹掉不安全概念。</p>
+<hr>
+<h3 id="paper-8">8. Know, then Draw: A New Learning Paradigm for Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37626" rel="noopener noreferrer" target="_blank">2610.37626</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, autoregressive-pretraining, diffusion-post-training, scaling-law, tokenizer | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Yucheng Mao; Chongjian Ge; Zhuowen Tu; Hao Tan; Hanwen Jiang</p>
+<p><strong>Affiliation</strong>: University of California, San Diego; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual generation requires both high-level semantic knowledge and fine-grained pixel details. We propose a learning paradigm that assigns these roles to autoregressive pretraining for knowledge acquisition and diffusion post-training for high-fidelity rendering. Within this framework, we study the objective, representation, and scaling of knowledge acquisition and rendering. Controlled comparisons identify autoregression as the stronger pretraining objective for downstream rendering, improving both learning efficiency and final generation quality. We further find that AR-only generation quality does not necessarily correlate with final performance; semantic quality matters more. This motivates a purely semantic tokenizer trained with language supervision alone, without an image decoder or reconstruction loss. We establish compute-optimal scaling laws for knowledge acquisition and rendering, and find that autoregressive pretraining lowers the fitted asymptotic rendering loss compared with pixel diffusion models trained from scratch. Guided by the laws, we train a 3B-parameter text-to-image model with only 6,600 H100 GPU-hours, achieving 86 on GenEval and 87 on DPG-Bench and validating the proposed paradigm at scale.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 知识用自回归学、渲染用扩散画，两件事分开训练反而更省算力。</p>
+<hr>
+<h3 id="paper-9">9. LociArt: A Unified Paradigm for Free-Style Local Video Stylization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36456" rel="noopener noreferrer" target="_blank">2610.36456</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, video-stylization, local-editing, dataset, matting, MiLM | <strong>Categories</strong>: cs.AI, cs.CV, cs.MM | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Yuxuan Chen; Feng Xie; Jiagao Hu; Fuhao Li; Zepeng Wang; Fei Wang; Daiguo Zhou</p>
+<p><strong>Affiliation</strong>: MiLM Plus, Xiaomi Inc.; Xi&#39;an University of Electronic Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video stylization typically transforms entire scenes, while local artistic editing requires precise region--style association, spatial control, and temporal consistency. We introduce LociArt, a unified paradigm for free-style local video stylization that explicitly specifies where to stylize and what style to apply while preserving non-target content. At its core, GRNStyle builds on Generative Refinement Networks (GRN) and introduces a polar style-aware mask that embeds style identities as equal-norm directions within selected regions. Complementary representation--geometry conditioning combines encoded mask features with raw-mask spatial support, integrating spatiotemporal context with geometric control. To provide paired supervision, we develop an automated pipeline combining global stylization, video object removal, matting, and compositing, and construct the LociArt-100K Dataset with 100K local stylization pairs. We further establish the LociArt Benchmark, comprising 80 source videos and 84 target masks covering 168 foreground/background stylization cases, with a Style Prototype Similarity (SPS) evaluation scheme for regional style quality and complementary measures of non-target preservation and temporal consistency. Experiments show that GRNStyle outperforms existing methods in regional style quality and spatial control while maintaining strong temporal consistency. Qualitative examples further illustrate joint stylization of multiple regions with the same or different learned styles, despite training only on single-region, single-style pairs. Together, these components provide a unified foundation for learning and evaluating controllable local video stylization. Project page: <a href="https://higherhu.github.io/lociart/" rel="noopener noreferrer" target="_blank">https://higherhu.github.io/lociart/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「哪里改」和「改成什么样」必须分开指定，才能保住不该动的部分。</p>
+<hr>
+<h3 id="paper-10">10. ReferStream: Interactive Subject Injection for Streaming Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37566" rel="noopener noreferrer" target="_blank">2610.37566</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, streaming-video, subject-injection, reference-image, training-free | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Shuolin Xu; Guanyuan Li; Boyu Li; Kelu Yao; Xiaogang Xu; Hongchuan Yu; Shuicheng Yan; Xiaobin Hu</p>
+<p><strong>Affiliation</strong>: Bournemouth University; National University of Singapore; Zhejiang University; HKUST; Zhejiang Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Injecting new subjects naturally during streaming video generation requires integrating newly supplied visual references into the existing video while preserving established subjects and the scene. Encoding references independently of the current scene provides little guidance for this integration, while keeping their features in persistent memory can interfere with established context. We propose ReferStream, a framework that requires no additional training and combines reference construction using the current scene with transient cache injection. Joint Latent places reference latents in target regions of the latest scene latent, allowing reference features to be extracted in context. Cache Restoration uses these features to condition the injection chunk, then restores the overwritten global cache entries while retaining the newly generated history. This procedure incorporates new visual conditions without retraining the generator or revising emitted frames. We further introduce ReferStream Bench, a new benchmark with scheduled reference arrivals, evolving instructions, and explicit annotations of subject presence for InShot and MultiShot generation. Evaluation follows the event schedule and measures both the fidelity of new subjects and the preservation of established subjects, alongside video quality, text adherence, and count accuracy. Experiments on ReferStream Bench show higher scores for text adherence, subject similarity, and count accuracy than the compared baselines, including offline methods given all references in advance. Project page: <a href="https://xushuolin.github.io/ReferStream/" rel="noopener noreferrer" target="_blank">https://xushuolin.github.io/ReferStream/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 流式生成里主体是中途才出现的，参考图得在生成过程中「插进来」而不是开局就给全。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-28">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

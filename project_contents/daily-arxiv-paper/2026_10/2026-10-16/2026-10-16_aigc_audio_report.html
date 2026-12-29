@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-16 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-16">← Daily arXiv Digest</a><span>/</span><span>2026-10-16</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-16 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>11</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 11 篇</summary><a href="#paper-1">1. DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription</a>
+<a href="#paper-2">2. Backward Compatibility in Zero-Bit Neural Audio Watermarking</a>
+<a href="#paper-3">3. Frame-Wise Streaming for Efficient Learned Speech Compression</a>
+<a href="#paper-4">4. High-Order Sinusoidal Modeling for Precise Parameter Refinement</a>
+<a href="#paper-5">5. Bias Mitigation in Audio-Enabled LLMs through Adversarial Training and Distillation Methods</a>
+<a href="#paper-6">6. Hear, Localize, and Reason: Spatially Aware Scene Understanding for Audio-Visual LLMs</a>
+<a href="#paper-7">7. Rethinking Batch Composition: Promoting Feature Diversity for Speech Enhancement</a>
+<a href="#paper-8">8. CF-AVSS: A Coarse-to-Fine Audio-Visual Speech Separation Framework with Target-Speaker Refinement and Post-Fusion for Real-World AVSE Challenge</a>
+<a href="#paper-9">9. Learning Speech Attribute Representations via Multi-Teacher Distillation</a>
+<a href="#paper-10">10. SITAR: A Situational Distortion Metric for Automatic Speech Recognition Evaluation</a>
+<a href="#paper-11">11. Federated Art Chase: Privacy Leakage and Data Poisoning in Federated Fine-Tuning</a></details></aside><article><h3 id="paper-1">1. DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21467" rel="noopener noreferrer" target="_blank">2610.21467</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Wei Zeng, Ye Wang</p>
+<p><strong>Affiliation</strong>: ♯Integrative Sciences and Engineering Programme, NUS Graduate School | ♭School of Computing, National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Transcribing expressive piano performances into scores requires interpreting individual note timings within an underlying metrical structure. However, score attributes are associated with notes, whereas beats may occur without coincident note onsets. We introduce DuET, a Dual-Encoder Transformer that jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking. Bidirectional cross-attention connects note and frame encoders, while an autoregressive decoder alternates between their representations to predict structured score attributes. We further introduce TimeRoPE and Time-Pitch Rotary Positional Encoding (TPRoPE) to establish a shared performance-time reference and explicitly encode relative temporal and pitch relationships. Evaluations on ASAP, a classical piano dataset, and our curated Gangqinpu dataset, which spans multiple genres with a focus on popular piano music, demonstrate improvements in score timing and notated duration. Compared with the strongest baseline on each dataset, DuET reduces MUSTER mean error from 6.56% to 3.64% on Gangqinpu and from 11.30% to 11.22% on ASAP. Ablations support the benefits of frame-level context, time-based positional encoding, and decoder-history masking. Code, weights, and demos are available at <a href="https://github.com/wei-zeng98/DuET" rel="noopener noreferrer" target="_blank">https://github.com/wei-zeng98/DuET</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 「节拍可以独立于音符存在」是一个被明确表述的数据结构问题。</p>
+<hr>
+<h3 id="paper-2">2. Backward Compatibility in Zero-Bit Neural Audio Watermarking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22296" rel="noopener noreferrer" target="_blank">2610.22296</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.LG, cs.MM, cs.SD | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Admir Krnić, Kosta Pavlović, Petar Nedić, Željko Bolević, Slavko Kovačević, Igor Djurović</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Neural watermarking systems are typically trained as tightly coupled embedder-detector pairs and implicitly assume static deployment. In real-world deployments, embedders and detectors are frequently updated and selectively decoupled for security and versioning purposes, which can break detection in previously embedded content and, more critically, increase false-positive rates on embedders that a given detector is intentionally not intended to recognize. In this paper the concept of backward compatibility in zero-bit audio watermarking is formalized. A training framework is proposed that pairs a new detector with a sequence of frozen legacy embedders (its legacy chain), using a performance-weighted sampling strategy so that the detector retains accuracy across all earlier versions. This coupling, while necessary for backward compatibility, is shown to induce an embedder-collapse effect that catastrophically degrades the true negative rate (TNR) against out-of-chain embedders. To counteract this, a Angular Diversity Loss (ADL) is introduced that explicitly forces each new embedder to occupy a distinct region of the output space. The combined approach restores near-perfect TNR with no measurable cost to detection accuracy or perceptual audio quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「嵌入器与检测器被选择性解耦」是部署现实与训练假设之间的一个具体缺口。</p>
+<hr>
+<h3 id="paper-3">3. Frame-Wise Streaming for Efficient Learned Speech Compression</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21998" rel="noopener noreferrer" target="_blank">2610.21998</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Yuhan Liu, Jun Xu, Fengxi Zhang, Zhengxue Cheng, Li Song</p>
+<p><strong>Affiliation</strong>: School of Information Science and Electronic Engineering, Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech compression is increasingly important in scenarios such as real-time and satellite communication. Neural codecs have shown superior Rate-Distortion (RD) performance over traditional signal-processing codecs. Models with long-range dependency encoders/decoders and entropy models outperform convolution-based structures, but they still lack streaming support since they rely on sequence-level correlations. In this paper, we propose StreamLSC, a frame-level streaming learned speech compression model built on three fundamental components of streaming networks, i.e. Boundary-Cached Causal Convolution, Intra-Frame Layer Normalization, and RNN-mode RWKV. Our model incorporates a streamable entropy quantizer module, ensuring efficient context model while preserving causal constraints. Experiments show that the streaming model achieves performance comparable to its offline counterpart, attaining state-of-the-art rate-distortion results, significant gains in subjective evaluations, -51.37% (ViSQOL) and -53.99% (PESQ) BD-RATE savings on average, and improvements of 0.2154 and 0.5156 in BD-ViSQOL and BD-PESQ.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「长程依赖 vs 流式」的取舍在神经音频编解码中是一个真实的部署约束。</p>
+<hr>
+<h3 id="paper-4">4. High-Order Sinusoidal Modeling for Precise Parameter Refinement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21643" rel="noopener noreferrer" target="_blank">2610.21643</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: eess.AS, eess.SP | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Shaowen Chen, Tomoki Toda</p>
+<p><strong>Affiliation</strong>: Shaowen Chen is with the Graduate School of Informatics, Nagoya | Tomoki Toda is with the Information Technology Center, Nagoya Univer-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Although the amplitude estimation of sinusoids is a linear and tractable problem when their frequencies are known, the accuracy of signal modeling is fundamentally limited by the inevitable frequency mismatches produced by existing methods. Quasi-harmonic modeling (QHM) and its extensions (aQHM and eaQHM) offer the ability to refine frequency estimates while extracting amplitudes; however, their extraction and correction capabilities remain limited. In this paper, we first revisit QHM methods from the perspective of frequency mismatches, and reveal that their performances are essentially constrained by the order of the model. Specifically, QHM methods are linear models and thus incapable of capturing higher-order frequency variations, leading to suboptimal modeling accuracy. Second, to address this limitation, we propose a higher-order modeling framework that enables more precise approximation of signal components. Eventually, we qualitatively characterize the optimization problem and employ the Levenberg--Marquardt (LM) algorithm for parameter estimation. As a result, the proposed method allows for significantly improved estimation of amplitudes, frequencies, and phases of sinusoidal components, enabling more accurate signal modeling. Experiments on both simulation study and speech signals demonstrate the superiority of the high-order model in frequency refinement and parameter extraction and its robustness under additive noise conditions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「频率失配」被定位为根本限制，而不是可被更复杂估计器解决的问题。</p>
+<hr>
+<h3 id="paper-5">5. Bias Mitigation in Audio-Enabled LLMs through Adversarial Training and Distillation Methods</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21763" rel="noopener noreferrer" target="_blank">2610.21763</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Adnan Al Ali, Jindřich Libovický, Anne Lauscher</p>
+<p><strong>Affiliation</strong>: 1Charles University, Faculty of Mathematics and Physics, Czech Republic | 2Trustworthy AI Lab, University of Hamburg, Germany | els (OpenAI et al., 2024; Comanici et al., 2025) | et al., 2025; Xu et al., 2025; NVIDIA et al., 2026,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-enabled large language models (AuLLMs) allow users to interact with them simply by talking to them, without the need for an intermediate transcription. This expands the model&#39;s accessibility and capabilities by encoding non-verbal cues. However, using non-verbal cues may lead to biased behaviour based on the attributes inferred (or assumed) from them. In this work, we focus on the gender attribute and show that models&#39; perception of it can be unlearned using adversarial methods without a loss in performance on other benchmarked tasks. Such models are useful in situations where gender inference is unwanted. However, in other practical settings, gender perception (without bias) may be desired.As a less radical measure, we distil the gender-agnostic model, creating a model that perceives gender but responds similarly to the gender-agnostic teacher, unless explicitly asked.We apply our newly proposed methods to three AuLLMs and obtain satisfactory results in the gender-unlearning part and partially satisfactory results in the distilling part.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「免转写」是 AuLLM 的卖点，也是偏见的新来源。</p>
+<hr>
+<h3 id="paper-6">6. Hear, Localize, and Reason: Spatially Aware Scene Understanding for Audio-Visual LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21588" rel="noopener noreferrer" target="_blank">2610.21588</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Kim Sung-Bin, Lee Jung-Mok, Jinwoo Jung, Oh Hyun-Bin, Hyeonggon Ryu, David Harwath, Tae-Hyun Oh</p>
+<p><strong>Affiliation</strong>: 3Hankuk University of Foreign Studies | 4The University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-visual large language models (AV-LLMs) have made strong progress in multimodal understanding, yet most treat audio as monaural semantic content, limiting their ability to reason about where sounds originate and how they relate to the visual scene. Recent spatial audio-visual studies address parts of this problem, but often focus on specific abilities, such as spatial correspondence or direction and distance reasoning. In this work, we introduce HLR-AVSceneQA, a comprehensive benchmark with a hear-localize-reason hierarchy that evaluates whether models can recognize what is heard, localize sound sources in egocentric and allocentric views, and use these localized sources to reason about how they relate to the visual scene. We further introduce HLR-LLM, which augments a strong audio-visual foundation model with a binaural spatial audio branch alongside its monaural semantic audio pathway. We train HLR-LLM with a curriculum that incorporates final-stage chain-of-thought supervision for multi-step spatial reasoning. Experiments show that existing AV-LLMs remain limited in spatial grounding and relational reasoning, while HLR-LLM substantially improves spatial audio-visual scene understanding without compromising semantic audio-visual perception.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「丢弃空间线索」是单声道输入的必然后果，与空间音频-LLM 那篇同源。</p>
+<hr>
+<h3 id="paper-7">7. Rethinking Batch Composition: Promoting Feature Diversity for Speech Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21803" rel="noopener noreferrer" target="_blank">2610.21803</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Mingchi Hou, Ina Kodrasi</p>
+<p><strong>Affiliation</strong>: 1Idiap Research Institute, Switzerland</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech enhancement systems are commonly trained using randomly sampled mini-batches, which may contain limited diversity in intrinsic acoustic characteristics of the clean speech signals. Motivated by previous findings linking clean speech characteristics to enhancement performance, we propose a feature-stratified mini-batch sampling strategy that divides training examples into quantiles according to a clean-speech characteristic and enforces equal representation within each mini-batch. Experiments across two large-scale English and Spanish speech datasets and a smaller dataset containing neurotypical and pathological speech demonstrate improvements over standard random mini-batch sampling across multiple objective enhancement metrics. Ablation studies demonstrate that the gains are robust across training runs, while their magnitude depends on the acoustic characteristic used for stratification. The proposed strategy requires no modification to the enhancement model or training objective, providing a simple and complementary approach to speech enhancement training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「批次组成影响训练结果」是一个被默认为无关的变量。</p>
+<hr>
+<h3 id="paper-8">8. CF-AVSS: A Coarse-to-Fine Audio-Visual Speech Separation Framework with Target-Speaker Refinement and Post-Fusion for Real-World AVSE Challenge</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21773" rel="noopener noreferrer" target="_blank">2610.21773</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Longjie Luo, Zhongshu Hou, Yuepeng Li, Gang Yang, Shidong Shang, Fan Zhou</p>
+<p><strong>Affiliation</strong>: 1Tencent Ethereal Audio Lab, Tencent Corporation, China | place on Track 1 and second place on Track 2. Its CER of</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio-visual speech enhancement (AVSE) leverages visual cues to recover target speech from mixtures corrupted by reverberation, noise, and overlapping speakers. We propose a coarse-to-fine two-stage AVSE framework. In the first stage, a progressive SPAV-TFGridNet is extended to two synchronized visual streams to produce visually ordered coarse estimates by progressively suppressing interfering speech while preserving target reverberation and shared background noise. In the second stage, a TFGridNet-based target speaker refinement network takes the original mixture and both coarse estimates as input to further recover target speech and improve signal quality. The coarse and refined estimates are finally combined using development-set-calibrated fusion. On the ISCSLP 2026 Real-World AVSE Challenge, our system tied for first place on Track 1 and ranked second on Track 2 in OVRL, while achieving the lowest CER on both tracks at 12.31% and 14.79%, respectively.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「粗到细」在此不是效率优化而是鲁棒性设计。</p>
+<hr>
+<h3 id="paper-9">9. Learning Speech Attribute Representations via Multi-Teacher Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21941" rel="noopener noreferrer" target="_blank">2610.21941</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Maryem Bouziane, Salima Mdhaffar, Yannick Estève</p>
+<p><strong>Affiliation</strong>: Avignon Universit´e | useful for its corresponding teacher.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent post-training approaches have shown that self-supervised speech encoders can be adapted to learn a single utterance-level speech attribute through knowledge distillation. In this work, we investigate whether a single speech encoder can simultaneously preserve multiple complementary utterance-level speech representations. We propose a multi-attribute multi-teacher distillation framework that learns semantic, speaker, language, and emotion representations from four frozen teacher models using a shared SSL backbone and attribute-specific branches. Experiments on multilingual semantic retrieval, speaker verification, language identification, and speech emotion recognition show that the proposed model achieves performance close to dedicated single-task students while requiring only a single shared encoder. Furthermore, the learned layer aggregation strategies reveal that different speech attributes naturally emerge at different depths of the SSL encoder, providing new insights into the organization of speech representations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「单个编码器能否同时承载多个属性」是一个容量与干扰的权衡问题。</p>
+<hr>
+<h3 id="paper-10">10. SITAR: A Situational Distortion Metric for Automatic Speech Recognition Evaluation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21440" rel="noopener noreferrer" target="_blank">2610.21440</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Mingzhe Lu, Jinhao Liu, Yunpeng Li, Hang Su, Lichun Fan, Jian Luan</p>
+<p><strong>Affiliation</strong>: 1Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China | 2School of Cyber Security, University of Chinese Academy of Sciences, Beijing, China | 3Xiaomi Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In automatic speech recognition (ASR), transcription errors with similar lexical or semantic discrepancies can have markedly different consequences for the situation conveyed by speech. Capturing these differences requires not merely contextual assessment, but an understanding of what the spoken discourse describes, establishes, or seeks to bring about. However, relying on LLM judges introduces computational cost and scoring variability. We introduce SITAR, a situational distortion metric for ASR, realized through a comprehensive end-to-end construction framework. Specifically, this framework aggregates situational severity and cumulative extent into a unified score via a bounded recursive formulation. Using targets derived from this formulation with limited offline LLM support, we train SITAR as a lightweight BERT-family regressor that scores reference-hypothesis pairs in a single forward pass, entirely free of any prohibitive runtime costs. Recognizing that introducing a new metric demands rigorous justification, we formalize a principled validation protocol spanning both extrinsic validity, assessed at macro and micro levels, and intrinsic scorer reliability. The former, evaluated across diverse datasets and models, demonstrates that SITAR reliably tracks broad capability scaling while providing orthogonal diagnostic utility, whereas the latter, examined on a purpose-built controlled benchmark, confirms the operational soundness of the scoring instrument itself. Through systematic validation, we demonstrate that SITAR holds strong potential as a practical, lightweight complement to existing ASR metrics. We will release the full recipes (code, model weights, dataset, etc.) after the internal review to support community research.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「相似词汇差异但情境后果不同」——这是昨天 When Does an ASR Error Matter 在评测指标侧的对应物。</p>
+<hr>
+<h3 id="paper-11">11. Federated Art Chase: Privacy Leakage and Data Poisoning in Federated Fine-Tuning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.21547" rel="noopener noreferrer" target="_blank">2610.21547</a> | <strong>Score</strong>: 5.3 (relevance 5 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: aigc-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.CR, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Vasileios Perifanis, Nikolaos Pavlidis</p>
+<p><strong>Affiliation</strong>: <a href="https://github.com/Indigma-Innovations/fl-summer-school" rel="noopener noreferrer" target="_blank">https://github.com/Indigma-Innovations/fl-summer-school</a> and run on Google Colab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Federated learning (FL) is increasingly used to adapt a pretrained, centrally fine-tuned model to data that remain on user devices, beyond training a model from scratch. In this report, prepared for the 4th Federated Machine Learning International Summer School, we study the privacy and integrity of this approach with a reproducible pipeline. An ImageNet-pretrained MobileNetV4-Conv-Small model is fine-tuned centrally on ten Quick, Draw! classes (97.50% test accuracy) and then adapted with head-only FedAvg over ten non-IID clients, which raises client training accuracy from 90.34% to 91.49% while preserving global accuracy. We evaluate four adversarial scenarios. First, from a single one-step client update, an honest-but-curious server recovers the complete private label set, but its reconstructions follow class prototypes rather than the private drawings (mean SSIM 0.130). Second, from a one-round FedAvg aggregate, label-count recovery falls from 87.5% with one client to 75.0% with five and ten clients, below the 80.0% of an uninformed uniform guess. Third, under FedAvg, a backdoor injected by 30%, 50%, and 100% of the clients reaches an attack success rate (ASR) of 21.9%, 31.3%, and 54.7% at a cost of at most 0.8 percentage points of clean accuracy, whereas label flipping is effective only when most of the source-class data are relabeled. Fourth, FLTrust with a root set retained from centralized fine-tuning lowers the backdoor ASR to 1.8% and 4.0% at 30% and 50% malicious clients and the label-flipping ASR from 12.6% to 0.8% without measurable clean-accuracy loss, but provides no protection when every client is malicious. The report closes with a live session in which participants draw, fine-tune, and poison the model through Indigma&#39;s FedMaestro orchestrator. Code and executed notebooks, runnable on Google Colab, are at <a href="https://github.com/Indigma-Innovations/fl-summer-school" rel="noopener noreferrer" target="_blank">https://github.com/Indigma-Innovations/fl-summer-school</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: wild-card：与 RL 线的同名工作重复，本线因音频候选不足而收录，读者应优先看 RL 线版本。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-16">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

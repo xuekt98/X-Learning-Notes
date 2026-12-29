@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-04 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-04">← Daily arXiv Digest</a><span>/</span><span>2026-11-04</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-04 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. FlowTranslator: Training-Free In-Image Machine Translation with Flow-Based Editing</a>
+<a href="#paper-2">2. Pixel-space video generation with U-JiT</a>
+<a href="#paper-3">3. FlowRig: Unified Skeleton Generation for 3D and 4D Meshes via Flow Matching</a>
+<a href="#paper-4">4. Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising</a>
+<a href="#paper-5">5. ScoreDial: Precise Control of Visual Attributes in Image Generation via Regressor Guidance from Limited Human Ratings</a>
+<a href="#paper-6">6. What Remains in Sight? Autoregressive Video Decoding as Representation-Guided Context Rewriting</a>
+<a href="#paper-7">7. Phase-DGS: Phase-guided Dynamic Gaussian Splatting from Unsynchronized Multi-view Video</a>
+<a href="#paper-8">8. 3DGS-VBench+ and 3DGSV-Assessor: A Multi-Dimensional Subjective Benchmark and a Reference-Flexible Objective Model for 3D Gaussian Splatting Video Quality Assessment</a>
+<a href="#paper-9">9. CounterSketch: Physics-Grounded Counterfactual Reasoning for Sketch-to-Video Generation</a>
+<a href="#paper-10">10. IGSW: Multi-Weather Urban Scene Reconstruction with Intrinsic-Decoupled Gaussian Splatting</a></details></aside><article><h3 id="paper-1">1. FlowTranslator: Training-Free In-Image Machine Translation with Flow-Based Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04303" rel="noopener noreferrer" target="_blank">2611.04303</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, in-image-translation, training-free, flow-editing, text-rendering, Institute of Trustworthy Embodied AI | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Zhixian Li; Xingsong Ye; Yongkun Du; Yunyan Xiao; Yanglin Huang; Pinxuan Chen; Jiyu Zhuang; Cong Xu; Zhineng Chen</p>
+<p><strong>Affiliation</strong>: Institute of Trustworthy Embodied AI, Fudan University; Shanghai Key Laboratory of Multimodal Embodied AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In-image machine translation (IIMT) replaces text in an image with its translation while preserving the surrounding visual context. Existing task-specific models achieve convincing performance but require massive paired training images before and after translation. As advanced text-to-image (T2I) models have reached a practically usable level of multilingual text generation, we argue that this capability can be transferred to IIMT and present FlowTranslator. It is a training-free IIMT framework that first employs an OCR model and an LLM to generate the translation prompt, which is injected into the T2I-based diffusion model. To optimize the accurate and natural generation of translated text, we introduce two trajectory controls: Region Coupling Release (RCR) partially decorrelates target-branch noise inside the text region early in the trajectory, while Coupling Expansion (CE) amplifies the emerging edit displacement mid-trajectory. Under the EasyOCR read-back protocol, FlowTranslator achieves average PRIM BLEU and COMET scores of 20.6 and 57.2, respectively, substantially outperforming the strong training-based baseline UniTranslator. On the more challenging and realistic whole-image ScenePair photographs translated into Chinese, it reaches 40.1% exact-match accuracy and surpasses existing editing systems, some of which only address the text-rendering stage rather than the complete IIMT task. These results establish flow-based editing as a strong, fully training-free baseline for IIMT.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 T2I 的多语言文字生成能力直接迁移到图内机器翻译，不训任何任务专用模型。它用 Region Coupling Release 在轨迹早期解耦文字区的目标分支噪声、用 Coupling Expansion 在中段放大编辑位移，在 EasyOCR 回读协议下拿到平均 PRIM BLEU 20.6 与 COMET 57.2，显著超过训练型基线 UniTranslator；整图 ScenePair 照片译为中文时精确匹配率达 40.1%，对做文档与海报本地化的团队是零训练成本的可落地基线。</p>
+<hr>
+<h3 id="paper-2">2. Pixel-space video generation with U-JiT</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04764" rel="noopener noreferrer" target="_blank">2611.04764</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, pixel-space, video-generation, u-shaped-transformer, flow-matching, FAIR | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Théophane Vallaeys; Jakob Verbeek; Matthieu Cord</p>
+<p><strong>Affiliation</strong>: FAIR, Meta; Sorbonne University, Paris; Valeo.ai</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent diffusion and flow matching models are ubiquitous in state-of-the-art generative video models. While highly effective, relying on pretrained autoencoders to compress the data into a lower-dimensional latent space also comes with drawbacks. First, training proceeds in two stages: autoencoder pretraining, with compression and reconstruction objectives, followed by latent generative model training, precluding fully end-to-end training. Second, autoencoders also lead to an inherent loss of signal, and the trade-off between reconstruction quality and generative performance in the latent space is still an active area of research. In this paper we explore the viability of generative video models directly in pixel space. We analyze recent approaches in pixel-space generative modeling of images that rely on basic transformer designs, and identify several shortcomings that limit their effectiveness for the high-dimensional pixel-space video generation. To overcome these limitations, we propose a UNet-like transformer architecture along with improvements to the training recipe and sampling strategy. We conduct controlled experiments, training latent and pixel-space models from scratch on Kinetics-600. For the standard frames-to-video task at 128 resolution, our U-JiT model improves generative FVD by 27% over prior state-of-the-art results, and by 14% against the JiT pixel-space baseline. Scaling to higher 256 resolution, we find the improvement over pixel-space and latent-based models grows as we increase the spatiotemporal compression rate up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn><mo>×</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">64 \times 64 \times 8</annotation></semantics></math></span>. Finally, we find that U-JiT improves per-frame FID by 27% over latent models and 61% over pixel-space models on class-to-video generation, with respectively 9% and 56% reduction in FVD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 这篇直接质疑视频生成必须走潜空间这一共识：作者在 Kinetics-600 上从头对照训练潜空间与像素空间模型，像素空间的 U-JiT 在 128 分辨率 frames-to-video 上把 FVD 相对先前 SOTA 改善 27%、相对 JiT 像素基线改善 14%，256 分辨率下 per-frame FID 相对潜空间模型改善 27%、相对像素模型改善 61%。对做端到端视频模型、或怀疑预训练自编码器才是瓶颈的人，这是必须读的对照实验。</p>
+<hr>
+<h3 id="paper-3">3. FlowRig: Unified Skeleton Generation for 3D and 4D Meshes via Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03775" rel="noopener noreferrer" target="_blank">2611.03775</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, automatic-rigging, flow-matching, 4d-mesh, feed-forward, Texas A&amp;M University | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Fengzhi Guo; Nate Morrill; Shiqi Li; Cheng Zhang</p>
+<p><strong>Affiliation</strong>: Texas A&amp;M University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic rigging is a fundamental task for both static 3D and dynamic 4D mesh animation, yet existing methods do not provide a unified feedforward solution for these two settings. While static 3D riggers achieve strong quality, they often provide limited control over bone count and become temporally unstable when applied frame by frame to dynamic meshes. Existing 4D methods, in contrast, typically rely on expensive per-sequence optimization. We propose MoTWorld, a template-free, data-efficient framework for unified 3D and 4D skeleton generation. Built on flow matching, MoTWorld generates temporally aligned skeletons for an entire sequence in a single feedforward pass, while naturally handling single-mesh 3D rigging. The model further supports explicit skeleton-count control, uncertainty estimation for candidate selection, and masking-based interpolation, forecasting, and backcasting. To address limited paired 4D rigging data, we adopt a curriculum that initializes from large-scale 3D rigging data and adapts to mid-scale 4D mesh-skeleton data. Experiments show that MoTWorld achieves strong static 3D rigging performance with controllable bone complexity, as well as high-quality and temporally consistent 4D reconstruction and prediction results.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 静态 3D 与动态 4D 骨骼生成此前是两套方法：3D 只能逐帧跑导致时序不稳，4D 要做昂贵的逐序列优化。FlowRig 用 flow matching 把两者统一成模板无关的单次前馈，一次输出整段时间对齐的骨架，并支持显式骨骼数控制、不确定性估计与掩码式插值、外推、回推；在 Articulation-XL 2.0 与 Diverse-Pose 上，用不确定性从 5 个采样候选里选优后超过全部基线。</p>
+<hr>
+<h3 id="paper-4">4. Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04416" rel="noopener noreferrer" target="_blank">2611.04416</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, high-resolution, image-editing, sparse-attention, progressive-inference, Shanghai Innovation Institute | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Maosen Zhao; Xianfang Zeng; Pengtao Chen; Peng Ye; Gang Yu; Jiayuan Fan; Tao Chen</p>
+<p><strong>Affiliation</strong>: Shanghai Innovation Institute; Fudan University; StepFun; The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-based image editors still primarily operate at 1K, whereas practical editing increasingly requires faithful 2K/4K outputs. Dense high-resolution adaptation preserves the editing trajectory but incurs expensive target-source attention; editing at 1K followed by external refinement is cheaper but can separate detail restoration from the editing trajectory. We introduce FLASH, a native high-resolution editor based on sparse cross-resolution denoising. A frozen 1K branch provides a semantic and structural anchor, while a target-resolution branch reconstructs local detail within the same Transformer. An asymmetric topology retains full 1K attention, guides high-resolution queries with spatially aligned low-resolution noisy-target states, and confines high-resolution target-reference interaction to local Halo neighborhoods. Resolution-specific diffusion-state mapping and spatial YaRN adapt the pretrained editor to larger grids. An optional, training-free progressive path replaces early high-resolution denoising with a 1K prefix and completes refinement in the same editor. On VINS-4KEval, the direct model achieves the strongest structural fidelity among the compared methods at both 2K and 4K. A separate 4K forward benchmark with R = 1 records 4.2x faster total forward execution and 25.3x faster attention than dense target-reference attention. Progressive inference reduces end-to-end 4K latency by 30.5%, with a modest quality cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 指令编辑模型普遍停在 1K，而真实的 2K/4K 交付要么付出昂贵的稠密目标-源注意力，要么把细节恢复与编辑轨迹拆成两段而脱节。FLASH 在同一个 Transformer 里用冻结 1K 分支做语义与结构锚定、目标分辨率分支补局部细节，R=1 的 4K 前向 benchmark 上总执行快 4.2 倍、attention 快 25.3 倍，渐进推理再把端到端 4K 延迟降 30.5%，且在 VINS-4KEval 上 2K 与 4K 的结构保真均为对比方法中最强。</p>
+<hr>
+<h3 id="paper-5">5. ScoreDial: Precise Control of Visual Attributes in Image Generation via Regressor Guidance from Limited Human Ratings</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.05004" rel="noopener noreferrer" target="_blank">2611.05004</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, attribute-control, regressor-guidance, human-ratings, continuity, Keio University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Jianbo Tang; Keita Ishii; Hiroki Sakamoto; Manabu Kikuchi; Katsuma Kitamura; Chiho Semba; Kenta Nishiyama; Teppei Mori; Yukihiro Kiwaki; Takeo Kato</p>
+<p><strong>Affiliation</strong>: Keio University, Japan; Bridgestone Corporation, Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Requested-value control is stricter than continuous steering: given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> on a human-rating scale, the generated image should attain that value from only limited ratings. We present ScoreDial, which fits a differentiable regressor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> to 100-479 human-rated images; once <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> is fixed, a requested value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> is defined on its output scale, and learned target conditioning is paired with error-adaptive guidance that repeatedly reduces <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>R</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>c</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|R(\mathbf{x})-c|</annotation></semantics></math></span> during sampling. Across tire slip resistance, interior visual complexity, food desire-to-eat, and soap translucency, using one set of sampler settings shared across all four, ScoreDial reaches requested values and achieves, on all four attributes, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>-MAE at most 0.013 over a range of width 0.8 and Spearman <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.980</mn></mrow><annotation encoding="application/x-tex">ρ=0.980</annotation></semantics></math></span>, the maximum attainable under our evaluation protocol. Because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> also drives sampling, we evaluate agreement with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> separately from matched sweeps, an independent auditor fitted to the same ratings on a backbone none of the deployed regressors uses, and blinded human judgments. MPGD-flow also reaches the requested values under <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>, but ScoreDial has larger auditor displacement on every attribute, the largest among all compared methods, and a stronger MPGD-flow setting gives up target agreement without closing this gap. On every attribute, removing target conditioning leaves low <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>-MAE but more than halves auditor displacement, separating precise score correction from attribute movement. Blinded rating studies with 15 raters per attribute show that mean human ratings track <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> on tire and soap, with linear <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.665</mn></mrow><annotation encoding="application/x-tex">R^2=0.665</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.786</mn></mrow><annotation encoding="application/x-tex">R^2=0.786</annotation></semantics></math></span>, and in forced-choice comparisons of matched sweeps, raters chose ScoreDial&#39;s as the clearer progression in at least 84% of judgments against every baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 多数可控生成只给更多或更少，ScoreDial 做的是更严格的指定值：先拟合一个可微属性回归器 R，再把请求值 c 定义在 R 的输出刻度上，用目标条件化加误差自适应引导在采样过程中反复压低 |R(x)-c|。在轮胎滑移阻力、内部视觉复杂度、食品食欲感、肥皂通透性四个属性上共用一套采样器设置，R-MAE 不超过 0.013（区间宽度 0.8）、Spearman ρ=0.980，15 名评分者的线性 R² 达 0.665 与 0.786。</p>
+<hr>
+<h3 id="paper-6">6. What Remains in Sight? Autoregressive Video Decoding as Representation-Guided Context Rewriting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04164" rel="noopener noreferrer" target="_blank">2611.04164</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, long-video, context-selection, training-free, kv-cache, Stanford University | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Lixuan He; Jihyeon Je; Yang You; Leonidas Guibas</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon video generation is increasingly moving toward autoregressive rollout, where each newly generated segment becomes part of the evidence used for future prediction. Recent causal decoders, long-context training, and KV-cache mechanisms have extended feasible duration, but most inference pipelines still decide the visible past implicitly through recent windows, compressed caches, or external memory. This raises a direct question: \textbf{can the choice of which past frames or segments to show to the decoder be treated as an explicit test-time decision?} We answer this question with \textsc{ReCR}, a training-free method that formulates autoregressive video decoding as representation-guided context rewriting. At each step, \textsc{ReCR} builds a selected visible context from the generated history by using internal decoder representations to favor context units that match the global rollout state, avoid redundancy with the recent continuation, preserve temporal boundary coverage, and widen the range of spatial layouts in view. The selected units are then mapped onto a compact causal axis before decoding the next block. Across long-horizon text-to-video benchmarks, \textsc{ReCR} consistently improves multiple autoregressive backbones under matched visible-token budgets. Empirical analyses such as representation-space diagnostics and transition-count prompt switching further show that improving what remains visible is an effective path toward more stable long-video decoding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 长视频自回归解码里，给解码器看哪段历史一直由近期窗口、压缩缓存或外部记忆隐式决定。ReCR 把它变成显式的测试期决策：用解码器内部表征挑选匹配全局状态、避免与近期续写冗余、又能覆盖时间边界的上下文单元，在匹配的可见 token 预算下跨多种自回归骨干都稳定增益——30 秒与 60 秒 rollout 平均提升 1.41 与 1.94 分，Dynamic Degree 最多提升 17.92 与 23.65 分。</p>
+<hr>
+<h3 id="paper-7">7. Phase-DGS: Phase-guided Dynamic Gaussian Splatting from Unsynchronized Multi-view Video</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04666" rel="noopener noreferrer" target="_blank">2611.04666</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, dynamic-gaussian-splatting, unsynchronized-video, motion-phase, multi-view, Electronics and Telecommunications | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Hosung Jeon; Jun Young Jeong; Sangwoon Kwak; Joonsoo Kim; Sangmin Kim; Jaesik Park; Won-Sik Cheong; Hyon-Gon Choo</p>
+<p><strong>Affiliation</strong>: Electronics and Telecommunications Research Institute (ETRI), Daejeon, Republic of Korea; Seoul National University, Seoul, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spatiotemporal scene reconstruction with Dynamic Gaussian Splatting (DGS) fundamentally depends on perfect temporal synchronization across all cameras, an assumption rarely achievable in practice. Industry-standard synchronization requires expensive specialized hardware and complex setup, while data-driven alternatives including audio-based alignment, geometry matching, and pose tracking remain limited by restrictive environmental or scene-specific assumptions. To overcome these limitations, we propose Phase-DGS, a framework that replaces conventional timestamps with a semantic phase representing each frame&#39;s inherent state within the underlying motion cycle. Frames capturing the same motion state share the same phase regardless of which camera records them or when, naturally establishing spatiotemporal correspondence across unsynchronized cameras. We validate Phase-DGS under temporal offsets, frame drops, and camera freezes, achieving up to +8.5 dB PSNR improvement over baselines while enabling seamless integration with existing DGS backbones including RealTime-4DGS and FreeTimeGS.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 动态高斯泼溅默认所有相机严格同步，而工业级同步硬件昂贵、音频对齐等替代方案又依赖环境或场景假设。Phase-DGS 用运动周期中的语义相位替代绝对时间戳：捕捉同一运动状态的帧天然同相位，跨相机跨时刻建立时空对应，在时间偏移、丢帧与相机冻结下最高取得 +8.5 dB PSNR，并能直接接进 RealTime-4DGS、FreeTimeGS 等已有 4DGS 骨干。</p>
+<hr>
+<h3 id="paper-8">8. 3DGS-VBench+ and 3DGSV-Assessor: A Multi-Dimensional Subjective Benchmark and a Reference-Flexible Objective Model for 3D Gaussian Splatting Video Quality Assessment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04498" rel="noopener noreferrer" target="_blank">2611.04498</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, 3dgs-compression, video-quality-assessment, benchmark, multi-dimensional, School of Information Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yuke Xing; William Gordon; Jiarui Wang; Yujie Zhang; Guangtao Zhai; Yiling Xu</p>
+<p><strong>Affiliation</strong>: School of Information Science and Electronic Engineering, Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian Splatting (3DGS) enables real-time novel view synthesis (NVS), but its heavy storage makes compression essential, and both training and compression introduce representation-specific distortions. Since generative compression in many methods treats geometric and color attributes via different parameters, it can induce dimension-specific distortions, motivating multi-dimensional assessment. Moreover, real-world captures generally lack an aligned ground-truth video for a synthesized, continuous camera trajectory, leaving only sparse captured views as references. To enable multi-dimensional quality assessment of 3DGS videos with scarce aligned references, we first present 3DGS-VBench+, a large-scale subjective video quality assessment (VQA) benchmark comprising 3{,}036 3DGS reconstructions, each paired with a rendered video, across 11 real-world and 22 synthetic scenes, generated by 6 representative compression algorithms at systematically designed levels and annotated with 9{,}108 MOSs covering overall, geometry, and color quality. Based on 3DGS-VBench+, we propose 3DGSV-Assessor, a reference-flexible, large multimodal framework that scores all three dimensions in one generation pass and fuses a ranking-based reference cue into the frozen regressor through a bounded gate, supporting both reduced-reference (RR) and no-reference (NR) assessment. Extensive experiments demonstrate state-of-the-art correlation with human perception on 3DGS-VBench+ and strong zero-shot generalization to other NVS benchmarks. The dataset and code will be released at <a href="https://github.com/YukeXing/3DGSV-Assessor" rel="noopener noreferrer" target="_blank">https://github.com/YukeXing/3DGSV-Assessor</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 3DGS 为实时渲染必须压缩，而训练与压缩都会带来几何、颜色两类不同维度的失真，却没有对应的客观评测。3DGS-VBench+ 用 3036 个 3DGS 重建、11 个真实加 22 个合成场景、6 种压缩算法在系统设计的压缩档位上生成并标注了 9108 个 MOS（整体、几何、颜色三个维度），配套的 3DGSV-Assessor 在单次生成中同时打出三个维度分，并能在有参考与无参考两种设定下工作。</p>
+<hr>
+<h3 id="paper-9">9. CounterSketch: Physics-Grounded Counterfactual Reasoning for Sketch-to-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04244" rel="noopener noreferrer" target="_blank">2611.04244</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, sketch-to-video, counterfactual, vlm-reasoning, physics, University of Science | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Hien Trinh; Tan-Hiep To; Dinh-Khoi Vo; Tam V. Nguyen; Minh-Triet Tran; Trung-Nghia Le</p>
+<p><strong>Affiliation</strong>: University of Science, Ho Chi Minh City, Vietnam; Vietnam National University, Ho Chi Minh City, Vietnam; University of Dayton, Ohio, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Counterfactual sketch animation explores how a static sketch evolves under a hypothetical intervention. We present CounterSketch, a physics-grounded framework that transforms natural-language ``What if...?&#39;&#39; queries into physically plausible sketch animations. The framework integrates VLM-guided scene grounding, causal event-chain reasoning, constraint-based trajectory generation, and verification. It models physical transitions to update the scene graph, computes continuous object trajectories, and validates them against physical, geometric, and semantic constraints. The verified trajectories are then projected into object-level motion bounding boxes to guide downstream sketch-video synthesis. Experiments on CounterSketchBench (80 questions) demonstrate that physics-grounded trajectories provide stronger motion guidance than direct VLM predictions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 如果把桌腿抽掉，球会怎么动，这类反事实草图动画用 VLM 直接猜轨迹只会得到物理上站不住的运动。CounterSketch 把自然语言反事实查询先转成场景图更新、连续轨迹与约束校验，再把验证过的轨迹投影成物体级运动框去引导草图视频合成，在 CounterSketchBench 的 80 个问题上，物理轨迹带来的运动引导明显强于 VLM 直接预测。</p>
+<hr>
+<h3 id="paper-10">10. IGSW: Multi-Weather Urban Scene Reconstruction with Intrinsic-Decoupled Gaussian Splatting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.04374" rel="noopener noreferrer" target="_blank">2611.04374</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, autonomous-driving, weather-editing, 4d-gaussian, intrinsic-decomposition, College of Mechanical and Vehicle | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Zhongquan Wang; Long Cao; Peijia Xie; Senlei Ma; Jie Li; Guofa Li</p>
+<p><strong>Affiliation</strong>: College of Mechanical and Vehicle Engineering, Chongqing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-fidelity weather editing of 4D scenes can support end-to-end training and closed-loop simulation for autonomous driving. Combining generative image editing with dynamic Gaussian representations enables multi-weather scene reconstruction, but weather-edited images often contain structural distortions. Directly fitting their appearance may propagate errors from teacher images into the reconstructed 4D scene, compromising the original scene structure and temporal continuity. To address these challenges, we propose IGSW, a two-stage framework that combines intrinsic-decoupled 4D Gaussian scene modeling with structure-preserving weather refinement. In Stage I, background Gaussian appearance is decomposed into weather-shared albedo and normals and weather-specific irradiance and residuals. Weather teacher images generated by a diffusion-based image editing model and intrinsic maps estimated by a diffusion-based inverse renderer provide feature-level soft supervision for stable structure and illumination changes. In Stage II, a structure-preservation gate combines semantic conflicts with cross-weather intrinsic discrepancies to suppress unreliable teacher regions. Per-Gaussian weather transport variables and target-weather branches then strengthen the desired weather appearance over the intrinsic-decoupled scene. Experiments on nuScenes and Waymo show that IGSW achieves the highest content similarity and semantic consistency and the lowest temporal error among the compared methods, while retaining pronounced weather-dependent illumination and atmosphere. The project page is available at <a href="https://akaxi6.github.io/IGSW/" rel="noopener noreferrer" target="_blank">https://akaxi6.github.io/IGSW/</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 用生成式编辑造多天气数据去做自动驾驶仿真，但编辑图常带结构畸变，直接拟合会把教师图的错误写进 4D 场景。IGSW 分两阶段：先把背景高斯外观拆成天气共享的 albedo 与 normal、天气特有的 irradiance 与残差，再用一个结构保持门控把语义冲突与跨天气本征差异合起来压掉不可靠教师区域；nuScenes 与 Waymo 上内容相似度与语义一致性最高、时序误差最低，nuScenes 雨天 Ewarp 仅 0.0021，Qwen-Image 为 0.0294。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-04">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

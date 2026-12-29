@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-26 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-26">← Daily arXiv Digest</a><span>/</span><span>2026-10-26</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-26 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. MAST-VLA: Skill-Conditioned Adaptation with Trajectory-Affordance Priors for Multi-Skill Robot Manipulation</a>
+<a href="#paper-2">2. From Tabletop to Walking Bot: Deploying a VLA Model on a Legged Manipulator Robot</a>
+<a href="#paper-3">3. UniAction: Unified Action Conditioning for World Models</a>
+<a href="#paper-4">4. UniWorld: A Unified World Model for Real-Time Visual World Simulation</a>
+<a href="#paper-5">5. DT-JEPA: Learning to Predict Future Representations for Decision-Making</a>
+<a href="#paper-6">6. WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations</a>
+<a href="#paper-7">7. SceneBloom: Agentic Indoor Environment Generation with Realistic and Diverse Layouts for Embodied Learning</a>
+<a href="#paper-8">8. HGWM: Hierarchical Graph-Guided World Model for Zero-Shot Object Navigation via Graph Matching</a>
+<a href="#paper-9">9. Multimodal MPC via Bayesian Set Optimization for Dynamic Manipulation of Deformable Linear Objects</a>
+<a href="#paper-10">10. EgoForesight: Effectively Scaling Policy Learning with Noisy Egocentric Actions</a></details></aside><article><h3 id="paper-1">1. MAST-VLA: Skill-Conditioned Adaptation with Trajectory-Affordance Priors for Multi-Skill Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32312" rel="noopener noreferrer" target="_blank">2610.32312</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, VLA, skill-conditioned-experts, trajectory-affordance, LoRA-MoE, CALVIN, long-horizon | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Jiachi Yang, Zhiyi Xu, Hongquan Zhang, Xin Tan, Zhizhong Zhang, Jingyu Gong, Yuan Xie</p>
+<p><strong>Affiliation</strong>: Shanghai Innovation Institute; Tianjin University; East China Normal University; Tongji University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generalist robot manipulation requires a single vision-language-action (VLA) policy to execute diverse skills across scenes and instructions. However, current multi-skill VLA policies often leave two aspects of an instruction insufficiently modeled: which primitive skill to execute and where/how to contact and move objects. We propose MAST-VLA (Multi-skill Adaptation with Skill-conditioned experts and Trajectory-affordance priors), a dual-conditioning framework for robot manipulation. MAST-VLA introduces skill-conditioned LoRA Mixture-of-Experts (LoRA-MoE) adapters in the LLM backbone, where skill-query tokens and routing biases guide low-rank expert specialization, and converts a predicted affordance heatmap into a patch-level trajectory-affordance spatial prior for the action head. On the CALVIN ABC<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span>D long-horizon multi-skill cross-scene generalization setting, MAST-VLA achieves state-of-the-art performance, reaching an Avg. Len of 4.65 over five-subtask evaluation sequences. Real-robot multi-skill sequence experiments further validate its deployability under real perception and control noise.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把「用哪个技能」和「在哪里接触物体」拆成两级条件，CALVIN ABC→D 长时程多技能跨场景泛化 SOTA。</p>
+<hr>
+<h3 id="paper-2">2. From Tabletop to Walking Bot: Deploying a VLA Model on a Legged Manipulator Robot</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32271" rel="noopener noreferrer" target="_blank">2610.32271</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, VLA, legged-manipulation, Unitree-Go2, AgileX-Piper, deployment-recipe, real-robot | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 3</p>
+<p><strong>Authors</strong>: Giovanni Minelli, Antonio Langella, Giovanni B. Dessy, Lorenzo Amatucci, Giulio Turrisi, Victor Barasuol, Claudio Semini</p>
+<p><strong>Affiliation</strong>: Istituto Italiano di Tecnologia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models are typically pretrained on broad, diverse datasets and subsequently fine-tuned on a comparatively small dataset tailored to a specific target robot. Such adaptation recipe is now widely established, achieving its most mature results on fixed-base arms due to their static base dynamics and consistent reference frame. Mounting the same arm on a quadruped extends the workspace to the entire floor, but fundamentally changes the embodiment: rather than controlling the arm in isolation, the policy must jointly coordinate base navigation, body posture, and end-effector motion. In this work, we study the practical demands of this embodiment change across data collection, model adaptation, and inference design to achieve closed-loop loco-manipulation on a Unitree Go2 with an AgileX Piper arm. We report the choices that made this real-robot deployment feasible, namely model variant, action horizon, and demonstration conventions, together with a study tailored to a pick-and-place task, separating data coverage from model capacity. We show that expanding demonstration coverage reduces held-out end-effector error by 30%, and incorporating secondary skills (such as pushing rather than grasping) introduces new behavioral modes without degrading baseline performance. Finally, closed-loop real-world experiments show how dataset composition shapes success and failure, validating the pipeline for more complex loco-manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 VLA 从固定基座机械臂搬到四足机器人上：数据覆盖扩 30% 降末端误差，动作时序与示范约定是成败关键。</p>
+<hr>
+<h3 id="paper-3">3. UniAction: Unified Action Conditioning for World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32977" rel="noopener noreferrer" target="_blank">2610.32977</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, action-conditioning, multi-embodiment, video-prior, positional-embedding | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Bowen Xue, Zizhang Li, Hong-Xing Yu, Jiajun Wu</p>
+<p><strong>Affiliation</strong>: Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Actions that condition world models are highly heterogeneous, and thus existing action-conditioned world models are typically built for individual action types, fragmenting already limited action-annotated data across separate models. We introduce UniAction, a unified action-conditioning framework that represents any action as a sparse set of action elements, each with a discrete semantic identity and a continuous spatiotemporal grounding coordinate. By mapping these coordinates directly into the pretrained video model&#39;s native positional space, UniAction allows heterogeneous actions to condition a shared world model within the same spatiotemporal structure. We further introduce cardinality-calibrated attention to address the bias from differing action representation granularities. We evaluate UniAction on four representative action forms: force, camera control, hand pose, and robot pose. UniAction outperforms conditioning alternatives in action following, and a single jointly trained model surpasses the action-specific experts, showing that heterogeneous action data benefit from unified model and joint training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把任意动作统一成「离散语义 + 连续时空坐标」的稀疏元素集，一个世界模型同时吃力/相机/手/机器人四种动作。</p>
+<hr>
+<h3 id="paper-4">4. UniWorld: A Unified World Model for Real-Time Visual World Simulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32381" rel="noopener noreferrer" target="_blank">2610.32381</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, video-generation, depth-conditioning, rolling-latent, real-time | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Xin Zhang, Yabo Chen, Shuaiwei Wang, Zixuan Duan, Haibin Huang, Feng Xu, Xuelong Li</p>
+<p><strong>Affiliation</strong>: Fudan University; China Telecom TeleAI; Jilin University; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous visual world simulation requires coupling evolving scene geometry with temporally persistent appearance. We present UniWorld, a unified framework that integrates depth trajectories and reference appearance within a shared video generation model. The central design maintains visual and geometric histories on a common timeline. Noise-aligned overlapping continuation places generated history at the prescribed sampling noise level and commits only newly generated latents. Rolling depth latent state preserves the corresponding geometric controls, incrementally reads newly available geometry, and keeps the conditioning fixed within each sampling window. Together, these mechanisms ensure exact preservation of latent history while bounding the active depth state by the window size. We evaluate continuous generation, paired history interventions, and long-horizon behavior across diverse scene categories. The same generator supports estimated, native, and on-demand simulator depth, while cached and incremental execution paths produce bitwise-identical outputs. Appearance changes and geometric control branches operate through the same interface without modifying committed history. The measured steady-state DiT execution path achieves real-time generation throughput, demonstrating the efficiency of UniWorld for continuous visual world simulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 几何与外观放进同一个视频生成模型、共用一条时间轴，实时吞吐下还能做「配对历史干预」。</p>
+<hr>
+<h3 id="paper-5">5. DT-JEPA: Learning to Predict Future Representations for Decision-Making</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32657" rel="noopener noreferrer" target="_blank">2610.32657</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, world-model, offline-RL, Decision-Transformer, JEPA, reward-free-pretraining, uncertainty | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Changxu Ni, Yiyang Ni, Jun Li, Feiran You, Hongyang Du, Haitao Zhao, Shi Jin</p>
+<p><strong>Affiliation</strong>: Southeast University; Jiangsu Second Normal University; The University of Hong Kong; National University of Defense Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Decision Transformer (DT) has demonstrated strong performance in various offline reinforcement learning (RL) tasks by conditioning action generation on expected future returns and historical trajectories. However, treating expected future returns as the condition provides an incomplete description of the future, as trajectories with different state transitions and behaviors may share similar returns. Moreover, expected future returns inherently depend on task-specific reward functions, which makes policy learning reliant on reward-labeled datasets and restricts its scalability to tasks with similar but unseen rewards. Recently, Joint Embedding Predictive Architectures (JEPA) have emerged as a promising paradigm of self-supervised learning-based world models, which learn predictive representations of future dynamics in latent space rather than reconstructing future states in the original space. Inspired by JEPA, we propose DT-JEPA, an offline pretraining and online fine-tuning framework that learns general knowledge from reward-free offline trajectories and achieves excellent adaptation to unseen tasks. Instead of predicting a single deterministic future embedding, we design a novel probabilistic predictor to model the conditional distribution of future representations in the latent space, thereby capturing both predictive information and uncertainty about future dynamics. Theoretically, we show that 1) the JEPA objective seeks to maximize a variational lower bound on the mutual information between historical representations and future trajectories; and 2) predictive future-conditioned policy learning admits a finite-sample performance bound with an O(N-1/4) estimation term. Experiments on D4RL benchmarks demonstrate that DT-JEPA achieves efficient adaptation across varying offline RL tasks, outperforming traditional DT-based and other offline RL methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 不用奖励、不重建像素，直接预测未来表征的<strong>条件分布</strong>——顺带给出一条有限样本界。</p>
+<hr>
+<h3 id="paper-6">6. WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31834" rel="noopener noreferrer" target="_blank">2610.31834</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, real-to-sim, world-program, coding-agent, verification-feedback, DROID, digital-twin | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Tianling Xu, Weijie Wan, Honghao Su, Kailun Su, Junyuan Tang, Huichi Zhou, Haozheng Zhang, Qi Xiong, Ping Luo, Wenbo Ding, Tianxing Chen, Yue Chen</p>
+<p><strong>Affiliation</strong>: Tsinghua University; The University of Hong Kong; University College London</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing approaches for robot learning in simulation often require substantial manual effort to construct scenes and specify tasks, limiting training scalability and data diversity. Meanwhile, in-the-wild robot demonstrations naturally provide diverse and realistic observations of real-world interactions. Leveraging these demonstrations for simulation requires both high-fidelity visual reconstruction and physically consistent interactions. General-purpose agents offer flexible adaptation to diverse scenarios and strong reasoning about 3D spatial relationships, while specialized generative models provide high-fidelity reconstruction of scene appearance and geometry. We introduce WorldMirror, an agentic real-to-sim framework that constructs interactive digital twins from in-the-wild robot demonstrations. Our central idea is to formulate real-to-sim construction as the iterative refinement of an executable world program. A coding agent decomposes the observed scene, plans reconstruction steps, and orchestrates specialized image and 3D generation tools, refining the program through verification feedback. A camera-pose-anchored scene representation organizes the world into static visual context, support geometry, and editable interactive assets while preserving spatial relationships among the scene, objects, and robot. The agent uses this representation to diagnose and correct reconstruction errors, enabling physically consistent interaction and trajectory replay. Experiments on DROID demonstrate that WorldMirror can reconstruct visually faithful and geometrically consistent interactive worlds while preserving the physical validity of recorded robot trajectories.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把 real-to-sim 重构成「迭代精修一个可执行世界程序」——生成模型只当工具，验证反馈才是驱动力。</p>
+<hr>
+<h3 id="paper-7">7. SceneBloom: Agentic Indoor Environment Generation with Realistic and Diverse Layouts for Embodied Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32978" rel="noopener noreferrer" target="_blank">2610.32978</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied-ai, scene-generation, diffusion-layout, geometric-compilation, collision-free, navigation-policy | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yuhan Liu, Lianhui Qin, Shenji Wan</p>
+<p><strong>Affiliation</strong>: New York University; UC San Diego</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Training generalizable embodied agents requires realistic, varied, and simulation-ready indoor environments. Language-guided methods support semantic planning and object-level reasoning, but precise spatial grounding remains difficult. Visual generative models offer rich priors over plausible arrangements, yet their outputs require geometric reasoning to become physically valid 3D scenes. We introduce SceneBloom, an agentic framework that combines visual layout sampling with contract-guided 3D compilation. A hierarchical sampler uses diffusion priors to generate furniture arrangements within functional zones. A compiler then uses relations extracted from each proposal to guide geometric fitting and local pose correction. Across five room types, SceneBloom attains the highest visual quality and physical stability among the compared methods and is the only method with no detected mesh collisions and out-of-bounds objects. Its layouts are also closer to the distribution of real rooms than those of all compared baselines. Object navigation policies trained in these realistic scenes achieve a higher success rate in held-out real scans than those trained on an equal number of real training scans. Code is available at <a href="https://github.com/Tinaliu0123/scenebloom" rel="noopener noreferrer" target="_blank">https://github.com/Tinaliu0123/scenebloom</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 生成布局 + 几何编译两段式，五个房间类型里唯一做到「零 mesh 碰撞、零越界物体」。</p>
+<hr>
+<h3 id="paper-8">8. HGWM: Hierarchical Graph-Guided World Model for Zero-Shot Object Navigation via Graph Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.32554" rel="noopener noreferrer" target="_blank">2610.32554</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, object-navigation, world-model, LLM-prior, graph-matching, HM3D, zero-shot | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: I-tak Ieong, Hao Tang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Zero-shot object navigation requires an embodied agent to choose where to search while retaining evidence from previous observations. HGWM couples an LLM-generated room-anchor prior with persistent spatial-semantic memory. A coarse stage assigns visual-semantic scores to candidate headings on a 0-10 scale; a fine stage measures symbolic compatibility between observed objects, room context, and the goal prior. Phase-dependent fusion combines these scores with an LLM direction recommendation before local action selection. On HM3D v0.1, the reported HGWM configuration achieves 62.6% success rate (SR) and 31.5% success weighted by path length (SPL), compared with 58.1% and 31.2% for WMNav. On MP3D, the corresponding values are 46.8% and 17.9%, compared with 45.4% and 17.2%. The results indicate higher success point estimates and modest path-efficiency gains. On HM3D v0.2, the full model obtains 74.4% SR and 31.9% SPL. Additional component ablations reduce SR by 0.9-2.3 percentage points and SPL by 0.6-1.5 points. These are author-reported aggregate measurements. The accompanying implementation repairs pass offline tests; episode-level rerun records are not available. Evaluation is confined to simulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 零样本物体导航：LLM 生成房间锚点先验 + 持久空间语义记忆，粗细两阶段打分融合。</p>
+<hr>
+<h3 id="paper-9">9. Multimodal MPC via Bayesian Set Optimization for Dynamic Manipulation of Deformable Linear Objects</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31852" rel="noopener noreferrer" target="_blank">2610.31852</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, deformable-manipulation, MPC, control-as-inference, rope, multimodal-planning, IIT | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Youyuan Long, Gokhan Solak, Arash Ajoudani</p>
+<p><strong>Affiliation</strong>: Istituto Italiano di Tecnologia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dynamic manipulation of deformable linear objects (DLOs) remains challenging due to underactuated, high-dimensional dynamics, delayed deformation responses, and the presence of multiple feasible motions under obstacle constraints. This paper presents BM2PC, a Bayesian Multimodal MPC framework for agile manipulation of DLOs. Building on the control-as-inference posterior, BM2PC formulates multimodal planning as a set optimization problem that balances control quality and behavioral diversity. An efficient incremental update maintains multiple promising control modes with low additional computational overhead. For real-world deployment, BM2PC incorporates an execution dynamics model that predicts actual end-effector motion and compensates for execution mismatch during fast manipulation. We evaluate BM2PC on rope tracking and obstacle avoidance in simulation and hardware, and on simulated disturbance rejection. In trajectory tracking, BM2PC generalizes better to unseen trajectories than a learning-based baseline without task-specific policy training or fine-tuning. Real-world experiments demonstrate accurate long-horizon tracking, reducing RMSE by 44.0% on the longest task. In obstacle avoidance, BM2PC achieves comparable performance to existing multimodal MPC methods while reducing planning time by 29% to 66%. These results demonstrate accurate dynamic control and efficient multimodal planning within a unified MPC framework. The core implementation of BM2PC and supplementary videos are available at <a href="https://github.com/Longyouyuan/BM2PC" rel="noopener noreferrer" target="_blank">https://github.com/Longyouyuan/BM2PC</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 可变形线缆操作：把多模态 MPC 写成集合优化，规划时间省 29–66%，最长任务 RMSE 降 44%。</p>
+<hr>
+<h3 id="paper-10">10. EgoForesight: Effectively Scaling Policy Learning with Noisy Egocentric Actions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31845" rel="noopener noreferrer" target="_blank">2610.31845</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied-ai, VLA, egocentric-video, noisy-action-labels, privileged-future-distillation, RoboCasa, scaling | <strong>Categories</strong>: cs.CV, cs.RO | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Chubin Zhang, Changyuan Wang, Yirui Wang, Ao Li, Shilin Ma, Yue Su, Cai Zhou, Xiuwei Xu, Tianle Zhang, Yansong Tang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; MIT</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Scaling policy learning requires broad experience and reliable supervision. Robot demonstrations provide high-quality trajectory supervision but are costly to collect. Egocentric videos broaden task and environment coverage, yet motion reconstruction and retargeting introduce noisy action labels. To address this challenge, we introduce EgoForesight, a vision-language-action framework that learns jointly from both sources by reducing the influence of unreliable action labels and exploiting demonstrated outcomes as complementary supervision. A joint vision-action flow couples future visual representation prediction with action generation, unifying reliability-aware action learning with outcome-informed representation transfer. Specifically, reliability-conditioned corruption allocates action supervision across noise levels according to source reliability, while reliability-weighted regression regulates each source&#39;s contribution. Complementing this treatment of noisy labels, privileged-future representation distillation draws supervision from demonstrated outcomes. An exponential-moving-average teacher observes the current scene and clean future to encode action-relevant structure from the resulting scene change. Its deeper representations supervise an earlier student layer receiving a corrupted future, providing outcome-informed structure beyond noisy action annotations. Together, these mechanisms support effective scaling with noisy egocentric actions. Over the tested range, EgoForesight exhibits steeper scaling slopes than the baseline, reducing real-world open-loop action MSE by 20.5% and improving RoboCasa few-shot success by 8.1 percentage points at 30,000 hours of pretraining data. After post-training, it also achieves strong absolute performance in both simulated and real-world dexterous manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 第一视角视频的动作标签很脏：按可靠性分配监督 + 用「特权未来」蒸馏，3 万小时预训练下真机误差降 20.5%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-26">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-24 · LLM 与多模态模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-24">← Daily arXiv Digest</a><span>/</span><span>2026-12-24</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-24 &nbsp; / &nbsp; llm mllm</div><h1>LLM 与多模态模型</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Seeing the Past or Reading the Label? Claim-Level Measurement of Text Reliance and Error Propagation in VLM Descriptions of Historical Photographs</a>
+<a href="#paper-2">2. Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE</a>
+<a href="#paper-3">3. Models See More Than They Say: The Answer Bottleneck in Multimodal Language Models</a>
+<a href="#paper-4">4. Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</a>
+<a href="#paper-5">5. KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration</a>
+<a href="#paper-6">6. Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention</a>
+<a href="#paper-7">7. Video KV Cache Compression via Coverage-Aware Selection</a>
+<a href="#paper-8">8. NG-LoRA: Closed-Form Natural-Gradient Low-Rank Adaptation for Large Language Models</a>
+<a href="#paper-9">9. MANTA: Information-Adaptive Context Compression via Matryoshka Tokens and Tolerance-Conditioned Allocation</a>
+<a href="#paper-10">10. HALO: Hybrid Attention-Linear Block Diffusion Language Models</a>
+<a href="#paper-11">11. Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing</a>
+<a href="#paper-12">12. DroidForge: An Agentic Framework to Generate GUI Interaction Trajectories for Task Automation</a>
+<a href="#paper-13">13. Safety and KV Compression Do Not Couple: Harmfulness-Refusal-Guided Token Deletion against Jailbreaks</a>
+<a href="#paper-14">14. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</a>
+<a href="#paper-15">15. Marlin: Recurrent KV Memory for Looped Language Models</a></details></aside><article><h3 id="paper-1">1. Seeing the Past or Reading the Label? Claim-Level Measurement of Text Reliance and Error Propagation in VLM Descriptions of Historical Photographs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33987" rel="noopener noreferrer" target="_blank">2612.33987</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, vlm-benchmark, caption-reliance, historical-photographs, claim-verification, error-propagation, Hong Kong Polytechnic University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 44</p>
+<p><strong>Authors</strong>: Lin Du; Haolin Li; Deqian Kong; Zhuangzhuang Song</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University; Diduhui Studio; University of California, Los Angeles</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>National libraries and archives hold millions of under-catalogued historical images. Whether a vision-language model (VLM) sees the photograph or just reads its printed caption can determine whether AI cataloguing enriches the historical record or quietly corrupts it. Pixel-grounded faithfulness metrics cannot score knowledge-bound claims (&quot;completed in 1928&quot;), and no historical-image benchmark verifies individual claims with experts. MERLION-Bench measures reliance on captions with three contributions. (1) A factuality corpus of 782 Singapore postcards and photographs (c. 1880-1970), 748 of them decomposed into 59,394 atomic claims in 13 categories. An AI reviewer assigns each claim a verdict with cited evidence. Trained experts read every verdict and correct by exception. Of these claims, 14,228 carry explicit expert rulings and the rest carry expert-endorsed AI verdicts. A three-coder blind audit checks label quality. (2) An ecological perturbation protocol that masks all embedded text or stamps a real but incorrect place name onto the masked image, yielding 95,754 re-verified perturbed claims. Unlike synthetic prompt injection, this misleading signal can originate in the historical artifact itself: some period captions are misprinted. (3) A controlled evaluation of eight VLMs on six automatically scorable derived tasks with pre-specified hypotheses. The models read the image through its caption: masking in-image text drops landmark accuracy by 19-46 points; a planted false name is adopted on 31% (most resistant model) to 84% (most credulous) of images each model identifies correctly without it, while all models transcribe the planted text equally well (99% or more), so the models differ not in what they see but in what they believe; and 14-82% of century-old misprinted captions are endorsed as fact. We release the corpus, perturbation logs, and evaluation suite.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: MERLION-Bench 用 782 张新加坡历史明信片与照片拆出的 59,394 条原子 claim（其中 14,228 条有专家裁定）做 claim 级测量，并在 8 个 VLM 上证明模型是读图上文字而不是看图：遮掉图内文字使地标准确率掉 19-46 分，植入假地名被 31%-84% 采纳。</p>
+<hr>
+<h3 id="paper-2">2. Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37744" rel="noopener noreferrer" target="_blank">2612.37744</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, mixture-of-experts, memory-budget, model-family, knowledge-distillation, expert-pruning, Fudan University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Chongjun Tu; Wei Cheng; Peng Ye; Yicheng Rong; Gang Yu; Difan Zou; Tao Chen</p>
+<p><strong>Affiliation</strong>: Fudan University; StepFun; CUHK; Shanghai Innovation Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets. Training separate checkpoints per tier multiplies storage, whereas width-sliced supernets distort pretrained projections, one-shot pruners break reasoning closure, and conventional joint distillation can disrupt correct predictions at smaller budgets. We present Nested-MoE, a lightweight two-stage framework that adapts one pretrained MoE into a strictly nested family of intact-expert sub-models across memory budgets. First, recalibrated backward expert ordering removes intact experts across memory boundaries using signed cross-expert interactions, refreshed layer inputs, and ending-position retention to preserve reasoning closure. Second, verifier-protected joint distillation trains pairs of sub-models on the same offline teacher responses. When the smaller sub-model passes verification, we block the larger sub-model&#39;s direct weight gradients on their overlapping routed experts for that prompt. Across seven multimodal MoE backbones (Qwen, GLM, and DeepSeek) and nine benchmarks, Nested-MoE achieves higher average accuracy than static expert pruning baselines before recovery, exceeds width-sliced supernets by 10 to 36 points after recovery, and surpasses Sandwich KD on six models. For example, at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory, and DeepSeek-V4.1-Flash retains 98.4% with 134.5 GiB (28.8%) less memory. Our code is publicly available at <a href="https://github.com/Transl9/Nested-MoE" rel="noopener noreferrer" target="_blank">https://github.com/Transl9/Nested-MoE</a> and our models at <a href="https://huggingface.co/collections/Transl/nested-moe" rel="noopener noreferrer" target="_blank">https://huggingface.co/collections/Transl/nested-moe</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把一份预训练 MoE 自适应成跨显存预算严格嵌套的完整专家子模型族：在 7 个多模态 MoE 骨干（Qwen/GLM/DeepSeek）与 9 个基准上，恢复后比 width-sliced supernet 高 10-36 分；半容量下 Qwen3.5-35B-A3B 保留 97.1% 教师准确率、少占 45.9% BF16 权重显存。</p>
+<hr>
+<h3 id="paper-3">3. Models See More Than They Say: The Answer Bottleneck in Multimodal Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.36278" rel="noopener noreferrer" target="_blank">2612.36278</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, answer-bottleneck, vlm-interpretability, decoding-analysis, answer-selection, textvqa-gqa, State Key Laboratory of Cognitive | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 46</p>
+<p><strong>Authors</strong>: Hong-Han Wang; Yuntao Wang; Jiawei Huang; Hu Ding</p>
+<p><strong>Affiliation</strong>: State Key Laboratory of Cognitive Intelligence, University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal language models can encode useful visual information and still answer incorrectly. We investigate this gap through the Guided Answer Space (GAS), an explicit set of candidate answers specifying the alternatives the model must distinguish. By varying this space while keeping the image, question, and target answer fixed, and intervening on intermediate representations, we provide evidence for an Answer Bottleneck in determining correct answers from encoded visual evidence. Crucially, intermediate visual representations already provide substantial support for accurate open-ended answers: they help recover accuracy lost to image corruption and retain much of their contribution even when their states are held fixed in later layers. Across eleven models on TextVQA and GQA, two-choice selection depends on visual tokens through fewer layers than open-ended answering, with a median difference equivalent to 42% of model depth; expanding the GAS extends this dependence to later layers. Building on these findings, we develop a two-stage inference procedure that constructs a GAS from other models&#39; answers and then selects the final answer from it, without ground-truth access during either stage. With only one answer from each of two other models, this procedure corrects a third of the target model&#39;s original open-ended errors and improves accuracy by 2.49 percentage points, whereas sampling more answers from the target model itself brings no gain. Our findings show that answer requirements shape the decoder&#39;s reliance on visual evidence and that models can recognize correct answers they fail to generate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在 11 个多模态模型、TextVQA 与 GQA 上把答案瓶颈做成可干预实验：两选一依赖视觉 token 的层数比开放作答少，中位差相当于 42% 的模型深度；据此用另外两个模型各 1 条答案构建 Guided Answer Space，把目标模型开放作答错误纠正三分之一、准确率提升 2.49 个百分点。</p>
+<hr>
+<h3 id="paper-4">4. Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38570" rel="noopener noreferrer" target="_blank">2612.38570</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, agent-memory, executable-programs, webarena, experience-reuse, exploration, CFAR | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Tianyi Tang; Yuyang Li; Jie-Jing Shao; Haiyan Yin</p>
+<p><strong>Affiliation</strong>: CFAR, IAIC, A*STAR; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model&#39;s interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values. We introduce Memory as Program (MemAP), a framework that expresses an agent&#39;s control policy through executable programs configured by accumulated experience. MemAP exposes memory traces through a programmable symbolic interface, allowing executable programs to compare their decision contexts and use the associated feedback. During execution, these programs retrieve transferable experience, compute return-grounded action values, and enforce admissibility constraints, using novelty to guide exploration when return support is insufficient. Interaction feedback updates MemAP&#39;s program state, revising where stored experience applies and how it influences subsequent decisions while leaving program definitions fixed. On WebArena, MemAP achieves 61.9% success with GPT-4o, outperforming the evaluated memory-based baselines in overall success, and reaches 68.7% with GPT-5. Ablations also show that executing the same experience outperforms contextual reuse and that program-state adaptation further improves success. MemAP also better preserves transferable-precedent retrieval as memory grows, achieving twice A-MEM&#39;s Hit@5 at the largest tested scale, and reuses fixed source-site memory on held-out real-world websites with higher success and shorter successful trajectories than A-MEM. Code is available at <a href="https://github.com/MemoryAsProgram/MemAP-code" rel="noopener noreferrer" target="_blank">https://github.com/MemoryAsProgram/MemAP-code</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把记忆从检索回来当上下文改成编译成可执行程序：程序按决策上下文计算 grounded 动作值并强制可采纳约束，WebArena 上 GPT-4o 达 61.9%、GPT-5 达 68.7%，最大测试规模下可迁移先例检索 Hit@5 是 A-MEM 的两倍。</p>
+<hr>
+<h3 id="paper-5">5. KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38596" rel="noopener noreferrer" target="_blank">2612.38596</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, kv-cache, sparse-attention, long-context, inference-efficiency, cuda-kernel, Key Laboratory of High Confidence | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Zixing Wang; Zhuo Chen; Di Chai; Leye Wang</p>
+<p><strong>Affiliation</strong>: Key Laboratory of High Confidence Software Technologies, Ministry of Education, Peking University; Northwestern Polytechnical University; Independent Researcher; Shanghai University of Finance and Economics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-context inference on consumer and workstation GPUs is bottlenecked by KV-cache bandwidth during decoding. Natively trained sparse attention (NSA, MoBA) requires costly pretraining or fine-tuning, while datacenter distillation (D-LSA) targets multi-GPU BF16 serving at 1M-10M scale using hundreds of millions of tokens, leaving single-GPU quantized KV-cache deployment underexplored. We present KVQSA, a zero-backbone-training framework for retrofitting lightweight Query-Selective Attention (QSA) block-routing heads onto frozen dense and hybrid LLMs. KVQSA freezes 100% of base weights, adds compact routing projections (&lt;0.2% params; +106 MiB FP16 for 30B), and distills them layer-wise via KL divergence in 20.2s on 8xA100 GPUs from 6 unlabeled 8K documents using LeakyReLU-to-ReLU annealing to prevent dead-ReLU collapse. We develop fused D in {128, 256} block-sparse CUDA kernels supporting FP16, Q8_0, and Q4_0 KV caches with Hadamard rotation alignment, O(1) incremental r=4 pooling (97% CUDA Graph reuse), and zero-copy PCIe host-KV offloading. On Muse-Glimmer-1.5-30B-UD-IQ4_XS (39 sliding-window + 13 global NoPE layers), KVQSA bounds main KV reads to O(1) per decode step with O(T/r) index scanning, sustaining 49.85-&gt;47.71 tok/s from 8K to 1M tokens, achieving 5.18x GPU-KV decode and 1.63x prefill speedups at 1M in 24.43 GB VRAM, and up to 48.89x speedup under PCIe host-KV offloading at 512K. Across 1,058 paired questions (260 long-context: LongBench-v2, InfiniteBench En.MC, RULER-128K; 798 reasoning/coding: GPQA Diamond, MMLU, LiveCodeBench), KVQSA stays closely aligned with dense attention (99.3%-99.5% relative retention), with small bidirectional trade-offs (-3.0 pp on GPQA Diamond to +2.0 pp on LongBench-v2 Code Repo and LiveCodeBench).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 零骨干训练的局部长上下文加速：冻结 100% 基座权重、只加不到 0.2% 参数（30B 模型 +106 MiB FP16）的路由头，8xA100 上用 6 篇无标注 8K 文档 20.2 秒蒸馏完成；8K 到 1M token 解码从 49.85 降到 47.71 tok/s，1M 下 GPU-KV 解码加速 5.18x、prefill 加速 1.63x，显存 24.43 GB。</p>
+<hr>
+<h3 id="paper-6">6. Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38694" rel="noopener noreferrer" target="_blank">2612.38694</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, sparse-attention, deepseek, prefill-acceleration, training-free, long-context, Tencent | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 36</p>
+<p><strong>Authors</strong>: Wangyun Gu; Fangyun Zhou; Zhen Huang; Jintao Meng; Minwen Deng</p>
+<p><strong>Affiliation</strong>: Tencent; Tongji University; Shenzhen Institutes of Advanced Technology, CAS</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>DeepSeek&#39;s Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33.3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">33.3\%</annotation></semantics></math></span> of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">10.4\times</annotation></semantics></math></span> indexer speedup and a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.39</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.39\times</annotation></semantics></math></span> speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.73</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.73\times</annotation></semantics></math></span> TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 剖析 DeepSeek-V4-Flash 的 Lightning Indexer 在 256K 上下文占 33.3% prefill GPU 忙时，发现去掉 head-wise ReLU 仍保留检索能力，于是把 64 个加权 query head 精确折叠成 1 个，形成免训练的 Linear Indexer：256K 下索引器加速 10.4x、端到端 TTFT 加速 1.39x。</p>
+<hr>
+<h3 id="paper-7">7. Video KV Cache Compression via Coverage-Aware Selection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31482" rel="noopener noreferrer" target="_blank">2612.31482</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, kv-cache, video-transformers, cache-compression, submodular-selection, streaming-video, KAIST AI | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Kunwoong Kim; JB Kim; Suhyeok Jang; Woomin Song; Sihyun Yu; Daewon Choi; Jinwoo Shin</p>
+<p><strong>Affiliation</strong>: KAIST AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video transformers store the key-value (KV) vectors of past tokens in a cache to accelerate inference, but for growing inputs such as streaming video, this cache requires substantial memory and computation. Nearby video frames often show repeated content, producing similar KVs whose redundancy should be judged by their effect on the attention output. Existing methods typically rely on individual KV scores or feature similarity, which do not quantify this visual redundancy in terms of the attention output. We therefore evaluate this redundancy through substitution, deriving a pairwise substitution cost from an upper bound on the first-order attention output change when one KV replaces another. Treating this cost as a dissimilarity between KVs, we propose CASK (Coverage-Aware Selection of KVs), a new video KV cache compression method that maximizes coverage, i.e., how well the selected KVs can substitute for the evicted ones. As exactly maximizing coverage is NP-hard, CASK combines a factorized cost with an efficient greedy algorithm based on the monotone and submodular structure of the coverage. Experiments show that, compared to baselines under the same KV cache budget, CASK improves the accuracy of the strongest baseline by up to 10.8% on video understanding benchmarks, and it also improves video generation quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 针对视频帧间重复内容，用「一个 KV 替换另一个 KV 时注意力输出一阶变化上界」推导成对替换代价并视为差异度，把缓存压缩写成最大化覆盖（coverage）问题，再用单调次模的贪心算法求解；同预算下相对最强基线在视频理解基准上最高提升 10.8% 准确率，并改善视频生成质量。</p>
+<hr>
+<h3 id="paper-8">8. NG-LoRA: Closed-Form Natural-Gradient Low-Rank Adaptation for Large Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.31559" rel="noopener noreferrer" target="_blank">2612.31559</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, lora, natural-gradient, k-fac, closed-form-init, parameter-efficient-tuning, University of Southern California | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yan Wen; Zhaolu Kang; Siheng Wang; Shenghao Fu; Guang Yang; Chenhao Wei; Lingyu Jiang; Zhengtao Yao</p>
+<p><strong>Affiliation</strong>: University of Southern California; Peking University; Westlake University; University of Pennsylvania; Stevens Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Low-rank adaptation (LoRA) and its variants have become the dominant paradigm for parameter-efficient fine-tuning (PEFT) of large language models. Existing data-aware initialization methods typically rely on a single signal--the pretrained weights, activation covariance, or gradient--when choosing the starting point for adapter optimization. We introduce NG-LoRA, which obtains the adapter factors by solving a rank-constrained natural-gradient objective in closed form and then trains them under the same budget as conventional adapters. Our method estimates Kronecker-factored curvature (K-FAC) from a single forward-backward pass over a small calibration set, computes the unconstrained natural-gradient step, and projects it onto the best rank-r approximation in the curvature-weighted norm using the Eckart-Young-Mirsky theorem. For fixed, damped layer-wise K-FAC factors, the resulting update is the exact rank-r minimizer of this quadratic surrogate; a per-layer trust-region rescaling is then applied as a stability safeguard, and the factors are injected into an unmodified LoRA module. Across 7 benchmarks and 3 model backbones, with six baselines on every backbone (eleven on Qwen2.5-7B), NG-LoRA and its DoRA variant rank first and second in average accuracy under a matched 1000-step budget, and NG-LoRA stays ahead when baselines are independently tuned or given an equal wall-clock budget that includes its one-time construction cost. After construction, it retains LoRA&#39;s training throughput and memory footprint. The gains emerge early: with 100 polish steps, NG-LoRA is within 1.1 points of its best GSM8K result across all evaluated budgets. With zero post-construction optimizer steps, the closed-form adapter is the strongest constructed initialization on Qwen2.5-7B and Llama-3.1-8B, and on Qwen2.5-7B it matches the average accuracy of a fully trained LoRA.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用一次校准前向-反向传播估计 K-FAC 曲率，把秩约束自然梯度目标闭式求解（Eckart-Young-Mirsky 投影到曲率加权范数下的最佳 rank-r 近似）作为 LoRA 初始化，再按普通 LoRA 同预算训练；7 个基准、3 个骨干、每骨干 6 个基线（Qwen2.5-7B 上 11 个）下平均准确率排第一。</p>
+<hr>
+<h3 id="paper-9">9. MANTA: Information-Adaptive Context Compression via Matryoshka Tokens and Tolerance-Conditioned Allocation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.32455" rel="noopener noreferrer" target="_blank">2612.32455</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, context-compression, adaptive-allocation, matryoshka-tokens, long-context, inference-efficiency, Shanghai Innovation Institute | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Jianhan Liao; Fanhu Zeng; Yu Bao; Yikang Li</p>
+<p><strong>Affiliation</strong>: Shanghai Innovation Institute; Fudan University; Imperial College London; Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Context compression enables large language models to process long inputs more efficiently by encoding the original context into compact, reusable representations. However, most existing methods fix a single compression ratio at training time, while a few support several predefined ratios. Either way, every context of a given length receives the same allocation, regardless of its information content, resulting in inefficient resource utilization. To address this, we introduce information-adaptive context compression: the allocation grows for information-dense contexts and shrinks for redundant ones. We formalize this through a criterion we call the minimal sufficient allocation: the smallest allocation whose excess loss, measured against the full allocation, remains below a global tolerance. We realize this criterion in MANTA, which exposes the compression ratio as a continuous inference-time condition, built from two components: (1) Matryoshka tokens, a compact nested representation of each chunk with valid arbitrary-length prefixes; (2) a lightweight Elastic Allocator, conditioned on the tolerance, that decides how many Matryoshka tokens each chunk retains from the excess loss its content would incur. MANTA consistently outperforms existing context compression methods across different compression ratios, improving average token-F1 by 9.3% relative in domain and 5.4% out of domain over the strongest compression-matched baseline. Further analyses attribute the improvements to information-adaptive compression, where the allocator flexibly distributes Matryoshka tokens based on context content. The code is publicly available at <a href="https://github.com/SII-ljh/MANTA" rel="noopener noreferrer" target="_blank">https://github.com/SII-ljh/MANTA</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 提出 information-adaptive 上下文压缩与最小充分分配准则：压缩率作为推理时可连续调节的条件，用 Matryoshka tokens 嵌套表示加轻量 Elastic Allocator 按内容逐块分配预算；跨压缩率下平均 token-F1 相对最强同压缩比基线在域内提升 9.3%、域外提升 5.4%。</p>
+<hr>
+<h3 id="paper-10">10. HALO: Hybrid Attention-Linear Block Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.33231" rel="noopener noreferrer" target="_blank">2612.33231</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, block-diffusion, hybrid-attention, gated-deltanet, parallel-decoding, long-context, Tsinghua University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zeyuan Yang; Yuyan Zhou; Yuxuan Song; Hongli Yu; Wei-Ying Ma; Hao Zhou</p>
+<p><strong>Affiliation</strong>: Tsinghua University; The Hong Kong University of Science and Technology; SIA-Lab of Tsinghua AIR and ByteDance Seed</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hybrid language models combine full attention with fixed-state Gated DeltaNet (GDN) layers to reduce long-context cache memory, yet remain bottlenecked by sequential decoding. Adapting them to block diffusion enables parallel generation, but GDN is restricted to causal recurrence and suffers from state degradation across heavily masked tokens. We present HALO, a block diffusion framework tailored for hybrid attention-linear backbones. First, Decomposed Bidirectional GDN decouples surrounding context from local Delta updates to enable intra-block bidirectionality while preserving pretrained representations. Second, Associative Draft Memory (ADM) maintains previous-step predictions in a separate stream to provide dense context without perturbing masked states. At inference, HALO generates initial block drafts alongside prefix-cache updates and uses selective parallel decoding for stable long-horizon generation. Fine-tuned from Qwen3.5-9B via lightweight SFT alone, HALO-9B surpasses its data-matched autoregressive baseline and the 100B LLaDA-2.1-flash across reasoning, science, and coding benchmarks. It thus achieves lossless parallel acceleration while retaining a compact long-context cache.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把混合 attention-linear（Gated DeltaNet）骨干改造成块扩散：Decomposed Bidirectional GDN 在保持预训练表征的前提下实现块内双向，Associative Draft Memory 单独保存上一步预测以提供稠密上下文；只用轻量 SFT 从 Qwen3.5-9B 微调出的 HALO-9B 超过数据匹配的自回归基线与 100B 的 LLaDA-2.1-flash。</p>
+<hr>
+<h3 id="paper-11">11. Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34107" rel="noopener noreferrer" target="_blank">2612.34107</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, document-parsing, agentic-enhancement, robustness, on-policy-distillation, tool-use, Meituan | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Boming Chen; Yuanqi Shao; Zining Wang; Da Zhang; Zhentao Guo; Haijie Yuan; Yiming Zhang; Xiao-Hui Li; Fei Yin; Jianqiang Liu; Kai Zhou; Xiaoming Wei</p>
+<p><strong>Affiliation</strong>: Meituan; State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern document parsing models perform well on clean images but remain vulnerable to real-world visual degradations, motivating input enhancement to improve robustness across parsers. Yet document-dependent enhancement effects and potentially erroneous tool choices call for adaptive policies that can reassess intermediate results and explore alternative paths. We propose Perceiving Before Cognizing, which defines visual enhancement before parsing as an independently learnable interactive decision-making task, using parsing utility to guide optimization and improve the accessibility of task-relevant visual evidence. We introduce the AgenticDoc framework to support the reuse of this enhancement capability across parsers. To support policy learning for this task, we introduce Action-to-Token On-Policy Distillation (A2T-OPD), which bridges the gap between action-level teacher supervision and token-level generative policy learning. AgenticDoc improves all 13 evaluated parsers on Wild-OmniDocBench by 7.15 on average, including an average gain of 7.44 across nine parsers not used for training feedback. Overall performance on OmniDocBench v1.6 documents is preserved, with an average score change of +0.41. On PureDocBench, average gains across ten parsers reach 2.48 across the three scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 把解析前的视觉增强定义成可独立学习的交互决策任务（Perceiving Before Cognizing），用 A2T-OPD 把动作级教师监督接到 token 级策略学习上；在 13 个待评解析器上 Wild-OmniDocBench 平均提升 7.15，其中不含训练反馈的 9 个解析器平均 +7.44，OmniDocBench v1.6 保持 +0.41。</p>
+<hr>
+<h3 id="paper-12">12. DroidForge: An Agentic Framework to Generate GUI Interaction Trajectories for Task Automation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34342" rel="noopener noreferrer" target="_blank">2612.34342</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, gui-agent, trajectory-generation, android, data-synthesis, agentic-pipeline, Qualcomm AI Research | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Ngoc-Khai Hoang; Ngoc-Quan Pham; Pham Khanh Chi; Thi Vu; Manh Luong; Hung Bui; Dinh Phung; Fatih Porikli; Dat Quoc Nguyen</p>
+<p><strong>Affiliation</strong>: Qualcomm AI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>GUI agents powered by vision-language models offer a promising approach to automating tasks through graphical interfaces. Training these agents requires interaction trajectories, collected through either distillation or discovery. Yet before any trajectory can be generated, a task must be authored to define its objective. We introduce DroidForge, a source-code-informed agentic pipeline that automatically generates executable GUI tasks with valid initial states, golden states, and programmatic completion checks. DroidForge refines each task through iterative validation and repair, without relying on existing task templates or search. Using its own cloud-based agentic system, DroidForge then executes the generated tasks and collects successful interaction trajectories, producing DroidCorpus, which contains over 2,400 tasks across 116 open-source Android applications. Training on DroidCorpus improves all evaluated small Qwen3-VL and Qwen3.5 backbones, achieving state-of-the-art performance on AndroidWorld (87.1%) and reaching 44.8% success on MobileWorld under GUI-only evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 从 Android 应用源码出发自动生成可执行 GUI 任务（含合法初始态、golden 状态与程序化完成检查）并迭代修复，再执行采轨迹，得到覆盖 116 个开源 Android 应用、2,400 多个任务的 DroidCorpus；用它训练小 Qwen3-VL 与 Qwen3.5 骨干后 AndroidWorld 达 87.1%，MobileWorld GUI-only 达 44.8%。</p>
+<hr>
+<h3 id="paper-13">13. Safety and KV Compression Do Not Couple: Harmfulness-Refusal-Guided Token Deletion against Jailbreaks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.37759" rel="noopener noreferrer" target="_blank">2612.37759</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, jailbreak-defense, kv-cache, token-deletion, safety-alignment, training-free, Guangzhou Yunshan Research Institute of | <strong>Categories</strong>: cs.AI, cs.CR | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Xue Piao; Xuying Li; Huizhen Shu; Wenjie Sun</p>
+<p><strong>Affiliation</strong>: Guangzhou Yunshan Research Institute of Artificial Intelligence Security; ModelOne AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>KV-cache compression has recently been repurposed as a training-free, input-level jailbreak defense, on the assumption that attention-importance rankings (RobustKV) and key-space geometry (AnchorKV) can contribute to a safety decision. We show that safety and KV compression do not couple on the models we test. We find that (i) attention-based token importance is uncorrelated with harmfulness and with refusal, so eviction ordered by it cannot localize the harmful request, and (ii) no direction we find in the key projection causally mediates refusal, since keys route attention but do not determine the content that is refused. We identify a Harmfulness-then-Refusal Trajectory, in which the harmfulness signal peaks at the request and the refusal signal immediately after it; the model identifies the request as harmful before it constructs a refusal. We therefore propose HaRD (Harmfulness-Refusal-guided token Deletion), a defense against three major families of jailbreak attack, semantic manipulation, automated adversarial search and context accumulation, which deletes tokens before prefill and leaves the model and its inference unchanged. HaRD reads harmfulness and refusal directions to detect the jailbreak and locate the harmful query, then deletes the jailbreak prompt around it, exposing the query and leaving the model&#39;s own alignment to refuse. We evaluate HaRD on three models across seven jailbreak attacks. On Llama-3.1-8B-Instruct, relative to the undefended model, our method cuts the aggregate harm rate from 69% to 10% and raises explicit refusal from 30% to 86%. HaRD achieves this at minimal utility cost, without increased over-refusal or latency, and substantially reduces both memory and KV cache size on attack prompts. Our code is available at <a href="https://github.com/1752124/Harmfulness-Refusal-Guided-Token-Deletion" rel="noopener noreferrer" target="_blank">https://github.com/1752124/Harmfulness-Refusal-Guided-Token-Deletion</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 先证伪安全与 KV 压缩耦合：attention 重要性排序与 harmfulness/refusal 不相关，key 投影里也找不到因果中介 refusal 的方向；随后提出 HaRD，在 prefill 前读出 harmfulness 与 refusal 方向并删除 jailbreak prompt，在 Llama-3.1-8B-Instruct 上把综合 harm rate 从 69% 降到 10%、显式拒绝率从 30% 提到 86%。</p>
+<hr>
+<h3 id="paper-14">14. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38897" rel="noopener noreferrer" target="_blank">2612.38897</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, streaming-video, codec-tokenization, multimodal-architecture, video-understanding, full-duplex, Glint Lab | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yin Xie; Yunyao Yan; Weisong Liu; Feilong Tang; Zijun Li; Kaicheng Yang; Yize Liu; Weiyang Jin; Xinjie Zhang; Xiaoyi Zhang; Xiangru Chen; Yifei Shen</p>
+<p><strong>Affiliation</strong>: Glint Lab; MVP Lab</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream&#39;s memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B&#39;s best score with a 2.3--24.1<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 4B/9B 的同权重多模态模型族，用基于视频码流编码代价的 Adaptive Peak-Canvas 做 codec-native tokenization，配合 fork-and-commit 并行解码支持最高 30 fps 的流式视频理解；OV2.5-9B 在 22/23 个离线视频基准上超过均匀采样的 Qwen3.5-9B，10 个基准上视觉 token 数减少 2.3-24.1 倍。</p>
+<hr>
+<h3 id="paper-15">15. Marlin: Recurrent KV Memory for Looped Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.39723" rel="noopener noreferrer" target="_blank">2612.39723</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: LLM-MLLM, looped-transformer, kv-memory, recurrent-memory, multi-hop-reasoning, parameter-free, Simeron Technologies | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Konstantinos Sarantinos; Gregory Sarantinos</p>
+<p><strong>Affiliation</strong>: Simeron Technologies</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT). This failure stems from two bottlenecks. Hidden states exiting a loop lie off the input embedding manifold, and in-place updates lack key-value (KV) memory slots separating intermediate state from the prompt. We introduce Marlin, a parameter-free recurrent KV memory mechanism for looped decoding. Phase 1 projects hidden states onto the input embedding manifold via differentiable soft decoding. Phase 2 writes them into virtual prefix KV slots after the start token so subsequent loops resolve the second hop without CoT. Ablations confirm both components are necessary for post-hoc adaptation. Raw hidden states in identical prefix slots yield zero accuracy, and retrofitting in-place DiscoLoop during brief fine-tuning reaches only 1.7 to 3.7%. Across four open-weight looped models, brief Marlin fine-tuning raises unseen accuracy to 95.5 to 99.6% with 96 to 100% causal swap flips, and single-slot Marlin reaches 85.2% on Ouro without bridge supervision. Overwriting one fixed register on Markovian chains maintains 100% zero-shot accuracy up to 100 hops after short-chain training. On unseen Wikipedia relations, Marlin raises conditioned composability to 83.0%, increases <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">e_1</annotation></semantics></math></span>-masked real-entity swap sensitivity, and lowers WikiText-2 perplexity. On short prompts on an H100 GPU, four-slot decoding runs 6.3 to 7.0x faster than fixed 24-token CoT. We also document limits on GSM8K, CRUXEval, low-data Greek, sparse SOCRATES coverage, and unmasked Wikipedia swaps. Once equipped with manifold-aligned recurrent KV memory, pretrained looped Transformers execute multi-hop reasoning without explicit CoT.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 指出 looped 语言模型未见两跳查询无 CoT 时准确率为 0.0% 的两个瓶颈（隐状态偏离输入嵌入流形、原地更新缺少 KV 记忆槽），提出免参数 Marlin：Phase 1 把隐状态软解码回嵌入流形，Phase 2 写入起始 token 之后的虚拟前缀 KV 槽；四个开源 looped 模型短微调后未见两跳准确率达 95.5%-99.6%、因果交换翻转率 96%-100%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-24">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

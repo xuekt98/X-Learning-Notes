@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-18 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-18">← Daily arXiv Digest</a><span>/</span><span>2026-11-18</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-18 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>9</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 9 篇</summary><a href="#paper-1">1. Any Channel Count, One Token Stream: Incorporating Spatial Audio Understanding and Reasoning into Large Audio-Language Models</a>
+<a href="#paper-2">2. Factorized Self-Supervised Speech Tokenization</a>
+<a href="#paper-3">3. Decode Early, Verify Late: Streaming Offline Speech Recognizers Without Accuracy Loss</a>
+<a href="#paper-4">4. VoxMel TTS Technical Report</a>
+<a href="#paper-5">5. DuoFlow: Towards Synchronized Speech and Motion Generation with Fine-Grained Control</a>
+<a href="#paper-6">6. ProSing: Zero-Shot Fine-Grained Singing Technique Conversion</a>
+<a href="#paper-7">7. ProTTS: End-to-End Prominence-aware Natural and Controllable Text-to-Speech via Automatic Word Stress Discovery</a>
+<a href="#paper-8">8. Sada-ASR: A Production Multidialectal Arabic Speech Recognition System</a>
+<a href="#paper-9">9. Rethinking Post-Training for Expressive Zero-Shot Text-to-Speech</a></details></aside><article><h3 id="paper-1">1. Any Channel Count, One Token Stream: Incorporating Spatial Audio Understanding and Reasoning into Large Audio-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18112" rel="noopener noreferrer" target="_blank">2611.18112</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, spatial-audio, audio-language-model, smrope, spatial-reasoning, grpo, Alibaba Group | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Yuhuan You; Wenxiang Guo; Zhifang Guo; Yuxuan Wang; Jin Xu</p>
+<p><strong>Affiliation</strong>: Alibaba Group; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio phase relations encode source locations, yet existing large audio-language models (LALM) reduce audio to single-channel content to stabilise general audio understanding, leaving spatial information for direction, distance, and source-relation questions unused. We present SpheraAudio, which accepts recordings with any channel count -- mono, stereo, First-Order Ambisonics (FOA), or higher -- and maps them into a single token stream. A spatial encoder turns complex multichannel spectra into spatial tokens interleaved with audio tokens at corresponding temporal positions. Spatial Multimodal RoPE (SMRoPE) makes each token&#39;s modality identity and temporal slot visible to rotary attention without altering the language model&#39;s original RoPE. Training runs in three stages -- spatial-encoder pretraining, projector alignment, and joint supervised-and-reinforcement learning -- progressing from geometric supervision to language-based spatial decisions, with answers trained as explicit spatial chain-of-thought: step-by-step geometric reasoning over the heard scene. Current benchmarks tie questions to a fixed channel-count format and score answers without spatial reasoning evidence. We introduce SpheraQA, which spans mono, stereo, and FOA recordings and organises questions hierarchically from single-attribute perception through cross-source relations to multi-step reasoning, scored programmatically against simulated scene geometry and real-recording annotations with step-by-step solution references. Across SpheraQA and public spatial-audio benchmarks, SpheraAudio sets a new performance standard for spatial audio understanding. It supports high-precision localisation, tracking, and reasoning over static and moving sound sources while preserving strong general-audio capabilities. We will release code, SpheraQA, and evaluation metrics to support reproducibility.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 空间编码器把任意通道数的复数谱压成空间 token，与音频 token 按时间位置交织后用 SMRoPE 注入 rotary 注意力；SpheraQA 的 20492 题上整体准确率 60.18%，比 Spatial-Omni-7B 的 41.65% 高 18.53 个百分点，坐标与轨迹两类分别高 33.84 与 35.67 个百分点，公开基准 SO-Bench 上也以 66.94% 对 64.61% 领先，是本批空间音频理解最完整的一篇。</p>
+<hr>
+<h3 id="paper-2">2. Factorized Self-Supervised Speech Tokenization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18898" rel="noopener noreferrer" target="_blank">2611.18898</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, speech-tokenizer, factorized-representation, codebook, text-to-speech, voice-conversion, Ubisoft La Forge | <strong>Categories</strong>: cs.LG, eess.AS | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Benjamin Van Niekerk; Jean-Philippe Letendre; Nicol Visser; Hugo Seute; Herman Kamper; Mirco Ravanelli</p>
+<p><strong>Affiliation</strong>: Ubisoft La Forge; Concordia University; Mila; Stellenbosch University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech tokenizers convert audio into discrete units, enabling language models to process and generate speech. The goal is to learn compact, text-like representations while preserving enough detail to reconstruct a speaker&#39;s voice and delivery. We propose Facto: a factorized tokenizer that disentangles time-varying information (content and prosody) from static components (speaker identity and recording conditions). We build on a recent linear factorization method for self-supervised features, extending it to handle unseen speakers. Then, we cluster the factorized space and train a lightweight decoder to reconstruct audio from the resulting tokens. By removing the static components before clustering, our tokens are more robust to small noise perturbations. We validate this by testing token stability under various noise conditions. Next, we theoretically analyze Facto&#39;s convergence and scaling properties, quantifying how the factorization improves with the number of training speakers. Finally, we evaluate Facto on a range of downstream tasks. We show that greater token stability translates into improved text-to-speech performance and competitive results in voice conversion and spoken language modeling. Code and checkpoints at <a href="https://github.com/ubisoft/ubisoft-laforge-facto/" rel="noopener noreferrer" target="_blank">https://github.com/ubisoft/ubisoft-laforge-facto/</a> and demo page at <a href="https://ubisoft-laforge.github.io/speech/facto/" rel="noopener noreferrer" target="_blank">https://ubisoft-laforge.github.io/speech/facto/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把时变信息（内容与韵律）与静态分量（说话人、录音条件）做线性因子分解后只对时变空间聚类，单层 8192 码本即可承载音素与韵律结构；噪声扰动下单位编辑距离比基线低约 50%，Seed-TTS test-en 上 WER 2.7%、SIM 0.94、MUSHRA 参考相似度 78.7±2.3，25 Hz 下 WER 2.0%、SIM 0.95，是本批 tokenizer 方向最完整的一篇。</p>
+<hr>
+<h3 id="paper-3">3. Decode Early, Verify Late: Streaming Offline Speech Recognizers Without Accuracy Loss</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20064" rel="noopener noreferrer" target="_blank">2611.20064</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, streaming-asr, training-free, speech-agent, latency, kv-cache, Nari Labs | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Doyeob Kim</p>
+<p><strong>Affiliation</strong>: Nari Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice agents need accurate transcripts soon after a user stops speaking. We propose Decode Early, Verify Late (DEVL), a training-free framework for streaming inference with offline ASR models. The server keeps partial transcripts as drafts and verifies the latest against the complete audio in one forward pass at turn end. Under stated input and decoding conditions, the final equals the model&#39;s greedy offline output in exact arithmetic. We adapt DEVL to four model families. In our five-recognizer comparison, 95-100% of final transcripts are byte-identical to the offline transcripts, WER stays within 0.13 points of offline, and single-stream time to final falls 1.5-7.3x. Serving Qwen3-ASR-1.7B on one A100, DEVL returns finals a median 22-26 ms after turn end at up to 64 streams, 2.7-3.9x sooner than the official streaming mode. It is the only system we tested that meets a 100 ms p99 target, up to 80 streams on Pipecat-STT and 64 on WildASR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 训练无关地把离线 ASR 包装成流式服务：服务端保留逐段草稿，turn 末尾用一次前向把最新草稿与完整音频比对定稿，五个识别器上 95–100% 的终稿与离线贪心输出逐字节一致，WER 只差 0.13 个点，单流终稿提前 1.5–7.3 倍到达，是本批唯一解决流式延迟与离线精度不可兼得的工程方案。</p>
+<hr>
+<h3 id="paper-4">4. VoxMel TTS Technical Report</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20254" rel="noopener noreferrer" target="_blank">2611.20254</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, tokenizer-free, autoregressive-tts, haar-transform, grpo, flow-matching, Shanghai Innovation Institute | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Wenhao Guan; Jiaxin Ye; Haitao Li; Yifan Duan; Junxi Liu; Wangjin Zhou; Lin Li; Qingyang Hong; Xie Chen</p>
+<p><strong>Affiliation</strong>: Shanghai Innovation Institute; Xiamen University; Shanghai Jiao Tong University; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous autoregressive TTS relies on an acoustic target that enables stable next-latent modeling while preserving fine-grained acoustic details. While existing approaches employ learned compressed representations (e.g., continuous VAE latents) to render prediction tractable, they rely on complex neural encoders that often cap generation fidelity. Conversely, training-free targets like mel-spectrograms eliminate encoder overhead, yet their potential for autoregressive generation remains largely underexplored. In this work, we propose VoxMel, a tokenizer-free framework for autoregressive TTS that makes stable mel modeling tractable through a fixed, exactly invertible two-axis Haar transform. The transform first decomposes each mel spectrogram along frequency into local averages and a frequency residual, then splits the averaged component along time into Coarse-Mel and a temporal residual. A language-model backbone with a flow-matching head autoregressively generates Coarse-Mel. Non-autoregressive residual tiers then predict the temporal residual from Coarse-Mel, followed by the frequency residual conditioned on the reconstructed Frequency-Averaged Mel. Neither residual is fed back into the autoregressive history. Trained on 100K hours of Emilia, the supervised 0.6B model obtains 1.51% WER and 0.738 speaker similarity (SIM) on test-en, and 1.29% CER and 0.755 SIM on test-zh. GRPO improves these results to 1.15% WER / 0.753 SIM and 1.17% CER / 0.776 SIM, respectively. We also distill the guided flow head into two- and four-step students, requiring 2 or 4 head evaluations per coarse frame. The four-step student retains competitive SIM and nearly matches the supervised model in WER/CER.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 用固定且严格可逆的双轴 Haar 变换把 mel 谱拆成粗 mel 与两级残差，语言模型只自回归建模易预测的粗 mel；100K 小时 Emilia 训出的 0.6B 模型在 Seed-TTS test-en 上 WER 1.51%、SIM 0.738，冻结 flow 头的 GRPO 后降到 1.15%、SIM 升到 0.753，并可蒸馏成 2 步与 4 步学生，是本批唯一同时给出无 tokenizer 训练与 RL 后训练全链路的 TTS 报告。</p>
+<hr>
+<h3 id="paper-5">5. DuoFlow: Towards Synchronized Speech and Motion Generation with Fine-Grained Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21530" rel="noopener noreferrer" target="_blank">2611.21530</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, speech-motion, flow-transformer, cross-modal-attention, controllable-generation, synchronized-generation, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Jun Dong; Ronghui Li; Zhongyuan Hu; Yunqi Zhao; Lijie Guo; Ruizhang Xu; Di Kang; Linchao Bao; Xiu Li</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Tencent</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>An embodied speaker&#39;s expressiveness depends not only on what is said, but also on how the voice sounds and how the body moves. However, existing joint speech-motion generation models are largely driven implicitly by transcript semantics or intermediate speech representations, offering little explicit control over motion hierarchy, body parts, or vocal style. To bridge this gap, we construct MotionSpeech, a structured benchmark for controllable joint speech-motion generation that includes transcripts, voice-style descriptions, and motion conditions at two hierarchical levels. Building on this benchmark, we propose DuoFlow, a dual-stream latent flow transformer that jointly denoises speech and motion under a shared noise level and a unified second-based temporal coordinate. Modality-specific residual connectors inject structured conditions into the corresponding streams, layer-wise bidirectional cross-modal attention coordinates their generation, and a monotonic phoneme pathway combines normalized progress anchors with CTC supervision to strengthen speech temporal modeling. DuoFlow provides a unified interface for fine-grained motion and vocal-style control and demonstrates the ability to synthesize high-quality, synchronized, and instruction-consistent speech-motion sequences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 双流潜空间 flow transformer 在共享噪声级与统一秒级时间轴上联合去噪语音与全身动作，配套 MotionSpeech 基准含 34950 段、约 125.2 小时；WER 4.71%、说话人相似度 0.94，L1 与 L2 两级动作指令遵循率 87.43% 与 90.40%，而级联方案只有 53.42%/53.63%，是本批唯一把语音风格控制与全身动作控制做成同一接口的工作。</p>
+<hr>
+<h3 id="paper-6">6. ProSing: Zero-Shot Fine-Grained Singing Technique Conversion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19223" rel="noopener noreferrer" target="_blank">2611.19223</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, singing-voice-conversion, technique-control, flow-matching, zero-shot, pitch-trajectory, Southern University of Science and | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Xinhao Guan; Jingyue Huang; Kangrui Chen; Julian McAuley; Zhong-Qiu Wang</p>
+<p><strong>Affiliation</strong>: Southern University of Science and Technology; University of California San Diego</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study zero-shot fine-grained singing technique conversion (STC), which applies specified techniques to selected regions of an existing singing recording while preserving lyrics, melody, timing, and singer identity. Existing singing conversion and synthesis methods offer complementary strengths in source preservation and explicit technique control, but combining both in an audio-to-audio setting remains underexplored, especially with limited technique-annotated data. We propose ProSing, a zero-shot fine-grained STC framework that adapts a pretrained flow-matching acoustic model with frame-level technique conditioning. To mitigate conditioning shortcuts during adaptation, we introduce a paired training strategy to learn generalizable technique representations. We further incorporate continuous pitch trajectories for explicit and expressive control of pitch-related techniques. Subjective and objective evaluations on unseen singers and source recordings show that ProSing achieves accurate technique control while preserving singing naturalness and singer similarity.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 在预训练 flow-matching 声学模型上加帧级技巧条件，并用同一段演唱的配对版本消除条件捷径，实现零样本细粒度歌声技巧转换；N-MOS 3.36 对 TCSinger 1.48 与 Vevo1.5 2.41，CER 27.6% 对 64.1% 与 39.5%，F0-RMSE 降到 166.7 cents，是本批唯一给出可复现消融的歌声技巧转换工作。</p>
+<hr>
+<h3 id="paper-7">7. ProTTS: End-to-End Prominence-aware Natural and Controllable Text-to-Speech via Automatic Word Stress Discovery</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19832" rel="noopener noreferrer" target="_blank">2611.19832</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, word-stress, text-to-speech, prosody-control, unsupervised-clustering, fastspeech2, IIIT Hyderabad | <strong>Categories</strong>: cs.LG, eess.AS | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Sai Harshitha Aluru; Chiranjeevi Yarra</p>
+<p><strong>Affiliation</strong>: IIIT Hyderabad</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Natural speech conveys meaning not only through words, but also through the prominence on a few words. Yet most text-to-speech (TTS) systems remain prominence-unaware, existing prominence-aware TTS require external stress annotations, while unsupervised stress detectors operate in isolation, disconnected from synthesis. This creates a fundamental gap no existing system can automatically discover where stress should be placed, realize it as natural-sounding prosody, and offer user control over emphasis placement, all within a single model. To circumvent this, we propose ProTTS, a unified framework where stress detection emerges from the TTS model itself and, in turn, guides it to synthesize more natural and controllable speech. We incorporate a clustering head into the variance adaptor of FastSpeech_2 that discovers word stress directly from aggregated prosodic features. The discovered stress then drives emphasis variance predictors that modify pitch, energy, and duration for stressed words. The framework is trained end-to-end: TTS reconstruction and clustering losses jointly shape a stress-discriminative feature space without requiring stress labels at any stage. At inference, the same architecture also supports user-controllable emphasis by accepting a custom stress mask. We evaluate ProTTS on ISLE (non-native), LibriTTS, VCTK (native training), and three evaluation benchmarks (Tatoeba, TinyStress-15k, EmphAssess). Listeners prefer ProTTS over the baseline with a MOS of 3.96 vs. 3.12 and 83.5% preference rate. For stress detection, ProTTS achieves 0.839/0.861 F1 on ISLE (German/Italian L2), outperforming unsupervised (0.70) and supervised (0.82) baselines, and 0.933 F1 in zero-shot transfer to Tatoeba.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在 FastSpeech2 的方差适配器里加聚类头，让重音检测从 TTS 自身的长短音高能量特征里自己长出来并反过来驱动重音词的音高、能量与时长；MOS 3.96 对基线 3.12、偏好率 83.5%，ISLE 德语与意大利语 L2 上 F1 0.839/0.861 反超有监督基线，Tatoeba 零样本 0.933，是本批唯一把重音发现与合成合到同一个模型的工作。</p>
+<hr>
+<h3 id="paper-8">8. Sada-ASR: A Production Multidialectal Arabic Speech Recognition System</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19512" rel="noopener noreferrer" target="_blank">2611.19512</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-speech, arabic-asr, multidialectal, weakly-labelled-data, production-system, asr-benchmark, EchoNova AI | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Mahmoud Khaled; Mohammed Abd-Elnaser; Mahmoud Mohsen; Hazem Ahmed; Abdelrahman Hafez</p>
+<p><strong>Affiliation</strong>: EchoNova AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Callers to Arabic customer-service lines speak their own dialect, while speech recognizers are built and evaluated mainly on Modern Standard Arabic (MSA). A recognizer that mishears the dialect breaks the call before anything else can help. We present Sada-ASR, the speech recognizer of EchoNova&#39;s production Arabic voice agent. On a 120-hour test set of MSA and eight dialects, it has the lowest word and character error rates of twelve systems, against eleven from Microsoft, ElevenLabs, Google, OpenAI, Speechmatics, IFM, Cohere, NVIDIA and Audar: 11.69% word error rate against 13.51% for the strongest, Microsoft&#39;s MAI-Transcribe-2 (a lead of 0.74 points on clips unaffected by that system&#39;s fixed number and script conventions), and 15.52% against 16.96% averaged over varieties. Its largest margins are on Omani (4.30 points), Egyptian (3.78) and Saudi (2.19) speech; it is level on Syrian and loses on Lebanese (24.96% against 23.05%), mostly because it writes Lebanese words in MSA forms and is less verbatim. On six public test sets its average word error rate under the leaderboard&#39;s current scoring is 17.17%, below every published figure we found, among them Falcon-ASR (20.92%), Jais-ASR (22.85%) and Audar-ASR-V1-Turbo (23.17%), though none of these states that it used that scoring, so the comparison is indicative. We describe the data pipeline and methodology behind Sada-ASR and release a 20-hour subset of the test set with our scoring code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 面向 MSA 加八个方言的生产级阿拉伯语识别器，用自有标注平台加网页弱标注双路数据训练；120 小时、53597 条私有测试集上 WER 11.69%、CER 4.76% 低于 11 个外部系统，最强对手 MAI-Transcribe-2 为 13.51%，阿曼语领先 4.30 个点，六个公开测试集平均 WER 17.17%，是本批唯一给出可复现方言评测基线的工作。</p>
+<hr>
+<h3 id="paper-9">9. Rethinking Post-Training for Expressive Zero-Shot Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19787" rel="noopener noreferrer" target="_blank">2611.19787</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: duplex-speech, dpo, grpo, self-distillation, zero-shot-tts, prosody-control, Alibaba Group | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jingbin Hu; Xinfa Zhu; Hao Wang; Wenjie Tian; Kangxiang Xia; Hangrui Hu; Kexin Huang; Jin Xu; Liumeng Xue; Lei Xie</p>
+<p><strong>Affiliation</strong>: Alibaba Group; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Zero-shot voice cloning typically emphasizes preserving the timbre and prosodic characteristics of a reference speaker. However, in real-world use, speech should adapt its delivery to the target text rather than remain tied to a fixed speaking style. In this work, we formulate this problem as text-adaptive prosody synthesis for zero-shot voice cloning and study how post-training can endow a cloning model with this capability. We develop a three-stage framework. First, Direct Preference Optimization (DPO) provides a cold start by aligning the model with text-appropriate expressive speech. Second, Group Sequence Policy Optimization (GSPO) jointly optimizes prosodic expressiveness, acoustic quality, intelligibility, and speaker similarity. Finally, context-conditioned On-Policy Self-Distillation (OPSD) enables self-improvement by transferring expressive behavior from strong-reference to weak-reference conditions. On Qwen3-TTS, our framework improves Emotion from 18.5 to 81.2 and Paralinguistics from 38.4 to 73.9. Extensive ablations validate the role of each stage.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 把零样本语音克隆重述为文本自适应韵律合成，用 DPO 冷启动、GSPO 多目标强化、OPSD 自蒸馏三段式后训练 Qwen3-TTS；整体情感分 18.5 提到 81.2、副语言分 38.4 提到 73.9，3360 对人类 ABX 中 OPSD 在弱参考下以 67.4% 对 25.7% 胜出，是本批唯一把 DPO、序列级策略优化与自蒸馏串成完整语音后训练链路的论文。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-18">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

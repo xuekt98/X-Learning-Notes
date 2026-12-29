@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-12 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-12">← Daily arXiv Digest</a><span>/</span><span>2026-10-12</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-12 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. E3-System: Expressive EmoData, Explicitly Controllable, Easy-to-Use TTS</a>
+<a href="#paper-2">2. Emo-BPO: Emotion Bidirectional Preference Optimization for Diffusion-based Emotional TTS</a>
+<a href="#paper-3">3. What Do Audio-Language Judges of Generated Music Listen For? Four Probes with Controls from Expert Ratings</a>
+<a href="#paper-4">4. How Should We Evaluate Naturalness for Synthetic Speech with a Foreign Accent?</a>
+<a href="#paper-5">5. AV-FlowEdit: Training-Free Prompt-Driven Audio-Visual Editing with Event-Aware Spectral Trajectory Preservation</a>
+<a href="#paper-6">6. LiveSynth: A Streaming Neural Synthesizer for Instrument Cloning and Text-to-Instrument</a>
+<a href="#paper-7">7. Enhancing Speech Recognition through Text-to-Speech and Voice Conversion Augmentation</a>
+<a href="#paper-8">8. Vocal Intensity Conversion with Continuous SPL Control via Adversarial Training</a>
+<a href="#paper-9">9. Sonic-AMG: Streaming Human Motion Generation from Spatial Audio</a>
+<a href="#paper-10">10. QC-MI-OVSEL: Benchmarking Query-Conditioned Multi-Instance Open-Vocabulary Sound Event Localization</a></details></aside><article><h3 id="paper-1">1. E3-System: Expressive EmoData, Explicitly Controllable, Easy-to-Use TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12993" rel="noopener noreferrer" target="_blank">2610.12993</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Yiqiao Huang, Xiaolong Lin, Zhenpeng Zhan, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: 1Harvard University, Cambridge, MA, USA | 2Baidu Inc., Shenzhen, China | 3The Chinese University of Hong Kong, Shenzhen, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent zero-shot Text-to-Speech (TTS) systems can clone unseen speakers, yet controllable expressiveness remains limited by a gap between semantic intent and acoustic realization. Text descriptions offer a natural control interface but provide weak acoustic grounding, whereas speech style prompts provide concrete prosody but entangle style with the prompt speaker&#39;s timbre. To bridge this gap, we propose E3-System, a unified intent-to-speech framework for expressive zero-shot TTS that couples three requirements: Expressive style modeling, Explicit timbre-style control, and Easy-to-use natural-language interaction. Given a target speaker and either a natural-language style description or a speech style prompt, E3-System generates expressive speech while preserving the target timbre. The key idea is to close the full control loop: building a large expressive style space, grounding user intent into usable acoustic style references, and synthesizing speech with disentangled timbre and style. To realize this loop, EmoData provides a thousand-hour multilingual emotional speech dataset, Style-RAG grounds text descriptions into high-quality acoustic style prompts from these data, and Dual-TTS transfers the grounded style to arbitrary target speakers through VC-augmented timbre-style disentanglement. Experiments show that E3-System achieves strong speech quality, speaker preservation, and explicit expressive controllability.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 与 10-09 日报 Beyond Speech Captions 完全同题——「描述保真度不蕴含有效控制」——今天给出了正面解法。</p>
+<hr>
+<h3 id="paper-2">2. Emo-BPO: Emotion Bidirectional Preference Optimization for Diffusion-based Emotional TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12958" rel="noopener noreferrer" target="_blank">2610.12958</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jiacheng Shi, Hongfei Du, Xinyuan Song, Y. Alicia Hong, Yanfu Zhang, Ye Gao</p>
+<p><strong>Affiliation</strong>: 1 College of William &amp; Mary, USA, 2 Emory University, USA | 3 George Mason University, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based TTS has demonstrated strong capability in emotional speech generation. However, existing emotion alignment methods primarily reinforce target emotional expressions while overlooking modeling of competing emotional modes, limiting fine-grained controllability. This issue becomes more pronounced under classifier-free guidance (CFG), which relies on contrasting conditional trajectories to shape generation. We propose Emotion Bidirectional Preference Optimization (Emo-BPO), a simple effective framework that jointly learns emotion-aligned and emotion-contrastive score functions from reordered same-text emotional pairs. Our method requires neither auxiliary reward models nor additional annotations, and can be seamlessly integrated into existing diffusion-based TTS systems to improve emotional controllability and expressiveness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「只强化目标、忽视竞争模式」是一个精确的奖励设计缺陷，且被点明在 CFG 下更严重。</p>
+<hr>
+<h3 id="paper-3">3. What Do Audio-Language Judges of Generated Music Listen For? Four Probes with Controls from Expert Ratings</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13247" rel="noopener noreferrer" target="_blank">2610.13247</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Mateusz Modrzejewski, Tomasz Radzikowski</p>
+<p><strong>Affiliation</strong>: Institute of Computer Science, Warsaw University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Open audio-language models are used as judges of generated music: given a clip and its text prompt, the model rates the clip, and the judge is validated by how well its ratings correlate with expert ratings. The correlation does not show what the judge responds to: the music, the text prompt, or the way the question is asked. We propose four probes that test each of these, three of them read against a control computed from the human ratings: removing the audio, replacing the clip with another model&#39;s clip for the same prompt, swapping the order of two clips in pairwise judging, and rewording the instruction. We apply them to five open judges on all 2,748 clips of MusicEval, and the last two to the SongEval songs. Without audio, no judge exceeds what the prompt alone predicts from the human ratings, and for prompt alignment every judge falls below it. With audio, every judge follows the clip it hears when rating prompt alignment, two do when rating musical quality, and the strongest judge&#39;s quality score tracks the experts&#39; alignment rating more than their quality rating. The pairwise verdicts of the four smaller judges follow the position of a clip in the pair (its slot) rather than its quality on both rating sets. For musical quality, rewording the instruction moves the correlation of most judges as much as changing the judge. MusicEval&#39;s prompt assignment bounds any prompt-only judge at the model level. We recommend reporting the four probes with every music judge.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「裁判在与专家评分相关」这一验证方式本身无法说明裁判可信——本批审计主题的第五例，且对象是评测的核心工具。</p>
+<hr>
+<h3 id="paper-4">4. How Should We Evaluate Naturalness for Synthetic Speech with a Foreign Accent?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13175" rel="noopener noreferrer" target="_blank">2610.13175</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Kentaro Onda, Satoru Fukayama, Daisuke Saito, Nobuaki Minematsu</p>
+<p><strong>Affiliation</strong>: ∗The University of Tokyo, Japan †National Institute of Advanced Industrial Science and Technology (AIST), Japan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in speech synthesis technology have enabled the generation of speech with diverse characteristics. One such characteristic is a foreign accent. In our preliminary experiments, we found that UTMOS, a widely used automatic speech quality assessment system, tended to assign lower scores to speech with stronger foreign accents, even though it is produced by a human speaker. This observation raised a question: How do humans evaluate the naturalness of foreign-accented speech? We conducted a large-scale subjective evaluation involving both native and non-native listeners under different evaluation instructions. The results showed that humans also considered accentedness when evaluating naturalness, but that defining naturalness in terms of human-likeness and selecting raters who have greater exposure to the target accent may enable more appropriate evaluation. This study aims to provide a starting point for future discussions on fairer and more appropriate evaluation of synthetic speech with a foreign accent.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 一个广泛使用的质量指标在系统性地惩罚口音——这是评测工具的偏见，且直接影响数据构建时的模型选择。</p>
+<hr>
+<h3 id="paper-5">5. AV-FlowEdit: Training-Free Prompt-Driven Audio-Visual Editing with Event-Aware Spectral Trajectory Preservation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13072" rel="noopener noreferrer" target="_blank">2610.13072</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio, AIGC-video | <strong>Categories</strong>: cs.CV, cs.SD, eess.AS | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Shaohua Pan, Xiao Liu</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint audio-video diffusion models generate synchronized content, but editing existing clips requires target changes without disrupting non-target structure or cross-modal correspondence. We present AV-FlowEdit, a training-free and inversion-free framework for prompt-driven audio-video editing. Our key insight is that source--target flow differences provide both cross-modal editing directions and preservation cues. Under shared perturbations, they jointly update the video and audio branches, supporting visual-only, audio-only, and joint edits while retaining pretrained cross-modal interactions. To suppress drift accumulated during sampling, Cross-Modal Event-Aware Spectral Trajectory Preservation combines flow saliency, aligned audio activity, multiscale low-frequency displacement, and diffusion-stage scheduling. This adaptively preserves unsupported regions while allowing intended audio-visual events. AV-FlowEdit requires no model training, external masks, or optimization-based inversion. Experiments show strong prompt alignment and temporal consistency, together with competitive audio quality and cross-modal coherence.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「不破坏跨模态对应」是音视频编辑独有的约束，而免训练免反演同时满足两者。</p>
+<hr>
+<h3 id="paper-6">6. LiveSynth: A Streaming Neural Synthesizer for Instrument Cloning and Text-to-Instrument</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13054" rel="noopener noreferrer" target="_blank">2610.13054</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: aigc-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Kyungsu Kim, Yejin Kim, Kyogu Lee</p>
+<p><strong>Affiliation</strong>: † Department of Intelligence and Information, Seoul National University | ‡ Interdisciplinary Program in Artificial Intelligence, Seoul National University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recently, generative neural synthesizers have enabled zero-shot instrument cloning from reference recordings and timbre generation from text prompts. However, existing systems generate complete audio segments offline, precluding their use as playable instruments. We present LiveSynth, a streaming neural synthesizer with flexible timbre control and interactive generation capabilities, including zero-shot instrument cloning and text-to-instrument synthesis. A feedback-free causal Transformer conditioned on MIDI events and a CLAP timbre embedding outputs continuous audio latents at 100 Hz, which a causal variational autoencoder decodes into audio. Frame-wise timbre conditioning enables continuous timbre morphing, while MIDI-conditioning dropout enables autonomous continuation from a performed prefix. On the NSynth and Slakh datasets, LiveSynth achieved timbre similarity and spectral reconstruction quality comparable to offline baselines. On an M3 MacBook Air, LiveSynth required 8.8 ms of computation per 10 ms audio frame (an RTF of 0.88) with 10 ms algorithmic latency, enabling real-time interaction with a performer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「可弹奏」这一要求把生成从一次性产物变成了实时过程，是能力类型的改变。</p>
+<hr>
+<h3 id="paper-7">7. Enhancing Speech Recognition through Text-to-Speech and Voice Conversion Augmentation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13662" rel="noopener noreferrer" target="_blank">2610.13662</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yunus Emre Ozkose, Ali Haznedaroglu</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Given the challenges associated with obtaining large volumes of real-world audio, the advancement of Automatic Speech Recognition (ASR) systems increasingly depends on synthetic data. This study focuses on the call center-banking domain, providing a targeted analysis of ASR models in this context. We evaluate real and synthetic datasets, using Word Error Rate (WER) and Character Error Rate (CER) as metrics, and employ a speech quality model to assess the impact on ASR performance. Our research compares Text-to-Speech (TTS) and advanced voice conversion methods, including KNNVC, Seed-VC, and Vec2Wav2, revealing significant improvements in speech quality and ASR accuracy, particularly with Seed-VC. Additionally, our domain-specific experimentation provides insight into the unique challenges and opportunities that arise when applying ASR technologies to industry-relevant settings. This highlights the potential of voice conversion technologies to enhance ASR systems, guiding future research in diverse linguistic scenarios, and paving the way for the broader application of ASR innovations across various fields.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 领域聚焦但结论通用：合成数据在金融语音上的可用性边界。</p>
+<hr>
+<h3 id="paper-8">8. Vocal Intensity Conversion with Continuous SPL Control via Adversarial Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13608" rel="noopener noreferrer" target="_blank">2610.13608</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.LG, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Quentin Le Tellier, Albert Rilliard, Olivier Perrotin, Marc Evrard</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vocal intensity conversion renders a recorded utterance at a different vocal intensity, rather than simply scaling its amplitude, while preserving its content and speaker identity. Existing systems control intensity through a reference utterance or a few discrete categories. Instead, we control the conversion with any target sound pressure level (SPL) on a continuous dB scale. A lightweight converter, trained as a conditional cycle-consistent GAN without parallel data, transforms the features of a frozen speech encoder, from which a pretrained vocoder resynthesizes the speech. We compare three representations, log-mel spectrograms, WavLM, and SpeechTokenizer, and introduce an objective protocol that measures the achieved intensity change against the target one on a calibrated corpus. With WavLM, the converter achieves a measured 83% of the target change in intensity and also shifts the fundamental frequency. A perceptual evaluation confirms that perceived vocal intensity increases with the target level on amplitude-normalized stimuli.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 从离散类别转向连续 SPL，是控制接口粒度的一次实质变化。</p>
+<hr>
+<h3 id="paper-9">9. Sonic-AMG: Streaming Human Motion Generation from Spatial Audio</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13300" rel="noopener noreferrer" target="_blank">2610.13300</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CV, cs.GR, cs.LG, cs.RO | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Jingcheng Ni, Zekun Li, Zhiyang Dou, Xiaoyan Cong, Ziyao Zeng, Hongyang Du, Randall Balestriero, Taku Komura, Srinath Sridhar</p>
+<p><strong>Affiliation</strong>: 1 Brown University | 3 Yale University | 4 The University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modeling human reactions to spatial audio requires understanding both what is heard and where it comes from. Prior work generates motion offline from complete acoustic and spatial input sequences. Humans, however, react to sounds without knowing what they will hear next. We present Sonic-AMG, to our knowledge the first framework for streaming human motion generation from spatial audio. The model encodes acoustic content and body-relative source geometry as separate tokens. Conditioned on these tokens, a causal transformer with a flow head generates continuous motion latents, from which a causal decoder reconstructs motion segments. Standard teacher-forced training derives motion histories and body-relative source locations from ground-truth motion, whereas streaming inference relies on generated motion for both, resulting in a training-inference mismatch. To reduce this history discrepancy, we introduce rehearsal training, which combines full-sequence teacher-forced supervision with supervised prediction along short autoregressive self-rollouts. To keep spatial conditioning consistent with generated motion, we propose spatial feedback, which recomputes body-relative source locations from generated root poses during both rehearsal training and inference. On SAM, Sonic-AMG achieves state-of-the-art FID and R-precision. It further supports real-time online generation of coherent reactions across sound events and source locations. Project page: <a href="https://jingchengni.com/sonic-amg/" rel="noopener noreferrer" target="_blank">https://jingchengni.com/sonic-amg/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 指出「人类反应于当下而非对未来音频的完整认知」，这改变了任务的因果结构。</p>
+<hr>
+<h3 id="paper-10">10. QC-MI-OVSEL: Benchmarking Query-Conditioned Multi-Instance Open-Vocabulary Sound Event Localization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.13198" rel="noopener noreferrer" target="_blank">2610.13198</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yongqiang Chen, Peiwei Chang, Yuelan Cheng, Xiatian Zhu, Wenwu Wang</p>
+<p><strong>Affiliation</strong>: Centre for Vision, Speech and Signal Processing, University of Surrey, UK</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study query-conditioned multi-instance open-vocabulary sound event localization (QC-MI-OVSEL), where a system must recover all active physical sources matching a natural-language category query, including when the queried category is absent. We introduce the QC-MI-OVSEL benchmark, a 40,000-scene first-order Ambisonics benchmark with 80,000 balanced present/absent query views over 83 classes, including 17 novel classes excluded from training and development. Each frame is annotated with the activity and 3-D direction of every query-matching source, with up to three simultaneous targets. We further propose Q-RSet, which uses query-conditioned source slots and responsibility-based evidence aggregation for source-set prediction. Experiments show improved source recovery, localization recall, cardinality estimation, exact-set recovery, and absent-query suppression over complementary baselines. Analysis indicates that novel categories, paraphrased queries, and higher source multiplicity mainly impair source discovery and set completion, while directional accuracy remains comparatively stable for successfully recovered sources.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「包括类别不存在时」这个要求把误报问题写进了任务定义，而非事后指标。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-12">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

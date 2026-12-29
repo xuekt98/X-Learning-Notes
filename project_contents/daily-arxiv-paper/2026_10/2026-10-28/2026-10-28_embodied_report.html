@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-28 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-28">← Daily arXiv Digest</a><span>/</span><span>2026-10-28</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-28 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. CARD: Contact-Anchored Retargeting for Dexterous Manipulation</a>
+<a href="#paper-2">2. GAWM: A Compact Latent World-Action Model for Multi-Task Robot Manipulation</a>
+<a href="#paper-3">3. Tokens of Motion: Primitive Motion Learning for Human-Humanoid Skill Transfer</a>
+<a href="#paper-4">4. World Dreamer v5-lite: A Multi-Robot World Action Model with One Dreamer</a>
+<a href="#paper-5">5. Rollback: Experience Backtracking in World Models for Policy Improvement</a>
+<a href="#paper-6">6. Keeping Contact: Task-Adaptive Friction Margins for Bimanual Non-Prehensile Manipulation</a>
+<a href="#paper-7">7. A fully articulated humanoid dexterous hand with human-level joint structure enabled by linkage-based actuation</a>
+<a href="#paper-8">8. PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations</a>
+<a href="#paper-9">9. ActiveAlign: Aligning Egocentric Manipulation via Active Perception</a>
+<a href="#paper-10">10. MLE-World: Predicting Machine Learning Experiment Outcomes with a Learned World Model</a></details></aside><article><h3 id="paper-1">1. CARD: Contact-Anchored Retargeting for Dexterous Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36539" rel="noopener noreferrer" target="_blank">2610.36539</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, dexterous-manipulation, contact-force, tactile, retargeting, CMU | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Cunxi Dai; Botao He; Francois R Hogan; Wei Pan; Rao Fu; Wen-Han Hsieh; Ruoshi Liu; Jitendra Malik; Guanya Shi; Akash Sharma</p>
+<p><strong>Affiliation</strong>: Carnegie Mellon University; Amazon Frontier AI &amp; Robotics; University of Maryland, College Park; UC Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humans are dexterous, but traditional data collection paradigms such as teleoperation, kinesthetic teaching, and wearable exoskeletons force humans to act through the robot embodiment, bottlenecking their dexterity. Retargeting can avoid this. However, existing methods purely translate kinematics and ignore the real-world contact dynamics essential for task success. We present CARD: Contact-Anchored Retargeting for Dexterous Manipulation, a simulator and object-free framework that retargets human demonstrations to robot actions by explicitly preserving contact force targets. CARD unifies human data sources including video, motion capture, and tactile gloves via a shared hand--contact representation and generates explicit contact force targets in addition to kinematics. To maintain these contact targets during hardware open-loop replay, CARD also introduces a tactile tracking controller. For video which does not contain an explicit tactile source, we present Vid-HACO, our video-to-contact model that sets a new state of the art. Across our video, glove, motion-capture data and the GRAB dataset, CARD maintains contact on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>43</mn></mrow><annotation encoding="application/x-tex">43</annotation></semantics></math></span>--<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>78</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">78\%</annotation></semantics></math></span> of contact frames, while kinematic and object-aware retargeting methods maintain contact on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">&lt;10\%</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">22.5\%</annotation></semantics></math></span> of the frames respectively. Further, integrating our formulation into physics-based retargeting improves strict task success from 12% to 32% on GRAB dataset. Finally, we show that our tactile tracker is critical to reproduce demonstrated forces during hardware replay. These results establish that contact preservation via CARD is a scalable interface for transferring human dexterity to robots.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把接触力当成一等公民，而不是重定向完动作再祈祷硬件能复现力。</p>
+<hr>
+<h3 id="paper-2">2. GAWM: A Compact Latent World-Action Model for Multi-Task Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37091" rel="noopener noreferrer" target="_blank">2610.37091</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, world-action-model, latent-prediction, DINOv3, compact, Genisom | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Yang Liu; Xiaoli Liu; Liuzhao Li; Yuduo Song; Muyuan Liu; Xiang Gao</p>
+<p><strong>Affiliation</strong>: Genisom AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World-action models (WAMs) incorporate the prediction of future observations into robot policy learning. However, most WAMs build on billion-parameter vision-language or video-generation backbones, which incur high training cost and inference latency. In this letter, we present GAWM (Geometry-Aware World Model), a compact multi-task WAM that predicts future observations in the latent space of a frozen DINOv3 encoder. GAWM compresses the features of each camera view into a small set of tokens. A lightweight predictor, conditioned on the task rather than on actions, forecasts these tokens at two future horizons. The forecast is supervised with the dense patch features of future frames, which requires it to encode the spatial layout of the future scene. An action decoder directly regresses a chunk of future actions from the current and predicted tokens. With fewer than 100M parameters and no robot or video pretraining, GAWM outperforms billion-parameter WAMs on RoboTwin 2.0 and performs comparably to billion-parameter VLAs on LIBERO. On a dual-arm robot, it achieves lower action-prediction error on held-out demonstrations than a fine-tuned billion-parameter VLA, with substantially lower inference latency. Ablation studies show that the latent world model substantially improves performance when training data or training time is limited. Code is available at <a href="https://github.com/gaoxiang12/ga-wm" rel="noopener noreferrer" target="_blank">https://github.com/gaoxiang12/ga-wm</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 世界动作模型不一定要十亿参数，用冻结 DINOv3 潜空间预测就够。</p>
+<hr>
+<h3 id="paper-3">3. Tokens of Motion: Primitive Motion Learning for Human-Humanoid Skill Transfer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37330" rel="noopener noreferrer" target="_blank">2610.37330</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, human-to-robot, motion-primitives, skill-transfer, Purdue | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Hanwen Ren; Meng Zheng; Wenzhe Cui; Benjamin Planche; Zhongpai Gao; Anwesa Choudhuri; Terrence Chen; Ziyan Wu</p>
+<p><strong>Affiliation</strong>: Purdue University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models provide a promising paradigm for scalable robotic manipulation, yet their reliance on success-only behavioral cloning leaves them brittle; lacking corrective training signals, minor execution errors rapidly compound into unrecoverable, out-of-distribution failures. To address this limitation, we propose Adaptive Failure-Informed Learning (AFIL), an end-to-end framework that leverages failure trajectories as adaptive negative guidance for diffusion- and flow-based VLA policies. AFIL uses a pretrained VLA to generate failure rollouts online, avoiding the need for handcrafted failure-mode design or human-in-the-loop recovery. It then jointly trains Dual Action Generators (DAGs) for successful and failed behaviors while sharing a common vision-language backbone, enabling efficient failure-aware policy learning with limited parameter overhead. During sampling, the failure generator adaptively steers action generation away from failure-prone regions and toward more reliable success modes, with guidance strength determined by the per-diffusion-step distance between success and failure distributions. Experiments across in-domain and out-of-domain robotic manipulation tasks, covering both short- and long-horizon settings, show that AFIL consistently improves task success rates and robustness over existing VLA baselines, demonstrating its effectiveness, efficiency, and generality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把人视频里的可迁移结构与具体身体实现拆开，才不必为每个机器人重新标注。</p>
+<hr>
+<h3 id="paper-4">4. World Dreamer v5-lite: A Multi-Robot World Action Model with One Dreamer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37518" rel="noopener noreferrer" target="_blank">2610.37518</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, multi-robot, world-action-model, shared-world-state, masked-view, World-Agents | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Guoning Wu; Zijian Cai; Yuhang Zhang; Ying Liu; Yongbin Zheng</p>
+<p><strong>Affiliation</strong>: World Agents</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-robot control requires integrating distributed camera views while predicting separate action sequences. Most vision-language-action and world-action models target one robot. Combining multiple views alone does not establish spatial correspondence between them. World Dreamer v5-lite is a multi-robot world-action model built around a shared world state for robot-specific action prediction. Calibrated features from a pretrained video encoder populate this state in workspace coordinates; its spatial size remains fixed as views are added. A vision-language model provides scene context and one query per robot. The queries read the shared state and exchange pose-aware information, while their action streams remain separate. Masked-view cooperative training withholds selected camera views from both visual branches while retaining all action targets. This encourages the use of observations shared by other robots. Pretraining uses more than 10,000 hours of trajectories from 20 simulated robot types, RoboFactory, and real robots. On RoboFactory, World Dreamer v5-lite achieves 74.0% mean success, 23.7 percentage points above the strongest evaluated baseline. Across four real-robot tasks, it reaches 78.8% mean success, a margin of 13.8 points. It also reaches 58.08% overall on RoboCasa365.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 多机器人共处一室，光有多视角还不够，得建立视角之间的空间对应。</p>
+<hr>
+<h3 id="paper-5">5. Rollback: Experience Backtracking in World Models for Policy Improvement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36068" rel="noopener noreferrer" target="_blank">2610.36068</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, world-model, counterfactual, policy-improvement, real-robot, AgiBot | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jiayi Luo; Yang Zhang; Liliang Chen; Nan Wang; Chen Gao; Boxiang Qiu; Zhuoxuan Li; Baorui Peng; Chuankang Li; Yuxiang Yan; Si Liu; Qingyun Sun</p>
+<p><strong>Affiliation</strong>: AgiBot; Beihang University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Action-conditioned world models offer a scalable alternative to costly real-world interaction for improving robot policies. However, existing world-model-based methods largely treat world models as forward-only surrogates of the physical environment, leaving untapped a capability no physical environment affords: rewinding to past decision points to explore counterfactual futures. We introduce Rollback, a policy improvement paradigm that turns world models from passive simulators into counterfactual engines: it rolls back to critical decision points, branches into alternative actions, and contrasts their outcomes to attribute success to individual decisions. This concentrates imagination where it matters most and distills counterfactual outcomes into fine-grained, action-level supervision without a separately learned value model. We build a scalable training system that unifies distributed world-model search with asynchronous real-robot execution, forming a self-reinforcing cycle: real-world experience continually sharpens the world model, and a sharper world model in turn drives further policy improvement. We term the world-model side of this cycle test-time physics grounding, a capability that hand-built physics simulators lack: while the world model serves as the training environment, real transitions from the policy it trains correct its dynamics through a lightweight LoRA pipeline. Experiments on three challenging real-world tasks show that Rollback improves success rates over the strongest baseline by an absolute 10.67%, 11.11%, and 11.85% on block extraction, ball tossing, and tabletop curling, respectively, while achieving more stable improvement throughout training. Although initialized from teleoperated demonstrations far below human level, Rollback surpasses the average success rate of human players on both ball tossing and tabletop curling within 8 hours of training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 世界模型最大的特权是物理世界给不了的那一个：能把时间倒回去。</p>
+<hr>
+<h3 id="paper-6">6. Keeping Contact: Task-Adaptive Friction Margins for Bimanual Non-Prehensile Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36961" rel="noopener noreferrer" target="_blank">2610.36961</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, non-prehensile, bimanual, friction-cone, SOCP, NTU | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Qian Ying Lee; Lin Yang; Domenico Campolo</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; R3 Institute Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Maintaining contact in non-prehensile manipulation requires more than nominal friction cone feasibility: a force barely inside the cone and one well inside it are both feasible, but they provide different margins against slip and contact loss. This paper uses signed friction distance to measure friction margin in force space and derives a task-adaptive margin from the force correction needed to balance pivot moment deviations in bimanual tilting. The resulting contact margins are embedded in a sequence of second-order cone programs (SOCPs), each giving a globally optimal contact force solution at a tilt angle. The optimizer balances the object about an environmental pivot while keeping robot and pivot contact forces away from the nominal friction boundary. Optimizer-level results show interpretable force redistribution and adaptation to object property changes. Real-world experiments demonstrate successful execution under object property variations and model mismatch, while fixed margin and no-margin comparisons illustrate the importance of adapting the margin to task demand. These results support signed friction distance margins as a force planning mechanism for maintaining contact in bimanual non-prehensile manipulation. Project page: <a href="https://keeping-contact.github.io/" rel="noopener noreferrer" target="_blank">https://keeping-contact.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「可行」不等于「稳」，摩擦裕度要按任务自适应地要。</p>
+<hr>
+<h3 id="paper-7">7. A fully articulated humanoid dexterous hand with human-level joint structure enabled by linkage-based actuation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36789" rel="noopener noreferrer" target="_blank">2610.36789</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, dexterous-hand, hardware, linkage-actuation, humanoid, Zhejiang | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 40</p>
+<p><strong>Authors</strong>: Jihao Li; Jianguo Wang; Haotian Guo; Yanzhe Wang; Guodong Lu; Huixu Dong</p>
+<p><strong>Affiliation</strong>: Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid dexterous hands are a core component of embodied intelligence, enabling robots to translate high-level intent into rich and adaptive physical interaction. However, existing designs remain constrained by a persistent trade-off among anthropomorphic kinematic complexity, mechanical robustness, load capacity and control simplicity, limiting dexterous manipulation in unstructured environments. Here we present Torch-Hand, a fully articulated humanoid dexterous hand that replicates the joint structure and motion hierarchy of the human hand with 21 degrees of freedom (DOF), comprising a highly articulated five-DOF thumb and four DOF in each of the remaining fingers. The differentiated thumb integrates multi-axis CMC motion to provide broad opposition and flexible contact orientation relative to the four fingers. Unlike tendon-driven or hybrid actuation approaches, Torch-Hand adopts an entirely linkage-based transmission architecture. By integrating screw-linkage actuation, the hand achieves high grasping force and substantial payload capacity while maintaining a compact anthropomorphic form. Its actuation architecture is optimized for control tractability, with all actuators integrated within the palm and arranged in a serial-robot-like configuration that establishes a direct correspondence between motor motion and joint kinematics. This architecture mechanically decouples functional DOF to reduce unintended inter-joint motion propagation, while allowing independently addressable DOF to be actively coordinated into coupled multi-joint motion patterns during complex manipulation. Comprehensive experiments assess reachable workspace, coordinated fingertip trajectories, thumb opposition, 33-grasp taxonomy coverage, grasping force, payload capacity and task-level manipulation. These results establish Torch-Hand as a robust hardware foundation for dexterous embodied manipulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 灵巧手的自由度-精度-负载三者不可兼得，连杆驱动用结构换空间。</p>
+<hr>
+<h3 id="paper-8">8. PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37381" rel="noopener noreferrer" target="_blank">2610.37381</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, VLA, physical-dynamics, world-model-supervision, JD.com, Peking | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Hanqing Wang; Zhaotian Cai; Ruichuan An; Bohan Zeng; Tao Zhang; Yilin Chen; Xu Jiang; Kaiquan Chen; Chongyang Wu; Haoran Li; Fan Yang; Mingan Lin</p>
+<p><strong>Affiliation</strong>: Peking University; JD.com</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision--Language--Action (VLA) models generate robot actions from visual observations and language instructions, but their understanding of physical dynamics remains limited. Video world models can capture scene dynamics, yet generating future videos introduces high latency into the control loop. We introduce PDRVLA, whose lightweight Physical Dynamics Module extracts physical tokens from vision--language features to condition action generation without online video generation. The module learns through direct prediction of future RGB, depth, and optical-flow features, with auxiliary supervision through a frozen pretrained video world model. Training relies entirely on publicly available data, expanded through human-to-robot synthesis, subtask annotation, and embodied chain-of-thought (ECoT) annotation. Across four simulation benchmarks, PDRVLA achieves success rates of 99.3% on LIBERO, 89.9% on LIBERO-Plus, 93.6% on RoboTwin~2.0, and 81.5% on SimplerEnv. Ablations show improved future prediction with world-model supervision and evaluate how subtask conditioning, future object-pose supervision, and ECoT training affect action success.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 在线生成视频太慢，那就在训练时用视频世界模型做监督、推理时不生成。</p>
+<hr>
+<h3 id="paper-9">9. ActiveAlign: Aligning Egocentric Manipulation via Active Perception</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.36859" rel="noopener noreferrer" target="_blank">2610.36859</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, real2sim2real, active-perception, hand-eye-calibration, NVIDIA, millimeter-precision | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Ri-Zhao Qiu; Bowen Wen; Yifeng Jiang; Chen Tessler; Eric Heiden; Xue Bin Peng; Xiaolong Wang; Stan Birchfield; Erwin Coumans</p>
+<p><strong>Affiliation</strong>: NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-to-Sim-to-Real (Real2Sim2Real) enables structured world representations for planning, interpretability, and safe execution. Most existing approaches rely on passive perception, which creates real2sim gaps due to imperfect observation. Inspired by how humans perceive actively through actions, we propose ActiveAlign, a framework that leverages active perception to align the Real2Sim2Real gap from interactions. ActiveAlign introduces two complementary modules: (i) ActiveAlign-Waving, which performs hand-eye calibration by exploiting active hand motions and differentiable rendering, and (ii) ActiveAlign-Touching, which refines object alignment through tactile feedback to achieve millimeter-level precision. Together, these capabilities enable strong real2sim alignment. We demonstrate that ActiveAlign-Waving can be used to curate simulation environments for open-sourced uncalibrated robot manipulation datasets, and demonstrate on a real Unitree G1 robot that ActiveAlign enables fine manipulation of millimeter-scale objects such as pressing buttons and moving sliders.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 被动看不够，人要动手摸一摸才能把仿真对齐到毫米级。</p>
+<hr>
+<h3 id="paper-10">10. MLE-World: Predicting Machine Learning Experiment Outcomes with a Learned World Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.37175" rel="noopener noreferrer" target="_blank">2610.37175</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, world-model, test-time-scaling, best-of-n, UCB, LLM-agents | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Brian Ko; Han Wang; Hejia Geng; Li Erran Li; Sherry Yang</p>
+<p><strong>Affiliation</strong>: University of Washington; University of Illinois at Urbana-Champaign; University of Oxford; Columbia University; New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>AI research agents can propose, execute, and improve programs that solve machine learning tasks. However, executing each candidate program requires training and evaluating ML models, limiting how many candidates an agent can explore at each step. We introduce MLE-World, a world model finetuned from Qwen3.5-4B that predicts a program&#39;s terminal output (error traces, training logs, and validation scores) from its code and data description without executing it, together with a confidence score estimating the prediction&#39;s correctness. Because a prediction costs one inference call rather than a training run, MLE-World makes test time scaling (TTS) affordable for these agents. We build five TTS policies, guided by MLE-World, that compare several candidates per step by their predicted outputs: Sequential revision, Best-of-N, Pairwise judging, Fusion, and a UCB style rule that also adds an exploration bonus from this confidence score. Since predictions can be wrong, we run a candidate for real only when its confidence score is low. On 17 MLE-bench Lite tasks, MLE-World matches the real terminal output on 77.9% of held out programs, versus 41.1% for much larger prompted models. MLE-World guided TTS achieves up to 22.1% higher observed mean performance than the agent without a world model, with less real execution. Project webpage: <a href="https://mle-world.github.io/" rel="noopener noreferrer" target="_blank">https://mle-world.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 候选方案要不要真跑一遍？先让世界模型预测跑完的结果再决定。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-28">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

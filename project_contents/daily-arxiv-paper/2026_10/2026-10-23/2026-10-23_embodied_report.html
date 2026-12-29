@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-23 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-23">← Daily arXiv Digest</a><span>/</span><span>2026-10-23</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-23 &nbsp; / &nbsp; embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models</a>
+<a href="#paper-2">2. In-Context Learning World Models for Robot Dual-Arm Manipulation of Soft Garment with Partial Observations</a>
+<a href="#paper-3">3. Tactile-Based Robotic Manipulation: From Mechanics-Driven to Data-Driven Perspectives</a>
+<a href="#paper-4">4. Memory before Goal: Role of Pre-History Memory for Humanoid Loco-Manipulation</a>
+<a href="#paper-5">5. DiffDreamer: Coupling World Models with Differentiable Simulation for Agile Quadrotor Control</a>
+<a href="#paper-6">6. Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation</a>
+<a href="#paper-7">7. LocoManiLab: A Unified Testbed for Data, Policies, Controllers, and Deployment in Humanoid Loco-Manipulation</a>
+<a href="#paper-8">8. PiHand: Latent Hand-Object Interaction Priors for Physics-Based Policy Learning</a>
+<a href="#paper-9">9. FastHarness: Experience-Driven Review Scheduling for Vision-Language-Action Policies</a>
+<a href="#paper-10">10. SmolVLA-MoE: Sparse Mixture-of-Experts for Efficient Multi-Task Robotic Manipulation</a></details></aside><article><h3 id="paper-1">1. DeXplicit: Making Physical State Explicit in Dexterous Manipulation World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30781" rel="noopener noreferrer" target="_blank">2610.30781</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, world-model, dexterous, explicit-3D, video-generation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Adam Lee, Mutian Xu, Yukang Cao, Shulin Tian, Ziwei Liu</p>
+<p><strong>Affiliation</strong>: S-Lab, Nanyang Technological University; University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Before acting on an object, a robot needs to anticipate how its hand motion will change the physical world and what the resulting scene will look like. Existing approaches typically entangle action-conditioned dynamics, camera motion, and visual synthesis within a video generation model, or represent dynamics as point trajectories without explicit object structure. We introduce DeXplicit, a dexterous manipulation world model that instead predicts how the world evolves explicitly in metric 3D before rendering its visual consequences. Given an initial scene and a future hand trajectory, a lightweight 3D dynamics network predicts object-centric motion and deformation, providing structured and geometrically grounded future world states. These predictions then serve as a strong scaffold for video generation: appearance is transported through the predicted 3D motion and projected into future views, allowing the renderer to focus on completing uncertain and newly visible content rather than implicitly learning world dynamics from pixels. This explicit-3D-first decomposition also enables efficient causal generation, requiring only two denoising steps per block while conditioning on generated history. Across HOT3D, OakInk2, and PhysTwin, DeXplicit reduces moved-point error by 27-40% relative to PointWorld and improves object fidelity IoU+ by 47% on HOT3D under a shared renderer. Our design with two-step causal generation achieves a 57x speedup from our 14B bi-directional configuration in video synthesis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 先在 3D 里显式算清物理，再让渲染器去画：把「世界模型」从像素预测改写成几何状态预测。</p>
+<hr>
+<h3 id="paper-2">2. In-Context Learning World Models for Robot Dual-Arm Manipulation of Soft Garment with Partial Observations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30988" rel="noopener noreferrer" target="_blank">2610.30988</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, world-model, soft-object, in-context-learning, bimanual | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Hengyi Sim, Quentin Rouxel, Dennis Hong, Darwin Caldwell, Fei Chen</p>
+<p><strong>Affiliation</strong>: Institute of Advanced Engineering, The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robust manipulation of soft objects, such as garments, is a critical skill for service and household robots to adopt, but remains challenging due to its high-dimensional state space, and material-dependent deformations. Humans address this challenge by using mental world models that &quot;imagine&quot; the shape and material properties from partial observations, which enables them to predict how actions affect future states. As such, embedding such world models in robots allows for better generalization in manipulating a wide variety of garments in the real world. However, learned world models typically require large amounts of real world data that is strenuous to collect, and a mechanism to infer latent properties that govern dynamics. We present a Soft-Object World Model that performs generative full-state estimation and action-conditioned dynamics prediction using a transformer backbone trained on large-scale simulated soft object interactions, with measures to mitigate the sim-to-real gap. By learning to infer latent shape and material cues through in-context learning over a variable-length partial point-cloud history, the model generalizes across robot embodiments, material parameters, garment types and shapes, and manipulation coordination modes without weight updates. The world model is then integrated with a Goal-Conditioned action planner for motion synthesis. We validate the approach in simulation and real world for bimanual garment folding, reporting improvements in reconstruction fidelity, prediction accuracy, and task success.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 软物体世界模型：用上下文学习从部分点云历史推断形状与材质，零权重更新跨本体泛化。</p>
+<hr>
+<h3 id="paper-3">3. Tactile-Based Robotic Manipulation: From Mechanics-Driven to Data-Driven Perspectives</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30438" rel="noopener noreferrer" target="_blank">2610.30438</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, tactile, survey, imitation-learning, VLA | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Jingyi Xiang, Yixuan Wang, Wenzhen Yuan</p>
+<p><strong>Affiliation</strong>: Siebel School of Computing and Data Science, University of Illinois</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tactile sensing provides robots with direct access to physical interactions at the contact interface, making it a critical modality for robust and dexterous manipulation. Over the past several decades, tactile-based manipulation research has evolved from mechanics-driven approaches, which explicitly interpret tactile signals through contact mechanics and task-specific reasoning, to data-driven approaches that learn tactile representations and manipulation policies directly from data. This paper reviews the development of tactile-based manipulation from these two complementary perspectives. We first introduce the fundamentals of tactile sensing, and then review, from a mechanics-driven perspective, how those signals form manipulation-relevant state representations and subsequently influence the robot action. We then examine the recent advances in data-driven tactile manipulation, covering imitation learning, reinforcement learning, vision-language-action models, and predictive models. Finally, we discuss open challenges and future opportunities toward scalable, generalizable, and robust tactile-enabled robotic systems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 触觉操作三十年综述：从「用接触力学解释信号」到「让数据自己学」，Annual Reviews 级别的手册。</p>
+<hr>
+<h3 id="paper-4">4. Memory before Goal: Role of Pre-History Memory for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31166" rel="noopener noreferrer" target="_blank">2610.31166</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, humanoid, VLA, memory, non-Markovian | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Chenyuan Chen, Ran Ding, Lechen Zhang, Zewen He, Yoshihiko Nakamura</p>
+<p><strong>Affiliation</strong>: Mohamed bin Zayed University of Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid loco-manipulation in dynamic scenes is non-Markovian: cues vanish as objects change or are hidden, or leave the view as the robot turns and walks, yet whole-body vision-language-action (VLA) policies see only the present. We present WholeBodyMem, an object-guided perceptual memory that keeps the pre-history of object events seen before the robot acts on its goal. SAM3 tracks the task objects, and their events causally select key frames within an adaptive budget, which the action expert reads by cross-attention together with object tokens encoding appearance, geometry and time. We also contribute HuMeGo, a humanoid memory benchmark with six simulated and six real-world Unitree G1 tasks. Keeping the right frames rather than more frames, WholeBodyMem surpasses memoryless and uniform-memory baselines, raising its base policy&#39;s success from 29.1% to 72.6% in simulation and from 36.7% to 88.3% on the real robot, while also improving the standard SIMPLE tasks (70.2% to 86.9%).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「先记后做」：人形机器人不只看当下，还看目标之前发生过什么——成功率 29.1% → 72.6%。</p>
+<hr>
+<h3 id="paper-5">5. DiffDreamer: Coupling World Models with Differentiable Simulation for Agile Quadrotor Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31617" rel="noopener noreferrer" target="_blank">2610.31617</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, world-model, differentiable-simulation, quadrotor, model-based-RL | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Fanxing Li, Yuxiang Huang, Shengyang Wang, Fangyu Sun, Shuyu Wu, Tianbao Zhang, Dexin Zuo, Yan Yufei, Danping Zou, Wenxian Yu</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tasks such as quadrotor dynamic-gate racing require agents to anticipate external motion while maintaining precise high-frequency control. World-model-based reinforcement learning provides a natural solution by learning latent dynamics for future imagination, yet it often entangles environmental evolution and the robot&#39;s own dynamics in a single learned rollout, where model bias can affect policy optimization efficiency. We propose DiffDreamer, a differentiable reinforcement learning framework that tightly couples a learned world model with differentiable simulation for actor optimization. In one optimization step, the learned world model propagates latent states that capture external dynamics and history-dependent features, while the differentiable simulator propagates the robot&#39;s explicit physical state. We further decompose the actor objective into a critic-driven pathway for non-differentiable task rewards and a simulator-driven pathway for differentiable motion rewards. Experiments on aggressive tracking and dynamic-gate racing show that DiffDreamer improves training convergence over the model-free, model-based, and differentiable-RL baselines, and final performance over these baselines and classical planning and control methods. Additional experiments assess reward decomposition and the odometry-conditioned relative-state representation through ablations. We also provide proof-of-concept real-world flight experiments for validation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 世界模型与可微仿真各管一半：隐状态管外部动态，物理状态管机器人自身，再把 actor 目标拆成 critic 通路与仿真通路。</p>
+<hr>
+<h3 id="paper-6">6. Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30540" rel="noopener noreferrer" target="_blank">2610.30540</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, humanoid, motion-retargeting, mechanics-aware, RL | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Xiongbo Shi, Shihang Du, Zongyou Yu, Ao Zhou, Xudong Zhang, Ziyu Lin, Haodong Zhang, Junqiao Zhao, Guang Chen</p>
+<p><strong>Affiliation</strong>: Physical Intelligence Lab, Tongji University; Shanghai Innovation Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Human motion retargeting bridges the embodiment gap between humans and humanoid robots by converting human demonstrations into reference trajectories for whole-body control and loco-manipulation. For object-interaction tasks, successful execution depends on accurately preserving body--object relations at critical stages. However, uniform per-frame iteration budgets do not account for these localized accuracy requirements, limiting the computational efficiency of retargeting. To address this limitation, we present Spatiotemporal Retargeting (STR), which uses keyframes and key body parts to allocate optimization effort. Specifically, a vision-language model selects relevant motion signals and body parts, and keyframes are identified from changes in the selected signals. Based on these selections, STR assigns additional solver iterations to keyframes and higher interaction weights to the selected parts. To further improve contact fidelity, we introduce Mechanics-Aware Contact Anchoring (MCA) to refine object-surface contact positions using an approximate object-wrench model while retaining the selected surface directions. Building on the resulting references, we develop Spatiotemporal Reinforcement Learning (STRL), which combines adaptive key-stage sampling with a contact reward based on target proximity and object contact forces for downstream control. Simulation experiments on a Unitree G1 and real-world experiments on a Unitree R1 demonstrate that STR improves geometric contact coverage and continuity at lower computational cost, while the resulting references improve downstream task completion across diverse object-interaction motions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把优化算力花在「关键帧 × 关键部位」上：STR + 力学感知接触锚定，把人体动作迁移给机器人。</p>
+<hr>
+<h3 id="paper-7">7. LocoManiLab: A Unified Testbed for Data, Policies, Controllers, and Deployment in Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30876" rel="noopener noreferrer" target="_blank">2610.30876</a> | <strong>Score</strong>: 8.3 (relevance 8.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: embodied, humanoid, benchmark, teleoperation, deployment | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Dewei Wang, Jinrui Han, Jiyuan Shi, Chenyun Zhang, Xianbo Lu, Jiabao Wu, Jiqin Feng, Jipeng Kong, Ping Luo, Chenjia Bai, Xuelong Li</p>
+<p><strong>Affiliation</strong>: The University of Hong Kong; Zhejiang University; Shanghai Jiao Tong University; ShanghaiTech University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid robots must coordinate locomotion and manipulation in everyday environments, yet progress is difficult to assess across differing policies, controllers, and task settings. LocoManiLab provides an integrated testbed spanning data collection and generation, policy training, evaluation, and physical deployment. Its task suite covers 234 atomic and compositional tasks across five household scene categories, supported by 51.5 hours of simulated teleoperation. The evaluation covers twelve policies with a shared controller across task and scene splits and perturbation levels, two policies across five controllers, and studies of demonstration scale and data-source mixtures. Success rates fall on unseen tasks and scenes and generally decline as visual perturbations increase, with differences in generalization and robustness across policies. For data generation, a humanoid motion generation model is fine-tuned for loco-manipulation to study the alignment of its outputs with task execution requirements and its integration into the data generation pipeline. Three simulated loco-manipulation tasks closely match real-world setups, enabling evaluation of three policies in both domains. Similar policy rankings support the reliability of simulation-based evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 人形 loco-manipulation 的统一试验台：234 个任务 + 51.5 小时遥操作数据 + 真机部署闭环。</p>
+<hr>
+<h3 id="paper-8">8. PiHand: Latent Hand-Object Interaction Priors for Physics-Based Policy Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31299" rel="noopener noreferrer" target="_blank">2610.31299</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, dexterous, VAE-prior, residual-exploration, physics-based | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Niklas Berndt, Xianghui Xie, Enes Duran, Yixiao Wang, Gerard Pons-Moll</p>
+<p><strong>Affiliation</strong>: Max Planck Institute for Informatics; University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Synthesizing physically grounded dexterous hand-object interactions is important for VR/AR, gaming, and robotics, yet remains challenging because subtle contact dynamics, diverse object geometries, and target trajectories must be jointly respected while maintaining natural grasps. Existing methods either track mocap trajectories with limited transfer to novel objects, or rely on hand-only generative priors that fail to capture coupled hand-object motion, sacrificing contact fidelity and sample efficiency. To tackle these challenges, we introduce PiHand, a Physically grounded Interaction-aware Hand motion synthesis framework. PiHand first trains expert policies that track mocap demonstrations in simulation, distills them into a unified hand-object interaction prior using a goal-conditioned VAE, and finally solve diverse dexterous manipulation tasks through bounded residual exploration in its latent space. With only a single reward and no complex curriculum training, this yields general tabletop manipulation policies that generalize to unseen objects and trajectories on GRAB and DexYCB. The same prior transfers to object catching and bimanual handover, two tasks that are rarely seen in its training data. Across all tasks, PiHand consistently outperforms baselines in all metrics. We will release the processed data and model checkpoints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把手-物交互先蒸馏成一个「先验」，再用有界残差探索解任务：单一奖励、无需课程训练。</p>
+<hr>
+<h3 id="paper-9">9. FastHarness: Experience-Driven Review Scheduling for Vision-Language-Action Policies</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.31427" rel="noopener noreferrer" target="_blank">2610.31427</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: embodied, VLA, agentic-robotics, adaptive-supervision, efficiency | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Tao Lin, Yuxin Du, Haoxiao Wang, Zile Zhong, Bo Zhao</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic robot systems combine language-model reasoning with robot policies to monitor execution and recover from failures. However, reviewing every action chunk incurs substantial overhead, even in familiar situations. We introduce FastHarness, an experience-driven execution harness that adaptively schedules GPT-6 Astra supervision of a π0.5 policy. A fast path uses stage memory and reviewed outcomes to reduce review frequency as experience accumulates, while a complementary recovery path focuses supervision on correcting errors. Once recovery is verified, routine execution resumes, with failure experience retained to guide future interventions. The policy remains frozen and generates fresh actions from current observations. Across four simulated manipulation tasks, reviewer token use decreases by an average of 57.2% per task from the first evaluated episode to the mean of the final five episodes. Mean episode time decreases from 85.5 to 52.0 minutes over the same interval. On the same tasks, mean success increases from 80% for GPT-as-Policy (π0.5 + GPT-6 Astra) to 97.19% with FastHarness. These results highlight adaptive supervision as a practical route to more efficient agentic robotics without additional model training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 别每一步都叫大模型来盯：按经验自适应降低审查频率，审查 token 降 57.2%、成功率升到 97.19%。</p>
+<hr>
+<h3 id="paper-10">10. SmolVLA-MoE: Sparse Mixture-of-Experts for Efficient Multi-Task Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.30732" rel="noopener noreferrer" target="_blank">2610.30732</a> | <strong>Score</strong>: 7.7 (relevance 8.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: embodied, VLA, mixture-of-experts, edge-efficient, LIBERO | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Shiyang Zhang, Miao Yang, Zhengda Li, Yang Shao, Ruifang Zhai, Hui Peng, Peng Song</p>
+<p><strong>Affiliation</strong>: Huazhong Agricultural University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-Language-Action (VLA) models have shown promising results in multi-task robotic manipulation by leveraging visual and language understanding for action generation. However, existing lightweight VLA models employ a single dense action expert to handle all tasks, which limits their multi-task capability under constrained computational budgets. To address this issue, we propose SmolVLA-MoE, a novel framework that introduces sparse Mixture-of-Experts (MoE) into the FFN layers of the action expert in VLA models. SmolVLA-MoE replaces dense FFN layers with multiple parallel expert FFNs and a token-level router, enabling each token to adaptively select the most suitable expert for action generation. We further introduce a shared expert with a tunable weight parameter to balance the inheritance of pre-trained capabilities and task-specific expert specialization. Through sparse activation, SmolVLA-MoE activates only a single expert FFN during inference, with a total activated parameter count of approximately 500M including the frozen VLM backbone, while benefiting from approximately 800M total stored parameters. We evaluate our method on four task suites of the LIBERO benchmark. SmolVLA-MoE achieves an average success rate of 84.25%, outperforming SmolVLA (82.75%) and OpenVLA-7B (76.5%), while maintaining comparable inference efficiency. Our code is publicly available at <a href="https://github.com/dudu435/smolvla-moe" rel="noopener noreferrer" target="_blank">https://github.com/dudu435/smolvla-moe</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把稀疏 MoE 塞进 VLA 的动作专家 FFN：激活参数约 500M、存储 800M，LIBERO 平均 84.25%。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-23">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

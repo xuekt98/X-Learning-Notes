@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-08 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-08">← Daily arXiv Digest</a><span>/</span><span>2026-10-08</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-08 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. BoT-GRPO: Efficient Process-Reward RL for Reasoning via Bag-of-Token Aggregation</a>
+<a href="#paper-2">2. COPC: Coupled Off-Policy Correction for Asynchronous LLM Reinforcement Learning</a>
+<a href="#paper-3">3. Beyond Policy Support: Interaction Constrained Offline Reinforcement Learning for Autonomous Driving</a>
+<a href="#paper-4">4. Decoupling Exploration from Optimization in RLVR</a>
+<a href="#paper-5">5. Many Ways to Succeed: Diversity-Driven RL Fine-Tuning for VLA Generalization</a>
+<a href="#paper-6">6. RFPO: Rectified Flow Policy Optimization for Embodied Control</a>
+<a href="#paper-7">7. A Closed-Loop Non-Asymptotic Convergence Analysis of PPO with Learned Critics and Clipping</a>
+<a href="#paper-8">8. An Informational Curse of Horizon in Goal-Conditioned Policy Learning</a>
+<a href="#paper-9">9. Which Rollout Taught It That? BehaviorTrace and the Limits of Training-Data Attribution in Online RL</a>
+<a href="#paper-10">10. Average-Reward Reinforcement Learning for Multichain MDPs: A Hierarchical Decomposition Approach</a></details></aside><article><h3 id="paper-1">1. BoT-GRPO: Efficient Process-Reward RL for Reasoning via Bag-of-Token Aggregation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09804" rel="noopener noreferrer" target="_blank">2610.09804</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: rlhf | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yingxiang Yang, Weihang Xiao, Zhunxuan Wang, Joshua Flashner, Niresh Agarwal</p>
+<p><strong>Affiliation</strong>: Amazon AGI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning is now central to eliciting reasoning in large language models, while in the popular algorithm Group Relative Policy Optimization (GRPO) every token in a rollout receives the same advantage. We ask how to make process supervision efficient: accelerating convergence and improving final quality without the cost of value networks. We propose Bag-of-Tokens Group Relative Policy Optimization (BoT-GRPO), which extends GRPO to token-level reward models through a length-invariant &quot;bag of tokens&quot; aggregation: it collects all token-level rewards across rollouts, weights each by the inverse of its source sequence length, and computes per-token advantages relative to weighted group statistics. BoT-GRPO is critic-free, and is a drop-in replacement wherever GRPO is used when token-level reward is available. On React front-end code generation, BoT-GRPO reaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">80\%</annotation></semantics></math></span> compile rate up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.9</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.9\times</annotation></semantics></math></span> faster than GRPO and converges faster than modern GRPO variants (GSPO, DAPO, PURE) while reaching higher final compile and VLM-judged win rates. On a second task, AIME mathematical reasoning, BoT-GRPO delivers absolute Pass@<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> gains up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.1</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">8.1\%</annotation></semantics></math></span> over GRPO in half the steps. For both tasks we compare the algorithm&#39;s performance on reasoning vs. non-reasoning base-model families (Qwen2.5-3B, SmolLM3-3B, Phi-4-mini-reasoning). Our experiments also yield a practical recipe for the reward model itself: reward stability matters more than richness: clean, bounded, stable fine-grained signals consistently accelerate learning where noisier alternatives stall.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 直接攻击 GRPO 最被诟病的点——token 级优势无差别，且过程监督通常需要额外价值网络。</p>
+<hr>
+<h3 id="paper-2">2. COPC: Coupled Off-Policy Correction for Asynchronous LLM Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09597" rel="noopener noreferrer" target="_blank">2610.09597</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Zicheng Hu, Zhijian Zhou, Xuan Zhang, Yuchen Liu, Cheng Chen, Yuan Li, Qi Gu, Yan Feng, Hongyan Hao, Chao Qu</p>
+<p><strong>Affiliation</strong>: 1Fudan University | 3East China Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Asynchronous RL accelerates large language model post-training by decoupling rollout generation from optimization, but trains on stale trajectories. Existing methods primarily correct token-level policy mismatch through importance-ratio control in the actor objective. We show that this \emph{policy-side correction} alone is insufficient: advantage estimates also inherit mismatch from behavior-policy continuations, which we term \emph{advantage staleness}. We derive exact bias and variance decompositions for a general two-channel actor update, revealing nonseparable coupling between policy-weight and advantage-estimation errors: their interaction induces multiplicative bias terms, while squared policy weights amplify advantage uncertainty in gradient variance. This motivates the hypothesis that policy- and advantage-side correction should be coordinated. We introduce Coupled Off-Policy Correction (COPC), an actor--critic method combining token-level ratio masking with two-sided clipped-ratio weighting of TD residuals for return and advantage estimation. Joint parameter sweeps across staleness levels support this hypothesis: the effect of one correction parameter depends on, and can reverse with, the other. COPC achieves the highest reported performance on tool-integrated mathematical reasoning and search, outperforming the strongest reported asynchronous baseline in each setting. It also offers a broad high-performing parameter region and improved training stability. In search, COPC remains stable throughout training, while most evaluated asynchronous baselines collapse late in training. These gains persist at 64-step policy staleness. COPC adds minimal step-time overhead over asynchronous PPO and retains a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.7</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.7\times</annotation></semantics></math></span> step-time speedup over synchronous PPO.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 证明「只修策略侧」不充分，这是对当前异步 RL 主流做法的直接反驳。</p>
+<hr>
+<h3 id="paper-3">3. Beyond Policy Support: Interaction Constrained Offline Reinforcement Learning for Autonomous Driving</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09763" rel="noopener noreferrer" target="_blank">2610.09763</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Mahmoud Selim, Cristina Cipriani, Karl Henrik Johansson</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Offline reinforcement learning enables reward-driven policy improvement from fixed datasets without requiring online exploration, making it particularly attractive in safety-critical domains. A central challenge, however, is distribution shift: policy optimization may favor actions that are weakly supported by the offline data, rendering value estimates unreliable. Existing approaches primarily control this shift in the policy&#39;s own action space. In interactive environments such as autonomous driving, this can be insufficient: a candidate ego trajectory may remain well supported under the marginal behavior distribution while being poorly supported jointly with the surrounding-agent behavior observed in the logged interaction. We refer to this degradation in interaction support as \emph{interaction distribution shift} (IDS), and introduce \emph{Interaction-Constrained Drive Policy} (ICDP), an offline reinforcement learning framework that explicitly controls interaction-level distribution shift. Starting from the joint data distribution over ego and surrounding-agent futures, we show that joint-support degradation decomposes exactly into an ego-support component and a residual interaction-support component. We recover the latter through contrastive density-ratio estimation, isolating interaction compatibility without explicit joint-density modeling, surrounding-agent prediction, or rollouts in reactive simulators or learned world models during policy optimization. Closed-loop evaluations on nuPlan, Interplan and real-world truck experiments show that ICDP suppresses high-value yet interaction-unsupported trajectory selections and improves performance in interaction-critical driving scenarios. Project webpage: <a href="https://mahmoud-selim.github.io/ICDP/" rel="noopener noreferrer" target="_blank">https://mahmoud-selim.github.io/ICDP/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把「支撑不足」从分布偏移问题重新表述为交互约束问题。</p>
+<hr>
+<h3 id="paper-4">4. Decoupling Exploration from Optimization in RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10536" rel="noopener noreferrer" target="_blank">2610.10536</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Saif Punjwani, Micah Goldblum</p>
+<p><strong>Affiliation</strong>: Columbia University | 1Department of Computer Science, Columbia University. | 2Department of Electrical Engineering, Columbia University.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Modern language models undergo reinforcement learning with verifiable rewards (RLVR) on top of already-trained checkpoints. A key promise of RLVR is the discovery of new reasoning strategies. In principle, a model can sample novel ideas absent from its prior training data. In practice, however, augmenting RLVR with strong novelty incentives has seen limited success and can degrade model quality. Because verifiable rewards supervise only a narrow slice of the model&#39;s knowledge and behavior, such degradations are difficult to recover from. Instead, we decouple exploration from optimization in a framework we call Exploration-Distillation (ExpDis). We train one or more explorer policies with a novelty bonus in the reward, filter their trajectories for correctness and quality, and distill them into a separate student policy. The student policy is then trained without a novelty bonus. We repeat the above procedure for several rounds, alternating between exploration and optimization. This decoupling allows us to aggressively scale exploration without degrading the student policy. Across seven mathematical reasoning benchmarks and two model families, ExpDis outperforms DAPO at the same wall-clock budget. Moreover, we observe improved pass@<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> scaling, indicating that ExpDis produces models that generate more diverse correct solutions.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 解释「为什么新颖性激励在 RLVR 上失败」，是 RLVR 方法论的一个必要修正。</p>
+<hr>
+<h3 id="paper-5">5. Many Ways to Succeed: Diversity-Driven RL Fine-Tuning for VLA Generalization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09943" rel="noopener noreferrer" target="_blank">2610.09943</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm, embodied-ai | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Haoru Li, Jinmei Liu, Zhiyong Wang, Xiaoming Li, Zhenhong Sun, Daoyi Dong, Chunlin Chen, Zhi Wang</p>
+<p><strong>Affiliation</strong>: 1 Nanjing University | 2 Harbin Institute of Technology (Shenzhen) | 3 Australian National University | 4 University of Technology Sydney</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning (RL) fine-tuning improves vision-language-action (VLA) policies through closed-loop experience, yet generalization beyond the fine-tuning distribution remains limited. Our analysis reveals a selective reshaping of exploration: RL contracts behavior globally, yet diversifies successful trajectories, elicits success with fewer rollouts, and covers more of the latent task-valid solution space than supervised fine-tuning. Broader successful-mode coverage may provide alternative strategies under distribution shifts. Inspired by this, we introduce DRIVE (Diversity-driven RL fIne-tuning for VLA gEneralization), which turns successful-behavior diversity into an explicit RL objective. DRIVE groups rollouts under matched task conditions, compares their trajectories with temporal alignment, and derives a success-conditioned intrinsic reward from relative behavioral diversity. This design encourages broader coverage of feasible solutions without rewarding diverse failures or superficial timing differences. Across LIBERO-Plus, ManiSkill3, and RoboTwin 2.0, DRIVE improves the average out-of-domain (OOD) performance over vanilla RL fine-tuning by 5.3 points on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">π_0</annotation></semantics></math></span> and 2.0 points on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">π_{0.5}</annotation></semantics></math></span>. On a dual-arm AgileX PiPER-X platform, DRIVE further increases average OOD success from 64.1% to 73.3% (+9.2 points), demonstrating gains that persist under physical deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把「RL 为什么损害泛化」与「RL 为什么能提升泛化」统一进同一个解释框架。</p>
+<hr>
+<h3 id="paper-6">6. RFPO: Rectified Flow Policy Optimization for Embodied Control</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10453" rel="noopener noreferrer" target="_blank">2610.10453</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Ting Huang, Lisiyu Pan, Haoyu Wang, Zeyu Zhang, Siyuan Qian, Yanjun Li, Yandong Guo, Boxin Shi, Hao Tang</p>
+<p><strong>Affiliation</strong>: 1School of Computer Science, Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow-based policies provide an expressive framework for continuous robot control, but their iterative ODE integration incurs substantial inference cost. Naively reducing the integration budget can severely degrade control, since policies optimized under full-step execution are not explicitly constrained to remain reliable under coarse numerical integration. We refer to this mismatch as the few-step discretization gap. To address this problem, we introduce RFPO, a flow-policy optimization framework for reliable few-step execution. Reward-aware online Reflow rectifies student-induced transport paths during on-policy learning, making the resulting policy more robust to coarse integration. A frozen Gaussian PPO controller supplies complementary action-space supervision at full and intermediate integration budgets, while the deployed policy remains a single flow student executed with one Euler step. Across Unitree Go2, Boston Dynamics Spot, Unitree H1, and Unitree G1, RFPO consistently preserves full-step control performance under one-step execution, with one-step returns remaining within 2.4% of their corresponding 64-step values across both zero and random initialization. On Unitree Go2, one-step execution retains 98.5% of the 64-step reward while reducing onboard mean inference latency from 4.39 ms to 0.08 ms, yielding a 54.9x speedup. Real-robot experiments further validate stable one-step locomotion. Code: <a href="https://github.com/AIGeeksGroup/RFPO" rel="noopener noreferrer" target="_blank">https://github.com/AIGeeksGroup/RFPO</a>. Website: <a href="https://aigeeksgroup.github.io/RFPO" rel="noopener noreferrer" target="_blank">https://aigeeksgroup.github.io/RFPO</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 与 10-07 日报的 QF3 正好构成一对：QF3 加速流策略的<strong>训练</strong>，这篇处理推理端的积分预算错配。</p>
+<hr>
+<h3 id="paper-7">7. A Closed-Loop Non-Asymptotic Convergence Analysis of PPO with Learned Critics and Clipping</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10273" rel="noopener noreferrer" target="_blank">2610.10273</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 87</p>
+<p><strong>Authors</strong>: Junwei Su, Mengfan Liu, Yanyong Zhang, Chuan Wu</p>
+<p><strong>Affiliation</strong>: School of Artificial Intelligence and Data Science, | University of Science and Technology of China | University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite its widespread use, Proximal Policy Optimization with clipping (PPO-Clip) remains difficult to tune, and the interactions among critic learning, clipping, and rollout reuse remain incompletely understood. We develop a \emph{non-asymptotic} analysis of PPO-Clip as a \emph{closed-loop actor--critic} system. It captures actor--critic coupling, nonsmooth probability-ratio clipping, finite-batch reuse, and predictable early stopping under explicit coverage and critic regularity assumptions, using raw GAE and Monte Carlo critic targets. Our synchronous and asynchronous guarantees jointly characterize policy stationarity and the tracking accuracy of the learned critic, with explicit dependence on algorithmic parameters. A sufficient coupling condition gives optimization, critic tracking, clipping, and finite-batch errors a common amplification bound. The asynchronous result also requires a delay-dependent critic stepsize restriction; violating these conditions does not establish divergence. For finite layered MDPs with tabular critics, a uniform bound on the actual clipped-gradient class replaces complete-trajectory counting. A verified growing-horizon family has polynomial sample complexity, and a two-time-scale schedule gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>T</mi><mrow><mo>−</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>5</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T^{-2/5})</annotation></semantics></math></span> stationarity and critic-tracking bounds with explicit fresh-rollout accounting. These results together advance our understanding about PPO and provide theoretical guidance in tuning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把 PPO-Clip 当作闭环而非开环来分析，这是此前理论工作较少触及的设定。</p>
+<hr>
+<h3 id="paper-8">8. An Informational Curse of Horizon in Goal-Conditioned Policy Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.09247" rel="noopener noreferrer" target="_blank">2610.09247</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG, cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: John L. Zhou, Yuxuan Dong, Jonathan C. Kao</p>
+<p><strong>Affiliation</strong>: University of California, Los Angeles</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The difficulty of learning goal-reaching policies is often attributed to a &quot;curse of horizon&quot; that manifests as bias accumulation in temporal-difference backups and noisy advantage estimates. In this work, we identify an additional informational curse of horizon in goal-conditioned policy learning, where increasing the goal relabeling horizon can significantly reduce policy generalization and performance. Through a series of controlled experiments with oracle planners, we decouple the goal horizons sampled during training from those that the policy is asked to reach at test time. Even when evaluated only on a sequence of nearby subgoals, goal-conditioned behavioral cloning (BC) policies suffer from severe, training horizon-dependent performance degradation that is mitigated by reinforcement learning (RL) objectives. We explain this phenomenon as a horizon-dependent decrease in the conditional mutual information between actions and hindsight-relabeled goals, and find empirically that both BC and RL policies trained on longer-horizon goals exhibit a shift in sensitivity from goal to state information, as measured by the policy&#39;s input Jacobians. Motivated by this observation, we find that distilling the input Jacobians of short-horizon policies into long-horizon policies yields significant performance gains, especially in combinatorial manipulation tasks. Taken together, our results highlight goal relabeling horizon as an important consideration when learning generalist policies from offline data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 指出了一个独立于「偏差累积」的时程代价来源——更长的重标注让目标信息更模糊。</p>
+<hr>
+<h3 id="paper-9">9. Which Rollout Taught It That? BehaviorTrace and the Limits of Training-Data Attribution in Online RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10422" rel="noopener noreferrer" target="_blank">2610.10422</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: rlhf, rl-algorithm | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Amit Nautiyal</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>When reinforcement learning teaches a language model a new behavior, can we find the training rollouts that taught it? And when an attribution method says it can, how do we know the answer is real? We study both questions on online RL fine-tuning with GRPO, using a planted behavior with a known cause. We release BehaviorTrace, an open evaluation harness that combines full-gradient sketching, the planted-behavior setup, and controls for gradient magnitude, fluency, headroom, and variation across seeds and generation draws. Across three seeds on Qwen2.5-1.5B, much of the apparent attribution signal comes from confounds. A control that ranks training steps by gradient size alone, with no behavior target, reaches 4.2 to 4.5 times chance and matches or beats the best targeted estimator on two of three seeds. At saturated checkpoints, model fluency predicts the behavior label at least as well as every gradient method we compared it with. Once fluency is controlled, the per-rollout results change from seed to seed and from one generation draw to the next, so a single run cannot settle the question. One signal does hold on all three seeds. The gradient of the trigger tokens aligns with a target built where the behavior actually occurs. We turn these findings into a checklist for evaluating attribution in RL. We test existing estimators, including GAS (renormalized TracInCP) and a TRAK-style estimator, and do not propose a new one.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「如何知道归因答案是真的」这一自问，比方法本身更值得注意。</p>
+<hr>
+<h3 id="paper-10">10. Average-Reward Reinforcement Learning for Multichain MDPs: A Hierarchical Decomposition Approach</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.10326" rel="noopener noreferrer" target="_blank">2610.10326</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.LG, math.OC | <strong>Pages</strong>: 60</p>
+<p><strong>Authors</strong>: Huizhen Yu, Isaiah Heidt</p>
+<p><strong>Affiliation</strong>: University of Alberta, Canada</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study learning optimal policies in average-reward multichain Markov decision processes (MDPs), where the optimal gain may depend on the initial state and recurrence structures vary across policies, creating challenges for reinforcement learning (RL) methods. We propose an asynchronous value-iteration-based RL algorithm that requires no model knowledge beyond the MDP&#39;s transition graph and leverages Bather&#39;s decomposition to hierarchically partition the state space into communicating subsystems and transient states. This decomposition induces a recasting of the global decision problem into structured subproblems, which our algorithm exploits. We show that the algorithm converges to the optimal gain and produces gain-optimal policies after finite time. Building on this base algorithm, we develop two further algorithms: one approximately solves the multichain average optimality equations to obtain near gain-optimal policies, and another targets near bias-optimality by approximating the optimal bias function and solving an induced average-reward multichain MDP using the base algorithm. We provide almost-sure convergence guarantees for all three algorithms and empirically compare their tradeoffs, showing that the latter two also consistently improve transient performance relative to the base algorithm. To our knowledge, these are the first essentially model-free average-reward RL algorithms for general multichain MDPs without reductions to discounted problems.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 理论工作，但设定（多链、初始状态依赖增益）是持续任务的标准抽象，实用面不窄。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-08">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

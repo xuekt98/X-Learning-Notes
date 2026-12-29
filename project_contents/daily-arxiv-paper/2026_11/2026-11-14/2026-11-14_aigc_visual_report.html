@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-14 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-14">← Daily arXiv Digest</a><span>/</span><span>2026-11-14</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-14 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Back to Pixels: Lifting Latent Video Diffusion into Pixel Space</a>
+<a href="#paper-2">2. UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation</a>
+<a href="#paper-3">3. TokenStream: Multi-Subject Personalized Video Generation with Token-wise LoRA and Guided Attention</a>
+<a href="#paper-4">4. K2V: Generative Keyframing For Physically Plausible Video Generation</a>
+<a href="#paper-5">5. CFGComposer: Compositional Audio-Text-to-Motion Generation via Copula Score Correction</a>
+<a href="#paper-6">6. From Seeing to Remembering: Brain-Informed Agentic Text-to-Video Generation for Enhancing Memorability</a>
+<a href="#paper-7">7. From Concepts to Interactions: Dynamic Graph Semantic Recomposition for Safe Visual Generation</a>
+<a href="#paper-8">8. Track4D: Representing Dense 3D Tracking for Video Diffusion Models</a>
+<a href="#paper-9">9. VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender</a>
+<a href="#paper-10">10. PhysLoop: Harnessing LLMs' Physics Awareness for Self-Improving Video Generation Models</a>
+<a href="#paper-11">11. eDMD: Endpoint Distribution Matching for Few-Step Diffusion Distillation</a>
+<a href="#paper-12">12. WorldDraft: If Code Builds the World, Can Video Models Just Render It?</a>
+<a href="#paper-13">13. WaveletLoRA: Frequency-Aware Content-Style Decomposition for Personalized Image Generation</a>
+<a href="#paper-14">14. AIFR: Adaptive Identity Feature Recovery for Diffusion-Based Makeup and Anime Portraits</a>
+<a href="#paper-15">15. ReliaGuard: Reconstruction-Aware Watermarking for Source Attribution and Blind Edit Localization</a></details></aside><article><h3 id="paper-1">1. Back to Pixels: Lifting Latent Video Diffusion into Pixel Space</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17336" rel="noopener noreferrer" target="_blank">2611.17336</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, pixel-space, video-generation, diffusion, high-resolution, Roblox | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Yanke Song; Shuo Chen; Chris Rockwell; Guande He; Nan Liu; Desai Xie; Tianpei Gu; Yong-Hyun Park; Aryan V S; Dennis Yuren Menn; Ming-Hsuan Yang; Xun Huang</p>
+<p><strong>Affiliation</strong>: Roblox; University of California, Merced; University of Pennsylvania; University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Frontier video generation models work in a VAE latent space that compresses video in both space and time. This compression made training tractable, but now limits high-resolution, controllable, and interactive generation -- doubling resolution quadruples token count, conditions apply to groups of frames rather than individual ones, and each response must wait for the rest of its multi-frame block. We present PixVid, a simple yet effective method that lifts a pretrained latent video model to directly generate every frame in pixel space. PixVid keeps the diffusion transformer and replaces the VAE decoder with a convolutional head that renders its outputs into pixels. We find that predicting clean video rather than velocity, together with a larger noise shift, is key to quality. Finetuned from Wan2.1-14B, PixVid is competitive with the latent baseline within <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">\sim 1.3</annotation></semantics></math></span>M training clips. Working framewise in pixels, it generates at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math></span> higher resolution with the same per-frame token count, keeps depth-conditioned video editing aligned under fast motion, and responds to each action at the next frame. Project page: <a href="https://chenshuo20.github.io/PixVid/" rel="noopener noreferrer" target="_blank">https://chenshuo20.github.io/PixVid/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 从 Wan2.1-14B 微调，用约 1.3M 训练片段（采样自 64K 视频）把视频扩散从 VAE 潜空间搬回像素空间，VBench 总分 84.78；每 token 只覆盖单帧的 1×p×p 像素块，960×1664 分辨率的每帧 token 数与 480×832 相同。</p>
+<hr>
+<h3 id="paper-2">2. UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16517" rel="noopener noreferrer" target="_blank">2611.16517</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, hybrid-attention, flow-matching, unified-multimodal, linear-attention, Lucaria Academy | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Jiancheng Pan; Yuzheng Liu; Hengyuan Cao; Qiyuan Zhang; Yangyan Li; Biao Gong; Zheng Zhang; Ka Long Cheng; Xinyang Wang; Yujun Shen</p>
+<p><strong>Affiliation</strong>: Lucaria Academy</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present UniSpark-9B, a unified multimodal model that investigates hybrid attention for visual understanding and generation. Built on a Mixture-of-Transformer-Experts backbone with approximately 9B parameters in each branch, UniSpark combines full attention for explicit token interactions with GatedDeltaNet linear attention for compact context propagation. Autoregressive text prediction and visual flow matching jointly support visual question answering, text-to-image generation, instruction-guided editing, and interleaved text-image prediction. In interleaved generation, noisy visual targets are isolated from subsequent predictions, while clean visual representations provide context for later outputs. A blockwise protocol enforces this distinction through attention masks in full-attention layers and recurrent-state retention rules in linear-attention layers. The selected training sources contain 159.7M generation samples, 213.4M understanding samples, and 624.8K interleaved sequences. A four-stage curriculum jointly trains multimodal understanding and visual generation, refining answer accuracy and instruction following while extending image synthesis to 2K. UniSpark scores 2470.3 on MME-S and 0.83 on GenEval. Qualitative examples further illustrate its capabilities in interleaved image generation, video synthesis, and video editing. Together, these results demonstrate that hybrid attention provides an effective backbone for unified multimodal understanding and generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: UniSpark-9B 在 Mixture-of-Transformer-Experts 骨干中混合全注意力与 GatedDeltaNet 线性注意力，每个分支约 9B 参数；视觉分支用 flow matching 训练，数据含 159.7M 生成样本、213.4M 理解样本与 624.8K 交织序列，MME-S 2470.3、GenEval 0.83。</p>
+<hr>
+<h3 id="paper-3">3. TokenStream: Multi-Subject Personalized Video Generation with Token-wise LoRA and Guided Attention</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16897" rel="noopener noreferrer" target="_blank">2611.16897</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, multi-subject, personalization, lora, video-generation, National University of Singapore | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Hung Nguyen; Quang Qui-Vinh Nguyen; Khoi Nguyen</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Qualcomm AI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce TokenStream, an optimization-based framework that composes independently learned subject identities in text-to-video generation without a reference-video training dataset or joint optimization of each new subject combination. Learning from a single reference image makes subject appearance difficult to separate from static-image bias, while merging independently trained adapters can mix identities. Token-wise LoRA (ToRA) restricts low-rank updates to the cross-attention value projections of subject-associated text tokens, providing a separate adaptation path for each subject. A T2V-guided stream copies queries and keys from the frozen base model during early denoising to reuse its layout and motion priors while retaining personalized values. We also introduce Multi-DB, a 30-subject, 122-prompt benchmark with appearance-free prompts and varied interactions. On Multi-DB at 1.3B, TokenStream improves identity preservation from 0.422 for DreamBooth to 0.467 and textual alignment from 0.652 to 0.688.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在 Wan2.1 上用 token-wise LoRA 把低秩更新限制在主体对应文本 token 的交叉注意力 value 投影上；Multi-DB 含 30 个主体、122 条 prompt（其中 76 条为双主体），1.3B 骨干上身份保持从 DreamBooth 的 0.422 提到 0.467、文本对齐从 0.652 提到 0.688。</p>
+<hr>
+<h3 id="paper-4">4. K2V: Generative Keyframing For Physically Plausible Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17324" rel="noopener noreferrer" target="_blank">2611.17324</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, keyframe, video-generation, physics-plausibility, llm-planning, University of Cambridge | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Felix O&#39;Mahony; Daniel Olmeda Reino; Roberto Cipolla; Ayush Tewari</p>
+<p><strong>Affiliation</strong>: University of Cambridge; Toyota Motor Europe</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video diffusion models are able to generate samples with high-quality appearance and textural qualities. However, content produced by these methods is known to exhibit significant physical errors. This is because, in a classical video generation setting, all physical reasoning must take place simultaneously and exclusively within the diffusion process.We propose to resolve these issues by redistributing the task of physical reasoning onto a language model-backed keyframe generation module, which allows for explicit reasoning in language, and fine-grained control over the appearance of the video at important moments in the video. We then condition a video generation model with these keyframes, reducing the role of the diffusion model to the simpler task of interpolating between physically-correct intermediate states, rather than inferring an entire sequence with diffusion. Results demonstrate that our approach significantly outperforms existing approaches, achieving state-of-the-art performance on the Physics-IQ Verified benchmark and PhyGenBench.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把物理推理卸载给 LLM 驱动的关键帧生成模块，视频模型只做插值；Wan2.2-14B 在 Physics-IQ Verified 图生视频轨道从 32.2±0.6 提到 55.0±0.8，每条视频成本 0.47 美元，参数约为完整 14B 骨干的三分之一。</p>
+<hr>
+<h3 id="paper-5">5. CFGComposer: Compositional Audio-Text-to-Motion Generation via Copula Score Correction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15101" rel="noopener noreferrer" target="_blank">2611.15101</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, motion-generation, audio-text-motion, copula-score, diffusion, Tsinghua University | <strong>Categories</strong>: cs.AI, cs.SD | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Pengyang Shi; Jinlu Zhang; Chunze Lin; Yizhou Wang; Li Yi</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Galbot; Peking University; Shanghai Qi Zhi Institute; State Key Laboratory of General Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating whole-body gestures that are simultaneously rhythmically synchronized with speech audio and semantically aligned with text descriptions is a fundamental challenge in embodied AI and social robotics. We tackle this Audio-Text-to-Motion (AT2M) problem by composing two independently-trained diffusion models at inference time and refine bias in joint inference by modeling the copula score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">s_I</annotation></semantics></math></span>. A rigorous theoretical analysis reveals that naive epsilon blending corresponds to a Product-of-Experts formulation that omits the copula score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">s_I</annotation></semantics></math></span>: the cross-modal interaction between audio and text that neither marginal model can capture. We propose CFGComposer: a jointly-trained AT2M diffusion model that estimates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">s_I</annotation></semantics></math></span> via a CFG analogy and injects it as an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span>-space correction. Experiments on BEAT demonstrate best-in-class semantic fidelity (SRGR <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9916</mn></mrow><annotation encoding="application/x-tex">0.9916</annotation></semantics></math></span>, FID <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27.18</mn></mrow><annotation encoding="application/x-tex">27.18</annotation></semantics></math></span>) with GT-level beat alignment (BA <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1826</mn></mrow><annotation encoding="application/x-tex">0.1826</annotation></semantics></math></span> vs. GT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1743</mn></mrow><annotation encoding="application/x-tex">0.1743</annotation></semantics></math></span>), and 76-83% win rate in blind pairwise human evaluation against all prior methods. Physical deployment on a Unitree G1 humanoid confirms direct sim-to-real transfer.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 理论分析证明朴素 ε 混合等于 Product-of-Experts，会丢掉音频与文本间的 copula 交互项；CFGComposer 联合训练该交互并注入 ε 空间，BEAT 上 SRGR 0.9916、FID 27.18，节拍对齐 BA 0.1826 接近真值 0.1743，盲测两两胜率 76-83%，并在 Unitree G1 上验证 sim-to-real。</p>
+<hr>
+<h3 id="paper-6">6. From Seeing to Remembering: Brain-Informed Agentic Text-to-Video Generation for Enhancing Memorability</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15107" rel="noopener noreferrer" target="_blank">2611.15107</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, memorability, agentic-prompt, brain-inspired, text-to-video, Tongji University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Shengqi Dang; Yi He; Jiaying Lei; Feilin Han; Nan Cao</p>
+<p><strong>Affiliation</strong>: Tongji University; Shanghai Innovation Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating videos that faithfully convey intended semantics while remaining memorable to viewers is valuable for applications such as advertising, education, and storytelling. However, memorability-oriented text-to-video generation remains underexplored, as human memory involves complex neural processes that are difficult to model and translate into generation guidance. In this paper, we propose MemCrafter, brain-informed approach that enhances video memorability through iteratively agentic prompt refinement. The agentic framework contains two key components. First, we construct a cortical region-based neuro-memorability signal that predicts video memorability from estimated neural responses, providing both an optimization objective and interpretable region-level information. Second, we develop a sensitivity-aware feedback module, motivated by a conceptual sensitivity analysis of the optimization objective, to derive actionable guidance for prompt refinement while preserving semantic fidelity. Extensive experiments demonstrate that MemCrafter consistently improves predicted video memorability while maintaining semantic alignment and perceptual quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 用皮层分区构造神经记忆信号预测视频记忆性，信号与人工标注记忆分的 Spearman 相关为 0.637；在 Seedance-2.5 上把记忆分从 0.848±0.003 提到 0.908±0.003，语义对齐 SA 从 0.252±0.004 提到 0.261±0.006，生成器为 LTX-2.5。</p>
+<hr>
+<h3 id="paper-7">7. From Concepts to Interactions: Dynamic Graph Semantic Recomposition for Safe Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15149" rel="noopener noreferrer" target="_blank">2611.15149</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, safe-generation, concept-erasure, semantic-graph, flow-matching, Southwest Jiaotong University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Qinghui Gong; Jinshan Lai; Xunlei Chen; Hua Meng; Zhengchun Zhou</p>
+<p><strong>Affiliation</strong>: Southwest Jiaotong University; University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in flow-matching Transformers have greatly improved Text-to-Image (T2I) and Text-to-Video (T2V) generation, but unconstrained generation risks producing illegal or unethical content. Safety alignment must therefore suppress unsafe content while preserving legitimate generation. A concept&#39;s safety depends on context: a knife used for cooking is safe, whereas its use in violence is harmful. Yet most concept erasure methods indiscriminately suppress static, isolated representations, overlooking evolving semantic interactions. Consequently, safe scenes containing potentially sensitive terms may be unintentionally suppressed, compromising generation quality. To address this, we propose Dynamic Graph Semantic Recomposition (DGSR), which dynamically constructs and updates a semantic interaction graph from evolving text visual states during sampling. Context aware graph reasoning captures semantic dependencies, while paired safe/unsafe supervision distinguishes harmful from legitimate interactions, enabling precise identification of and selective intervention on high risk semantic relationships while preserving benign semantics. DGSR freezes the pretrained backbone and supports both image and video generation. Experiments show that DGSR achieves the lowest Attack Success Rate (ASR) in 10 of 12 T2I evaluations and reduces the average T2V unsafe frame rate by 41.2% relative to the strongest baseline, while maintaining high generation fidelity and temporal consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在采样过程中动态构建语义交互图，把安全控制从静态概念擦除转向关系级干预；FLUX.1-dev 裸模的裸露 I2P 攻击成功率为 15.7%，DGSR 压到 3.2%（最强基线 8.1%），10/12 项 T2I 评测 ASR 最低，T2V 平均不安全帧率相对最强基线下降 41.2%。</p>
+<hr>
+<h3 id="paper-8">8. Track4D: Representing Dense 3D Tracking for Video Diffusion Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15287" rel="noopener noreferrer" target="_blank">2611.15287</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 4d-reconstruction, dense-tracking, video-diffusion, lora, Visual Geometry Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Yushi Lan; Zeren Jiang; Kelvin Li; Xingang Pan; Chuanxia Zheng; Andrea Vedaldi</p>
+<p><strong>Affiliation</strong>: Visual Geometry Group, University of Oxford; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study how to repurpose video diffusion models (VDMs), pretrained on millions of videos, for dense 3D point tracking, where training data is scarce. Doing so is non-trivial, as it requires representing 3D tracks as video-like signals that may lie outside the natural-video distribution on which the VDM was trained. We thus systematically assess the effectiveness of two such video representations. The first, Residual 3D Tracking Video (RTV), encodes per-pixel 3D offsets relative to a query frame and allows recovery of 3D trajectories directly from the generated video. The second, Normalized Coordinate Map Video (NCMV), labels each pixel with a canonical coordinate invariant through time. This is closer to a natural video and easier for the VDM to learn, but requires additional post-processing with an off-the-shelf 2D tracker to recover 3D tracks. RTV tracks more accurately, while NCMV shows that a VDM can generate dense correspondence as a video. We instantiate both representations with LoRA adaptation of a frozen Wan backbone, conditioned on point maps from an off-the-shelf 3D reconstructor as a geometric scaffold. Trained with a single dynamic 3D tracking dataset, Track4D achieves competitive zero-shot tracking on four real and synthetic benchmarks. A regression readout that bypasses the video VAE and uses additional training data brings further improvement, demonstrating the potential of this direction for dense 3D tracking. We hope our analysis will inspire future work that leverages VDM priors for dense 3D tracking and 4D reconstruction. Project page: <a href="https://nirvanalan.github.io/projects/track4d" rel="noopener noreferrer" target="_blank">https://nirvanalan.github.io/projects/track4d</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用 rank-64 LoRA 适配冻结的 Wan2.2-5B 扩散骨干，把稠密三维轨迹表示成视频；RTV 取得 0.336 APD / 1.079 EPE，优于 St4RTrack（0.047 / 5.333）与 TraceAnything（0.288 / 1.550），在四个真实与合成基准上达到有竞争力的零样本跟踪。</p>
+<hr>
+<h3 id="paper-9">9. VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15789" rel="noopener noreferrer" target="_blank">2611.15789</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 4d-scene, benchmark, coding-agent, blender, Tianjin University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yuzhe Chen; Muxi Diao; Lele Yang; Wenbin Xu; Xuyang Liu; Qile Su; Changyi Liu; Jiankang Chen; Kaiyu Jiang; Haoyu Zhang; Hongyi Fu; Jianxiong Wang</p>
+<p><strong>Affiliation</strong>: Tianjin University; Beijing University of Posts and Telecommunications; Zhongguancun Academy; The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Controllable real-world video generation models can condition on a rendered graybox proxy video, which fixes layout, motion and camera. Coding agents can build such videos by reconstructing a 4D scene in Blender, yet no benchmark checks both these videos and the long, multi-shot scenes behind them. We introduce VibePrevisBench, a benchmark for 4D scene reconstruction: an agent turns a brief into an executable 4D scene and renders its proxy video. Its 242 tasks span four input kinds, including scripts, photos, continuations, and reference videos. Each delivery is scored along two evaluation dimensions. Rule-based Scene Check re-runs the code and compares the exported 4D scene with hidden ground truth facts in nine dimensions. VLM-based Screen Check asks a VLM judge whether the facts that pass can be recognized in the proxy video. We analyze the evaluation results and trajectories of 11 frontier coding agents and identify three key observations. First, multimodal understanding separates the agents, especially in understanding space and camera motion. Second, all agents seem to already master basic camera work and staging, and fail at challenging requests. Third, agents inspect their own renders but fail to correct their errors. Agents thus need better visual understanding of space and camera, explicit checks for challenging requests, and item-by-item verification of renders against the brief.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 242 个任务覆盖脚本、照片、续写、参考视频四类输入，用「9 个维度的规则场景核查 + VLM 屏幕核查」双维度打分，并分析 11 个前沿编码智能体的轨迹；31% 的标注动作能通过规则检查却难以在屏幕上被识别。</p>
+<hr>
+<h3 id="paper-10">10. PhysLoop: Harnessing LLMs&#39; Physics Awareness for Self-Improving Video Generation Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16748" rel="noopener noreferrer" target="_blank">2611.16748</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, physics-awareness, video-generation, self-improvement, llm-agent, Peking University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yuxuan Chen; Xiaojie Li; Hao Chen; Juncheng Ma; Kewei Zhang; Zhongjing Du; Guoqiang Wei; Fangfang Wang; Zhen Dong; Zhiyang Dou; Liming Zhao; Yan Zeng</p>
+<p><strong>Affiliation</strong>: Peking University; ByteDance Seed; University of California, Santa Barbara; Massachusetts Institute of Technology; Universität Hamburg; Hangzhou Normal University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video generation models produce visually realistic videos but still struggle with physical dynamics and causal consistency. Learning from generated videos requires fine-grained physical supervision, yet reliable quality judgments, correction pairs, and controlled variations are difficult to obtain. Large language models (LLMs) possess physical knowledge, but struggle to reliably guide video generation models in producing their training videos. We present PhysLoop, a unified harness designed to support physically grounded self-improvement in video generation models. The harness guides and constrains LLMs throughout video generation, selection, and correction, distilling their physical knowledge into physically consistent videos. The framework supports controllable training-data construction and inference-time video repair. By identifying and correcting failures, PhysLoop marks a key milestone toward recursive self-improvement (RSI) in video generation models with limited human intervention. We release 100K videos spanning diverse, realistic indoor and outdoor scenes, along with generation tools and two evaluation datasets: PhysLoop-Gen and PhysLoop-Repair. We evaluate controllable generation and localized repair on these datasets, respectively, and assess physical behavior on the external Physics-IQ Verified benchmark.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 发布 10 万条视频与 PhysLoop-Gen、PhysLoop-Repair 两个评测集；在 PhysLoop-Repair 上修复成功率 86.00%，最强基线仅 19.33%；接入 Seedance 2.5 精修后生成成功率达 85.00%，修复成功率从 60.67% 升到 86.00%。</p>
+<hr>
+<h3 id="paper-11">11. eDMD: Endpoint Distribution Matching for Few-Step Diffusion Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17194" rel="noopener noreferrer" target="_blank">2611.17194</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-distillation, few-step, distribution-matching, flow-matching, Zhejiang University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Tong Zhao; Xianfang Zeng; Yucheng Han; Ruoyu Wang; Mingkun Lei; Gang Yu; Chi Zhang</p>
+<p><strong>Affiliation</strong>: Zhejiang University; AGI Lab, Westlake University; StepFun</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Distribution matching distillation (DMD) has emerged as a leading paradigm for distilling diffusion models into few-step students, where an auxiliary fake score model tracks the student&#39;s distribution and the discrepancy between the teacher and fake predictions drives the student toward the teacher. In multi-step distillation, although only the student&#39;s final output is delivered, existing methods train the fake model on intermediate states or across all denoising steps. Consequently, the student&#39;s update signal becomes entangled with intermediate distributions, which can distort the matching direction and remain nonzero even after the student&#39;s final outputs already match the teacher distribution. To resolve this mismatch, we propose Endpoint Distribution Matching Distillation (eDMD), which trains a single shared fake model exclusively on the student&#39;s final outputs and uses it to correct every denoising step. Our theoretical analysis proves that this endpoint reference guarantees that the distribution matching term vanishes if and only if the student&#39;s final output distribution matches the teacher&#39;s, regardless of intermediate distributions. Beyond the fake reference, we further strengthen teacher supervision through a precise teacher (PT) that replaces single-step guided predictions with short multi-step trajectories on the final noise interval, paired with a calibrated query density for intermediate steps. Experiments on SD3-Medium, FLUX.2-klein (4B and 9B), and Qwen-Image-2.1 demonstrate that eDMD consistently outperforms existing distribution matching methods for 4-step generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 只用一个共享 fake 模型且只在学生最终输出上训练，再用它纠正每一步去噪；SD3-Medium 上 4 步学生的 HPSv3++ 达 11.171，高于 D-DMD 的 10.841、CDM 的 10.396 与 DMD2 的 10.270，覆盖 SD3-Medium、FLUX.2-klein（4B/9B）与 Qwen-Image-2.1。</p>
+<hr>
+<h3 id="paper-12">12. WorldDraft: If Code Builds the World, Can Video Models Just Render It?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16217" rel="noopener noreferrer" target="_blank">2611.16217</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 4d-world, video-generation, benchmark, world-preservation, Southern University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Zhiyu Hou; Wen-Jie Shu; Harold Haodong Chen; Weilin Ruan; Chenfei Liao; Liuzhou Zhang; Disen Lan; Xiaogang Xu; Qi Chen; Ser-Nam Lim</p>
+<p><strong>Affiliation</strong>: Southern University of Science and Technology; ZODA; HKUST; CUHK; HKUST(GZ); Fudan University; Zhejiang University; University of Central Florida</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal coding agents decouple 4D world construction from visual generation, repurposing video models from world generators toward generative renderers. This division of labor raises a fundamental question: if code builds the world, can video models just render it? A reliable generative renderer hinges on two complementary criteria: (i) world preservation, retaining prescribed 4D kinematics and camera paths; and (ii) visual realization, persistently binding text-specified target attributes over time. To evaluate this capability, we introduce WorldDraft, a benchmark of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>432</mn></mrow><annotation encoding="application/x-tex">432</annotation></semantics></math></span> strictly paired test cases across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn></mrow><annotation encoding="application/x-tex">48</annotation></semantics></math></span> executable 4D world families spanning six dynamic challenge categories. Under a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 \times 3</annotation></semantics></math></span> factorial design, WorldDraft orthogonally crosses draft granularity (abstract proxy to previs) and appearance alignment (neutral to conflicting) under identical dynamics. Extensive evaluations across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math></span> representative models reveal that: (I) world preservation and visual realization remain in stark operational tension; (II) richer draft scaffolding anchors structure but paradoxically impairs appearance fidelity; and (III) conflicting source cues trigger severe source leakage (up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">64\%</annotation></semantics></math></span>), exposing fragile cross-modal disentanglement. To mitigate these bottlenecks, we propose WorldDraft-Primer, a plug-and-play visual prompting strategy that consistently improves both objectives across frozen video renderers. Together, WorldDraft and WorldDraft-Primer lay a foundation for bridging programmatic 4D simulation with video generation, advancing physically grounded generative rendering.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 48 个可执行 4D 世界族 × 3 草稿粒度 × 3 外观对齐 = 432 个严格配对用例，覆盖六类动态挑战，系统评测 12 个视频模型；冲突源线索下颜色泄漏最高达 64.17%（Wan2.1-VACE）与 52.24%（UniVideo），并给出免训练的 WorldDraft-Primer。</p>
+<hr>
+<h3 id="paper-13">13. WaveletLoRA: Frequency-Aware Content-Style Decomposition for Personalized Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15617" rel="noopener noreferrer" target="_blank">2611.15617</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, style-transfer, wavelet, lora, content-style, Institute of Automation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Peiyao Wang; Jiahui Sun; Weining Wang; Jing Liu</p>
+<p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences; School of Artificial Intelligence, University of Chinese Academy of Sciences</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Content-style decomposition from a single image is a fundamental challenge in personalized image generation, aiming to separate subject identity from visual style for flexible recomposition. Existing approaches primarily operate in the spatial domain, without explicitly exploiting the distinct frequency characteristics naturally associated with content and style. In this paper, we propose WaveletLoRA, a novel frequency-aware framework for explicit content-style decomposition through wavelet-domain supervision. Specifically, we first apply a multi-level discrete wavelet transform (DWT) to decompose the reference image into low-frequency and high-frequency subbands. We then assign a dedicated LoRA branch to each subband, where the low-frequency branch models global appearance for style acquisition, while the high-frequency branches capture structural details for content preservation. To further improve disentanglement quality, we introduce a dense Mixture-of-Experts aggregation module together with a frequency-domain regularization objective, which reduces style leakage and enhance content fidelity. In addition, we establish WaveBench and develop a VLM-based evaluation protocol that explicitly measures both attribute similarity and attribute separation for disentanglement assessment. Extensive experiments demonstrate that WaveletLoRA consistently outperforms existing methods and produces results that better align with human preference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 两级离散小波变换把参考图拆成 1 个低频与 6 个高频子带，各配一条 LoRA 分支——低频承载全局外观（风格）、高频承载结构细节（内容）；并建立含 1,000 张图的 WaveBench，用 VLM 协议同时度量属性相似度与属性分离度。</p>
+<hr>
+<h3 id="paper-14">14. AIFR: Adaptive Identity Feature Recovery for Diffusion-Based Makeup and Anime Portraits</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15764" rel="noopener noreferrer" target="_blank">2611.15764</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, identity-preservation, face-recognition, makeup-portrait, embedding-recovery, Hong Kong Polytechnic University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Linyan Dai; Xinwei Zhang; Yaxin Xiao; Mengyu Sun; Xinwei Liu; Renyang Liu; Qingqing Ye; Haibo Hu</p>
+<p><strong>Affiliation</strong>: The Hong Kong Polytechnic University; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion-based makeup and anime portraits are increasingly popular in online content creation (e.g., virtual makeup editing and anime avatar generation), but their altered appearances can hinder face recognition (FR) in identity-based content screening. Existing methods mainly adapt FR encoders or restore input images. The former require costly gallery re-encoding, while the latter may be incomplete or distort identity-related facial details. To address these limitations, we aim to correct identity features within a frozen FR model to recover its output embeddings in its original space. Appearance changes vary in strength and affect facial regions differently. To this end, we propose Adaptive Identity Feature Recovery (AIFR), a framework that inserts a lightweight recovery module at a single intermediate layer to predict sample-level correction strength and spatially adaptive residual updates. Module training uses fused identity targets to guide embedding recovery in the original FR space and an identity-shift score to regulate correction strength and limit unnecessary changes. At inference, AIFR processes a single portrait in one forward pass without reference images, producing recovered embeddings that can be directly matched with existing gallery templates without re-encoding. With only 1.22M trainable parameters, AIFR improves the average TAR at FAR=<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math></span> from 66.1% to 90.2% over the original ArcFace, and further experiments show improvements across unseen makeup styles, stylization strengths, and generators. Beyond recognition, the recovered embeddings can directly condition a pretrained Arc2Face model to generate faces with improved identity preservation, showing compatibility with embedding-conditioned downstream generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 仅 1.22M 可训练参数插在冻结人脸识别网络的单个中间层，预测样本级校正强度与空间自适应残差；FAR=1e-4 下平均 TAR 从原 ArcFace 的 66.1% 提到 90.2%，推理时单张肖像一次前向，无需参考图也不必重编码 gallery。</p>
+<hr>
+<h3 id="paper-15">15. ReliaGuard: Reconstruction-Aware Watermarking for Source Attribution and Blind Edit Localization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.16368" rel="noopener noreferrer" target="_blank">2611.16368</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, watermarking, edit-localization, source-attribution, blind-detection, College of Cyber Security | <strong>Categories</strong>: cs.AI, cs.CR, cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Hailong Wang; Wuzheng Tan; Zixin Zhang; Xujun Fang; Fengjuan Gong</p>
+<p><strong>Affiliation</strong>: College of Cyber Security, Jinan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative image editing facilitates content creation but complicates source attribution and edit verification. Existing watermarking methods combine copyright protection with tamper localization, yet background reconstruction can weaken spatial evidence even when source identifiers remain recoverable. We propose ReliaGuard, a reconstruction-aware watermarking framework for source attribution and blind edit localization. The writer optimizes keyed feature responses in both the protected image and its variational autoencoder reconstruction under image-distortion and source-preservation constraints. Using only the received image and a secret key, the reader combines watermark responses with local image context through residual evidence refinement and predicts an edit mask through native-resolution-guided multiscale reading. It is trained on complete editing outputs, locally spliced counterparts, and processed versions of both. On an independent test set of 300 source images and 900 editing cases from three image domains, our method achieves edit-region intersection-over-union scores of 85.61% for complete outputs and 94.90% for locally spliced outputs at a threshold calibrated to a nominal 1% background false-positive rate on complete outputs. The complete-output result exceeds the strongest baseline by 45.02 percentage points, while decoded identifier-bit accuracy reaches 100% in both conditions. Across seven families of image processing, the corresponding localization scores are 81.01% and 86.49%, with identifier-bit accuracies of 92.76% and 92.79%, respectively. These results support source recovery and blind edit localization under background reconstruction and subsequent image processing.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 写入时同时优化受保护图像与其 VAE 重建的水印响应；在 300 张源图、900 个编辑用例、3 个图像域的独立测试集上，完整输出的编辑区域 IoU 85.61%、局部拼接 94.90%（标称 1% 背景误报率），比最强基线高 45.02 个百分点。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-14">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

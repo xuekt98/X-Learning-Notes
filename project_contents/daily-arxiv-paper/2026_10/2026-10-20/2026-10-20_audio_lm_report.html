@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-20 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-20">← Daily arXiv Digest</a><span>/</span><span>2026-10-20</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-20 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Text Dominance in Paralinguistic Conflict: Tracing Suppression Through Audio LLM Circuits</a>
+<a href="#paper-2">2. Heartbeat Thinking: Speculative Reasoning and Tool Execution While Listening in Realtime Voice Agents</a>
+<a href="#paper-3">3. Speech LLMs That Breathe: Modeling Non-Verbal Vocalizations in Dialogue</a>
+<a href="#paper-4">4. AudioScorer: Learning Question-Aware Token Relevance for Large Audio Language Models</a>
+<a href="#paper-5">5. VISAGENT: An Agent-Based End-to-End Voice Interaction System</a>
+<a href="#paper-6">6. Focused Omni-Modal GUI Agents</a>
+<a href="#paper-7">7. OmniGround: Strengthening Omni-Modal Temporal Grounding via Attention-Consistency Training</a>
+<a href="#paper-8">8. Monsoon: Scalable Spontaneous Speech Collection for Low-Resource ASR in 50 Languages</a>
+<a href="#paper-9">9. TeleASR-Amharic: A Benchmark for Robust Amharic ASR in Realistic Telecommunication Conditions</a>
+<a href="#paper-10">10. RouterWorld: Scaling Conversational AI with Latency-Aware LLM Routing</a></details></aside><article><h3 id="paper-1">1. Text Dominance in Paralinguistic Conflict: Tracing Suppression Through Audio LLM Circuits</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25599" rel="noopener noreferrer" target="_blank">2610.25599</a> | <strong>Score</strong>: 9.7 (relevance 10 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Ankur Banerjee, Vishnu Guntakala, Danity Pike, Advay Roongta, Kevin Yang, Ruizhe Li</p>
+<p><strong>Affiliation</strong>: 2Brown University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Audio LLMs deployed in settings such as crisis hotlines and customer support are only useful beyond speech-to-text pipelines if they use acoustic cues rather than the transcript alone. We test whether they prioritise transcript content over paralinguistic cues (emotion, speaker identity, sarcasm) and trace the mechanism when they do. Across six audio LLMs under LISTEN-style conflict conditions, the mean text-dominance rate on mismatched text+audio items is 0.78 (0.86 excluding sarcasm). In the most text-dominant screened model, probing shows speaker identity remains linearly decodable at ceiling at the language model&#39;s input, so the failure is not perceptual. Back-patching, reported to repair lexical text dominance, has no measurable effect here; but it also fails on its own source task in our replication (n=300), so we treat its null as uninformative rather than as evidence of non-transfer. Attention knockout partially restores audio-grounded output by blocking the claim from propagating through intermediate tokens during open-ended generation, whereas blocking the answer position&#39;s direct connection to the conflicting claim has no effect. The claim&#39;s influence therefore travels through an intermediate relay rather than a single severable edge. The effect appears only in free-form generation and not in closed-set multiple choice, suggesting that benchmarks relying on that format may be systematically blind to interventions of this kind. Code and data are publicly available at <a href="https://github.com/AdvayRoongta/audio-llm-mech-interp" rel="noopener noreferrer" target="_blank">https://github.com/AdvayRoongta/audio-llm-mech-interp</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本批音频线最强的一篇：它用电路级分析回答「音频 LLM 到底有没有在听声音」。</p>
+<hr>
+<h3 id="paper-2">2. Heartbeat Thinking: Speculative Reasoning and Tool Execution While Listening in Realtime Voice Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26233" rel="noopener noreferrer" target="_blank">2610.26233</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Zhenyu Zhang, Kewei Fu, Yongqi Tong, Chenzhi Zheng, Wei Wu, Jiang-Ming Yang, Jianshe Li</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tool-using voice agents often leave users waiting after speech ends, even when actionable information arrives earlier in the request. Speculative approaches begin work during speech, but chunk-bounded or interrupt-on-update generation can truncate a tool call before its arguments are complete. This couples computation time to speech updates, limiting useful work completed in advance. We introduce Heartbeat Thinking, which handles updated input through new Thinker invocations while allowing ongoing invocations and dispatched tools to finish. Periodic invocations read the latest partial transcript and a shared record of completed reasoning and tool results. These results help resolve missing arguments and initiate dependent calls, allowing preparation to progress across speech updates. Across SpeechFCEval, FDBench v3, and AudioCRAG, Heartbeat improves aggregate speculative tool coverage or retrieval reuse over a SHANKS-style windowed baseline, with benchmark-dependent effects on final task quality. On FDBench v3, it increases tool coverage by 16 percentage points and reduces mean final-response latency by 36.4%. The results show that heartbeat thinking paradigm preserving ongoing computation during speech can turn listening time into reusable preparation for faster and more capable voice-agent responses.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它把「边听边做」这个直觉方案的具体失败模式说清楚了：工具调用被截断。</p>
+<hr>
+<h3 id="paper-3">3. Speech LLMs That Breathe: Modeling Non-Verbal Vocalizations in Dialogue</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25942" rel="noopener noreferrer" target="_blank">2610.25942</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM, duplex-voice | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Heyang Liu, Lixin Zhang, Jiayi Huang, Ziyang Cheng, Yuhao Wang, Ronghua Wu, Qunshan Gu, Yanfeng Wang, Yu Wang</p>
+<p><strong>Affiliation</strong>: 1Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The user experience of speech interaction models has improved, benefiting from the modeling of paralinguistic attributes and advances in speech reconstruction paradigms. However, human communication follows extensive norms regarding non-verbal vocalizations (NVVs) spanning respiratory, affective, and discourse. The omission of these events imposes inherent limitations on the naturalness of current approaches. In this work, we cover 13 major types of NVVs and construct a natural dialogue dataset that conforms to human conversational norms through an automated synthesis pipeline. We enhance the ability of speech interaction models to generate contextually appropriate NVV events through multi-stage fine-tuning and NVV-aware GRPO (Group Relative Policy Optimization). Based on distinct modeling paradigms, we substantially improve the expressiveness of VocalNet and VITA-Qinyu in empathy interactions and role-play dialogues, and further discuss the architectural necessity for achieving high-quality natural speech generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: NVV 的缺失被定位为交互质量的硬约束，而非锦上添花。</p>
+<hr>
+<h3 id="paper-4">4. AudioScorer: Learning Question-Aware Token Relevance for Large Audio Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26258" rel="noopener noreferrer" target="_blank">2610.26258</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Marwan Farag, Bin Yang</p>
+<p><strong>Affiliation</strong>: Institute of Signal Processing | University of Stuttgart | et al., 2023; OpenAI, 2023). Particularly, Large Au-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large Audio Language Models (LALMs) reason over speech, environmental sounds, music, and other acoustic information. However, their audio encoders produce dense token sequences that make long-form audio costly to process. Existing audio pruning methods reduce this cost using heuristics such as attention, representation similarity, or temporal sampling, but do not explicitly learn which tokens are most useful for a given question. We propose AudioScorer, a lightweight model that scores audio tokens according to the user question. It is trained by distilling the ranking of audio tokens under the frozen LALM&#39;s answer-gradient saliency, together with downstream answer supervision. Compared with other pruning methods, AudioScorer achieves the best or tied-best result at 10% token retention on 7 of 10 semantic and acoustic tasks, including speech recognition, emotion recognition, and audio-scene classification.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 「剪枝判据应当与下游问题相关」是对启发式剪枝的一个结构性改进。</p>
+<hr>
+<h3 id="paper-5">5. VISAGENT: An Agent-Based End-to-End Voice Interaction System</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26168" rel="noopener noreferrer" target="_blank">2610.26168</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Xiang Wang, Zhaoxiang Liu, Xiang Chen, Liqiang He, Kai Wang, Shiguo Lian</p>
+<p><strong>Affiliation</strong>: 1Data Science &amp; Artificial Intelligence Research Institute, China Unicom | overall architecture and its implementation, respec-</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Voice-based public services have evolved from manual switchboards to intelligent platforms to meet modern user needs. However, current systems remain constrained by rigid menu-driven interaction, fragmented vertical services, and limited extensibility. To address these issues, we present VISAGENT, an agent-based end-to-end voice interaction system for large-scale public services that integrates end-to-end speech interaction, hierarchical agent routing, a scalable voice-agent marketplace, and user memory support. The system replaces menu-driven workflows with natural speech and dynamically dispatches user requests to either a general conversational model or specialized domain agents via a two-level routing paradigm that achieves sub-second intent-to-agent selection over hundreds of agents. User memory informs preference-aware agent selection and supplies relevant preferences and context to selected agents, supporting personalized task execution and reducing the need for users to repeat previously provided information. A voice-agent registration mechanism converts task agents into conversational entities, enabling dynamic onboarding and ecosystem-level extensibility. We validate VISAGENT through a real-world deployment in China&#39;s 114 hotline across multiple service domains. Experimental results demonstrate low-latency full-duplex interaction, robust routing scalability, and competitive speech naturalness. More broadly, this work advocates a shift from isolated voice assistants toward agent-centric conversational infrastructures, providing a general blueprint for building extensible voice-agent systems in public services and beyond.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「菜单式交互」作为语音助手的一个根本限制被明确点名。</p>
+<hr>
+<h3 id="paper-6">6. Focused Omni-Modal GUI Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26203" rel="noopener noreferrer" target="_blank">2610.26203</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Fuyao Zhang, Wenwen He, Jiaming Zhang, Yurong Hao, Xuan Wang, Guowei Guan, Che Wang, Longtao Huang, Wei Yang Bryan Lim</p>
+<p><strong>Affiliation</strong>: 1Nanyang Technological University, 2Alibaba Group | changes on the screen (ByteDance Seed, 2026; Li et al., 2026; Yuan et al., 2026; Chen et al.,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Graphical User Interface (GUI) agents increasingly act over streaming omni-modal observations spanning screenshots, audio, video, interaction history, and device states. However, exposing this complete context uniformly at every step ignores that relevance is transient and sparse: the signal determining one action can become clutter at the next. Because executed actions feed back into the context, these errors compound into Sequential Distraction, driving the agent into irreversible trajectory drift. We formulate the underlying requirement as Focused Perception: a representation that is step-adaptive, action-sufficient, and non-intrusive. We realize this in FocusGUI, a lightweight adapter that dynamically prioritizes multimodal channels against a step-specific decision reference. Instead of uniformly processing all inputs, it compresses the most relevant evidence into a compact latent and subtly injects it into the frozen decoder&#39;s embeddings, guiding the model&#39;s attention without altering its native parameter space. FocusGUI trains from action supervision alone, requiring neither modality-relevance labels nor backbone fine-tuning. Across four omni-modal backbones, it raises overall Type Match by +33.2 and Exact Match by 3.0 times over the frozen backbone on average, and Type Match by +30.1 over the strongest existing enhancement method.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「相关性瞬态」是全模态 agent 的一个结构性观察。</p>
+<hr>
+<h3 id="paper-7">7. OmniGround: Strengthening Omni-Modal Temporal Grounding via Attention-Consistency Training</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.25929" rel="noopener noreferrer" target="_blank">2610.25929</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Zixuan Chen, Depeng Wang, Hao Lin, Ke Xu, Ya Guo, Huijia Zhu, Tanfeng Sun, Xinghao Jiang</p>
+<p><strong>Affiliation</strong>: 1Shanghai Jiao Tong University | Attention-Consistency Grounding (TACG). Its core term</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni-modal large language models can jointly understand video, audio, and text, yet they remain weak at temporal grounding, a capability essential for real-world audio-visual applications. To understand this limitation, we look beyond final predictions and examine the model&#39;s internal temporal evidence. We identify a temporal generation gap: the internal attention of the model localizes the target moment more accurately than the timestamps it generates. To close this gap, we propose TACG (Temporal Attention-Consistency Grounding), a post-training method that treats internal attention as a reliable temporal pivot and aligns it with both the model prediction and the ground-truth annotation through attention-consistency training. We further build a 580K-sample training dataset by reconstructing temporal QA from dense audio-visual annotations and organizing general omni-modal instruction data. Using TACG and this training dataset, we train OmniGround, a general-purpose omni-modal model with stronger temporal grounding capability, without injecting any additional temporal cues. OmniGround reaches state-of-the-art omni-modal temporal grounding, including 37.5 mIoU on LongVALE and 35.7 mIoU on UnAV-100, while staying competitive on both general audio-visual understanding and vision-only grounding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「超越最终预测看内部证据」是本批多次出现的诊断方法。</p>
+<hr>
+<h3 id="paper-8">8. Monsoon: Scalable Spontaneous Speech Collection for Low-Resource ASR in 50 Languages</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26776" rel="noopener noreferrer" target="_blank">2610.26776</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Shobhit Banga, Manas Dhir, Aaditya Pareek, Amritansh Walecha, Bhaskar Singh, Hanuman Sidh, Manmeet Kaur, Sagar Jain, Supriya Paul, Vanshika Chhabra, Utkarsh Singh</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>For most languages, automatic speech recognition (ASR) is limited less by model architecture than by a lack of accurately transcribed spontaneous speech. We present Monsoon, a framework for collecting such data at scale. It elicits unscripted conversations between paired contributors, screens recordings with automated classifiers, corrects transcripts over five levels of human review, and selects segments for lexical and acoustic coverage. It has collected speech in 50 languages; we analyse seven 3,500-hour corpora. At equal volume, its quality stages reduce semantic word error rate (WER) by 10-39% relative to a conventional protocol. Compared with an architecture-matched baseline trained on public corpora, Whisper fine-tuned on Monsoon performs comparably on the baseline&#39;s own test sets and reduces semantic WER by 20-44 points on conversational benchmarks. The gains transfer to a second architecture and grow with data volume. We release the framework, its quality-control models, and the fine-tuned models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「瓶颈是数据不是架构」这一判断在 50 种语言上被明确陈述。</p>
+<hr>
+<h3 id="paper-9">9. TeleASR-Amharic: A Benchmark for Robust Amharic ASR in Realistic Telecommunication Conditions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26448" rel="noopener noreferrer" target="_blank">2610.26448</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Dagnachew Mekonnen Marilign, Enrique Molero, Abrham Haile, Louis Powell, Israel Abebe Azime</p>
+<p><strong>Affiliation</strong>: 1 HiLCoE School of Computer Science and Technology, 2 GSMA , 3 gheero, | 4Saarland University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The real-world usability of ASR models remains challenging, particularly for low-resource languages, where existing speech resources are often collected in clean studio environments. In this work, we introduce TeleASR-Amharic, a benchmark for evaluating Amharic ASR under various acoustic and telecommunication conditions. We analyze the major degradations observed in real telecommunications recordings and develop a benchmark that covers multiple channel conditions, environmental disturbances, and telecom-domain variations. Our results show that telecommunication degradation can substantially reduce recognition performance, making even high-performing ASR models impractical under severe conditions. For example, the WER of the best-performing model increases from 0.23 to 0.79 under severe telecommunication degradation, corresponding to a relative increase of 243% in recognition errors. We further investigate the effects of different noise and channel distortions and show that scaling training data and applying carefully designed telecommunication-aware augmentation substantially improve robustness. In particular, our best training configuration achieves a 23.6% relative WER reduction under extreme noise conditions. Together with the release of our telecommunications-domain data, these findings provide a reproducible benchmark for measuring progress in Amharic ASR while highlighting open challenges in developing robust speech technologies for real-world deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「基准在录音棚、应用在电信」是所有语音评测的系统性偏差。</p>
+<hr>
+<h3 id="paper-10">10. RouterWorld: Scaling Conversational AI with Latency-Aware LLM Routing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.26511" rel="noopener noreferrer" target="_blank">2610.26511</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Jinyang Li, Denis Emelin, Simone Tedeschi, Weiwei Cheng, Cristina Morariu, Haytham Assem, Jens Lehmann, Emine Yilmaz, Angus Addlesee</p>
+<p><strong>Affiliation</strong>: 1The University of Hong Kong | 3Centre for Artificial Intelligence, University College London | †Work done while at Amazon</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Conversational AI systems built on Large Language Models (LLMs) require routing mechanisms that balance answer quality and response latency at scale. However, existing LLM routing benchmarks assume full observability of all candidate model outcomes, under-emphasize latency as a first-class metric, and fragment evaluation across heterogeneous protocols misaligned with real-world settings. We introduce RouterWorld, a comprehensive benchmark for LLM routing in conversational GenAI. RouterWorld unifies 371k single-turn responses and 76k multi-turn agentic trajectories, adopts natural user interactions with a standardized LLM-as-a-judge protocol, and decouples efficiency from transient pricing via hardware-grounded latency annotations. Crucially, RouterWorld formalizes routing under partial observability through two setups: Cold-Start, which restricts learning to sparse, static logs, and Voyager, which models continuous data streams where routing decisions shape future training distributions. Evaluating 13 routing baselines, we find that most routers over-emphasize accuracy while ignoring latency under partial observability. Code and benchmark data are publicly available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 「完全可观测性假设」是路由评测与真实部署的一处脱节。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-20">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

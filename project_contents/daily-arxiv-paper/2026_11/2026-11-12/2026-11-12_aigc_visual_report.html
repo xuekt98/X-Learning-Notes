@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-12 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-12">← Daily arXiv Digest</a><span>/</span><span>2026-11-12</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-12 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>15</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 15 篇</summary><a href="#paper-1">1. Few-Step Streaming Video Generation via Condition Shifting</a>
+<a href="#paper-2">2. UGG: Unified Generative Geometry Model</a>
+<a href="#paper-3">3. Continuous Angular Control in Text-to-Image Generation via Geometric Token Encoding</a>
+<a href="#paper-4">4. Robust Flow Matching under Target Corruption and Label Noise</a>
+<a href="#paper-5">5. UniWeaver: Harnessing Unified Multimodal Models for Interleaved Text-Image Generation</a>
+<a href="#paper-6">6. FlashMotion: Ultra-Fast Long-Term 3D Motion Generation</a>
+<a href="#paper-7">7. Plug-and-Play ADMM for Inverse Problems with Flow Matching Denoiser</a>
+<a href="#paper-8">8. TaoMate-R1: Temporal Role Specialization for Streaming Multi-Reference Video Generation</a>
+<a href="#paper-9">9. Forward-Value Discretization: Faster Stochastic Diffusion Sampling Without High-Order Approximation</a>
+<a href="#paper-10">10. RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents</a>
+<a href="#paper-11">11. RF3DGS: Reflection-Free 3D Gaussian Splatting with Self-Priors</a>
+<a href="#paper-12">12. Hint, Not Hole: Localization-Robust Video Overlay Removal</a>
+<a href="#paper-13">13. DroneSegEdit: Adapting Pretrained Generative Editors for UAV Segmentation with Language-Grounded Verification</a>
+<a href="#paper-14">14. Location Matters: Sparse Latent-Variance Attacks for Face Privacy against Diffusion Personalization</a>
+<a href="#paper-15">15. Multimodal Judges Flag, Humans Decide: A Review-and-Edit Framework for AI-Generated Product Video Ads</a></details></aside><article><h3 id="paper-1">1. Few-Step Streaming Video Generation via Condition Shifting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14033" rel="noopener noreferrer" target="_blank">2611.14033</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, few-step-sampling, streaming-video, condition-shifting, distillation, Tsinghua University | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Deyuan Liu; Jungang Li; Kaiwen Zheng; Kai Jiang; Jintao Chen; Yaole Wang; Ming Lin; Tao Lin; Jianfei Chen; Jun Zhu; Jintao Zhang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Shengshu Technology; Westlake University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step sampling reduces the cost of streaming video generation. Distribution Matching Distillation (DMD) supervises few-step generators with a separate fake-score network, which adds training memory and computation and must track the evolving generator. We extend APEX to streaming video by using condition shifting to estimate the velocity field of the generated distribution within the generator. The original text condition selects generation, while a shifted condition selects fake estimation using the same parameters. This removes the independent fake network while retaining S2-Avatar&#39;s frozen reference teacher, Self-Replay Forcing, and perceptual regularization. We evaluate APEX on 180-second videos using three backbone evaluations per block and a one-step spatial Refiner, with a 70-case human study and a 320-case StreamAV-Bench comparison. Compared with S2-Avatar, APEX achieves higher video instruction fulfillment on the Progressive track (3.856 versus 3.831) and higher visual aesthetics across both tracks (0.641898 versus 0.632606). Human raters favor APEX most strongly on instruction following, with +30.0% net preference, followed by consistency and video quality at +4.3% each. Motion quality favors S2-Avatar, audiovisual synchronization is predominantly tied, and usability is unchanged. Separate measurements under matched training settings show 4.4% lower peak allocated GPU memory per GPU and 9.2% shorter mean iteration time than DMD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本 direction 最高分 9.0：用 condition shifting 让同一套参数同时承担生成与假分布估计，去掉 DMD 的独立 fake 网络，训练峰值每卡显存降 4.4%、平均单次迭代时间短 9.2%，180 秒长视频只用 3 次骨干 NFE 加一步 2× Refiner。</p>
+<hr>
+<h3 id="paper-2">2. UGG: Unified Generative Geometry Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14440" rel="noopener noreferrer" target="_blank">2611.14440</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, unified-geometry, 4d-scene, diffusion-forcing, depth-estimation, Harvard University | <strong>Categories</strong>: cs.CV, cs.LG, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Amani Kiruga; Zhiyi Li; Ruojin Cai; Hansen Lillemark; Xiaoshan Wu; Ayush Tewari; Yilun Du</p>
+<p><strong>Affiliation</strong>: Harvard University; University of Cambridge</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Understanding 4D scenes is a core challenge in visual intelligence, requiring models to jointly capture scene geometry, appearance, and dynamics from partial observations. However, existing approaches are subdivided into feedforward models for direct geometric prediction, and generative models for visual synthesis. We introduce UGG, a unified framework for 4D scene understanding that jointly models RGB video and geometric representations such as depth and camera pose. By assigning different noise levels across modalities and time, UGG formulates visual generation and geometric prediction as conditional completion within a single generative model. This flexible formulation enables the model to learn from diverse, heterogeneous datasets with different subsets of geometric and visual annotations. Furthermore, our generative formulation enables inference-time search over multiple plausible scene hypotheses, using geometric evidence extracted from observed RGB frames to improve geometric prediction without ground truth geometry. We demonstrate UGG&#39;s effectiveness over non-unified baselines across camera-controlled video generation, depth estimation, and camera pose prediction, including in challenging sparse observation settings. Code and visualizations are available at <a href="https://ugg-model.github.io/" rel="noopener noreferrer" target="_blank">https://ugg-model.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 把 RGB 视频、深度与相机位姿建模成同一个生成模型的条件补全，ScanNet++ 稠密深度 Abs Rel 0.073、δ&lt;1.25 0.952，稠密位姿 ATE 从 Geo4D 的 0.190 降到 0.087，并支持推理期多假设搜索。</p>
+<hr>
+<h3 id="paper-3">3. Continuous Angular Control in Text-to-Image Generation via Geometric Token Encoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13172" rel="noopener noreferrer" target="_blank">2611.13172</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, geometric-control, angle-encoding, text-to-image, controllable-generation, Bilkent University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Furkan Güzelant; Basavaraj Sunagad; Aysegul Dundar; Adam Kortylewski</p>
+<p><strong>Affiliation</strong>: Bilkent University; CISPA Helmholtz Center for Information Security; University of Freiburg</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image diffusion models can render a photorealistic analog clock but cannot control the time it displays. Across four pretrained models, fewer than 1% of generated clocks place both hands within 6 degrees of the requested time; the models instead collapse onto visually dominant configurations such as the canonical 10:10 pose. The same failure appears when a specific fraction of a circular object is requested, where models return complete or conventionally sliced objects. We observe that these two failures share a geometric structure: both target quantities can be parameterized by angular variables. We introduce a geometric token encoding framework that conditions generation directly on these angles. Each angular component is encoded as a periodic sine-cosine feature and projected into a role-specific token embedding that is injected into the prompt before a frozen text encoder. To spatially ground these tokens without requiring localization input at inference, we introduce Stochastic Localization Relaxation (SLR), which stochastically relaxes attention supervision from component-level to object-level to unconstrained localization during training. For clocks, we additionally introduce a hand-swap preference objective that discourages assigning the correct angles to the wrong hand roles. On analog clocks our method reaches 63-78% Acc@6 degrees across evaluation methods, compared with below 1% for the baselines. On circular-fraction generation, it achieves 89.5% Acc@0.10, while maintaining 88.8% on unseen object categories and 84.9% on unseen target values, compared with roughly 20% for pretrained baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把钟表时间、扇形比例这类角度量编码成正弦余弦对再投影成角色专属 token 注入提示，四个预训练模型上双指针 6 度内命中率原本不足 1%，本方法做到 63%–78%，分数生成 Acc@0.10 达 89.5%。</p>
+<hr>
+<h3 id="paper-4">4. Robust Flow Matching under Target Corruption and Label Noise</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13324" rel="noopener noreferrer" target="_blank">2611.13324</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, robust-flow-matching, label-noise, target-corruption, sample-reweighting, KTH Royal Institute of Technology | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Mert Can Kurucu; Erik Englesson; Hossein Azizpour</p>
+<p><strong>Affiliation</strong>: KTH Royal Institute of Technology; Istanbul Technical University; University of Cambridge; Science for Life Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Flow Matching (FM) is a strong framework for generative modeling due to its stable training and efficient sampling. However, FM assumes clean target data and labels, an assumption often violated in practice. We formulate FM training as a time-dependent regression problem over conditional vector fields and analyze how the two corruption types affect the objective: i) target corruption adds a time-dependent residual term that grows with time, ii) label noise causes updates to the wrong class-conditional vector field. Based on this analysis, we propose to improve FM robustness by mapping corruption-specific residual scores to sample weights. For target corruption, we propose the Temporal Residual Score (TRS), which emphasizes residual magnitudes at intermediate-to-late FM times, where clean and corrupted samples are more separable. For label noise, we propose the Comparative Conditional Score (CCS), which compares the residual of the observed class-conditional vector field against alternative class-conditional vector fields for the same trajectory and velocity target. Experiments across controlled corruption settings and real-world noisy labels show that the proposed methods improve robustness over standard FM and robust-training baselines, supporting corruption-specific residual structure as a practical basis for robust FM.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 把流匹配训练看成时间依赖的回归问题，分解出目标污染与标签噪声两类残差结构并给出 TRS 与 CCS 两种重加权：目标污染下 W2 由 1.199 降到 0.434、MMD 由 0.279 降到 0.048，标签噪声下类均 W2 最多再降 87%。</p>
+<hr>
+<h3 id="paper-5">5. UniWeaver: Harnessing Unified Multimodal Models for Interleaved Text-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13530" rel="noopener noreferrer" target="_blank">2611.13530</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, unified-multimodal, interleaved-generation, planning-harness, visual-feedback, Ohio State University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Hongxu Chen; Zixuan Zhong; Donghao Zhou; Haodong Li; Xiaomin Yu; Tianhao Li; Shiyao Yu; Zhongwei Wan; Pheng-Ann Heng</p>
+<p><strong>Affiliation</strong>: Ohio State University; University College London; Chinese University of Hong Kong; HKUST (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified multimodal models (UMMs) have opened up new possibilities for generating rich interleaved text-image content. However, they generally lack native support for coordinating the two modalities, and translating coarse user requests into coherent multimodal compositions also requires explicit planning. We propose UniWeaver, a structured, model-agnostic harness framework that integrates multimodal planning, generation, and visual feedback to produce coherent interleaved outputs. To train UMMs for this task, we construct UniWeaver-10K, a dataset of 10,000 tasks across 20 task families, paired with execution trajectories guided by UniWeaver. We also introduce UniWeaver-Bench, a task-oriented benchmark systematically assessing text coverage, writing quality, visual coverage, and image-text alignment. Experiments show that UniWeaver achieves state-of-the-art performance and improves interleaved text-image generation across multiple UMM backbones.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 交错图文生成在统一多模态模型上长期缺少模态协同与显式规划，UniWeaver 用规划、生成、视觉反馈三段式模型无关框架，在 120 任务评测集上把 BAGEL 从 27.7 提到 58.9、OmniGen2 从 27.9 提到 52.7，且无需参数更新。</p>
+<hr>
+<h3 id="paper-6">6. FlashMotion: Ultra-Fast Long-Term 3D Motion Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13626" rel="noopener noreferrer" target="_blank">2611.13626</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, motion-generation, meanflow, bimamba, few-step-sampling, Tencent IEG Motus Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Kaixing Yang; Xulong Tang; Ronghui Li; Xiangyue Zhang; Ziqiao Peng; Mingshuang Luo; Chenxi Zhao; Haoyu Wu; Ju Fan; Hongyan Liu; Puwei Wang; Zijiao Zeng</p>
+<p><strong>Affiliation</strong>: Tencent IEG Motus Group; Tsinghua University; The University of Texas at Dallas; Wuhan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D human motion generation plays a crucial role in game development, extended reality (XR), digital humans, and embodied simulation. Beyond motion generation, practical pipelines include rigging, retargeting, and rendering, making ultra-fast long-term 3D motion generation without compromising quality valuable for real-time interactive applications. Despite promising progress, high-quality long-horizon motion generation under tight inference budgets remains challenging, owing to 2 coupled bottlenecks: (1) generative strategies that require many sampling steps for high-quality 3D motion generation and (2) model architectures with substantial per-step computational and memory costs for long sequences. We present FlashMotion, a co-designed framework for high-quality long-horizon 3D motion generation under a strict inference budget, covering text-to-motion, music-to-dance, and speech-to-gesture tasks. To enhance trajectory-level efficiency, we introduce a 3D motion-space MeanFlow formulation with kinematic and dynamic consistency constraints for few-step generation, together with an Adaptive Soft masking mechanism for temporally coherent motion editing. To improve per-step efficiency, we design a lightweight non-autoregressive BiMamba architecture with condition-guided state selection and AdaIN-based condition fusion mechanism, enhancing cross-modal alignment and generalization to longer motion sequences. Extensive experiments demonstrate that FlashMotion achieves overall state-of-the-art performance in both quality and efficiency across text-to-motion, speech-to-gesture, and music-to-dance generation. Code is available at FlashMotion (<a href="https://github.com/Sun-Happy-YKX/FlashMotion" rel="noopener noreferrer" target="_blank">https://github.com/Sun-Happy-YKX/FlashMotion</a>).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 在 3D 动作生成上同时优化采样步数与单步成本：3D 运动空间 MeanFlow 配运动学与动力学一致性约束做到 1 步或 4 步采样，轻量非自回归 BiMamba 骨干约 60M 参数，BABEL 上 4 步结果 FPS@10K 达 46303，远超 MMM 的 1350。</p>
+<hr>
+<h3 id="paper-7">7. Plug-and-Play ADMM for Inverse Problems with Flow Matching Denoiser</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13742" rel="noopener noreferrer" target="_blank">2611.13742</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, plug-and-play, inverse-problems, admm, flow-matching, TH Wurzburg-Schweinfurt | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Dibyanshu Kumar; Magda Gregorova</p>
+<p><strong>Affiliation</strong>: TH Wurzburg-Schweinfurt, CAIRO; University of Wurzburg</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Plug-and-Play (PnP) methods with generative priors have achieved strong performance in inverse problems, with recent flow matching models enabling fast and scalable reconstruction. However, a key challenge in PnP methods is maintaining consistency between data fidelity updates and the learned generative prior, as data-consistency steps can move iterates away from the flow trajectory. We propose an ADMM-based PnP framework for flow matching priors that enforces stronger consistency between the measurement model and the prior through auxiliary variables and dual updates. In addition, we introduce a trajectory correction mechanism that restores consistency with the flow via a combination of deterministic and stochastic projections. Our method provides a more principled integration of flow priors within PnP frameworks, achieving high-quality reconstructions with reduced computational cost.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把流匹配先验接入即插即用逆问题求解时，数据一致性更新会让迭代点脱离流轨迹，该文用 ADMM 辅助变量加轨迹修正把一致性拉回，AFHQ-Cat 超分单批 4 图只要 12.81 秒、1.79GB 显存，远优于 Flow Priors 的 75.59 秒、34.21GB。</p>
+<hr>
+<h3 id="paper-8">8. TaoMate-R1: Temporal Role Specialization for Streaming Multi-Reference Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14307" rel="noopener noreferrer" target="_blank">2611.14307</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, streaming-video, multi-reference, lora-adapter, temporal-role, Alibaba Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Qijun Gan; Chenwei Zhang; Xinyang Li; Meiguang Jin; Junfeng Ma</p>
+<p><strong>Affiliation</strong>: Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming multi-reference video generation establishes a scene from specified people and objects, then continues it under changing instructions. We introduce TaoMate-R1, a streaming multi-reference generator that organizes adaptation parameters through temporal role specialization. It assigns separate low-rank adapters to scene establishment and continuation on a frozen backbone. Each adapter performs both denoising and context writing for its role; Self Gradient Forcing jointly trains the roles through the history they construct. This allocation contrasts with operation-based specialization, which separates denoising from context writing across all chunks. A fixed-replay gradient analysis characterizes the update directions admitted by the two sharing schemes. On 32 multi-reference cases, we compare the schemes at the same two-adapter budget. Across ten approximately two-minute streams with changing instructions and shared teacher-audio conditioning, TaoMate-R1 reduces the mean boundary luminance jump from 1.96 to 0.613, with higher boundary feature similarity. It also achieves higher mean CLIP and DINO temporal similarity across short interactions, long streams, and public reference compositions. These results support grouping adaptation parameters by scene establishment and continuation for streaming multi-reference generation. Our code and model are released at <a href="https://github.com/TaoLiveAIGC/TaoMate-H3" rel="noopener noreferrer" target="_blank">https://github.com/TaoLiveAIGC/TaoMate-H3</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 流式多参考视频生成里把适配参数按时间角色而非按操作划分：同样两个 rank-128 低秩适配器的预算下，十条约两分钟长流的指令边界亮度跳变从 1.96 降到 0.613，且 CLIP 与 DINO 时序相似度更高。</p>
+<hr>
+<h3 id="paper-9">9. Forward-Value Discretization: Faster Stochastic Diffusion Sampling Without High-Order Approximation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14328" rel="noopener noreferrer" target="_blank">2611.14328</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, diffusion-sampler, forward-value, first-order-convergence, training-free, Chinese University of Hong Kong | <strong>Categories</strong>: cs.AI, cs.LG, stat.ML | <strong>Pages</strong>: 76</p>
+<p><strong>Authors</strong>: Yuchen Jiao; Na Li; Changxiao Cai; Yuting Wei; Gen Li</p>
+<p><strong>Affiliation</strong>: Chinese University of Hong Kong; University of Michigan, Ann Arbor; Wharton School, University of Pennsylvania</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Stochastic diffusion samplers often require substantially more neural function evaluations (NFEs) than deterministic samplers to achieve comparable sample quality. Although higher-order discretization accelerates deterministic sampling, its benefits for stochastic sampling remains unclear. We establish matching upper and worst-case lower bounds showing that stochastic samplers with higher-order approximations remain first-order convergent, even with exact score functions. Thus, increasing the approximation order does not generally improve the convergence order. Motivated by this limitation, we introduce forward-value discretization, a training-free framework that evaluates the data/noise prediction model at a lookahead estimate constructed from previous predictions. For deterministic sampling, the resulting Forward DPMSolver (F-DPMSolver), improves sample quality at low NFE budgets through its DDIM-based variant, despite remaining first-order convergent. For stochastic sampling, we develop Forward DDPM (F-DDPM), which evaluates the model at a cleaner lookahead point adjusted for subsequent noise injection. This estimate reuses both the previous model prediction and the previously injected noise. Both variants admit first-order convergence guarantees with one model evaluation per iteration. Across CIFAR-10, ImageNet, FFHQ, and LSUN, F-DDPM consistently achieves lower FID than the evaluated stochastic baselines at matched NFE budgets. With 1.5 times as many NFEs as deterministic baselines, it achieves competitive sample quality, narrowing the practical efficiency gap between stochastic and deterministic sampling. Code is available at <a href="https://github.com/Na-Li66/F-DDPM" rel="noopener noreferrer" target="_blank">https://github.com/Na-Li66/F-DDPM</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 证明随机扩散采样器即便用高阶近似仍是一阶收敛，于是改走训练无关的前瞻值离散化：在每次迭代只做一次模型评估的前提下把评估点挪到更干净的前瞻位置，跨 CIFAR-10、ImageNet、FFHQ、LSUN 同 NFE 下 FID 全面更低。</p>
+<hr>
+<h3 id="paper-10">10. RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13955" rel="noopener noreferrer" target="_blank">2611.13955</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, latent-coding, tokenizer-robustness, log-snr, diffusion-latents, DGIST | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Hyunseok Jeong; Jaeho Jeon; Young-Sik Kim</p>
+<p><strong>Affiliation</strong>: DGIST; Daegu, Republic of Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Latent diffusion models decode approximately correct latents, making decoder sensitivity to perturbations relevant to image quality. After whitening, forward diffusion corrupts every direction at the same signal-to-noise ratio (SNR), despite unequal decoder sensitivities. We study an invertible linear layer between the encoder and diffusion process that shifts each direction&#39;s log-SNR. Its linear minimum mean-square-error (LMMSE) recovery risk has an exact spectral expression for any whitened latent distribution. Under an energy budget and a floor ensuring invertibility, minimizing decoder-sensitivity-weighted LMMSE risk integrated over the diffusion schedule yields a unique optimal allocation. The layer aligns with the decoder&#39;s expected pullback metric and equalizes marginal risk reduction across directions, computed by a deterministic spectral solver. At large budgets, the allocation follows a power law in sensitivity whose exponent is determined by the low-SNR tail of the loss weighting: one half for noise prediction and two thirds for data prediction under the cosine schedule, with a crossover on truncated schedules. We instantiate this principle as RB-LDC using Jacobian-based sensitivity estimates. On ImageNet at 256 x 256 resolution with SD-VAE and VA-VAE, trained RB-LDC improves reconstruction from noisy latents over budget-matched isotropic coding in all four metrics and five coding configurations, averaged over 15 SNRs and three pipeline seeds. It reduces average perturbed FID by 17.1 for VA-VAE block-local coding while preserving clean reconstruction. We also report intermediate SNRs where perturbed FID worsens. With a frozen diffusion model, RB-LDC yields lower FID point estimates in all 12 tested combinations of sampling progress and channel SNR under corruption during sampling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 白化后前向扩散对各方向施加同一信噪比，但解码器对各方向敏感度不同；该文在编码器与扩散之间插一层可逆线性层重新分配各方向 log-SNR，ImageNet 上平均扰动 FID 降低 17.1 且干净重建保持不变。</p>
+<hr>
+<h3 id="paper-11">11. RF3DGS: Reflection-Free 3D Gaussian Splatting with Self-Priors</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13772" rel="noopener noreferrer" target="_blank">2611.13772</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-visual, 3d-gaussian-splatting, reflection-removal, self-supervision, benchmark, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Qiang Wen; Guotao Meng; Junhong Ruan; Hongyu Liu; Chenyang Lei; Qifeng Chen</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; Huawei Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D reflection removal is crucial in applications demanding high-fidelity visualization, such as museum exhibitions. In this work, we propose Reflection-Free 3D Gaussian Splatting (RF3DGS), a novel method for superior reflection removal. RF3DGS exclusively leverages a widely-adopted photometric prior for reflection removal: that the minimum pixel intensity across multi-view images corresponding to the same 3D point strongly correlates with reflection-free information. However, generalizing this principle to a 3D Gaussian Splatting within a multi-view context is non-trivial. To address this, RF3DGS first optimizes a vanilla 3DGS model using a geometric prior to estimate a coarse, reflection-free depth map for each view. Leveraging these depth maps and photometric prior, a 3D warping process aggregates reflection-free information from auxiliary views to construct a clean transmission pseudo-label for a given reference view. This pseudo-label provides a robust self-supervised signal for optimization. We further introduce an Adaptive Twin Rendering (ATR) loss to synergistically utilize this pseudo-label while preserving high-frequency details from the original, reflection-degraded images. By adeptly fusing these internal 3D self-priors with the ATR loss, RF3DGS demonstrates state-of-the-art reflection removal performance across both synthetic and real-world scenarios. Furthermore, we establish the first 3D reflection removal benchmark, based on the Unity rendering engine, for rigorous quantitative evaluation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 3D 高斯泼溅做去反射时沿用多视角同点最小像素强度这一光度先验：用几何先验估粗深度后做 3D warping 构造干净透射伪标签，并以自适应双渲染损失联合监督，同时给出首个基于 Unity 的 3D 去反射基准，含 45 个评测样例。</p>
+<hr>
+<h3 id="paper-12">12. Hint, Not Hole: Localization-Robust Video Overlay Removal</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13711" rel="noopener noreferrer" target="_blank">2611.13711</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-inpainting, overlay-removal, hint-channel, streaming-pipeline, Malanshan Audio &amp; Video Laboratory | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Dongyang Zhang; Wei Zhang; Renjie Zou; Zhiwei Huang</p>
+<p><strong>Affiliation</strong>: Malanshan Audio &amp; Video Laboratory</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video overlay removal recovers the scene beneath burned-in subtitles, karaoke lyrics, titles, credits, logos and watermarks. Generative video models now fill a known region convincingly, but in practice the region comes from a detector or a segmenter, and it is wrong in both directions: it misses strokes, halos, whole frames and whole objects, and it covers background between characters, around boxes and on genuine scene text. Erasers that treat the mask as a hole, regenerating inside and copying outside, inherit every one of these errors. We present HintErase, which treats localization as a hint, not a hole. The model sees the full, unmasked video together with a hint channel; during training the hint is corrupted the way real localizers fail, while supervision follows the true overlay. The result is a single model that removes overlay the hint missed, keeps background the hint wrongly covered, and is trained to keep genuine scene text even when the hint lands on it. For full-length releases, a streaming pipeline handles interlaced sources, shot cuts, missed and jittering hints, paste-back and audio, with memory independent of the length of the video. This report describes the approach, the pipeline that turns it into full-length deliveries, and qualitative results; video results, with input, hint and output side by side, are on the project page.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 视频叠加层擦除里，检测器给的掩码本就有漏笔画、糊边与误盖背景，把掩码当洞去重生成会连背景一起丢；该文把定位当成提示而非洞，训练时按真实定位器失败方式污染提示，交付侧用 81 帧窗口流式处理且内存与视频长度无关。</p>
+<hr>
+<h3 id="paper-13">13. DroneSegEdit: Adapting Pretrained Generative Editors for UAV Segmentation with Language-Grounded Verification</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13890" rel="noopener noreferrer" target="_blank">2611.13890</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, uav-segmentation, generative-editor, lora, language-grounded-verification, Fudan University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Dehua Chen; Long Xin; Jiangtao Wei</p>
+<p><strong>Affiliation</strong>: Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent work has shown that pretrained image generators can support diverse visual tasks. Yet directly applying them to language-guided unmanned aerial vehicle (UAV) segmentation exposes a key limitation: a plausible mask may correspond to the wrong instance among small and repeated objects. We call this mismatch between mask rendering and expression-level target selection the Grounding-Rendering Gap. We present DroneSegEdit, which combines RGB proposal rendering with language-grounded, proposal-constrained verification to select supported foreground while retaining rendered geometry. DroneSegEdit adapts the open-weight LongCat-Image-Edit model using task-specific LoRA and fixed color-to-label decoding. For referring segmentation, a Language-Grounded Spatial Verifier (LGSV) reads hierarchical states from the frozen multimodal large language model backbone to derive expression-conditioned spatial evidence, which is mapped back to the rendered proposal without introducing foreground outside it. On RIS-LAD, DroneSegEdit reaches a new state of the art at 52.78 mIoU, 7.16 points above the previous best. It remains competitive overall on UAVid-RIS and VDD-RIS, with its clearest class-wise gains on compact, application-relevant categories, notably vehicles and humans. A separate verifier-free experiment extends the RGB interface to full-scene parsing: a task-specific adapter jointly renders all classes from one task-level instruction without enumerating class names or palette colors.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 把预训练生成式编辑器改造成无人机分割工具：先渲染 RGB 掩码提案再由语言接地验证器在提案内筛选，RIS-LAD 上取得 52.78 mIoU、54.01 oIoU，比此前最好方法高 7.16 个点，验证把精度从 52.93 提到 62.10 而召回几乎不变。</p>
+<hr>
+<h3 id="paper-14">14. Location Matters: Sparse Latent-Variance Attacks for Face Privacy against Diffusion Personalization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14254" rel="noopener noreferrer" target="_blank">2611.14254</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, face-privacy, adversarial-protection, diffusion-personalization, sparse-perturbation, National University of Singapore | <strong>Categories</strong>: cs.CR, cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Shuting Yang; Shuxin Li; Linyan Dai; Xinwei Zhang; Dong Huang; Renyang Liu; See-Kiong Ng</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Nanyang Technological University; The Hong Kong Polytechnic University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-image diffusion models can learn and reproduce an individual&#39;s identity from only a few reference photos, creating risks of unauthorized and misleading content generation. Proactive defenses address this risk by adding adversarial perturbations to facial images before release, thereby disrupting identity acquisition during downstream personalization. However, existing methods typically rely on dense <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi mathvariant="normal">∞</mi></msub></mrow><annotation encoding="application/x-tex">L_\infty</annotation></semantics></math></span>-bounded perturbations, whose accumulated distortions can become visible around facial structures. Recent methods improve protected-image quality, but often at the cost of reduced protection effectiveness. In this paper, we propose Sparse Encoder Attack on Latent Variance (SEAL), a sparse adversarial protection framework that modifies only 5% of the spatial locations in a facial image. SEAL combines a differentiable top-k masking scheme that jointly optimizes perturbation locations and values with a variance-oriented objective over the frozen VAE encoder&#39;s latent distribution to disrupt identity-consistent representations. A saliency-guided dispersion penalty further discourages perturbation concentration in perceptually salient facial regions. Experiments on CelebA-HQ and VGGFace2 show that SEAL achieves the best protected-image quality among the compared methods, exceeding 41 dB PSNR with 0.97 SSIM and at most 0.07 LPIPS, while reducing identity similarity to at most 0.15 after diffusion personalization. These results demonstrate that sparse location optimization enables strong identity protection while preserving high visual quality. Code and data are available at <a href="https://github.com/Lvxan/SEAL" rel="noopener noreferrer" target="_blank">https://github.com/Lvxan/SEAL</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 扩散个性化只需少量参考图就能复现人脸身份，SEAL 只改人脸图像 5% 的空间位置，靠可微 top-k 掩码联合优化位置与幅度并打击 VAE 潜变量方差，个性化后身份相似度降到 0.15 以下，同时 PSNR 超过 41dB、SSIM 0.97、LPIPS 不超过 0.07。</p>
+<hr>
+<h3 id="paper-15">15. Multimodal Judges Flag, Humans Decide: A Review-and-Edit Framework for AI-Generated Product Video Ads</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.13178" rel="noopener noreferrer" target="_blank">2611.13178</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-visual, video-ad-review, multimodal-judge, human-in-the-loop, review-and-edit, Anoki | <strong>Categories</strong>: cs.CV, cs.HC, cs.MM | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Anoubhav Agarwaal; Sukesh Perla; Karthikeyan Mohanraj; Susmita Ghose</p>
+<p><strong>Affiliation</strong>: Anoki Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generative pipelines can now turn every product page of an e-commerce catalog into a short video ad, but deciding whether such an ad is usable is not one good-or-bad call. We describe how we operationalized the review and editing of these ads so that both can keep pace with generation: reviewers go through each ad scene by scene and answer six questions, on the product, scene quality, pronunciation, script, sound and captions; judges built from vision-language, speech and language models file each finding under the matching question, and reviewers accept or reject each finding and add what the judges missed. Each confirmed issue then opens an edit tool matched to it. The questions and the routing from a finding to its fix do not depend on the models that generate the ad. Across 120 ads from our pipeline, reviewed with judge findings on screen, reviewers marked the product wrong on 60% of scenes, and script, caption or sound problems on under 10% each. On 60 of these ads, they marked the product wrong on 58% of scenes, far more than the 26% marked by two reviewers who later saw the ads with the judges hidden; one reviewer who saw the ads both ways marked 57% with judge findings and 19% without. On 120 blind-labeled scenes, a product judge that watches the clip with the catalog photos reached AUC 0.84, while video-quality and photo-similarity scores were close to chance. We tune the judges for recall: the product judge catches nearly all defects but also flags many clean scenes, so reviewers decide; together, the judges widen what reviewers mark and reviewers add what the judges miss. Without judge findings, one reviewer&#39;s marking faded over a session. We release a review-portal template and our review data (120 ads and 562 scenes with judge findings and human marks, plus 120 blind-labeled scenes with baseline scores) at <a href="https://github.com/anoubhav/ad-review-and-edit" rel="noopener noreferrer" target="_blank">https://github.com/anoubhav/ad-review-and-edit</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 电商目录页批量生成的产品短视频需要逐场景审核，论文把审片拆成产品、场景质量、发音、脚本、声音、字幕六个问题，让多模态判官按问题归类线索并由人工逐条裁决：120 条广告 562 个场景里人工判定产品错误占 60%，产品判官 AUC 0.84。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-12">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

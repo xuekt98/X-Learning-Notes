@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-13 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-13">← Daily arXiv Digest</a><span>/</span><span>2026-11-13</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-13 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>20</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 20 篇</summary><a href="#paper-1">1. Fast Inference-Time Policy Refinement via Action-Affine World Models</a>
+<a href="#paper-2">2. The Posterior-Prior Epistemic Gap: When World Model Imagination Fails to Carry Task-Relevant Signals</a>
+<a href="#paper-3">3. FOE-Dreamer: Deployment-Efficient Learning of Cyber Defense Policies in Operational Networks</a>
+<a href="#paper-4">4. FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching</a>
+<a href="#paper-5">5. TyphoonWorld: A Residual Token World Model for Probabilistic Forecasting of Typhoon Imagery</a>
+<a href="#paper-6">6. From Forecasting to World Modeling: Can Temporal Foundation Models Recover Causal Response?</a>
+<a href="#paper-7">7. Multi-View 3D Reconstruction Using V-JEPA Features</a>
+<a href="#paper-8">8. Learning Low-Latency Action Verification for Frozen Vision-Language-Action Models</a>
+<a href="#paper-9">9. Scaling VLA Serving Under Robotic Execution Constraints</a>
+<a href="#paper-10">10. ILA: A Transferable Interface-Level Adapter for Compliant Humanoid Motion Tracking</a>
+<a href="#paper-11">11. Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation</a>
+<a href="#paper-12">12. Autonomous Trail Racing with a Bicycle Robot</a>
+<a href="#paper-13">13. EMS-Nav: Embodied Multi-Scale Navigation</a>
+<a href="#paper-14">14. DroneDiffusion: Uncertainty-Guided Diffusion Path Planner for UAV Navigation</a>
+<a href="#paper-15">15. SPIRE: Task-agnostic embodied continual learning through autonomous situation inference and causal motor-primitive reuse</a>
+<a href="#paper-16">16. Can I join you? Extended Social Force Based Model with Predictive Control and Barrier Functions for Humanoid Group Repositioning Amidst Obstacles</a>
+<a href="#paper-17">17. APG-Planner: Learning Vision-Based High-Speed Trajectory Planning via Analytic Policy Gradient</a>
+<a href="#paper-18">18. CARE-Drive: Coupled Alternating Refinement for Ego-trajectories</a>
+<a href="#paper-19">19. From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting</a>
+<a href="#paper-20">20. CrowdMAPS: Crowdsourcing Multiple Actions per State for Real-World Imitation Learning</a></details></aside><article><h3 id="paper-1">1. Fast Inference-Time Policy Refinement via Action-Affine World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15011" rel="noopener noreferrer" target="_blank">2611.15011</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, action-affine, inference-time-refinement, convex-qp, diffusion-policy, Tsinghua University | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Run Wang; Yilin Mo; Liang Wu</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Imitation policies can perform complex manipulation, yet small execution errors can accumulate and cause failure. Refinement can correct these errors, but existing approaches often require additional on-policy learning or costly online planning. Our key insight is that a pretrained policy already supplies a useful nominal behavior: refinement can focus on predicting how small action corrections change its outcome. We therefore learn this local response in a form that is cheap to optimize. Our \textit{action-affine world model} (A\textsuperscript{2}WM) learns local action sensitivities offline from action-perturbed policy rollouts. Given interaction history and a policy proposal, it predicts task-relevant geometry as a nominal trajectory plus a linear response to corrections. It predicts the full planning horizon directly, avoiding the propagation of intermediate errors through recursive model evaluations. Quadratic penalties on predicted task errors and linear correction constraints then yield a cheap convex quadratic program (QP). Online refinement requires one model evaluation and one QP solve, while both policy and model weights remain frozen. Across four simulated manipulation tasks, our framework achieves the highest success rate among evaluated baselines, adding only 3.8 ms of mean refinement overhead per control step, excluding base-policy sampling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 本 direction 分数最高（9.0）的一篇：只学「小幅动作修正如何改变结果」这一局部响应，把名义轨迹与线性修正项一起预测，再解一个凸 QP，线上只需一次模型评估加一次 QP 求解。在 OneLeg、RoundTable、Lamp、PushT 四个仿真操作任务上，平均成功率从冻结扩散策略 DP 的 27.18% 提到 59.51%（OneLeg 75.26%、RoundTable 42.97%、Lamp 41.02%、PushT 78.78%），每控制步额外开销仅 3.80 ms，方法主体是世界模型驱动的在线规划，故入 world_model。</p>
+<hr>
+<h3 id="paper-2">2. The Posterior-Prior Epistemic Gap: When World Model Imagination Fails to Carry Task-Relevant Signals</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14955" rel="noopener noreferrer" target="_blank">2611.14955</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, rssm, active-inference, epistemic-uncertainty, planning, University of Michigan-Dearborn | <strong>Categories</strong>: cs.AI, cs.RO | <strong>Pages</strong>: 7</p>
+<p><strong>Authors</strong>: Jaerock Kwon; Elahe Delavari; Donghyun Kim; Haewoon Nam</p>
+<p><strong>Affiliation</strong>: University of Michigan-Dearborn; Hanyang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Model-based planners that roll out imagined futures assume the transition model faithfully propagates task-relevant signals---a property rarely measured directly. In a single-seed case study of a Recurrent State Space Model world model with active-inference planning in the CARLA driving simulator, we identify a \textbf{posterior-prior gap}---posterior (observation-filtered) states retain obstacle information that imagined rollout states progressively lose: a supervised obstacle probe achieves AUC 0.85 on posterior states, but the same probe applied to imagined prior states shows monotonic decay (AUC 0.85<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span>0.71 over 15 steps; logit separation drops 57%). Because the probe is identical, the decay isolates the transition model---not the representation---as the information bottleneck. Obstacle avoidance drops to 0% without privileged runtime coordinates, and the planner&#39;s own ensemble-based epistemic term does not flag the loss---ensemble disagreement yields AUC 0.52 as an obstacle classifier (chance level), making the failure an unflagged imagination failure---an unknown unknown at planning time. As a secondary contribution, we show that \textbf{task-conditioned weighting of Effective Free Energy components} over the same world model yields lane keeping (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81.2</mn><mo>±</mo><mn>1.8</mn></mrow><annotation encoding="application/x-tex">81.2 \pm 1.8</annotation></semantics></math></span>% route completion) and obstacle avoidance (28/28 avoided, \emph{using privileged coordinates}) in the CARLA simulator, with runtime weight modulation enabling post-evasion centering.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 以 RSSM 世界模型 + CARLA 主动推断规划为对象，直接量化「后验状态知道、想象状态不知道」的落差：同一个监督障碍物探针在后验状态上 AUC 0.85，在 15 步想象先验状态上单调衰减到 0.71、logit 间隔下降 57%；没有特权运行时坐标时避障率跌到 0%，而规划器自带的 5 头集成分歧做障碍分类只有 AUC 0.52（随机水平），即失败不会被自己察觉。分数 8.7 排本 direction 第二。</p>
+<hr>
+<h3 id="paper-3">3. FOE-Dreamer: Deployment-Efficient Learning of Cyber Defense Policies in Operational Networks</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14880" rel="noopener noreferrer" target="_blank">2611.14880</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, model-based-rl, cyber-defense, dreamer, factored-latent, online-training, University of Texas at El Paso | <strong>Categories</strong>: cs.CR, cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yinuo Du; Christopher Kiekintveld</p>
+<p><strong>Affiliation</strong>: University of Texas at El Paso</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autonomous cyber defense is widely studied with deep reinforcement learning, but most work trains policies inside simulators because learning requires many trial-and-error interactions. Simulator-based training carries a fidelity gap: trained policies face authentication delays, partial action failures, service dependencies, and user traffic patterns that the simulator did not represent, and degrade on transfer. Training directly in the network being defended removes the gap but makes every interaction slow and costly, so sample efficiency becomes the binding constraint. Model-based reinforcement learning has reduced sample requirements on games and physical robots by orders of magnitude by planning inside a learned world model, but it has not been applied to defenders trained in operational networks. We present FOE-Dreamer (Factored Opponent-Enhanced Dreamer), a model-based reinforcement learning framework that trains a defender online and directly in a network on cloud infrastructure, without a simulator stage. FOE-Dreamer separates three sources of variation in the latent state: a controllable component driven by defender actions, an exogenous component driven by benign user activity, and an opponent embedding inferred from defender-observable signals alone. Separating the components reduces the variance in policy gradients during planning in imagination. Against two scripted attacker profiles with user activity emulated by the GHOSTS framework on an 8-host OpenStack testbed, FOE-Dreamer trains within a 3-day budget on a single GPU and achieves about 2<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> better episode loss than Rainbow and IQN baselines under matched compute. Both the factoring and the opponent model contribute to the gain, and the learned latents are consistent with the intended separation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 方法上是标准 Dreamer 式模型式 RL 的因子化变体：把潜状态拆成防御者动作驱动、外生用户活动驱动与对手嵌入三部分，在 8 主机 OpenStack 实网上用 GHOSTS 框架模拟用户流量，单 GPU 3 天训练预算内把回合损失做到 Rainbow 与 IQN 两个无模型基线的约一半（好 2×）。应用域是网络防御而非机器人，故分数只有 7.0，排本 direction 末位。</p>
+<hr>
+<h3 id="paper-4">4. FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15488" rel="noopener noreferrer" target="_blank">2611.15488</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, flow-matching, occupancy-prediction, motion-prediction, trajectory-planning, waymo-open-motion, School of Future Science and Engineering | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Chuansheng Dong; Yinxiao Zhan; Zongdian Li; Peng Hou; Jin Wang; Jiayu Fan</p>
+<p><strong>Affiliation</strong>: School of Future Science and Engineering, Soochow University; College of Control Science and Engineering, Zhejiang University; State Key Laboratory of Blockchain and Data Security, Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing methods for predicting surrounding vehicles&#39; forward occupancy may under-approximate the ground-truth occupancy, exposing the ego vehicle to collision risk, or produce overly conservative regions that unnecessarily restrict feasible space and cause planning failures. To address these issues, we propose FloCOS, a conditional flow-matching framework that predicts compact forward occupancy sets with high occupancy coverage. FloCOS represents the forward occupancy set as a time-varying union of half-space convex polygons parameterized by temporal basis coefficients. Conditional flow matching captures the conditional distribution of these coefficients to govern the temporal evolution of the convex components, trained under coverage and union-area losses that penalize missed occupancy and excess area. For downstream trajectory optimization, the predicted nonconvex union is directly incorporated into hyperplane-based collision-avoidance constraints. Evaluations on the Waymo Open Motion Dataset show that FloCOS generates compact forward occupancy sets with high coverage and achieves a higher interaction completion rate than evaluated baselines. Real-world vehicle experiments further confirm its ability to support collision-free planning in interactive scenarios.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 作为本 direction 并列第 3 位（分数 7.0）的一篇：它学的是周围车辆未来占据分布的生成模型，并把这个非凸占据并集直接写进轨迹优化的碰撞约束。Waymo 1000 个测试场景上全时域覆盖率 99.3%、面积比 3.10、交互完成率 85.6%（同族基线 DOS-Ellipse 为 98.8%、3.98、59.1%），属于「学到的未来模型直接服务于规划」的典型形态。</p>
+<hr>
+<h3 id="paper-5">5. TyphoonWorld: A Residual Token World Model for Probabilistic Forecasting of Typhoon Imagery</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18740" rel="noopener noreferrer" target="_blank">2611.18740</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, world-model, residual-modeling, discrete-token, ensemble-forecasting, satellite-imagery, Nanyang Technological University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Xiaoyu Chen; Tianyi Li; Xuanyi Zhang</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; National Academy of Governance; PBC School of Finance</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A satellite forecast of a typhoon should give a low-error picture of the next two days, together with an ensemble whose members are coherent fields and whose spread responds to the storm at hand. A small direct regression network already gives the lowest squared error on held-out storms, so a generative model has to earn its cost through the part of the future that the regression smooths away. We present TyphoonWorld, a discrete-token world model that generates only that part. Conditioned on tokens of the regression forecast, the latest frames and the best-track state at forecast time, it samples residual fields lead by lead, and members add these residuals to the regression center. We compare it under one protocol with per-pixel Gaussian networks, a diffusion model of the same residuals, residuals from other storms and an unconditional token world model, on 276 forecast windows from 46 held-out storms of Digital Typhoon. TyphoonWorld matches the squared error of the regression, lowers the CRPS of the area colder than 220 K, a direct measure of deep convection, by 14 to 39% against every other ensemble, and ties its spread to forecast error as closely as the Gaussian network, with a correlation of 0.78 across windows. It uses 56% of the parameters of the unconditional world model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 分数 6.7，排本 direction 第 5 位。它是名副其实的离散 token 世界模型：47.2M 参数的残差动力学在 46 个留出风暴、276 个预报窗口上，把 220 K 以下深对流区的 CRPS 相对所有其他集合降低 14%–39%，离散度与误差的相关系数 0.78（外部风暴残差只有 0.21），参数量却只有无条件 token 世界模型 129.2M 的 56%。</p>
+<hr>
+<h3 id="paper-6">6. From Forecasting to World Modeling: Can Temporal Foundation Models Recover Causal Response?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15009" rel="noopener noreferrer" target="_blank">2611.15009</a> | <strong>Score</strong>: 5.3 (relevance 5 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, causal-inference, foundation-model, forecasting, instrumental-variables, benchmark, Seoul National University | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Juwon Hong; Minha Hwang; Venkatesh Shankar</p>
+<p><strong>Affiliation</strong>: Seoul National University; Microsoft</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A model that forecasts sales accurately can still mislead a retailer about how sales respond to a price change. We evaluate released tabular and time-series foundation models, as well as a foundation model pretrained specifically to estimate causal effects. We report three findings. First, forecast accuracy does not indicate the accuracy of the predicted effect of price, both on simulated data in which the true effect is known and on real retail sales records. Second, for the tabular foundation models, additional context improves forecasts but not the predicted effect of price. Third, instrumental variables, the standard remedy in econometrics, reduce this error only when supplied in a specific form and increase it for every model under confounding when supplied as raw instruments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 分数 5.3，并列本 direction 末位。它不提出新模型，而是用 CausalDemand 模拟零售数据（混杂强度 δ=0.30、32 个 ±10% 价格干预）系统检验时序基础模型能否当世界模型用：Double ML 反事实 WMAPE 0.046，而 TabPFN 在喂原始工具变量时从 0.094 恶化到 0.193，比「预测价格不变」的 0.144 基线还差。</p>
+<hr>
+<h3 id="paper-7">7. Multi-View 3D Reconstruction Using V-JEPA Features</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15143" rel="noopener noreferrer" target="_blank">2611.15143</a> | <strong>Score</strong>: 5.3 (relevance 5 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: embodied, jepa, multi-view-reconstruction, camera-estimation, depth-error, pointmap, [unverified] | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Anwar Shamim; Jeffrin Sam</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Predictive video encoders provide dense visual representations, but adapting them to 3D reconstruction requires accurate depth, camera poses, and cross-view geometry. We study supervised RGB-only multi-view reconstruction using an architecture that combines video-pretrained features, camera estimation, scene aggregation, epipolar transport, and residual pointmaps. Experiments compare global and spatial camera regression with joint relative objectives on CO3D, alongside an independently trained TUM RGB-D model. On 168 CO3D five-view windows, the spatial-camera configuration achieves 29.3% lower absolute trajectory error than the global-camera configuration, but performs worse than identity poses in trajectory error and worse than the global configuration in depth error. The joint relative-objective configuration improves normalized intrinsics error and similarity-aligned Chamfer distance from 0.6447 to 0.5573, but increases raw Chamfer distance from 3.5535 to 4.4374. On 163 indoor windows, camera error is 0.3063 m versus 0.3694 m for identity poses, while depth error is 0.4279 versus 0.2516 for constant median depth. Refinement worsens indoor camera error, and additional experiments show competing depth and pose effects. Overall, the results distinguish representation adaptation, aligned shape, and raw reconstruction, highlighting the need for isolated component and encoder comparisons before attributing reconstruction gains to predictive video pretraining.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 分数 5.3，与上一篇并列本 direction 末位。骨干用的是 V-JEPA 2.1 稠密视频特征，属 JEPA 系；论文用 168 个 CO3D 五视图窗口与 163 个 TUM 室内窗口逐组件拆解收益：空间相机配置轨迹误差比全局配置低 29.3%，但联合相对目标在原始 Chamfer 上从 3.5535 恶化到 4.4374，室内深度 AbsRel 0.4279 反而差于常数深度基线的 0.2516。</p>
+<hr>
+<h3 id="paper-8">8. Learning Low-Latency Action Verification for Frozen Vision-Language-Action Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14834" rel="noopener noreferrer" target="_blank">2611.14834</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, action-verifier, hindsight-learning, success-prediction, real-robot, University of California | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Wen-Han Hsieh; Ken Jiankun Zheng; Chia-Chien Chen; David M. Chan; Trevor Darrell</p>
+<p><strong>Affiliation</strong>: University of California, Berkeley; National Tsing Hua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models have made significant progress in general-purpose robotic manipulation. However, sampled action sequences can be ineffective, while evaluating alternatives with computationally expensive verifiers adds latency at each policy query. In this work, we propose HDH, a lightweight framework that uses hindsight from a frozen VLA&#39;s own deployments to improve action verification. The framework has three stages. First, we deploy the policy and collect its autonomous rollouts. We then train a compact action verifier to assign each action chunk a predicted task-success score. Finally, the frozen VLA generates action candidates, and the verifier selects the candidate with the highest score for execution. Across four LIBERO-10 tasks, HDH achieves an average success rate of 82.3% and on three real-world manipulation tasks, HDH improves average success over the baseline policy by 22.6%.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用冻结 VLA 自己的自主 rollout 终局成败做监督，训一个轻量动作验证器给候选动作块打分选优：LIBERO-10 四个任务平均成功率 78.8%→82.3%，三个真机任务（每任务 50 次试验）从 44.7% 提到 67.3%、毛绒玩具摆放 64%→94%；每次策略查询的中位时延只从基线 681 ms 涨到 718 ms（+5.4%），而 GPT-5 验证器要到 27,674 ms。分数 9.0，与 XInfer 并列本 direction 第一。</p>
+<hr>
+<h3 id="paper-9">9. Scaling VLA Serving Under Robotic Execution Constraints</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14969" rel="noopener noreferrer" target="_blank">2611.14969</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla-serving, inference-systems, scheduling, robot-fleet, gpu-utilization, X Square Robot | <strong>Categories</strong>: cs.DC, cs.RO | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Yue Zhang; Zicong Ye; Lufang Chen; Dance Yang; Mingyang Li; Zhenwei Duan; Michael Zhao; Ziye Deng; Starrick Liu; Ruizhi Chengze; YongHua Chen; SongAo Han</p>
+<p><strong>Affiliation</strong>: X Square Robot</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models have emerged as a promising paradigm for general-purpose robotic manipulation. In our production setting, hundreds of VLA-powered robots are already operating in real-world environments, creating an immediate need for efficient fleet serving. We present XInfer, a production-deployed VLA serving system designed to reduce the inference infrastructure cost of large-scale robotic deployments. XInfer jointly coordinates heterogeneous VLA computation with the evolving response requirements of robotic execution. By exploiting computational parallelism while managing interference, XInfer improves GPU efficiency while protecting time-critical robotic feedback. We evaluate XInfer across three VLA models using production-derived workloads, achieving 1.26-3.75 times the effective robot capacity (ERC) of state-of-the-art systems under physical-execution constraints. Our implementation is publicly available at <a href="https://github.com/X-Square-Robot/xinfer" rel="noopener noreferrer" target="_blank">https://github.com/X-Square-Robot/xinfer</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 生产环境已有数百台 VLA 机器人，XInfer 用异步执行引擎加执行感知的跨阶段调度，把异构 VLA 算力与机器人响应需求耦合调度：在 VLA-2B、π0.5、Wall-OSS-0.5 三个模型与生产衍生负载上，单卡有效机器人容量（ERC）达 vLLM-Omni 的 1.26–3.75 倍（XInfer 为 18 台 VLA-2B 与 24 台 π0.5，vLLM-Omni 仅 10 与 15 台，Robion 为 19 台 π0.5）；异构响应预算下 XInfer ERC 18 台，对 Slack-Gate 15、FIFO 14、EDF 12，ERC 判据为响应 P50&lt;150 ms 且零请求错误。</p>
+<hr>
+<h3 id="paper-10">10. ILA: A Transferable Interface-Level Adapter for Compliant Humanoid Motion Tracking</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14985" rel="noopener noreferrer" target="_blank">2611.14985</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, humanoid, motion-tracking, compliance, reference-adaptation, sim-to-real, Harbin Institute of Technology | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: ZhuoChang Cai; Zihao Yan; Jinxuan Zhu; Yanjie Li; Hao Xiong</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology, Shenzhen; National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid motion tracking is fundamental to reproducing human motions on humanoid robots and serves as an important tool for teleoperation and motion data collection. However, directly tracking reference motions can be unsafe in constrained environments or during physical human--robot interaction, motivating the need for compliant motion tracking. We present ILA, an Interface-Level Adapter for compliant humanoid motion tracking without dedicated interaction sensors. ILA adapts motion references from the robot&#39;s observation history, allowing the robot to respond to physical guidance while preserving the capabilities of a pretrained motion tracker. As an interface-level module, ILA can be directly plugged into different pretrained motion trackers without retraining either the adapter or the tracking policies. ILA is trained entirely in simulation to predict reference corrections induced by physical interaction. We evaluate ILA with three humanoid motion trackers and achieve a 63.6--75.4% reduction in guidance-target error compared with their original policies. Matched simulation studies and hardware experiments further show that ILA improves responsiveness to human guidance while preserving nominal motion-tracking performance. These results demonstrate compliant guidance as a reusable, sensor-free extension to pretrained humanoid motion trackers.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把「顺从引导」做成可插拔的接口层模块：ILA 只根据机器人观测历史预测参考动作的修正量，接在三个预训练人形运动跟踪器前，适配器与跟踪器权重全部冻结、也不加专用力传感器，指导目标误差在 MimicLite 上降 63.6%、Sonic 降 75.4%，而硬件实验中无外力时的跟踪误差只上升 0.5%。适配器完全在仿真里训练，分数 8.7 排 embodied_ai 第三。</p>
+<hr>
+<h3 id="paper-11">11. Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15020" rel="noopener noreferrer" target="_blank">2611.15020</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, sim-to-real, benchmark, system-identification, manipulation, policy-evaluation, [unverified] | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Di Yang; Da Huang; Yang Lv; Fan Yang; Yi Lu; Zheyuan Xing; Linting Guo; Jiaen Shen; Wenjun Sun; Maoqing Yao; Qian Wang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We evaluate Genie Sim Benchmark through paired real-simulation tasks and complementary system-identification studies. Across 22 robot-task pairs spanning 16 task names, task-specific pi0.5 policies fine-tuned on real-robot data achieve a descriptive Score correlation of 0.9686, MAE 0.0405, RMSE 0.0520, with simulation-real differences from -0.110 to +0.080. G2 crsB experiments assess long-horizon closed-loop position and joint-side torque agreement, while five representative object cases examine identification and cross-engine contact transfer. A separate 32.6503 s teleoperation trajectory, excluded from mechanical identification and servo-gain search, evaluates external position targets through simulated motion-controller command shaping and a calibrated position servo. Across both arms, per-joint position RMSE spans 0.00614-0.03522 rad and current-derived torque RMSE spans 0.73545-4.00099 N m. Native PhysX adaptations recover three recorded interaction tasks, with case-dependent alignment gains. These results support task-specific simulation evaluation through joint assessment of task outcomes and physical-response consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 一份以「真机—仿真配对」为核心的双轨评测基准：22 个机器人-任务对、16 个任务名（G1 Omnipicker 8、G2 Swiftpicker 6、G2 Wuji 1、Arx X5 7），用真机数据微调的 π0.5 策略在仿真与真机上的 Score 相关系数 0.9686、MAE 0.0405、RMSE 0.0520，逐对差值 −0.110~+0.080；另用一段独立的 32.6503 s 遥操作轨迹做标定，两臂逐关节位置 RMSE 0.00614–0.03522 rad、力矩 RMSE 0.73545–4.00099 N·m。</p>
+<hr>
+<h3 id="paper-12">12. Autonomous Trail Racing with a Bicycle Robot</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15280" rel="noopener noreferrer" target="_blank">2611.15280</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, robot-learning, off-road-navigation, semantic-mapping, sim-to-real, locomotion, Robotics and AI Institute (RAI) | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Fabian Jenelten; Deepana Ishtaweera; Pablo Garcia; Liana Margolese; Igor Bogoslavskyi; Luca Buonocore; Jan Migliazza; Aleksandrs Ecins; Annika Wollschlaeger; Dario Bellicoso; Gabriel Nelson; Abel Gawel</p>
+<p><strong>Affiliation</strong>: Robotics and AI Institute (RAI), Zurich; Robotic Systems Lab, ETH Zurich; Robotics and AI Institute (RAI), Cambridge, MA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Navigating off-road trails on a mountain bike requires diverse locomotion skills, including aerial maneuvers, cornering, and slip recovery, paired with sophisticated perception for scene understanding. Translating these capabilities to autonomous, two-wheeled robots remains a formidable challenge. We show that autonomous, high-speed trail navigation can be achieved through a single idea: encoding the trail as a semantic layer of the terrain. In simulation, this layer embeds the navigation task into the training environment; during deployment, it is reconstructed onboard from camera and LiDAR data. First, we introduce a unified learning framework that treats local navigation and locomotion as a joint optimization problem, bypassing the twist or pose command interface of classical control hierarchies. With fixed reward weights, the same framework produces both trail racing and agile parkour, shaped only through terrain semantics and episode length. Second, our perception pipeline combines a frozen vision foundation model with a lightweight dual-head decoder that predicts per-pixel terrain semantics and confidence scores, which are fused with LiDAR range measurements into an egocentric semantic elevation map at 30 Hz onboard an NVIDIA AGX Orin. We validate our framework on the Ultra Mobility Vehicle (UMV), a bicycle robot that autonomously raced across all sections of a kilometer-long, unstructured mountain bike trail at speeds exceeding 5 m/s and averaging 3.26 m/s. In simulation, our policy fails up to an order of magnitude less often than hierarchical baselines while driving faster.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 分数 8.7，并列本 direction 第 3 位。它把「局部导航 + 运动控制」合并成一个强化学习优化问题，绕过经典控制层里 twist/pose 的命令接口，并用车载语义高程图在线重建那条语义层：苏黎世 1 公里非结构化山道全程自主通过，平均 3.26 m/s、峰值超 5 m/s，比遥控策略快 2.3 倍，仿真失败率比分层基线低最多一个数量级。</p>
+<hr>
+<h3 id="paper-13">13. EMS-Nav: Embodied Multi-Scale Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15589" rel="noopener noreferrer" target="_blank">2611.15589</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, scene-graph, language-goal-navigation, on-device, region-parsing, embodied-ai, Tsinghua University | <strong>Categories</strong>: cs.AI, cs.CV, cs.RO | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Zenghui Yang; Xinan Wang; Danyang Li; Zhe Xu; Zheng Yang; Jingao Xu; Qiang Ma</p>
+<p><strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Industrial inspection robots must reach work areas and specific equipment. These destinations span spatial scales from regions to objects, so robots must relate each target to its surroundings to interpret the task and determine where to go. Existing methods support multi-scale navigation through rich environment representations, but at substantial computational and storage cost. These costs limit deployment where wireless coverage is incomplete and robots must rely on onboard computation to keep navigating. We introduce EMS-Nav, a biologically inspired multi-scale navigation framework for online, on-device operation. Its core innovation is to organize perception, spatial understanding, and navigation around regions, making local spaces the basic units of both environmental understanding and computation. EMS-Nav groups objects and their relationships into functionally meaningful spaces and builds a hierarchy from local areas to the broader environment. This organization supports efficient map construction alongside the interpretation and execution of language goals at different scales. In multi-scale navigation experiments, EMS-Nav achieves the highest success rates across all four target categories: objects, rooms, regions, and specific instances. It outperforms state-of-the-art open-vocabulary mapping and navigation methods, improving overall first-attempt success by 9.39 percentage points over the strongest baseline while reducing mapping overhead and language-model input size. Local deployment in real indoor environments further demonstrates its applicability to on-device embodied navigation. By establishing regions as the organizing basis for perception, spatial understanding, and language-guided action, EMS-Nav provides a system that combines multi-scale understanding with computational efficiency to support diverse language goals on resource-constrained robots.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 分数 8.7，与上一篇并列本 direction 第 3 位。EMS-Nav 用「区域」这一仿生学组织把感知、空间理解与导航统一起来：在线用高斯空间交互场引导关系提议与动态 Louvain 分区，周期性多尺度解析把区域组成语义层级，在 18628 条覆盖物体/房间/区域/实例四类目标的指令上首次成功率比最强基线高 9.39 个百分点，并在 RTX 4060 Ti 上跑到 5.19 FPS。</p>
+<hr>
+<h3 id="paper-14">14. DroneDiffusion: Uncertainty-Guided Diffusion Path Planner for UAV Navigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15277" rel="noopener noreferrer" target="_blank">2611.15277</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, diffusion-policy, uav-navigation, perceptual-safety, sim-to-real, chomp-guidance, Intelligent Space Robotics Laboratory | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 6</p>
+<p><strong>Authors</strong>: Ivan Valuev; Iana Zhura; Valerii Serpiva; Miguel Altamirano Cabrera; Dzmitry Tsetserukou</p>
+<p><strong>Affiliation</strong>: Intelligent Space Robotics Laboratory, Skolkovo Institute of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present DroneDiffusion, a perception-aware diffusion planner for local 3-D UAV trajectory generation that explicitly models and avoids failure zones caused by lens flare, overexposure, and reflective surfaces. A vision-language perceptual safety estimator produces a pixel-aligned reliability map that highlights regions of degraded sensing. A denoising diffusion probabilistic model (DDPM) is conditioned on this map together with the onboard RGB image, goal point, and initial velocity to generate egocentric 3-D trajectories. To enforce obstacle avoidance at inference time without retraining, we apply training-free CHOMP guidance over a 3-D Euclidean signed distance field. The model is trained entirely in simulation and deployed zero-shot on a real drone. Reliability conditioning raises the mean perceptual reliability along generated trajectories to 0.71, compared with 0.63 for a geometric baseline, while guidance halves the collision rate of the learned prior from 14.7% to 7.8%. Perceptual safety conditioning and geometric guidance are therefore complementary: treating sensor reliability as a first-class signal reduces incursions into unreliable regions while maintaining competitive navigation performance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 分数 8.4，排本 direction 第 7 位。它是标准的扩散规划器（1D U-Net 去噪 24 个 10 Hz 的 4-DoF 路点），但把「感知可靠性图」当成与 RGB、目标点、初速度并列的一等条件量：真实机评测里轨迹上的平均感知可靠性 0.714 对几何基线 0.626，不安全路点比例 12.89% 对 20.52%，训练无关的 CHOMP 引导把碰撞率从 14.71% 降到 7.77%。</p>
+<hr>
+<h3 id="paper-15">15. SPIRE: Task-agnostic embodied continual learning through autonomous situation inference and causal motor-primitive reuse</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14840" rel="noopener noreferrer" target="_blank">2611.14840</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, continual-learning, spiking-network, motor-primitives, context-inference, transfer, University College London | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yiyang Jia; Mingyang Lyu; Gongce Cao; Feifei Zhao; Yinqian Sun; Yi Zeng</p>
+<p><strong>Affiliation</strong>: University College London; Institute of Automation, Chinese Academy of Sciences (CASIA); University of Chinese Academy of Sciences (UCAS); Gaoling School of Artificial Intelligence, Renmin University of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Embodied continual learning requires controllers to infer changing situations, retain prior behavior and reuse motor skills without task labels or known boundaries. The challenge is deciding when to recover earlier behavior and which skills can support new learning. We introduce Situation-guided Primitive Integration for Recurrent Embodiment (SPIRE), a recurrent-spiking system that infers latent contexts from action-outcome evidence and learns context-specific motor actors online. Mature actors become protected sources that combine with a target-context residual to drive recurrent-spiking motor populations. Across coordinate, three-joint and hidden-force control, SPIRE maintained control, autonomously inferred situations, retained prior behavior and accelerated acquisition of an unseen source composition, reducing mean interactions to criterion by approximately 40% relative to matched fresh controllers. Rewinding compatible source actors impaired early acquisition in every matched intervention, demonstrating causal reuse. Against seven recurrent continual-learning and modular-control comparators, SPIRE achieved 2.4 times the mean prior-learning advantage of the strongest eligible task-free alternative selected for each paired stream. These results demonstrate autonomous recovery and causal reuse of motor skills for new learning in continuous embodied control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 任务无标签的具身持续学习：SPIRE 用递归脉冲网络从动作—结果证据推断潜在情境，成熟的 motor actor 被保护起来与目标情境残差组合驱动脉冲运动种群。在坐标、三关节与隐藏力三类控制上，达到标准所需的平均交互次数从匹配全新控制器的 109.25 次降到 66.00 次（约 40%），先修学习优势是最强合格无任务替代方法的 2.4 倍。分数 8.0。</p>
+<hr>
+<h3 id="paper-16">16. Can I join you? Extended Social Force Based Model with Predictive Control and Barrier Functions for Humanoid Group Repositioning Amidst Obstacles</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14853" rel="noopener noreferrer" target="_blank">2611.14853</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, social-force, model-predictive-control, control-barrier-function, humanoid, social-navigation, Simon Fraser University | <strong>Categories</strong>: cs.HC, cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Chuxuan Zhang; Niloofar Jahanshahi; Yasaman Etesam; Mo Chen; Angelica Lim</p>
+<p><strong>Affiliation</strong>: Simon Fraser University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As social and service robots increasingly share interaction spaces in public, they may form groups while coordinating tasks or interacting with humans. Initial group formation alone is insufficient in dynamic settings, because it can be disrupted when a person or another agent joins, leaves, or passes through the group. Although group dynamics and repositioning have been widely studied in swarm robotics and virtual-agent settings, little attention has been given to socially appropriate repositioning behaviors in groups of humanoid robots. Existing social-force-based approaches provide a useful foundation for group behavior, but they have limited obstacle handling, and can produce unsafe behavior as environmental complexity increases. We propose a novel framework that modulates traditional Social Force, guided by Model Predictive Control (MPC) to plan ahead, bounded by Control Barrier Functions (CBF) to increase safety for robot groups repositioning behaviors. This approach aims to produce safer and socially aware group repositioning behaviors under various group formation disturbance. We evaluate the method in simulation through an ablation study and an online user study. The results show that our proposed method can produce smoother and safer repositioning behaviors in complex environments while preserving social appropriateness.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 把社会力场、MPC 与控制障碍函数串成一条安全链：ESFFM 生成名义加速度，MPC 做前瞻规划，CBF 做安全过滤。在空旷、拥挤房间、电梯、走廊四类 Gazebo 布局共 8 个条件的消融中，含 CBF 的两种控制器有 7 个零碰撞，对比 ESFFM+MPC 的 5 个、纯 ESFFM 的 4 个、SFFM 的 1 个，平均 jerk 相对下降 1.22%–39.63%，另有 40 人在线用户研究支持其社交恰当性。分数 8.0。</p>
+<hr>
+<h3 id="paper-17">17. APG-Planner: Learning Vision-Based High-Speed Trajectory Planning via Analytic Policy Gradient</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15296" rel="noopener noreferrer" target="_blank">2611.15296</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, analytic-policy-gradient, trajectory-planning, differential-flatness, vision-based-flight, reinforcement-learning, [unverified] | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Jinwoo Lee; Geunsik Bae; Changseung Kim; Jiwoo Kim; Woojae Shin; Hyondong Oh</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-based high-speed navigation requires a trajectory planner that can reactively generate smooth, collision-free trajectories from onboard visual observations. Deep reinforcement learning offers a promising approach to vision-based trajectory planning, as it enables the optimization of sequential decision-making policies in complex environments. However, model-free policy gradient methods rely on sample-based policy gradient estimation, which yields noisy gradient estimates and inefficient training. To this end, we propose a framework for learning trajectory planning policies using the analytic policy gradient (APG) method and use it to train APG-Planner, a vision-based high-speed trajectory planner. The proposed framework leverages differential flatness to analytically reconstruct vehicle states from planned trajectories, thereby enabling differentiable trajectory-level state transitions without requiring an explicit low-level dynamics model. By iteratively performing trajectory planning and differentiable state transitions, we construct a differentiable episode rollout and analytically compute policy gradients from episode-level losses, improving both training efficiency and policy performance. After approximately 30 minutes of training on a single GPU, APG-Planner demonstrates comparable or superior performance to existing baseline methods in simulation and achieves speeds of up to 11,m/s in real-world flight experiments. We further validate the proposed framework on a skid-steer ground robot, demonstrating its applicability to differentially flat robotic systems beyond quadrotors.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 分数 8.0，并列本 direction 第 8 位。它用解析策略梯度训练视觉轨迹规划策略，靠微分平坦性在轨迹层面重建状态，因此不需要可微动力学模型：稀疏林地成功率 94%、均速 8.16 m/s，去掉跨重规划步的时序梯度后成功率虽仍 94% 但均速掉到 2.46 m/s，PPO 只有 60%；单卡约 30 分钟训练，真实飞行峰值 11 m/s。</p>
+<hr>
+<h3 id="paper-18">18. CARE-Drive: Coupled Alternating Refinement for Ego-trajectories</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15360" rel="noopener noreferrer" target="_blank">2611.15360</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, vla, autonomous-driving, trajectory-refinement, grpo, world-model, NEXTAI Research Institute | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Xiao Ma; Yijun Chen; Zhiquan Hu; Jicheng Zhao; Ran Ji; Yuming Li; Chuang Dai</p>
+<p><strong>Affiliation</strong>: NEXTAI Research Institute, Chery Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language-action (VLA) models bring multimodal understanding and world knowledge to end-to-end autonomous driving. To further improve the quality of predicted trajectories, existing studies introduce candidate refinement, residual denoising, and token correction. However, these methods typically focus on unified refinement of the entire trajectory, paying limited attention to the distinct physical quantities and their interactions. We further investigate physical specialization and coordination in trajectory refinement, centering on position and heading for simpler and more intuitive correction modeling. To this end, we propose CARE-Drive (Coupled Alternating Refinement for Ego-trajectories), which decomposes trajectory refinement into waypoint residual correction and position-conditioned heading generation. Through imitation learning and a future-token auxiliary task, the backbone provides predictive representations and a base trajectory. The position expert predicts bounded metric waypoint residuals, while the heading expert reconstructs vehicle orientation from adjacent angular increments conditioned on the corrected path. With the backbone frozen, the two experts are optimized alternately through supervised initialization and reinforcement fine-tuning. This design simplifies refinement through clear physical specialization while preserving conditional coupling during prediction and optimization. On NAVSIM v1, CARE-Drive achieves 88.8 PDMS, improving by 2.4 points over the unrefined base trajectories generated by the same backbone. Ablation studies further support the effectiveness of specialized experts and staged training.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 分数 8.0，并列本 direction 第 8 位。它是 VLA 侧的轨迹精修：Qwen3-VL-2B 骨干加位置与航向两个专家，在 NAVSIM v1 的 12146 个 navtest 场景上把 PDMS 从 86.462 提到 88.837（AutoVLA 88.026、CoWorld-VLA 报告 90.0），其中未来 token 辅助任务单独贡献 2.490 分，而解冻视觉塔反而掉 5.101 分。</p>
+<hr>
+<h3 id="paper-19">19. From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.14981" rel="noopener noreferrer" target="_blank">2611.14981</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, single-image-reconstruction, motion-retargeting, humanoid, metric-alignment, sim-to-real, Beijing University of Chemical Technology | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Zhenxuan Ding; Yu Huang; Xinmiao Wang; Chenghao Sun; Ziyang Dong; Wenhao Cui</p>
+<p><strong>Affiliation</strong>: Beijing University of Chemical Technology; National University of Defense Technology; Noetix Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Extending humanoid interaction generation to new environments remains limited by the need for prebuilt 3D scene assets. Reconstructing scenes directly from single RGB images offers a way to overcome this limitation, but introduces a key challenge in maintaining geometric consistency throughout motion generation and transfer. Visually plausible human motions may be misaligned with the reconstructed scene, while retargeting can introduce additional support errors due to differences between human and robot embodiments. We present a unified pipeline that transforms a single RGB image into a humanoid motion reference. It reconstructs scene geometry from the input image, generates a human interaction conditioned on the reconstructed scene, and retargets the motion to a humanoid robot. To maintain geometric consistency throughout this process, we incorporate two complementary refinement stages before and after embodiment transfer. Before retargeting, Joint Metric Interaction Refinement (JMIR) refines human motion alignment with the registered metric scene while preserving the generated interaction structure. Following retargeting, Contact Guided Residual Retargeting (CGRR) corrects robot specific support errors to restore the intended support relationships. Together, these stages produce motion references that are consistent with the reconstructed scene and can be followed by multiple pretrained humanoid trackers without scene specific policy fine tuning. Compared with GRAIL, our method reduces refinement time from 480 s to 87 s, yielding a speedup of 5.5 times. The complete pipeline achieves a success rate of 89% in simulation and 70% across 50 physical trials on the Unitree G1, demonstrating its effectiveness in generating executable humanoid motion references from single RGB images.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 单张 RGB 图到可执行人形动作参考的完整管线：SAM 3D Objects 重建并注册米制场景，JMIR 在重定向前校正人—场景几何错配，GMR 之后用 CGRR 修正机器人特异的支撑误差。相比 GRAIL 精修时间从 480 s 降到 87 s（5.5×），完整管线仿真成功率 89%、Unitree G1 上 50 次物理试验成功率 70%，支撑误差 0.21 cm、局部逐关节位置误差 38.2 mm。分数 7.7。</p>
+<hr>
+<h3 id="paper-20">20. CrowdMAPS: Crowdsourcing Multiple Actions per State for Real-World Imitation Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15078" rel="noopener noreferrer" target="_blank">2611.15078</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied_ai</code> | <strong>Tags</strong>: embodied, imitation-learning, crowdsourcing, real-robot-data, action-densification, diffusion-policy, University of Minnesota | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Yilong Song; Harshvardhan Chandirasekar; Karthik Desingh; Chen Zhu-Tian</p>
+<p><strong>Affiliation</strong>: University of Minnesota, Twin Cities</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world robot imitation learning is often limited by the cost of collecting physical demonstrations, which typically yield only one action label per visited state. We present CrowdMAPS, a web-based crowdsourcing paradigm for augmenting real-robot datasets with Multiple Actions per State (MAPS). After or during standard robot data collection, CrowdMAPS distributes visited robot states to remote annotators through a web-based 3D interface, where they specify alternative valid actions without requiring access to physical robot hardware. This expands robot datasets along a complementary &quot;width&quot; dimension--by increasing the number of actions per visited state--rather than only by collecting more trajectories. We evaluate CrowdMAPS using keyframe-centric goal-pose annotations supplied by non-expert annotators and train imitation policies on the resulting MAPS data. Across five real-world manipulation tasks, increasing MAPS width from one to ten actions per state improves sample efficiency and increases average success rates by 35.6 percentage points for keypose policies and 33.0 percentage points for trajectory policies. These results show that software-mediated human annotations can augment physical robot data to afford denser supervision, establishing CrowdMAPS as a scalable digital layer for real-robot data collection.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 分数 7.7，并列本 direction 末位。它不动策略结构，而是改数据：把已访问状态分发给远程标注者补标多个可执行的目标位姿（动作宽度 K 从 1 到 10），五个真机操作任务上关键位姿策略平均成功率从 38.7% 升到 74.2%，轨迹策略提升 33.0 个百分点，且优于追加等量专家遥操作数据。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-13">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

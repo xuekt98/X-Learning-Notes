@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-03 · AIGC 视觉生成与编辑 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-03">← Daily arXiv Digest</a><span>/</span><span>2026-11-03</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-03 &nbsp; / &nbsp; aigc visual</div><h1>AIGC 视觉生成与编辑</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. MoviEdit: Long-form Multi-Shot Video Editing Made Easy</a>
+<a href="#paper-2">2. SeMo3D: Unifying 3D Generation, Editing, and Completion via Selective Modeling</a>
+<a href="#paper-3">3. TaoMate-HD: Progressive-Resolution Autoregressive Audio-Video Generation</a>
+<a href="#paper-4">4. UniCross3D: Unified Cross-View and Cross-Domain Diffusion for Consistent Single-Image 3D Generation</a>
+<a href="#paper-5">5. VideoEditor-MoE: Scaling Complex Video Editing with Mixture of Experts</a>
+<a href="#paper-6">6. Disen-Forcing: Disentangling Semantic Anchoring from Motion for Autoregressive Video Diffusion</a>
+<a href="#paper-7">7. When Optimization Meets Human Intent: Human-Centered Diffusion Model Optimization</a>
+<a href="#paper-8">8. OctreeSplat: Hierarchical Octree-Guided Feed-Forward Gaussian Splatting</a>
+<a href="#paper-9">9. One Image Is Enough: Self-Generated Supervision for Personalizing Human Video Diffusion at Test Time</a>
+<a href="#paper-10">10. Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation</a></details></aside><article><h3 id="paper-1">1. MoviEdit: Long-form Multi-Shot Video Editing Made Easy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02737" rel="noopener noreferrer" target="_blank">2611.02737</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, long-video-editing, multi-shot, causal-diffusion, paired-data, benchmark, Adobe | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Suhyeon Lee; Zhengang Li; Soo Ye Kim; Peihao Zhu; Jong Chul Ye; Chun-Hao Paul Huang; Duygu Ceylan; Yan Kang; Hyeonho Jeong</p>
+<p><strong>Affiliation</strong>: Adobe; KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-form multi-shot video editing requires an intended edit to remain coherent across abrupt changes in scene, viewpoint, and subject appearance, while processing substantially longer visual context than conventional single-shot editors. We introduce MoviEdit, an end-to-end framework for scalable long-form multi-shot video editing that jointly addresses the challenges of data, modeling, and evaluation. To provide cross-shot supervision data at scale, we develop automatic data-generation pipelines spanning synchronized multi-view footage, real-world multi-shot videos, and generated multi-shot content, yielding 87K paired editing videos without manual annotation. Architecturally, MoviEdit employs a cascaded bidirectional-autoregressive design: a lightweight bidirectional stage first establishes a globally coherent editing draft over a spatiotemporally compressed representation, which is then autoregressively propagated and refined over the full video. We further introduce MoviEdit-Bench, a dedicated benchmark for systematic evaluation of long-form multi-shot video editing. Extensive experiments show that MoviEdit substantially outperforms existing open-source models and performs on par with industry frontier models across text-guided and image-guided editing. Visit our project page for complete results and to access the benchmark: <a href="https://multi-shot-edit.github.io/" rel="noopener noreferrer" target="_blank">https://multi-shot-edit.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 长片多镜头编辑此前几乎只有闭源工业模型能做，这篇把整条链路开源：87K 条无人工标注的配对编辑视频、级联双向—自回归架构、配套的 MoviEdit-Bench 一次给全。Draft Editor 在 M=N/2 的时空下采样序列上做全序列双向扩散定全局编辑草稿，Render Editor 再以块因果自回归在全分辨率上展开并配 KV 缓存，推理端还做了 Draft 12 步 / Render 4 步的非对称蒸馏。对做长视频编辑的团队，它同时提供了数据流水线、架构和评测基准三件套。</p>
+<hr>
+<h3 id="paper-2">2. SeMo3D: Unifying 3D Generation, Editing, and Completion via Selective Modeling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02568" rel="noopener noreferrer" target="_blank">2611.02568</a> | <strong>Score</strong>: 9.3 (relevance 9.5 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, 3d-generation, 3d-editing, 3d-completion, diffusion-transformer, unified-model, Nanjing University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Xiaokun Sun; Jian Yang; Zhenyu Zhang</p>
+<p><strong>Affiliation</strong>: Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D generation, editing, and completion are typically treated as regenerating the complete 3D asset under task-specific constraints, even when only a local region needs modification. This leads to task isolation, inconsistency in content that should remain unchanged, and dependence on task-specific paired data. We address these issues with a key observation: the three tasks all synthesize a designated region while keeping the rest intact---the full region for generation, the target region for editing, and the missing region for completion. We term this paradigm Selective Modeling and build SeMo3D upon it; it naturally unifies the three tasks, preserves unchanged content by construction, and enables training without paired editing or completion data, since any 3D asset can be partitioned into a selected region and its context. For training, we propose region-selective denoising, which randomly selects regions of varying sizes on standard 3D assets and applies noise and loss only to them, jointly learning all three tasks. For architecture, we propose Omni3DiT, a multi-condition 3D diffusion transformer that distinguishes regions to create from those to retain and fuses image, text, and point guidance for fine-grained control. Experiments across three benchmarks show SeMo3D surpasses state-of-the-art methods on all tasks, delivering multimodal controllability in generation and strong consistency and accuracy in editing and completion. SeMo3D further serves as a unified modeling tool for agents, enabling efficient 3D creation through natural-language interaction. Project page: <a href="https://xiaokunsun.github.io/SeMo3D.github.io/" rel="noopener noreferrer" target="_blank">https://xiaokunsun.github.io/SeMo3D.github.io/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 它用一个观察把三个通常被拆开做的任务并到一起：生成、编辑、补全本质上都是「合成指定区域、其余保持不动」，因此可以只靠标准 3D 资产训练，不需要任何成对编辑或补全数据。训练侧用 region-selective denoising 只对随机选中的区域加噪与回损失，架构侧用多条件 3D DiT（Omni3DiT）区分「要生成」和「要保留」的 token 并融合图像、文本、点云引导。对做 3D 资产生产的团队，这直接省掉了三条数据线。</p>
+<hr>
+<h3 id="paper-3">3. TaoMate-HD: Progressive-Resolution Autoregressive Audio-Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03394" rel="noopener noreferrer" target="_blank">2611.03394</a> | <strong>Score</strong>: 9.0 (relevance 9.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, audio-video-generation, streaming, progressive-resolution, autoregressive, digital-human, Alibaba Group | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Qijun Gan; Chenwei Zhang; Xinyang Li; Meiguang Jin; Junfeng Ma; Shen Qiu</p>
+<p><strong>Affiliation</strong>: Alibaba Group; Nanjing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming digital humans produce detailed video while continuing speech as new text arrives. High-resolution denoising is costly, and text updates can cause repeated or interrupted speech. We present TaoMate-HD, an autoregressive model for high-resolution audio-video streaming. For each short segment, or chunk, two denoising steps establish coarse video structure at low resolution. A final step refines the video to high resolution, with audio generated throughout the same trajectory. Each stage passes its audiovisual predictions to the same stage of the next chunk as history. Across text updates, the model retains this history to infer what has already been spoken. Continuation training utilizes asymmetric text conditioning, with separate text windows for generation and distillation. Experiments show a 1.6x speedup over direct high-resolution generation with the same model and hardware. Optimized stage-parallel deployment provides a further 1.9x overall speedup over serial progressive generation. Our continuation training reduces character error rate by 11.18 percentage points relative to the baseline. The model also supports hour-long audiovisual generation. Our project page is <a href="https://taoliveaigc.github.io/TaoMate-HD" rel="noopener noreferrer" target="_blank">https://taoliveaigc.github.io/TaoMate-HD</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 数字人直播的核心痛点是「文本要不断追加」与「高分辨率去噪太贵」，这篇把两件事一起解：每个 chunk 用两步在低分辨率粗网格上定结构、最后一步才升到高分辨率精修，音频在整个去噪轨迹上同步生成。它给出的加速是叠乘的——相对同模型同硬件的直接高分辨率生成 1.6 倍，再靠阶段并行部署把总耗时压到串行版本的 1/1.9，支持小时级音视频连续生成。</p>
+<hr>
+<h3 id="paper-4">4. UniCross3D: Unified Cross-View and Cross-Domain Diffusion for Consistent Single-Image 3D Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02631" rel="noopener noreferrer" target="_blank">2611.02631</a> | <strong>Score</strong>: 8.8 (relevance 9.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, single-image-3d, novel-view-synthesis, cross-view, mutual-information, normal-map, Sookmyung Women&#39;s University | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: U-Chae Jun; Jaeeun Ko; Jiwoo Kang</p>
+<p><strong>Affiliation</strong>: Sookmyung Women&#39;s University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reconstructing detailed geometry and realistic appearance from a single RGB image is essential yet fundamentally challenging due to inherent ambiguities such as occlusion, lighting variations, and texture-geometry entanglement. While recent diffusion-based generative models have significantly improved novel view synthesis, existing approaches suffer from two critical limitations: lack of cross-view geometric consistency and insufficient cross-domain semantic alignment. To address these issues, we introduce UniCross3D, a unified cross-view and cross-domain diffusion framework designed explicitly for consistent and physically coherent 3D generation. UniCross3D features two novel contributions: (1) a cross-view latent regularization that enforces cross-view geometric consistency across synthesized viewpoints by penalizing latent variance, and (2) a cross-domain mutual information objective grounded in the physics of image formation, explicitly aligning synthesized color and normal maps. Extensive experiments demonstrate that UniCross3D achieves significantly improved view consistency and semantic alignment over state-of-the-art methods and yields higher-fidelity reconstructions, particularly under challenging textures and ambiguous viewpoints.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 单图 3D 的两个老问题被这篇同时处理：跨视角几何不一致和跨域语义不对齐。它用跨视角潜变量正则惩罚不同视角潜变量的方差来锁几何，用基于成像物理的跨域互信息目标显式对齐合成的颜色图与法线图，而不是靠网络自己隐式学。效果是单图 2D-to-3D 全指标领先，且这套 SDXL 多视图扩散加 3D 重建的两阶段流程是公开的，工程上容易照搬。</p>
+<hr>
+<h3 id="paper-5">5. VideoEditor-MoE: Scaling Complex Video Editing with Mixture of Experts</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03043" rel="noopener noreferrer" target="_blank">2611.03043</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, mixture-of-experts, video-editing, complex-instruction, routing-analysis, open-source, Tencent | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Xiao Cao; Fuchen Long; Yansong Qu; Wen Xiao; Xin Zhang; Xinlong Sun; Xi Chen; Zhiyong Huang</p>
+<p><strong>Affiliation</strong>: Tencent; National University of Singapore; Xiamen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Complex video editing requires understanding complex instructions while jointly fulfilling multiple editing requests. Meeting these demands through dense model scaling substantially increases computational cost. We introduce VideoEditor-MoE, the first open-source mixture-of-experts framework for video editing. Beyond sparse MLP-MoE layers, MoE-Attention expands attention capacity through routed key--value experts while preserving global interactions among video tokens. Initialized from a 5B video editing model, VideoEditor-MoE scales to 14B and 56B parameters, with approximately 8B parameters activated per token in both variants. Comparisons with existing methods and two complementary baselines, Explicit-MoE and MLP-MoE, assess its benefits over explicit expert guidance and MLP-only expert architectures. Further analyses demonstrate that all experts remain active and reveal that learned routing responds more strongly to sample content and diffusion noise levels than to human-defined editing categories. Spatial analysis further indicates sensitivity to object-level semantic features. We also identify decoupled weight decay as a strategy for stabilizing expert scaling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 复杂视频编辑要求同时满足多个编辑指令，用稠密堆参数换能力代价太高，这篇给出开源解法：把稀疏专家容量从 MLP 扩进注意力层（MoE-Attention，用路由的 key-value 专家扩展注意力容量，同时保留视频 token 间的全局交互）。从 5B 基座扩到 14B 与 56B、每 token 激活约 8B，三项指标全面超过所有基线。更值得注意的是它对路由行为的剖析：196 个专家全部保持活跃，路由对样本内容与噪声水平的敏感度远高于人工定义的编辑类别。</p>
+<hr>
+<h3 id="paper-6">6. Disen-Forcing: Disentangling Semantic Anchoring from Motion for Autoregressive Video Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02822" rel="noopener noreferrer" target="_blank">2611.02822</a> | <strong>Score</strong>: 8.5 (relevance 8.5 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, autoregressive-video, distillation, attention-analysis, long-horizon, motion-dynamics, Australian National University | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Zhengyang Yu; Akio Hayakawa; Masato Ishii; Qingtao Yu; Xuesong Li; Takashi Shibuya; Yuki Mitsufuji; Jing Zhang</p>
+<p><strong>Affiliation</strong>: Australian National University; Sony AI; CSIRO; Sony Group Corporation</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Autoregressive video diffusion models (AR-VDMs) enable real-time, long-horizon video generation but degrade rapidly once the inference horizon outruns the training horizon, due to compounding exposure bias. To stabilize long rollouts, recent methods heuristically adopt frame sink, keeping initial frames as a persistent model context, inspired by attention sinks in LLMs. We revisit this design and find that the mechanism by which initial frames stabilize long-range consistency in AR-VDMs is not an LLM-style attention sink; instead, long-range consistency is anchored through a sparse subset of attention heads, while the majority of heads predominantly capture local temporal dynamics. This observation reveals an over-conditioning pathology in existing frame-sink strategies: by universally exposing every head to the pinned initial-frame context, the model becomes prone to collapsing motion toward the low-dynamic modes of the teacher during model distillation. We propose Disen-Forcing, a distillation-time plug-in for AR-VDMs that disentangles and reinforces this head specialization through disentangled context routing and motion-disentangling regularization. On long-horizon video generation benchmarks, Disen-Forcing simultaneously improves long-range consistency and motion dynamics of base AR-VDMs, a trade-off that sink-based methods fail to balance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 自回归视频扩散靠 frame sink 钉住初始帧来稳住长视频，但这篇证明机制解释是错的：初始帧不是 LLM 式注意力汇，而是由一小部分 anchor heads 专门做语义锚定，其余 head 管局部时序动态。把所有 head 都暴露在固定上下文里，会在蒸馏时把运动压向教师的低动态模式。它据此提出解耦上下文路由加运动解耦正则，在同一批 base model 上同时改善长程一致性与运动量，这是 sink 类方法没能做到的取舍。</p>
+<hr>
+<h3 id="paper-7">7. When Optimization Meets Human Intent: Human-Centered Diffusion Model Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03140" rel="noopener noreferrer" target="_blank">2611.03140</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, survey, human-intent, diffusion-optimization, reward-design, evaluation-gap, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 33</p>
+<p><strong>Authors</strong>: Renye Yan; Jikang Cheng</p>
+<p><strong>Affiliation</strong>: Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models are evolving from general tools into personalized systems that adapt to user needs through fine-tuning and guidance. However, diffusion optimization mainly targets measurable objectives such as aesthetics, rarely examining whether they align with human intent. Human needs are multidimensional, contextual, and dynamic, whereas existing methods approximate them with fixed metrics. Because these metrics capture human needs only partially and may amplify deviations from true intent during optimization, higher scores need not yield results better matching human expectations. To understand how human needs enter and influence optimization, we systematically analyze how human intent is expressed, translated into optimizable objectives, applied to model behavior or generation, and evaluated through outputs. We further discuss trade-offs affecting human-intent alignment in personalized image generation and gaps between automated metrics and real user judgments. This human-centered synthesis reorganizes diffusion optimization and provides a systematic reference for personalized generation systems designed for human preferences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 这是本批次少见的综述型论文，价值在于它把扩散模型优化整个领域按「人怎么想、意图怎么被翻译、哪里会失效、怎么验证」重新排了一遍，而不是再按算法罗列一遍。它提出的三个挑战值得每个做个性化生成的人对着自查：用户意图必须先被表达成可计算目标、多目标之间的固定权重会在偏好变化时失效、自动化指标涨分并不等于用户真的更满意。</p>
+<hr>
+<h3 id="paper-8">8. OctreeSplat: Hierarchical Octree-Guided Feed-Forward Gaussian Splatting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02658" rel="noopener noreferrer" target="_blank">2611.02658</a> | <strong>Score</strong>: 8.3 (relevance 8.5 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, gaussian-splatting, feed-forward, octree, densification, vfm-prior, East China University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yibin Zhao; Yihan Pan; Wenli Yang; Jun Nan; Jianjun Yi</p>
+<p><strong>Affiliation</strong>: East China University of Science and Technology; Shanghai Open University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian Splatting (3DGS) has shown considerable potential for novel view synthesis (NVS) and 3D reconstruction. Feed-forward methods avoid costly per-scene optimization, but fixed image or spatial resolutions limit their ability to allocate primitives according to local complexity. We present OctreeSplat, a hierarchical octree-guided feed-forward Gaussian splatting. OctreeSplat extracts multi-view features and geometric priors from a frozen visual foundation model (VFM), constructs a hierarchical octree, and predicts densification scores. The resulting representation allocates Gaussian primitives at spatially varying densities according to local complexity. Stochastic solids volume rendering improves depth rendering, strengthens geometric supervision, and supports surface reconstruction. When camera parameters are available, an optional test-time optimization (TTO) module improves agreement between predicted and ground-truth parameters. Training updates only 76 million additional parameters and requires 35 GPU-hours. Experiments on Replica, TUM, Tanks and Temples, and DTU demonstrate competitive RGB view synthesis, depth synthesis, and surface reconstruction. OctreeSplat reduces the number of Gaussian primitives while maintaining high reconstruction quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 前馈式 3DGS 的老问题是分辨率固定，高斯原语无法按局部复杂度分配，这篇用分层八叉树来解决：从冻结视觉基础模型抽多视角特征与几何先验，构建八叉树并预测致密化分数，由此按局部复杂度铺不同密度的高斯。它还顺手用随机实心体渲染改进深度与表面重建，并在有相机参数时加可选的测试时优化。训练成本也友好：只训 76M 额外参数、35 GPU 小时。</p>
+<hr>
+<h3 id="paper-9">9. One Image Is Enough: Self-Generated Supervision for Personalizing Human Video Diffusion at Test Time</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.02964" rel="noopener noreferrer" target="_blank">2611.02964</a> | <strong>Score</strong>: 8.1 (relevance 8.0 x 0.7 + quality 8.5 x 0.3) | <strong>Tags</strong>: AIGC-visual, human-video, test-time-adaptation, pseudo-supervision, identity-preservation, lora, Concordia University | <strong>Categories</strong>: cs.CV, cs.GR, cs.LG | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Sadman Rakib Pinon; Adamo Orsini; Yanis Falaki; Linlian Jiang; Jacob Kingi; Yang Wang; Xinxin Zuo</p>
+<p><strong>Affiliation</strong>: Concordia University; Mila - Quebec AI Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pose-driven human video diffusion animates a person from a single reference image and a target pose sequence, yet it struggles to preserve identity, rendering the face and garments unfaithfully as the pose departs from it. Personalization is the standard remedy, but its supervision is missing: one image fixes identity at a single pose, while a multi-pose subject video cannot be assumed in practice. Instead, we synthesize the missing supervision. A domain-tuned, pose-conditioned generator produces pseudo-ground-truth frames at selected key poses. An inference-time reference-only sampler steers these candidates toward the subject and keeps the most identity-consistent. A per-subject low-rank adapter then trains on static clips of them, configured from the reference alone, with no subject video, ground truth, or labels. Although lower in fidelity, these synthetic frames supervise more effectively than real ones. Real frames as captured carry motion that erodes the temporal prior, while a static clip conveys appearance alone. On TikTok and UBC Fashion, the adapted model improves the base on every metric, inverts the identity-versus-motion trade-off, and matches or surpasses adaptation on five real frames despite using none. Code and weights are available at <a href="https://github.com/SadmanPinon/one-image-is-enough" rel="noopener noreferrer" target="_blank">https://github.com/SadmanPinon/one-image-is-enough</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 姿态驱动的人物视频扩散在姿态偏离参考图时保不住身份，标准解法是拿主体视频做个性化，但实践上拿不到。这篇把缺失的监督自己造出来：用域内姿态条件生成器在关键姿态合成伪真值帧，推理期用参考图做引导并按身份一致性筛选，再用这些伪帧训练每主体低秩适配器。它证明了一件反直觉的事——保真度更低的合成帧反而比真实帧 supervision 更好，因为真实帧带的运动会侵蚀时序先验。</p>
+<hr>
+<h3 id="paper-10">10. Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.03449" rel="noopener noreferrer" target="_blank">2611.03449</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-visual, text-to-cad, code-generation, semantic-lifting, parametric-relation, dataset, Beijing Institute of Technology | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Jinbo Yang; Mingyue Yuan; Shikai Jing</p>
+<p><strong>Affiliation</strong>: Beijing Institute of Technology; University of New South Wales</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-to-CAD generation aims to make CAD modeling more accessible by generating executable CAD programs from natural-language descriptions. However, practical CAD workflows require more than executable geometry: generated programs should also expose reusable structure that supports later modification. We introduce intent-oriented text-to-CAD generation, where design intent is expressed as recoverable code-level signals: semantic features, reusable parameters, and lightweight parametric relations. Rather than changing the model architecture or decoding procedure, we investigate how supervision representation granularity affects both CAD generation and zero-shot intent-preserving editing. To enable this study, we construct IntentCAD-100K, a 100K paired text--code dataset built by converting low-level CAD construction traces into executable CadQuery programs. We further construct IntentCAD-Edit-1K to evaluate zero-shot intent-preserving editing from the same representation perspective. Intent2CAD uses a two-stage conservative lifting pipeline: semantic lifting rewrites reliable primitive groups into feature-level operations, while parametric lifting exposes lightweight parametric relations. Under controlled fine-tuning, semantic lifting mainly improves generation reliability and feature recovery, reducing IR from 2.39% to 0.22% and achieving 99.96% API Recovery, while parametric lifting makes reusable relation structure explicit and further improves relation-aware zero-shot editing. Datasets and code are available at <a href="https://github.com/JinboYang94/Intent2CAD" rel="noopener noreferrer" target="_blank">https://github.com/JinboYang94/Intent2CAD</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 文本生成 CAD 程序只要能跑通就算完成，但真实工作流要求生成的程序保留可复用结构以便后续修改，这篇把这件事定义成 intent-oriented text-to-CAD，并给出一个很干净的结论：不必改架构或解码，改监督表示的粒度就够。配套的 IntentCAD-100K 由 DeepCAD 构造轨迹转换而来，规模与数据来源都交代清楚，工程上可直接拿来比对。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-03">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

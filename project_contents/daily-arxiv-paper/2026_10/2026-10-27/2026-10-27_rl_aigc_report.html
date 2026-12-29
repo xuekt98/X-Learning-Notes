@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-27 · 生成模型强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-27">← Daily arXiv Digest</a><span>/</span><span>2026-10-27</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-27 &nbsp; / &nbsp; rl aigc</div><h1>生成模型强化学习</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. VaLoP: Value Gradient Lookahead and Pullback for Reward-Guided Diffusion</a>
+<a href="#paper-2">2. DTCA: Denoising Token Credit Assignment for Reinforcement Learning in Diffusion Language Models</a>
+<a href="#paper-3">3. S$^2$-RL: Sample-Set Dual Reinforcement Learning for Generative Semantic Segmentation Dataset Distillation</a>
+<a href="#paper-4">4. Beyond Distribution Matching: Self-Supervised Representation Forcing for Few-Step Video Generation</a>
+<a href="#paper-5">5. Cumulative Marginal Matching for One-Step Diffusion</a>
+<a href="#paper-6">6. Stable Continuous-Time Consistency Distillation: An Empirical Study with a Multistep Extension</a>
+<a href="#paper-7">7. Learning When to Commit: Schedule Distillation for Fast Diffusion Language Models</a>
+<a href="#paper-8">8. CounterFlow: Target-Conditioned Flow Matching for Visual Counterfactuals</a>
+<a href="#paper-9">9. From Denoising Dynamics to Endpoint Uncertainty in Diffusion Language Models</a>
+<a href="#paper-10">10. VibeVideoBench:Evaluating Multimodal Agents on Code-Driven Video Generation</a></details></aside><article><h3 id="paper-1">1. VaLoP: Value Gradient Lookahead and Pullback for Reward-Guided Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35607" rel="noopener noreferrer" target="_blank">2610.35607</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, reward-guidance, value-function, diffusion, flow-matching, test-time | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 35</p>
+<p><strong>Authors</strong>: Kwanyoung Kim</p>
+<p><strong>Affiliation</strong>: GIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reward guidance steers a pretrained diffusion or flow model toward images or actions that a reward model prefers, at sampling time and without retraining the model for each reward. It follows the gradient of a value function, the expected reward given the noisy state. The two common estimates of this gradient, gradients through a one-step denoised estimate and learned value models, are least accurate at high noise, where the coarse structure of the sample is decided. Interestingly, we find that both errors are posterior covariances, which grow with the uncertainty about the clean sample, and hence at higher noise. To reduce them, we evaluate the value at a less noisy state, one sampler step ahead, where this uncertainty is smaller, and pull its gradient back to the current state. This lookahead places both estimators at the two ends of one family and reveals that an intermediate lookahead requires one additional term, a correction through the generator. We therefore propose Value Gradient Lookahead and Pullback (VaLoP), which computes this correction with one vector-Jacobian product, and VaLoP-Fast, which amortizes it with a small head that, for text-to-image models, is trained with a single reward and reused for the others. Across various models, rewards, and benchmark datasets, both robustly outperform existing value-gradient guidance on the target reward, VaLoP-Fast at about the cost of learned-value guidance. Both extend to critic-guided robot policies, where VaLoP-Fast attains the highest success rates on LIBERO and RoboCasa.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 指出奖励引导扩散的两个梯度估计在高噪声处同源失效，用「向前看一步再拉回」修正，并把修正项摊销成一个轻量头。</p>
+<hr>
+<h3 id="paper-2">2. DTCA: Denoising Token Credit Assignment for Reinforcement Learning in Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35201" rel="noopener noreferrer" target="_blank">2610.35201</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, diffusion-language-model, token-credit, denoising, RLVR, MATH500 | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Hongze Chen, Miao Pan, Lizhou Liang, Qinfeng Li, Xinyin Ma, Yongliang Shen, Weishi Wang, Daniel Dahlmeier, Xuhong Zhang, Wenqi Zhang</p>
+<p><strong>Affiliation</strong>: Zhejiang University; National University of Singapore; SAP</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion language models (DLMs) generate text through iterative denoising, enabling bidirectional context modeling and parallel token refinement. Recent studies have applied reinforcement learning (RL) to DLMs and improved their reasoning performance. However, the iterative denoising process makes credit assignment more challenging, as final outcome rewards provide limited information about how different tokens contribute to the final output. In this paper, we propose Denoising Token Credit Assignment (DTCA), a framework for token-level credit assignment in reinforcement learning for diffusion language models. DTCA estimates token contributions by measuring the improvement in prediction confidence of remaining masked positions after token commitment and groups these signals according to part-of-speech (POS) categories. These contribution weights are used to select informative denoising timesteps and assign token-level learning signals during RL training. DTCA further calibrates these learning signals according to token-level entropy changes induced by policy updates. Experiments on LLaDA-8B-Instruct show that DTCA consistently improves mathematical reasoning performance across different generation budgets, with gains of up to 9.0 points on MATH500 and 5.3 points on GSM8K over the base model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 给扩散语言模型的 RL 配上 token 级信用分配：按提交 token 后剩余位置的预测置信度改善量估计贡献，MATH500 最高涨 9.0 分。</p>
+<hr>
+<h3 id="paper-3">3. S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-RL: Sample-Set Dual Reinforcement Learning for Generative Semantic Segmentation Dataset Distillation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35491" rel="noopener noreferrer" target="_blank">2610.35491</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, dataset-distillation, GRPO, dual-reward, contextual-bandit, semantic-segmentation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 43</p>
+<p><strong>Authors</strong>: Haoyu Wang, Fei Zhou, Qingqing Qiu, Lei Zhang, Wei Wei, Chen Ding</p>
+<p><strong>Affiliation</strong>: Northwestern Polytechnical University; The Chinese University of Hong Kong; Zhejiang University; Xi&#39;an University of Posts &amp; Telecommunications</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While dataset distillation has witnessed significant advances in image classification, its extension to dense prediction tasks such as semantic segmentation is plagued by two core bottlenecks: bi-level optimization-based approaches suffer from prohibitive computational costs stemming from pixel-wise gradient unrolling, whereas proxy-based generative methods merely infuse visual textures into fixed semantic masks derived from real data, thus failing to condense rich semantic knowledge into a compact set of informative, novel scene generations. To address both bottlenecks simultaneously, we propose a novel Sample-Set Reinforcement Learning (S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-RL) framework for generative semantic segmentation dataset distillation (SSDD). Specifically, S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-RL formulates SSDD as a diffusion model based text-to-image generation paradigm, enabling flexible generation of images with informative, novel semantic distributions via a concise text prompt. Furthermore, we fine-tune a diffusion policy via Group Relative Policy Optimization (GRPO), leveraging a sample-set dual reward paradigm: for individual samples, it enforces semantic alignment with input text prompts and intra-class feature diversity; for sample sets, it maximizes inter-sample semantic distribution diversity by solving a contextual multi-armed bandit problem. These design choices enable S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-RL to distill large-scale semantic segmentation datasets into a compact set of generated samples that encapsulate diverse, informative semantic knowledge without the need of pixel-wise gradient unrolling. Extensive experiments on the ADE20K and COCO datasets demonstrate that S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-RL achieves substantial and consistent improvements over state-of-the-art baselines, establishing a new benchmark for SSDD.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把语义分割数据集蒸馏改写成文本到图像生成 + GRPO，用样本级与样本集级双奖励同时管住语义对齐与多样性。</p>
+<hr>
+<h3 id="paper-4">4. Beyond Distribution Matching: Self-Supervised Representation Forcing for Few-Step Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35594" rel="noopener noreferrer" target="_blank">2610.35594</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, few-step, video-diffusion, DMD, self-supervised, representation-forcing | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Junyi Chen, Haiyu Zhang, Zhoujie Fu, Tengfei Wang, Chunchao Guo</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Hunyuan Tencent; Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few-step distillation is essential for deploying modern video diffusion models. Among existing approaches, Distribution Matching Distillation (DMD) has emerged as a highly promising paradigm by achieving strong output-space fidelity without adversarial training, while remaining flexible across various student architectures. We observe, however, that DMD fundamentally relies on an output-space objective, lacking explicit regularization on the model&#39;s internal representations. As the distillation step count aggressively shrinks, this output-only supervision becomes insufficient, causing the distilled student to degrade in both fine-grained spatial structures and coherent temporal dynamics. To address this limitation, we introduce Self Flow Forcing (SF<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>), which incorporates a predictive representation loss into the DMD framework without altering its output objective. By providing the student and an Exponential Moving Average (EMA) teacher with heterogeneous noise levels, we establish an information asymmetry. This formulation forces the student to predict the teacher&#39;s internal representations from a more corrupted input, effectively integrating self-supervised representation alignment into distribution matching. Extensive experiments demonstrate that SF<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span> effectively mitigates temporal flickering and consistently improves both spatial fidelity and motion quality. Furthermore, the proposed mechanism is architecture-agnostic - seamlessly supporting both bidirectional and causal models - and requires no external feature extractors, introducing minimal computational overhead.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 给 DMD 少步视频蒸馏补上表示层监督：让更脏输入去预测 EMA 教师的内部表征，缓解时空闪烁。</p>
+<hr>
+<h3 id="paper-5">5. Cumulative Marginal Matching for One-Step Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34575" rel="noopener noreferrer" target="_blank">2610.34575</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, one-step-generation, flow-matching, Wasserstein, distillation, theoretical-link | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Paribesh Regmi, Rui Li</p>
+<p><strong>Affiliation</strong>: Rochester Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The sampling procedures of diffusion and flow-matching models involve hundreds of denoising steps incurring substantial inference time, which has motivated a growing body of work on training schemes for few-step and one-step generation. Existing approaches primarily seek to align the generation trajectory of few-step and base models, yet their training objectives only involve discrepancies at a single point in the trajectory, encouraging only local \emph{point-level} alignment. While recent methods such as \emph{Shortcut-CSL} introduce cumulative objective that enforce alignment over the entire trajectory, this is suboptimal as they do not directly enforce alignment between the distributions induced by the two models throughout the generation process. We propose \emph{Cumulative Marginal Matching} (CMM), a principled objective for few-step generation: by viewing flow-matching as a sequence of intermediate marginal distributions connecting the prior and data distributions, CMM directly optimizes the cumulative discrepancy between the base and few-step marginal distributions over the entire sequence. Specifically, we formulate this discrepancy using the Wasserstein-2 distance. By exploiting the pushforward representation of flow-matching, we transform an intractable cumulative Wasserstein objective into a tractable surrogate that can be optimized using samples from the intermediate marginal, which are readily generated through the conditional interpolation process of flow-matching. Furthermore, we show that the existing \emph{Shortcut-CSL} objective arises as a first-order approximation of that of the CMM, establishing a theoretical connection between the two objectives. Experiments on standard benchmarks demonstrate improvement in generation quality over \emph{Shortcut-CSL} and other state-of-the-art one- and few-step baselines under identical training budgets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把一步生成的目标从「轨迹点对齐」换成「整条边际分布序列的累积匹配」，并证明 Shortcut-CSL 只是它的一阶近似。</p>
+<hr>
+<h3 id="paper-6">6. Stable Continuous-Time Consistency Distillation: An Empirical Study with a Multistep Extension</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34704" rel="noopener noreferrer" target="_blank">2610.34704</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, consistency-distillation, continuous-time, TrigFlow, multistep, reproducibility | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Vinay Saji Mathew, Soundar R. Kumara, Gretta D Kellogg, William KM Lai</p>
+<p><strong>Affiliation</strong>: The Pennsylvania State University; State University of New York at Buffalo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Continuous-time consistency models are an attractive route to few-step generation. They remove the discretization error inherent to the timestep grid that discrete-time consistency models depend on. Until recently, however, training them was unstable. Lu &amp; Song (2025) address this with the TrigFlow formulation and a coordinated set of architectural and training-objective changes. We conduct an independent empirical study of this framework on CIFAR-10 and ImageNet-64. No open-weight TrigFlow teachers exist at these scales, so we train them from scratch and then verify the consistency distillation (sCD) and consistency training (sCT) behavior of students initialized from these teachers. On CIFAR-10, our students reproduce the reported FID at one and two steps. On ImageNet-64, they fall short, a gap that appears related to our teacher and to architectural choices the paper leaves unspecified. We also report a parameter-count gap of about 5% between the model size stated in the paper and a faithful re-implementation, which we attribute to the scale-and-shift conditioning projections in Adaptive Double Normalization. We then propose Multistep sCD (MS-sCD), a continuous-time, segment-conditioned multistep generalization of sCD. The segment-conditioning idea is borrowed from the discrete-time multistep consistency distillation of Heek et al. (2024); we build on their preliminary continuous-time experiments within the TrigFlow/sCM framework. The rest of the algorithm follows sCD. MS-sCD replaces sCM&#39;s two-step intermediate time with a fixed segment-boundary schedule and recovers sCD at M = 1. We report FID at M = 2, 4, 8 and compare against the discrete-time MSCD baseline. Code, model weights, and training scripts are available on GitHub (Mathew et al., 2026).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 对 TrigFlow 做独立复现，CIFAR-10 上复现成功、ImageNet-64 上没复现，并给出多步一致性蒸馏的连续时间扩展。</p>
+<hr>
+<h3 id="paper-7">7. Learning When to Commit: Schedule Distillation for Fast Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35804" rel="noopener noreferrer" target="_blank">2610.35804</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, diffusion-language-model, schedule-distillation, parallel-decoding, KL-regularization, speedup | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Aidar Myrzakhan, Zhiqiang Shen</p>
+<p><strong>Affiliation</strong>: MBZUAI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion large language models (dLLMs) can generate multiple tokens in parallel, but often require many decoding rounds to complete a response. Efficient generation depends not only on which tokens are easy to predict, but also on how committing to them helps predict the remaining positions. A highly predictable token may provide little useful context, while revealing a less predictable token can help several other positions become predictable sooner. We propose dSpark, a new schedule distillation-based framework for learning when to commit tokens for faster diffusion language generation. To achieve this, we construct unmasking schedules that prioritize tokens whose reveal makes other positions easier to predict, reducing uncertainty earlier in decoding. We then distill these schedules into the model to enable faster parallel sampling, with a KL-divergence regularizer to help preserve generation quality. We extensively evaluate our approach across mathematical reasoning and code generation tasks. On GSM8K, our method achieves remarkable 10.12<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> and 5.12<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedups over the various baselines on LLaDA-8B-Instruct and Dream-7B-Instruct, respectively, while maintaining superior task performance. Our code is available at <a href="https://github.com/VILA-Lab/dSpark" rel="noopener noreferrer" target="_blank">https://github.com/VILA-Lab/dSpark</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把「什么时候该提交 token」蒸馏进扩散语言模型，GSM8K 上相对基线加速 10.12 倍（8B）与 5.12 倍（7B）。</p>
+<hr>
+<h3 id="paper-8">8. CounterFlow: Target-Conditioned Flow Matching for Visual Counterfactuals</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35679" rel="noopener noreferrer" target="_blank">2610.35679</a> | <strong>Score</strong>: 7.0 (relevance 7.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, flow-matching, counterfactual, explainable-AI, pixel-space, target-conditioned | <strong>Categories</strong>: cs.AI, cs.CV, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Paul Sevellec, Elisa Fromont, Romaric Gaudel, Laurence Roze, Paul Viallard, Laetitia Houeix</p>
+<p><strong>Affiliation</strong>: Inria IRISA Rennes; INSA Rennes; Stellantis</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In eXplainable AI, counterfactual explanations have gained significant traction by offering users direct, intuitive, and actionable insights into model decisions. We introduce CounterFlow, a novel framework based on Conditional Flow Matching that generates visual counterfactual explanations by directly steering a source image toward a user-specified target class. By leveraging target-conditioned vector fields, CounterFlow identifies highly realistic semantic modifications while requiring substantially lower computational overhead than traditional GAN- or diffusion-based architectures. Empirical evaluations on standard benchmarks demonstrate that CounterFlow achieves state-of-the-art performance in both visual realism and target class switching. By working directly in the raw pixel space, CounterFlow offers a more practical solution for real-world deployment.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用目标条件化的流匹配直接把源图像推向指定类别生成视觉反事实解释，比 GAN/扩散架构省下大量算力。</p>
+<hr>
+<h3 id="paper-9">9. From Denoising Dynamics to Endpoint Uncertainty in Diffusion Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35425" rel="noopener noreferrer" target="_blank">2610.35425</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, diffusion-language-model, uncertainty, sampling-dynamics, mutual-information, wild-card | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Julio C. Amador Diaz Lopez</p>
+<p><strong>Affiliation</strong>: SiftyML</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Predictive uncertainty in stochastic language-model inference can be characterized by repeatedly sampling an input and measuring the distribution of outputs. This requires multiple complete generations. Masked diffusion language models expose another source of information: the evolution of the output during denoising. We ask whether convergence within diffusion trajectories is associated with uncertainty across their final outputs, or endpoints. We study four masked diffusion language models on four reasoning benchmarks, collecting 20 generations per question and 32,000 denoising trajectories in total. Within each trajectory, we measure within-run concentration as the area under the curve describing stable resolution of the eventual output. Across repeated trajectories, we measure endpoint-distribution uncertainty. Stronger within-run concentration is associated with lower endpoint entropy after accounting for model and dataset (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo>−</mo><mn>0.222</mn></mrow><annotation encoding="application/x-tex">β=-0.222</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>25</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p&lt;10^{-25}</annotation></semantics></math></span>). This association persists for multi-token outputs and when reweighting positive-entropy cases. The relationship is asymmetric: high within-run concentration almost exclusively accompanies concentrated endpoint distributions, whereas lower concentration occurs under both concentrated and competing endpoint regimes. This relationship strengthens as denoising proceeds. Features from a single denoising run predict whether independent held-out runs will concentrate on a common endpoint or produce competing endpoints. These results connect dynamics within individual denoising runs to variability across repeated inference. Within-trajectory dynamics contain information about whether independent repetitions will concentrate on a common endpoint or produce competing endpoints, providing a route towards estimating endpoint-distribution properties with fewer complete generations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用单条去噪轨迹的内部收敛程度预测多次独立采样的端点分布，32,000 条轨迹给出 β=-0.222 的强相关。  [wild-card]</p>
+<hr>
+<h3 id="paper-10">10. VibeVideoBench:Evaluating Multimodal Agents on Code-Driven Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35864" rel="noopener noreferrer" target="_blank">2610.35864</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: rl-aigc, reward-model-gen, benchmark, video-generation, agentic, evaluation, wild-card | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Muxi Diao, Wenbin Xu, Lele Yang, Xuyang Ma, Yuzhe Chen, Jiankang Chen, Kaiyu Jiang, Changyi Liu, Haoyu Zhang, Hongyi Fu, Jianxiong Wang, Tianke Zhang</p>
+<p><strong>Affiliation</strong>: Beijing University of Posts and Telecommunications; Zhongguancun Academy; Peking University; Jilin University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion video models produce striking clips, but they cannot reliably render an exact formula, a correct chart, a ruleconsistent game or narration synchronized to on-screen events. A different route is emerging: multimodal agents that write code to render every frame and synthesize every sound. We introduce VibeVideoBench, a benchmark for evaluating agents on code-driven video generation. Its 239 self-contained tasks in English and Chinese span 12 categories, from data stories and music-driven pieces to classroom lessons and paper explainers; each asks an agent, running in its native harness inside a sandbox, to deliver a finished MP4 with sound within one hour. Evaluation is hierarchical and evidence-based: program checks of the delivery spec, about 13k task-specific rubric checks traced to the requirements they enforce, and five quality dimensions anchored per task, judged by three VLM judge panels and validated with blind human preferences. Across nine frontier agent systems and 2,151 scored rollouts, the benchmark is far from solved: GPT-6 Astra and Claude Opus 5.5 lead clearly, yet even the best system fails a core requirement on about a quarter of tasks. Whether a video arrives at all matters as much as its quality, and three quarters of the lost videos are final renders started too late, run too slowly or never started. The judges agree with each other and with human preferences on system rankings, but only moderately on individual videos.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 代码驱动视频生成的评测基准：239 个任务上最好的智能体仍有约四分之一在核心要求上失败。  [wild-card]</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-27">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

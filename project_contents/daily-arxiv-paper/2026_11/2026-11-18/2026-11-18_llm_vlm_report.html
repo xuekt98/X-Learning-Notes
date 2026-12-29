@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-18 · LLM / VLM 与强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-11-18">← Daily arXiv Digest</a><span>/</span><span>2026-11-18</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-11-18 &nbsp; / &nbsp; llm vlm</div><h1>LLM / VLM 与强化学习</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. Multi-Branch Transformer</a>
+<a href="#paper-2">2. K2-Horizon: A Frontier Fleet of Open Source Language Models</a>
+<a href="#paper-3">3. Superfluid: Local AI Server for Distributed LLM Inference</a>
+<a href="#paper-4">4. Architectures and KV Replay for Depth-Recurrent Language Models</a>
+<a href="#paper-5">5. Glance, then Select: Evidence-Tempered Visual Token Selection for Extremely Compressed Multimodal LLMs</a>
+<a href="#paper-6">6. Seen but Unsaid: Locating and Repairing Cross-Image Comparison in Vision-Language Models</a>
+<a href="#paper-7">7. Visual Marking as a Native Reasoning Capability for Multimodal LLMs</a>
+<a href="#paper-8">8. ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL</a>
+<a href="#paper-9">9. SARGO: Agreement-Gated Reinforcement and Suppression via On-Policy Self-Guidance for Visual Hallucination Mitigation</a>
+<a href="#paper-10">10. GEM-MM: Reducing VLM Hallucination with Entropy-Guided Preference Alignment</a>
+<a href="#paper-11">11. GPRM: Global Perspective Process Reward Model</a>
+<a href="#paper-12">12. ALIVE: Making Streaming Video Models Interactive</a>
+<a href="#paper-13">13. Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle</a>
+<a href="#paper-14">14. ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization</a>
+<a href="#paper-15">15. ARCHER: From Rationale Imitation to Executable Reasoning in Small Language Models</a>
+<a href="#paper-16">16. Fine-Grained RLAIF for Visual Safety: Learning to Zoom into Hazards for Multimodal Safety Alignment</a>
+<a href="#paper-17">17. Interactive Structured Environment Scaling for Large Language Model Agentic Reasoning</a>
+<a href="#paper-18">18. SpeCal: Spectral Calibration for Unsupervised RLVR</a></details></aside><article><h3 id="paper-1">1. Multi-Branch Transformer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19800" rel="noopener noreferrer" target="_blank">2611.19800</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, multi-branch-transformer, joint-kv, moe-scaling, kv-cache-sharing, decoding-throughput, University of Illinois Urbana-Champaign | <strong>Categories</strong>: cs.CL, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Gaotang Li; Lingjie Chen; Chunyuan Deng; Zhiwei Xu; Hongzheng Chen; Christopher De Sa; Jingrui He; Yingheng Wang; Hanghang Tong</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign; Rice University; University of Michigan; Cornell University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Transformer language models are commonly scaled by making their blocks wider or stacking them deeper. In this work, we explore a complementary path: branching, the parallel composition of full Transformer blocks. We introduce the Multi-Branch Transformer (MBT), which processes the input through shared initial layers, executes independently parameterized branches of sequential blocks in parallel, and fuses their outputs before shared final layers. At comparable training compute, we study three MBT variants: Wide-Shallow preserves block width, Narrow-Deep preserves sequential depth, and Balanced interpolates between them. In controlled pretraining experiments at four mixture-of-experts scales (0.8B to 2.1B total parameters), 2-branch Wide-Shallow MBTs consistently outperform sequential Transformers under matched parameter and training-compute budgets. Balanced MBTs improve further and retain comparable quality as the number of branches increases. To improve inference efficiency at long contexts, we introduce Joint-KV, which constructs a shared KV cache from branch representations at each depth. Our final recipe combines Balanced MBTs with Joint-KV, supported by an inference engine that exploits branch grouping and shared-cache reuse. Fitted scaling curves indicate that standard Transformers require up to 1.26x as much training body compute to match our final models&#39; validation loss. These models reduce full-model KV-cache storage by up to 34% and deliver up to 51.4% higher decoding throughput on a single H200 GPU. Ablation studies show that branching yields gains beyond changes in width and depth, enables an effective KV-sharing strategy (Joint-KV), remains robust across fusion functions, and performs best in the middle layers. These findings show that branching offers a practical path for scaling language models toward both better modeling quality and faster inference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把完整 Transformer 块并行组成分支再融合输出，是加宽/加深之外的第三条扩展轴：在 0.8B–2.1B 总参数的四个 MoE 规模上，2 分支 Wide-Shallow 在同等参数量与训练算力下持续优于顺序 Transformer；再配 Joint-KV（每层用各分支表示建共享 KV 缓存），标准 Transformer 要多训 1.16–1.26 倍训练体算力才能追平其验证损失，KV 缓存占用减少 19–34%，单卡 H200 上 64K 输入、8 并发请求解码吞吐最高提升 51.4%。</p>
+<hr>
+<h3 id="paper-2">2. K2-Horizon: A Frontier Fleet of Open Source Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21003" rel="noopener noreferrer" target="_blank">2611.21003</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, mixture-of-value-attention, softplus-gating, diffusion-adapter, synthetic-pretraining-data, open-weight-fleet, Institute of Foundation Models | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 153</p>
+<p><strong>Authors</strong>: K2 Team; Zhengzhong Liu; Haonan Li; Xuezhe Ma; Alexander Moreno; Subham Sekhar Sahoo; Rupesh Kumar Srivastava; Mikhail Yurochkin; Hadi Abdine; Yash Akhauri; Adharsh Babu; David Bellamy</p>
+<p><strong>Affiliation</strong>: Institute of Foundation Models; Mohamed bin Zayed University of Artificial Intelligence</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present K2-Horizon, a fleet of six fully open language models, from a 0.9B dense model to a 375B-A23B MoE, built for general-purpose reasoning and agentic work across math and science, software engineering, deep research, office automation, and beyond. The models lead or are competitive with strong open models of their size on agentic and coding benchmarks. On the modeling side, to strengthen reasoning, we introduce Mixture-of-Value Attention (MoVA), applying MoE to attention value projections, and softplus attention gating, a more flexible, theoretically motivated gate. Our 36B-A4B model uses both and nearly matches a 32B dense model trained on the same data, with one-seventh the active parameters. We also introduce Uno, lossless diffusion adapters that speed up decoding by up to 2.2x without a separate draft model. Our release follows the LLM360 definition of open source for transparency and reproducibility: the full development history, including intermediate checkpoints from every training stage, pre-training data, training logs, and all training, evaluation, and infrastructure code, notably our production-scale xLLM framework for dense and MoE training and the RL360 reinforcement-learning stack. Beyond the data itself, we release and document in detail every pipeline that built it, the part of model development that open releases most rarely disclose. These pipelines produced roughly 10T synthetic pre-training tokens, showing that synthetic data can be a major ingredient of pre-training at scale. Four of the models share one 22T-token pre-training corpus and recipe, revealing consistent scaling behavior and enabling controlled studies of scale and sparsity. All artifacts are available at <a href="https://ifm.ai/k2/" rel="noopener noreferrer" target="_blank">https://ifm.ai/k2/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 六个全开源模型（0.9B 稠密到 375B-A23B MoE）组成一个前沿舰队，真正的结构新意在 MoVA——把 MoE 下探到注意力 value 投影，并配 softplus 注意力门控；36B-A4B 用约七分之一激活参数接近同数据训练的 32B 稠密模型，Uno 无损扩散适配器在不需要草稿模型的前提下把解码最多加速 2.2 倍；此外公开了约 10T 合成预训练 token 与 22T 共享语料的完整流水线。</p>
+<hr>
+<h3 id="paper-3">3. Superfluid: Local AI Server for Distributed LLM Inference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.17753" rel="noopener noreferrer" target="_blank">2611.17753</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, distributed-inference, local-llm-server, prefix-cache-sharing, priority-scheduling, first-token-latency, Base Compute | <strong>Categories</strong>: cs.AI, cs.CL, cs.DC | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Prabod Rathnayaka; Isura Manchanayake; Srikandabala Kogul; Steve Siu; Fabian Waschkowski; Lukas Wesemann</p>
+<p><strong>Affiliation</strong>: Base Compute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Running large language models (LLMs) on local devices keeps data private, removes per-token cost, cuts network latency, and keeps working without a connection. Two shifts now strain how such models are served. On one device, several agents share a locally served model with an interactive user. Across devices, a developer or small team often owns several capable machines from different vendors, which sit idle most of the day because every local server serves one runtime on one machine. We present Superfluid, an open-source LLM server built for local inference at both scales. On one device, Superfluid drives llama.cpp, MLX, or BaseRT in isolated worker processes through one scheduler that moves interactive requests ahead of agent work, computes a prompt shared by many requests once, and writes every token to a durable log before it reaches the client. Across devices, one Superfluid server turns a fleet of machines into a single API endpoint. Machines with different hardware serve copies of the same model, receive work according to their measured speed, and can join or fail under load without losing a request. For Qwen3.8-27B on an Apple M5 Pro, a chat sent while eight agents are working receives its first token in 1.5 s, against 291-612 s on llama-server, Ollama, and mlx_lm.server. On six machines from three chip vendors serving 64 simulated users for one hour, Superfluid answers all 5,041 requests while machines join one at a time and one is killed and rejoins; throughput grows from 112 to 534 tok/s and the median first-token time falls from 99 to 12 s. On twelve Mac Studio M3 Ultras it sustains 10,656 tok/s across 38,563 requests from 384 agents without a failure. Superfluid is available under the Apache-2.0 licence at <a href="https://github.com/basecompute/superfluid" rel="noopener noreferrer" target="_blank">https://github.com/basecompute/superfluid</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 本地与跨机 LLM 推理服务器，关键是让「交互式对话」与「agent 批量任务」在调度和共享前缀计算上分开：在 Apple M5 Pro 上跑 Qwen3.8-27B，插在 8 个忙 agent 之后的聊天首 token 只要 1.5 s，而 llama-server / Ollama / mlx_lm.server 要排队 291–612 s；6 台跨 3 家芯片厂的机器服务 64 个模拟用户一小时，5,041 个请求全部应答，吞吐从 112 升到 534 tok/s，中位首 token 从 99 s 降到 12 s。</p>
+<hr>
+<h3 id="paper-4">4. Architectures and KV Replay for Depth-Recurrent Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19446" rel="noopener noreferrer" target="_blank">2611.19446</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_core</code> | <strong>Tags</strong>: LLM-VLM, depth-recurrence, kv-replay, cache-compression-training, recurrent-mixer, attention-anchor, NXAI | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Lucia Licakova; Niklas Schmidinger; Lukas Hauzenberger; Sebastian Böck; Sepp Hochreiter</p>
+<p><strong>Affiliation</strong>: NXAI; Johannes Kepler University Linz</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Depth recurrence increases effective model depth by repeatedly applying a fixed computation block. However, sharing attention parameters does not share the key-value (KV) states generated at different recurrence iterations, which causes memory growth with recurrence depth during autoregressive decoding. We study how to reduce this memory cost through architectural and cache-sharing approaches within a common depth-recurrent framework. We first study a looped hybrid that repeats a stack of Transformer layers, with recurrent mLSTM or Gated DeltaNet blocks replacing most attention layers and periodic Transformer attention anchors retained. We then restrict recurrence to a dedicated recurrent workspace in a Parcae-style architecture and test its stabilising adapter as a wrapper for the looped hybrid. Finally, we train a looped Transformer with recurrent KV replay, where only selected recurrence iterations write KV states that later iterations reuse. This trains the model to operate with the same shared KV topology used during inference. We find that looped hybrids require sufficiently frequent attention anchors, with performance depending strongly on the recurrent mixer. For cross-iteration KV sharing, recurrent KV replay allows multiple recurrence iterations to reuse the same KV states while retaining performance close to the full looped Transformer with separate KV caches for each iteration.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 深度循环语言模型的缓存账还没算清：共享注意力参数并不共享各次循环迭代生成的 KV 状态，自回归解码时缓存随循环深度增长。论文统一比较三条路线——mLSTM / Gated DeltaNet 替换大部分注意力层并保留周期性 Transformer 锚点、把循环限制在 PARCAE 式循环工作区、以及只让选定迭代写 KV 的「循环 KV 重放」；后者首次把推理时将要使用的共享 KV 拓扑直接写进训练目标，使性能接近每次迭代各自持有 KV 缓存的完整循环 Transformer。</p>
+<hr>
+<h3 id="paper-5">5. Glance, then Select: Evidence-Tempered Visual Token Selection for Extremely Compressed Multimodal LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20006" rel="noopener noreferrer" target="_blank">2611.20006</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-token-reduction, evidence-tempered-diversity, glance-encoder, self-distillation, prefill-latency, Peking University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Yuxuan Wang; Guangxiang Zhao; Yuxuan Tian; Yahui Han; Xinyu Tan; Feiyu Wang; Zongwei Lv; Xiangzheng Zhang; Lin Sun; Tong Yang</p>
+<p><strong>Affiliation</strong>: Peking University; Qiyuan Tech</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal large language models (MLLMs) encode a high-resolution image into thousands of visual tokens, which dominate the cost of the prefill stage. Visual token reduction removes most of these tokens, but two problems remain at extreme budgets. The vision encoder still processes every patch of the image, and the few surviving tokens often miss the small regions that hold the answer. In this paper, we propose Glance-ETD, a two-stage token reduction framework guided by a lightweight question-conditioned scorer. In the first stage, a glance encoder views the image at low resolution and re-encodes only the question-relevant regions at native resolution. In the second stage, Evidence-Tempered Diversity (ETD) selects the final tokens by combining diversity with the evidence predicted by the scorer, so that the kept tokens cover the scene and retain the answer. A single-rollout self-distillation recipe trains the MLLM with the glance encoder. With only 5% of the visual tokens, Glance-ETD retains 91.6% of the full-token performance of Qwen3.5-4B across fourteen benchmarks and outperforms the strongest prior method, LT-OPD, by 17.3 points and the same training recipe with DivPrune by 6.0. It also speeds up the time to first token on 4K images by 3.1x and generalizes to three other MLLMs and to high-resolution document benchmarks, with the largest gains on text-rich tasks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把视觉 token 压缩推到 5% 的极端预算，并同时处理两个常被忽略的失效：视觉编码器仍在逐 patch 处理（编码成本没省），以及留下的少数 token 常常正好丢掉答案区域。做法是先用低分辨率 glance encoder 扫视、只对问题相关区域按原分辨率重编码，再用 Evidence-Tempered Diversity 把「多样性」与打分器预测的「证据」混合起来选 token；5% token 下保留 Qwen3.5-4B 全量性能的 91.6%（14 个基准），比最强先前方法 LT-OPD 高 17.3 分、比同训练配方的 DivPrune 高 6.0 分，4K 图首 token 快 3.1 倍。</p>
+<hr>
+<h3 id="paper-6">6. Seen but Unsaid: Locating and Repairing Cross-Image Comparison in Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21539" rel="noopener noreferrer" target="_blank">2611.21539</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, cross-image-matching, attention-head-probe, point-correspondence, parameter-efficient-tuning, mechanistic-interpretability, University of Toronto | <strong>Categories</strong>: cs.CL, cs.CV, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Zhaoning Zhang</p>
+<p><strong>Affiliation</strong>: University of Toronto</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models (VLMs) often fail to match a point or an object across two images, even when the answer can be decoded from their own hidden states. We trace this failure from the visual tokens to the answer letter, in Qwen3-VL (2B-32B), InternVL3.5-8B, and Gemma-3-12B, on synthetic shape matching, same-instance point correspondence (HPatches), and semantic correspondence (SPair-71k), and find two distinct failure points, a small set of attention heads that carries the comparison, and a repair that touches 0.02% of the parameters. Two failure points: exact copies are compared but not read out. An answer-position probe exceeds the calibrated output by 15 to 25 points in every family, for nameable and unnameable shapes alike, and steering along the probe&#39;s direction moves no more answers than random directions. Semantic correspondences are present in the visual tokens but never reach the answer. One pathway: redistributing the cross-image attention of 16-32 heads, with its mass preserved, removes 17-22 points of synthetic and 15-32 points of HPatches accuracy, against at most 7 for random or attention-matched heads. A lever that training finds on its own: training only these heads&#39; query and key projections raises SPair-71k accuracy by 28.3 points (Qwen3-VL-8B) and 25.1 points (InternVL3.5-8B), beats both layer-matched and attention-matched heads, and transfers to HPatches and BLINK. An unconstrained all-layer adapter routes 21-51% of its gain through the attention of the same heads, against at most 7% for random heads, and does so by changing what they read (83-86% of the effect) rather than their weights. Every decision rule was frozen before its run, and every reported number is recomputed by independent verification scripts.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 把 VLM「两张图对不上」的失效拆成「看见了但没说」与「比较了但没传出去」两处，并给出定位与修复工具：在 Qwen3-VL 2B–32B、InternVL3.5-8B、Gemma-3-12B 上，保持注意力总量不变地重分配 16–32 个头的跨图注意力会掉 17–22 分合成匹配与 15–32 分 HPatches 准确率，而随机头或注意力匹配头最多只掉 7 分；只训练这些头的 query/key 投影（约占 0.02% 参数）就把 SPair-71k 提升 28.3 分（Qwen3-VL-8B）与 25.1 分（InternVL3.5-8B），且无需再训练就迁移到 HPatches 与 BLINK。</p>
+<hr>
+<h3 id="paper-7">7. Visual Marking as a Native Reasoning Capability for Multimodal LLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20278" rel="noopener noreferrer" target="_blank">2611.20278</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>vlm_core</code> | <strong>Tags</strong>: LLM-VLM, visual-marking, native-feature-space, locate-mark-read, joint-multi-task-training, dense-counting, Hong Kong University of Science and | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Jiazhen Liu; Yanghao Wang; Chaolei Tan; Long Chen</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual reasoning often requires maintaining intermediate spatial states that are difficult to express in text. Existing approaches either rely on external drawing tools or image generators, or encode these states in latent tokens without explicit spatial correspondence to the input image. We introduce SelfMark, which enables MLLMs to construct and use visual marks directly in their native visual feature space. By treating the visual token grid as a canvas, SelfMark establishes explicit spatial correspondence between marks and images. This is achieved through a locate-mark-read procedure, where the model identifies relevant locations, constructs task-dependent mark features, and reads the resulting visual features to guide its reasoning. We jointly train a single model on spatial planning, dense counting, high-resolution VQA, and line tracing. Across six benchmarks, SelfMark outperforms state-of-the-art MLLM-based methods specialized for individual tasks. These improvements also persist with a stronger backbone, demonstrating the effectiveness of visual marking across different model capabilities. Overall, SelfMark provides a unified approach to visual reasoning by integrating spatially grounded marks directly into the visual feature space of MLLMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 让 MLLM 在自己的原生视觉特征空间里「做标记」：把视觉 token 网格当画布，用 locate–mark–read 流程生成与输入图像空间对齐的标记特征，既不依赖外部绘图/生成工具，也不像 latent token 那样丢掉与图像的空间对应；单个模型联合训练空间规划、密集计数、高分辨率 VQA 与连线追踪四类任务，在 6 个基准上超过各任务专用的 MLLM 方法，换更强 backbone 后连线追踪从基线 71.8% 再升到 82.2%。</p>
+<hr>
+<h3 id="paper-8">8. ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18533" rel="noopener noreferrer" target="_blank">2611.18533</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, agentic-rl, harness-learning, grpo, context-compression, code-search, Pennsylvania State University | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Zelin He; Siyu Zhu; Jacob Helwig; Yujian Liu; Li An; Rohit Jain; Shiyu Chang; Alborz Geramifard</p>
+<p><strong>Affiliation</strong>: The Pennsylvania State University; LinkedIn; University of California, Santa Barbara</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Agentic reinforcement learning (RL) increasingly relies on a harness, the scaffold around the model that decides what it sees of its own interaction and what guidance it receives. Most existing approaches train under a hand-written harness that stays fixed throughout. However, an effective harness depends on the domain, the data and the model, and keeps changing as the model trains. We introduce ModHarness-RL, which recasts the harness as programs that are learned from data and evolve as the model trains with RL. ModHarness-RL records the interaction as structured State, a set of typed blocks, and two core components of the harness are programs over these blocks, a Compression program that assembles the accumulated history into the model&#39;s context and a Steering program that supplies guidance when behavior deviates. During RL training, candidate programs are proposed from recent trajectories, verified by execution, and replayed over past trajectories, so the harness tracks how the model&#39;s behavior shifts. We study CodeSearch in depth and further analyze ALFWorld and BIRD SQL, with models from 1.5B to 8B. The proposed Compression and Steering mechanisms improve held-out performance over the fixed-harness baseline in most settings. These results suggest that a harness for agentic RL can be learned from the task&#39;s data and evolved with the model.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 把 agentic RL 的 harness 改写成可从数据学习、并随模型演化的程序：CodeSearch 上比固定 harness 平均提升 19%（各设定 14%–24%），比最强可学习基线高 5%–12%，ALFWorld/BIRD SQL 上单个程序在 8 个设定中的 7 个都有效。</p>
+<hr>
+<h3 id="paper-9">9. SARGO: Agreement-Gated Reinforcement and Suppression via On-Policy Self-Guidance for Visual Hallucination Mitigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19388" rel="noopener noreferrer" target="_blank">2611.19388</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, vlm-hallucination, token-level-advantage, on-policy-self-guidance, multimodal-rl, Tsinghua Shenzhen International Graduate | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Jinyu Li; Zhiming Zhang; Hao Fang; Hongyao Yu; Bin Chen; Albert Ma; Shu-Tao Xia</p>
+<p><strong>Affiliation</strong>: Tsinghua Shenzhen International Graduate School, Tsinghua University; Harbin Institute of Technology, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models remain susceptible to visual hallucinations, often mixing grounded information with unsupported claims in the same response. Response-level reinforcement learning assigns a shared advantage to all tokens in a response, causing negative updates to suppress correct information alongside unsupported claims. To reduce hallucination while preserving useful visual information, we introduce SARGO (Self-guided Advantage-Routed Grounding Optimization), a post-training framework for selective reinforcement and suppression through on-policy self-guidance. Direct and reciprocal weighting gives better-supported tokens stronger reinforcement on positive updates and weaker penalties on negative updates. Agreement between overall and hallucination-specific advantages selects when to apply this guidance. At the response level, a reference-calibrated reward couples factuality with the retention and expansion of grounded information, discouraging lower hallucination scores obtained through omission. Experiments on Qwen3-VL-4B, Qwen3-VL-8B, and Gemma3-4B demonstrate that SARGO outperforms the evaluated mitigation baselines across Obj-Hal, AMBER, THRONE, and SHR evaluations. SARGO achieves these gains while preserving useful visual information and general multimodal capabilities.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 用 on-policy 自引导做 token 级优势路由来治 VLM 视觉幻觉：三个 backbone 上 CHAIRi 相对 Vanilla 下降 40.6%–49.1%，SHR 由 34.5 降到 13.7，且 AMBER 覆盖率不降，是多模态 RLHF 奖励设计层面的实质方法贡献。</p>
+<hr>
+<h3 id="paper-10">10. GEM-MM: Reducing VLM Hallucination with Entropy-Guided Preference Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20016" rel="noopener noreferrer" target="_blank">2611.20016</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, entropy-guided-preference, vlm-hallucination, group-normalized-gradient, on-policy-sampling, Nanyang Technological University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Yuanshan Chua; Xuejiao Zhao</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Sichuan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models (VLMs) are routinely aligned with offline pairwise RLHF objectives, but multimodal preference data is scarce and treats every response token as equally informative. Under a small preference budget, pair construction becomes nearly irrelevant: standard DPO-style, image-conditional, and self-improvement objectives all perform within 1.1 points on MM-RLHF metrics and 0.5 points on hallucination rates, matching the SFT baseline. We call this entropy-blind preference optimization: the learning signal ignores policy uncertainty, which in chain-of-thought VLMs concentrates on specific fork tokens where visual claims are made. We introduce GEM-MM, extending entropy-guided preference modeling to VLMs. It samples on-policy candidates, rewards high-entropy reasoning forks, penalizes uncertain final answers, and updates the model via group-normalized policy gradients. On a 3000-prompt MM-RLHF budget with Qwen3-VL-4B-Instruct, GEM-MM achieves the best entropy-depth preference score (61.7% vs. 57.3-58.4% baselines) and implicit-reward accuracy (41.4%). Crucially, it reduces AMBER hallucination from 23.4-24.0 to 20.6 and CHAIR from 5.0-5.1 to 4.6 at matched caption coverage. It also ranks best on all three HallusionBench granularities, with a conservative operating point raising the near-chosen rate to 62.4%. An off-the-shelf multimodal reward model ranks GEM-MM first, and two such models independently confirm our main ablations (p &lt; 0.001). We report confidence intervals, paired significance tests, metric-reward functional overlaps, and document a collapse mode when exceeding the fair budget. Code and evaluation harness: <a href="https://github.com/SNOWTEAM2023/GEM-MM" rel="noopener noreferrer" target="_blank">https://github.com/SNOWTEAM2023/GEM-MM</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 把熵引导的偏好建模从文本搬到 VLM：在锁死 3000 条 MM-RLHF prompt 的预算下拿到最佳熵深度偏好 61.7%（基线 57.3–58.4）与隐式奖励准确率 41.4%，AMBER 幻觉 23.4→20.6、CHAIR 5.0→4.6，改的是偏好优化方法本身。</p>
+<hr>
+<h3 id="paper-11">11. GPRM: Global Perspective Process Reward Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20755" rel="noopener noreferrer" target="_blank">2611.20755</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, process-reward-model, step-evaluation, grpo, reasoning-verification, Wuhan University | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Zifan Zhang; Zhengbo Jiao; Shaobo Wang; Jing Zhou; Guoyi Li; Jiayi Chen; Wei Wang; Bing Zhao; Cheng Fang; Xiaoxiao Xu; Hu Wei; Linfeng Zhang</p>
+<p><strong>Affiliation</strong>: Wuhan University; Shanghai University of Finance and Economics; Shanghai Jiao Tong University; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Process Reward Models (PRMs) are widely used for step-level evaluation of multi-step reasoning in large language models, but existing methods are often limited by weak historical dependency modeling and insufficient global awareness. They typically fail to leverage prior step evaluations for coherent judgment and lack visibility into subsequent reasoning, leading to suboptimal assessment of intermediate steps. To address this issue, we propose the Global Perspective Process Reward Model (GPRM), which jointly models the problem, previous reasoning steps and their evaluations, the current step, and future steps to enable history-aware and globally informed process evaluation. We further introduce a structured evaluation framework along four dimensions---look back, look ahead, self-check, and goal alignment---to assess prior consistency, future plausibility, step validity, and task alignment. Based on this framework, we construct datasets for supervised fine-tuning (SFT) and reinforcement learning (GRPO). Experiments show that, despite using less training data and smaller model sizes, GPRM outperforms strong baseline models by 7.8 and 5.4 points on PRMBench and ProcessBench, respectively. GPRM also generalizes well across tasks, surpassing the GPT-4.1 baseline on Agent Error Bench, improving strong baselines by around 4 points under test-time scaling (TTS), and achieving competitive performance on PPE.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 直接改进 PRM 本体：联合条件化问题、历史步骤及其评估、当前步与未来步，4B 模型在 PRMBench/ProcessBench 得 73.9/74.3，比最强基线高 7.8/5.4 分并超过 GPT-4o 的 66.8/61.9，还用 GRPO 阶段再各加 1.0/2.0 分。</p>
+<hr>
+<h3 id="paper-12">12. ALIVE: Making Streaming Video Models Interactive</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21366" rel="noopener noreferrer" target="_blank">2611.21366</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, streaming-video, multi-turn-interaction, credit-assignment, feedback-seeking, Tsinghua University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Jinzhao Li; Yuan Xu; Jinxuan Wu; Yukun Wang; Yijia Lei; Hanyu Ji; Yinuo Chen; Zining Huang; Chi Zhang; Hang Ye; Yiwu Zhong; Honglei Yan</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Peking University; ByteDance; Beihang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Streaming video LLMs can continuously observe the world, yet often handle user requests in isolation. We introduce ALIVE, an interactive streaming video model supporting proactive monitoring, streaming task coordination, and feedback-seeking interaction. We construct ALIVE-SFT-288K and ALIVE-RL-3K for two-stage training. Contrastive supervised fine-tuning teaches when and how to respond, while reinforcement learning with Behavior-Aligned Credit Assignment (BACA) combines trajectory-level and local advantages to refine decisions, responses, and silence across multi-turn interactions. We also introduce FSI-Bench to evaluate feedback seeking and subsequent task completion. ALIVE achieves the highest overall scores among the compared models on four public benchmarks and FSI-Bench, demonstrating strong streaming understanding and interactive capabilities.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 用 BACA 把流式视频模型从被动观察者变成交互助手：ALIVE-SFT-288K 对比式 SFT 加 ALIVE-RL-3K 的 RL，IPIBench 总分从 Qwen3-VL-8B 的 24.0 提到 46.4，ProactiveVideoQA 的 PAUC 从 43.0 提到 51.6，是 GRPO 落到流式视频多轮交互的实质工作。</p>
+<hr>
+<h3 id="paper-13">13. Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21538" rel="noopener noreferrer" target="_blank">2611.21538</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, reward-hacking, verifier-gap, model-free-audit, rlvr, replication, Anna University | <strong>Categories</strong>: cs.AI, cs.CL, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Arunkumar V; Manoranjan Gandhudi; Gangadharan G. R.; Arun Prakash; S. Senthilkumar</p>
+<p><strong>Affiliation</strong>: Anna University; Central University of Karnataka; National Institute of Technology Tiruchirappalli; Jawaharlal Nehru University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning from verifiable rewards inherits whatever its verifier gets wrong. Outside mathematics and code the verifier is a proxy, a rubric, a learned judge or a hand-written checker, and its distance from the true objective is never measured, so a rising reward cannot be told apart from a hack. We build a setting where the true reward is exactly computable at the process level: executable authorization policies over 124,416 contexts admit an oracle that lists every minimal sufficient reason for every decision. We compile these policies into exact process rewards, degrade the verifier along seven realistic axes (outcome-only, sufficiency, recall-only, extraction noise, coarse taxonomy, stale policy, LLM judge), and train against each while the exact verifier scores every rollout. Four phenotypes appear. Optimistic verifiers are hacked by padding: the sufficiency proxy ends at 0.940 while true faithfulness falls from 0.731 to 0.667 on 96 held-out episodes. Outcome-only verifiers saturate and stop teaching, noise dilutes, and ranking-preserving gaps do no harm. A model-free audit of the verifier, its selection error and gap sign, together with a short saturation pilot, anticipates which phenotype a run will produce. Across nine configurations spanning two frameworks, two model vendors, two adapter sizes, three precisions, two initialisations and two seeds, the phenotypes recur, sufficiency damage is positive in all 10 replication cells and beyond two standard errors in 7, and optimistic gaps remain the steeper branch. The damage magnitude does not replicate, and five pre-registered attempts to explain it are reported as they fell. We release the testbed, the training instrumentation, and 14 real public policies (Cedar, OPA, Gatekeeper) ported to executable oracles.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 在过程奖励可精确计算的授权策略设定下，把 verifier 退化的后果量化到表型层面：sufficiency 代理奖励停在 0.940 而真实保真度从 0.731 掉到 0.667（n=96 留出集），并给出训练前可做的 model-free 差距审计，是对 reward hacking 的机理级刻画。</p>
+<hr>
+<h3 id="paper-14">14. ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.21605" rel="noopener noreferrer" target="_blank">2611.21605</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, visual-agent, zoom-in, contrast-set, high-resolution, policy-optimization, Rochester Institute of Technology | <strong>Categories</strong>: cs.AI, cs.CV | <strong>Pages</strong>: 74</p>
+<p><strong>Authors</strong>: Huawei Lin; Jinting Liu; Tongyan Wang; Xuyang Chen; Ruihua Shi; Zhichao Xu; Jiaxin Qin; Guoshenghui Zhao; Baijian Yang; Yingjie Victor Chen; Tan Yu; Weijie Zhao</p>
+<p><strong>Affiliation</strong>: Rochester Institute of Technology; Purdue University; University of Utah; NVIDIA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Visual agents answer questions about ultra-high-resolution photos by zooming into the relevant regions. However, existing agents often answer from common sense instead of reading the evidence. Reinforcement learning (RL) on the final answer cannot correct this, because a guess earns the same reward as reading. We propose Cross-Input Relative Policy Optimization (CrossRPO), which trains agents on contrast sets. A contrast set asks one question about several versions of an image that differ only in a small region with the evidence and have different answers, so only reading the evidence solves the whole set. CrossRPO rewards solving the whole set, and we prove that it does not reinforce a set answered from common sense. We build contrast sets for training (ViRA-Train) and evaluation (ViRA-Bench) by editing one small object in images of 21 to 120 megapixels, and we photograph further sets with real changes (ViRA-Bench-Real) to exclude editing traces. We train two Visual Reasoning Agents, ViRA-9B and ViRA-27B, with CrossRPO on only about 3,500 items of ViRA-Train each. CrossRPO achieves 63.3% set accuracy on ViRA-Bench at the maximum resolution, against 59.3% for GRPO. ViRA-9B is the most accurate open model of its size on all benchmarks, and ViRA-27B outperforms Claude Haiku 5.5 and GPT-6-Luna, both at their highest thinking level, on most benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: CrossRPO 用对比集重定义超高分辨率视觉 agent 的训练目标：仅约 3,500 条 ViRA-Train 训练即在 ViRA-Bench 最高分辨率下拿到 63.3% 集合准确率，对 GRPO 的 59.3%，并证明该奖励不会奖励靠常识猜出的集合。</p>
+<hr>
+<h3 id="paper-15">15. ARCHER: From Rationale Imitation to Executable Reasoning in Small Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.18494" rel="noopener noreferrer" target="_blank">2611.18494</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, tool-use, action-trace, hierarchical-rl, math-reasoning, small-language-model, Stevens Institute of Technology | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Dhruv Dixit; Khushi Patel; Congcong Xu; Min Song</p>
+<p><strong>Affiliation</strong>: Stevens Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Small language models are attractive for local, low-cost, and privacy-sensitive deployment, but they remain unreliable on mathematical reasoning tasks that require decomposition, exact computation, tool use, and verification. We introduce \textbf{ARCHER}: \textbf{A}ction-trace \textbf{R}einforcement for \textbf{C}alculator-grounded \textbf{H}ierarchical \textbf{E}xecutable \textbf{R}easoning, a two-stage framework for training small language models (SLMs) to produce executable and auditable reasoning trajectories. In the first stage, ARCHER compiles free-form chain-of-thought rationales into typed action traces containing reasoning steps, calculator calls, deterministic runtime observations, verification actions, and final answers. This shifts the supervision target from imitating explanatory text to learning a tool-grounded reasoning policy. In the second stage, ARCHER refines this policy through asymmetric hierarchical reinforcement learning, using grouped and conditionally gated trajectory rewards for answer correctness, tool grounding, process discipline, and trace alignment. Across five standard sub-10B backbones, ARCHER improves over the strongest tool-augmented baseline by 5.51 percentage points on macro-average across benchmark accuracies, including gains of 8.95 points on MATH-500 and 5.33 and 5.34 points on AIME-2024 and AIME-2025. Evaluations on two additional reasoning-specialized 7B backbones further show that executable grounding remains beneficial after reasoning-focused reinforcement learning or distillation. These results demonstrate that executable supervision and reward-guided behavioral refinement provide a general and effective training paradigm for compact mathematical reasoners.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 把小模型的数学推理监督目标从自由 CoT 换成带计算器调用的可执行动作轨迹，再用非对称分层 RL 精炼：五个标准 backbone 上宏平均比最强工具增强基线高 5.51 分，40 个模型-基准组合全部最优或并列最优，MATH-500 单项 +8.95。</p>
+<hr>
+<h3 id="paper-16">16. Fine-Grained RLAIF for Visual Safety: Learning to Zoom into Hazards for Multimodal Safety Alignment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19786" rel="noopener noreferrer" target="_blank">2611.19786</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, visual-safety, rlaif, zoom-in, reward-decomposition, Southeast University | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Chunxue Xu; Yiwei Wang; Yujun Cai; Songze Li</p>
+<p><strong>Affiliation</strong>: Southeast University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent multimodal safety alignment heavily relies on a text-centric paradigm, assuming risks are explicit in language or globally prominent in images. However, real-world hazards are often visually subtle or peripheral, causing existing models to fail due to their reliance on coarse, global visual representations. In this work, we study fine-grained visual safety alignment and introduce a challenging 1,200-sample benchmark across four domains, where hazards necessitate localized inspection. To address this, we propose Fine-Grained RLAIF (FGR), a reinforcement learning framework that casts image zoom-in as a learnable perception policy. FGR employs a decomposed reward design to jointly align three core safety behaviors: (i) where to look via a visual evidence reward, (ii) when to act via a tool-formatting constraint, and (iii) how to reason via visually grounded safety explanations. FGR achieves accuracy ranging from 86.71% to 93.00%, consistently outperforming strong multimodal and agent-based baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 把图像 zoom-in 当成可学习的感知策略，用分解奖励对齐多模态安全行为：自建 1,200 样本四域基准上准确率 86.71%–93.00%，同 backbone 下从 SAFER-style 的 88.20/90.34/82.23/86.89 全面提升到 91.42/93.00/86.71/92.50。</p>
+<hr>
+<h3 id="paper-17">17. Interactive Structured Environment Scaling for Large Language Model Agentic Reasoning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.19871" rel="noopener noreferrer" target="_blank">2611.19871</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, agentic-rl, knowledge-graph, environment-scaling, measurement-confound, Shanghai Jiao Tong University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Peng Yu; Luoyi Fu; Xinbing Wang; Ying Wen</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning via environmental interaction is a cornerstone post-training paradigm for evolving large language models into autonomous agents capable of multi-turn tool use and exploration. Because the environment defines what the policy observes and how actions are verified, its structure directly bounds the capabilities an agent can acquire. Yet existing structured and retrieval environments rely on upstream pre-filtering---extracting a compact subgraph around the gold answer or retrieving fixed passages before the policy acts. We show that such pre-filtering introduces a fundamental measurement confound: because per-question subgraphs enclose ground-truth paths, they compress the candidate space by orders of magnitude and leak answer locations via local topology, allowing a question-blind degree heuristic to surface gold answers far above chance. To restore path selection, candidate pruning, and optimal stopping as genuine policy decisions, we propose RISE (Interactive Structured Environment), which transitions structured reinforcement learning from static subgraphs to full-scale interactive databases along two coupled axes. First, Decision-Space Scaling exposes the unpruned knowledge graph via a five-stage graph-agnostic typed intent adapter under a bounded call budget and a multiplicative grounding reward gate. Second, Learning-Frontier Scaling overcomes within-group variance collapse under group-normalized objectives by uniting model-independent structural tier progression with a self-evolving competence-frontier bandit. Across nineteen benchmarks and three model backbones, RISE substantially advances in-domain and unseen-schema knowledge-graph reasoning, transfers zero-shot to open-domain passage retrieval, and significantly enhances out-of-domain mathematical and logical deduction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 指出结构化与检索环境的预过滤本身就是测量混淆：候选空间被压缩 2.16×10^5 倍，只按子图度数排序、完全不看问题的启发式就能在 33.27% 的问题上命中 top-10；RISE 用完整 Freebase 交互环境与自演化能力前沿 bandit 覆盖 19 个基准、三个 backbone。</p>
+<hr>
+<h3 id="paper-18">18. SpeCal: Spectral Calibration for Unsupervised RLVR</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.20691" rel="noopener noreferrer" target="_blank">2611.20691</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_vlm_rl</code> | <strong>Tags</strong>: LLM-VLM, unsupervised-rlvr, spectral-calibration, hidden-state, effective-rank, Zhejiang University | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Kai Tang; Xing Zheng; Haobo Wang; Guangcheng Zhu; Shenzhi Yang; Zhengqing Zang; Yingfan Ma; Cheng Peng; Bowen Song; Weiqiang Wang</p>
+<p><strong>Affiliation</strong>: Zhejiang University; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) has substantially improved the reasoning abilities of large language models, but its dependence on ground-truth answers or external verifiers limits its ability to exploit abundant unlabeled reasoning data. Unsupervised RLVR alleviates this bottleneck by deriving scalar rewards from the model&#39;s own rollouts. However, the reliability of such self-generated supervision varies substantially across rollout groups and individual responses, while existing methods construct or refine their rewards mainly from decoded outcomes and reward statistics. These endpoint signals reveal what answers the model produces, but provide limited information about whether the underlying rollout representations form a reliable structure for learning. Our key observation is that hidden-state spectra offer a complementary view of supervision reliability by characterizing both the organization of a rollout group and the support received by each rollout within that group. Based on this observation, we propose SpeCal, a bi-level spectral calibration framework for unsupervised RLVR. At the group level, SpeCal combines spectral mass with a Gaussian band-pass gate over normalized entropy-based effective rank, favoring rollout groups with substantial representation variation whose effective dimensionality lies in a preferred regime. At the rollout level, the same group effective rank determines how many dominant directions are retained in a leave-one-out spectral subspace formed by the remaining rollouts, within which the conditional support of each held-out rollout is measured. The resulting signals calibrate the original reward-induced advantages at the group and rollout levels without redefining the underlying unlabeled reward.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 用隐状态谱做双层校准改造无监督 RLVR 的自生成奖励：Qwen3-8B-Base 上平均准确率从 TTRL 的 42.7 提到 45.6（+2.9 绝对、+6.8% 相对），六个数学基准提升 0.9–3.8 分，两个 backbone 域内平均 +2.7、域外 +1.1。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-11-18">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

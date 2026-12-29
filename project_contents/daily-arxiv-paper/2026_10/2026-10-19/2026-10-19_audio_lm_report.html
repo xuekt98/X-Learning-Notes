@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-19 · 音频与语音语言模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-19">← Daily arXiv Digest</a><span>/</span><span>2026-10-19</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-19 &nbsp; / &nbsp; audio lm</div><h1>音频与语音语言模型</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models</a>
+<a href="#paper-2">2. ConvexLLM: Scaling Convex-Hull Speech Interfaces to General-Purpose Audio Intelligence</a>
+<a href="#paper-3">3. SIT-Eval: Situation-Based Interactive Turn-by-Turn Evaluation of Conversational Agents</a>
+<a href="#paper-4">4. Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents</a>
+<a href="#paper-5">5. VocalGrad: Evaluating Acoustic Perception in Audio Language Models</a>
+<a href="#paper-6">6. ASR-Style Transcript Normalization Removes Useful Pragmatic Signal for Dialogue Act Classification</a>
+<a href="#paper-7">7. Learning Personalized Memory Gating from Delayed One-Sided Feedback</a>
+<a href="#paper-8">8. RL-Guided Temporal Localization for Dual-Channel Retrieval in Long-Horizon Agent Memory</a>
+<a href="#paper-9">9. Advancing Sentence-Level Dysarthric Audio-Visual Speech Recognition via Test-Time Adaptation</a>
+<a href="#paper-10">10. Do Speech BCIs Need Larger Models? Rethinking Neural Decoding beyond Scaling</a></details></aside><article><h3 id="paper-1">1. Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23804" rel="noopener noreferrer" target="_blank">2610.23804</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: duplex-voice, audio-LM | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Yuxiang Wang, Shengbo Cai, Zhixian Zhao, Yingda Shen, Yuancheng Wang, Xueyao Zhang, Liqiang Zhang, Teddy Sun, Steve Yves, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: Jarvis: Coordination Deserves a Brain of Its Own | 1The Chinese University of Hong Kong, Shenzhen | 2Tencent Hunyuan | 3Amphion Technology Co., Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Interactive models increasingly hand complex reasoning and tool use to a slow brain in the background, leaving a realtime front model free to sustain full-duplex dialogue. Yet the user may refine, cancel or replace a request while its task runs, so a plan or result that made sense a moment ago goes stale. Each new utterance must therefore be read against the work in flight, but the front model follows only the conversation and the back end sees only its own task. Coordination deserves a brain of its own, one that sees both. We introduce Jarvis, a coordination harness where models judge and code enforces. Its typed decision model, JEV, reads each turn against the live tasks and picks among operations built from a versioned task record. Code checks every choice against the current state before applying it, so no decision can act on a task version the user has replaced. Jarvis also rechecks plans before they execute and results before they are spoken, and counts an answer as delivered only once the user has heard it in full. We build two instances of this design. Jarvis-Audio runs unchanged on three full-duplex speech models. Jarvis-Omni adds vision and rechecks the evidence behind an answer before and during playback, since a scene can change while nobody speaks. With the front model and back end held fixed, replacing Qwen Audio Agent with Jarvis raises tau-Voice task success more than sixfold, from 29 to 192 of 278 tasks, and the gains hold on every benchmark and front model. Against published systems, Jarvis-Audio reaches 69% Pass1 on Full-Duplex-Bench v3 with an open 9B front model, versus 60% for GPT-Realtime. These results suggest that how the two brains are coordinated matters as much as how strong they are.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 它把「双工」的定义问题化：全双工不只是听说并行，还包括对在途任务的实时改写。</p>
+<hr>
+<h3 id="paper-2">2. ConvexLLM: Scaling Convex-Hull Speech Interfaces to General-Purpose Audio Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23539" rel="noopener noreferrer" target="_blank">2610.23539</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Ming-Hao Hsu, Shujie Liu, Yuxuan Hu, Yuxiang Wang, Yingda Shen, Jinyu Li, Zhizheng Wu</p>
+<p><strong>Affiliation</strong>: ter preserving its pretrained text capabilities. | 1School of Data Science, The Chinese University | 2Microsoft Re- | search, Redmond, WA, USA. 3Microsoft Research Asia,</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech and audio language models connect continuous acoustic representations to decoders pretrained primarily on text data. Most such models use MLP or Q-Former interfaces to map acoustic features into the decoder&#39;s input space, requiring the decoder to learn how to interpret the resulting representations. We investigate whether grounding these representations in the decoder&#39;s existing text embeddings can help it use acoustic information while better preserving its pretrained text capabilities. We present ConvexLLM, a general-purpose speech and audio language model whose C-Gate interface represents audio as continuous convex combinations of frozen text embeddings. ConvexLLM achieves an eleven-task VoiceBench aggregate of 75.36, the highest among the open-weight models we compare, and an MMAU Test-mini accuracy of 62.50%. Its largest margins over the baselines are on spoken knowledge and reasoning tasks, while the strongest baselines are more accurate on audio understanding and transcription. In a comparison with a 2B-parameter decoder, C-Gate achieves higher aggregate spoken-language performance than MLP and Q-Former interfaces, with text-task performance close to MLP and task-dependent tradeoffs in transcription and audio understanding. These results support convex combinations of text embeddings as a viable interface for general-purpose speech and audio language models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「要求解码器学会解释接口」是一个被默认的接口负担分配。</p>
+<hr>
+<h3 id="paper-3">3. SIT-Eval: Situation-Based Interactive Turn-by-Turn Evaluation of Conversational Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23612" rel="noopener noreferrer" target="_blank">2610.23612</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.AI, cs.CL | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Ravil Mussabayev, Saveliy Zavertyaev, Dmitriy Parpulov, Andrey Savchenko</p>
+<p><strong>Affiliation</strong>: 1AI Research Lab, Satbayev University, Almaty, Kazakhstan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The rapid proliferation of conversational AI agents necessitates evaluation methods that assess performance across diverse dialogue scenarios, utilizing multiple situational criteria, as appropriate behavior depends on context and encompasses various aspects. Existing dialogue benchmarks typically use static natural conversations, which underrepresent rare situations---a critical safety gap, as low-probability events become frequent failures at production scale. However, limited sample sizes force a choice: either maintain natural dialogues for realism or turn to adaptive situation sampling for comprehensive yet statistically reliable coverage. We introduce SIT-Eval, an adjustable framework for evaluating situation-based conversational agents. We formalize an agent&#39;s desired behavior as situational rules: if situation is P, follow rules Q. At each conversation turn, an LLM-interlocutor enacts a uniformly sampled situation. A context-aware LLM-judge leverages all conditionally applicable rules as criteria to evaluate the agent&#39;s reply for that situation. The judge is validated using human-verified synthetic golden dialogues. Benchmarking 8 LLMs on 1292 conversation turns reveals failure modes hidden by aggregate metrics: models with similar overall scores vary widely in their adherence to individual rules. All models struggle most with ambiguity clarification and Socratic questioning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 「静态对话低估了罕见情境」是对现有对话评测的准确批评。</p>
+<hr>
+<h3 id="paper-4">4. Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23254" rel="noopener noreferrer" target="_blank">2610.23254</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.CR | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Farhan Zarif, Kazi Shahid Ahmed Galib, Synthia Akter Promi, Shabnam Sharmin Tarin, Ariyan Hossain, Sadif Ahmed, Farig Yousuf Sadeque</p>
+<p><strong>Affiliation</strong>: BRAC University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Tool-using agents read untrusted external content, which exposes them to indirect prompt injection (IPI), where hidden instructions hijack the agent&#39;s tool calls. Benchmarks measure IPI security by the attack success rate (ASR), which treats every failed attack as a successful defense. To test this assumption, we audit 33,000 trajectories from eleven open-weight agents (2-14B parameters) on InjecAgent and AgentDojo. A label-blind LLM judge shows that most failed attacks are ignored (76-80%) rather than refused (17-18%). With identical model weights, changing only the system prompt shifts InjecAgent ASR from 0.2% to 43%. Our Attack-Task Outcome Matrix (ATOM) further shows that in 21.7% of AgentDojo episodes, the agent stayed safe but did not complete the user&#39;s task. A low ASR therefore mostly reflects agents silently ignoring injections, not refusing them. Evaluations should report how attacks fail and whether the user&#39;s task is completed, alongside ASR. We release the labeled corpus, judge prompt, and analysis code.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 本项目日报审计线索中「审计安全指标本身」的最新一例，且样本量很大。</p>
+<hr>
+<h3 id="paper-5">5. VocalGrad: Evaluating Acoustic Perception in Audio Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23745" rel="noopener noreferrer" target="_blank">2610.23745</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Koki Ryu, Hitomi Yanaka</p>
+<p><strong>Affiliation</strong>: 1The University of Tokyo | 3Tohoku University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent large audio language models (LALMs) have extended their capabilities beyond lexical speech understanding to tasks requiring paralinguistic and non-linguistic audio understanding, such as emotion recognition. However, these models still struggle to reliably utilize acoustic information, particularly when it co-occurs with spoken linguistic content. Existing benchmarks do not clearly distinguish acoustic perception from higher-level reasoning, making it difficult to identify the source of these failures. To address this issue, we introduce VocalGrad, a benchmark designed to evaluate LALMs&#39; ability to perceive low-level acoustic variations. VocalGrad formulates this problem as a simple binary classification of temporal change direction, enabling evaluation largely independent of higher-level reasoning or semantic understanding. Our benchmark results reveal a substantial gap in acoustic perception between human annotators and state-of-the-art LALMs: while human annotators achieve high accuracy, LALMs perform at near-chance levels. We further conduct linear probing to identify structural bottlenecks in these models. Our analysis reveals two distinct failure modes: for some categories, task-relevant information is preserved in internal representations but not utilized by the language model head; for others, the information becomes progressively less linearly decodable across model layers. Overall, our results reveal substantial limitations of LALMs in modeling acoustic variation under controlled settings and expose representation differences not observable from text outputs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 「声学信息与语言内容共现时无法利用」是一个具体的失效定位。</p>
+<hr>
+<h3 id="paper-6">6. ASR-Style Transcript Normalization Removes Useful Pragmatic Signal for Dialogue Act Classification</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.22934" rel="noopener noreferrer" target="_blank">2610.22934</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Lucky Onyekwelu-Udoka, Md Shafiqul Islam</p>
+<p><strong>Affiliation</strong>: Iowa State University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic speech recognition (ASR) pipelines often normalize transcripts by removing filled pauses and punctuation and expanding colloquial forms, potentially discarding cues useful for dialogue act classification. We evaluate nine transcript conditions across six classifiers (TF-IDF logistic regression, RoBERTa, BERT, ALBERT, GPT-2, and BiLSTM) and three conversational corpora (Switchboard, ICSI MRDA, and SLUE-HVB), supplemented by multi-seed experiments, normalization controls, and real-ASR evaluations. Across five random seeds, heavy normalization reduces Macro-F1 in all 15 neural model-corpus combinations under the original preprocessing protocols. Removal using the original filler and backchannel lexicon consistently degrades performance on MRDA and SLUE-HVB but produces mixed effects on Switchboard. Punctuation-aware TF-IDF experiments show that punctuation removal reduces Macro-F1 by 0.036 on Switchboard and 0.078 on MRDA, demonstrating that the original linear baseline&#39;s apparent insensitivity resulted from tokenization. Restricting filler removal to um, uh, and erm preserves degradation on MRDA but largely eliminates the SLUE-HVB effect, where the original lexicon removes class-defining backchannel expressions. These findings demonstrate that normalization effects depend on preprocessing definitions, feature extraction, and conversational context, supporting task-dependent rather than indiscriminate transcript normalization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「数据预处理悄悄删掉线索」是一个影响所有下游任务的数据工程陷阱。</p>
+<hr>
+<h3 id="paper-7">7. Learning Personalized Memory Gating from Delayed One-Sided Feedback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23812" rel="noopener noreferrer" target="_blank">2610.23812</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Kaixuan Ji, Zixiang Chen, Wenting Zhao, Cheng Qian, Heng Wang, Weizhi Zhang, Jielin Qiu, Liangwei Yang, Quanquan Gu, Silvio Savarese, Shelby Heinecke, Huan Wang</p>
+<p><strong>Affiliation</strong>: Learning with Apple Tasting Feedback.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-term memory enables language-model agents to personalize future interactions, but a finite memory bank cannot preserve every extracted fact. Existing memory gating policies are typically shared across users and therefore fail to account for user-specific patterns of future reuse. In this paper, we study memory gating at the fact level. We first propose a retrieval-based labeling strategy that labels each fact by whether it is later retrieved and incorporated into responses. We then formulate online memory gating as contextual apple tasting with delayed one-sided feedback, and propose Warm-Start UCB, which combines offline learning from existing data with online adaptation to the current user. Our theoretical analysis establishes a high-probability regret upper bound of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>T</mi><mi>ε</mi><mo>∧</mo><mi>d</mi><msqrt><mi>T</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tilde{O}(Tε\wedge d\sqrt{T})</annotation></semantics></math></span> when the delay window is at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\sqrt{T})</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is the total number of rounds, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span> is the initialization error, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> is the dimension of the feature map, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mo>⋅</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tilde{O}(\cdot)</annotation></semantics></math></span> hides constant and poly-logarithmic factors. The results of our experiment demonstrate that our method outperforms all baselines under different memory budgets and history lengths, establishing it as a promising personalized memory gating policy.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 「门控策略跨用户共享」把个性化只做在了记忆内容上，没做在记忆策略上。</p>
+<hr>
+<h3 id="paper-8">8. RL-Guided Temporal Localization for Dual-Channel Retrieval in Long-Horizon Agent Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23598" rel="noopener noreferrer" target="_blank">2610.23598</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM, rl-algorithm | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Dabin Sheng, Zhe Wu, Jinming Zhao, Junliang Xing, Yuanchun Shi</p>
+<p><strong>Affiliation</strong>: 1Key Laboratory of Pervasive Computing, Ministry of Education, | Department of Computer Science and Technology, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Time-aware retrieval is crucial for long-horizon LLM agents to effectively leverage ever-growing long-term memory. Existing methods focus on lexical or semantic similarity, leading to target memories being crowded out by temporally mismatched yet semantically similar candidates. Even time-aware approaches inject temporal cues only during memory organization or answer generation, overlooking temporal constraints at the retrieval stage, where candidate selection occurs - the root cause of the displacement. Inspired by the temporal contiguity effect in human episodic memory, we propose TIDER (Temporal Interval-driven Dual-channel Evidence Retrieval), a time-aware agentic retrieval framework. Central to TIDER is a reinforcement learning (RL)-trained temporal interval locator that infers the temporal windows in which the evidence lies. RL optimizes window localization as a discrete, non-differentiable retrieval decision, using composite rewards to convert sparse answer supervision into fine-grained retrieval feedback. These temporal windows first define the temporal retrieval channel; the retrieved candidates are then merged with results from the semantic channel and reranked by proximity to the windows. This temporal grounding enables TIDER to retrieve temporally aligned evidence that would otherwise be drowned out by the volume of semantically similar yet temporally mismatched memories. With a lightweight 1.7B locator, TIDER achieves state-of-the-art accuracy on both long-horizon memory benchmarks - 61.52% on LifeBench (+8.82%) and 78.96% on LoCoMo (+3.66%) - which indicates that temporal cues are crucial for pinpointing target evidence amid a vast pool of semantically similar historical events in long-term daily-life memory.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 「语义相似挤占时间相关」是一个具体的检索失效模式。</p>
+<hr>
+<h3 id="paper-9">9. Advancing Sentence-Level Dysarthric Audio-Visual Speech Recognition via Test-Time Adaptation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23117" rel="noopener noreferrer" target="_blank">2610.23117</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.SD | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Shiyao Wang, Hui Wang, Jiaming Zhou, Shiwan Zhao, Yong Qin</p>
+<p><strong>Affiliation</strong>: Academy for Advanced Interdisciplinary Studies, Nankai University, Tianjin, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Dysarthric audio-visual speech recognition (DAVSR) enhances performance by integrating complementary visual cues. However, existing research is largely confined to word-level tasks with limited vocabularies, which severely restricts real-world communication for dysarthric speakers. Furthermore, performance remains heavily dependent on supervised fine-tuning with speaker-specific data; significant variations in age, etiology, and severity cause traditional methods to struggle with unseen speakers. To address these domain shifts and the scarcity of continuous multimodal resources, we first introduce a &quot;source speech search-segmentation&quot; pipeline to construct a structured sentence-level corpus from raw CDSD videos. We then propose the use of unsupervised Test-Time Adaptation (TTA) for sentence-level DAVSR using Sequential-level Generalized Entropy Minimization (SGEM). Our evaluations across the state-of-the-art AV-SUPERB and ViSpeR frameworks demonstrate that TTA consistently alleviates Character Error Rate (CER) degradation for unseen pathological speakers. Paired t-tests verify that these improvements are statistically significant (p &lt; 0.05), highlighting TTA as a promising paradigm for advancing speaker-adaptive assistive speech interfaces.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 「词级任务的评测无法反映真实交流能力」是一个评测尺度的批评。</p>
+<hr>
+<h3 id="paper-10">10. Do Speech BCIs Need Larger Models? Rethinking Neural Decoding beyond Scaling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.23175" rel="noopener noreferrer" target="_blank">2610.23175</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: audio-LM | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Zehui Feng, Weichuan Wang, Xiaohan Chen, Cuntai Guan, Ting Han</p>
+<p><strong>Affiliation</strong>: 1Shanghai Jiao Tong University | 2Nanyang Technological University | 3Zhejiang University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent speech brain-computer interfaces (BCIs) increasingly rely on large models and complex multi-stage pipelines for neural decoding. However, in speech BCI, where training data are scarce, noisy, and expensive to collect, the benefits of model scaling remain unclear. This work revisits a fundamental question: are large models truly necessary for accurate neural decoding? We propose BEST (Brain-Encoding-Speech-Text), a two-stage framework for efficient neural-to-text decoding. Instead of relying on large generative models or phoneme-centric pipelines, BEST introduces hierarchical intermediate representations and a compact speech-oriented decoder that directly maps neural activity to text. This design preserves essential structure while significantly reducing computational cost, enabling robust generalization in low-resource settings and practical deployment under constrained resources. On the Brain-to-Text &#39;24 and &#39;25 benchmarks, BEST achieves word error rates (WERs) of 6.19% and 1.62%, respectively, using only 3.85% of the parameters required by comparable methods. Beyond these results, we provide three key insights: (1) decoder scaling yields non-monotonic gains; (2) cross-modal alignment is more critical than model size; and (3) overfitting degards sequence-level performance. Representation analysis further reveals a consistent neural-audio-text alignment pathway.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 与本项目日报的「审计标准实践」主题一致：规模假设本身需要被检验。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-19">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

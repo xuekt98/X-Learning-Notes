@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-09 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-09">← Daily arXiv Digest</a><span>/</span><span>2026-10-09</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-09 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. Edit Who Speaks, Control How They Speak: Global Timbre Editing and Local Instruction Control for TTS</a>
+<a href="#paper-2">2. Beyond Speech Captions: Speech-Rewarded Style Planning for Conversational Text-to-Speech</a>
+<a href="#paper-3">3. SepGen: Multi-Stem Audio-Video Separation and Generation in a Single Model</a>
+<a href="#paper-4">4. Reference-Free Singing Pitch Correction via Music-Constrained Sequence Editing</a>
+<a href="#paper-5">5. Breaking the Group Size Barrier: Parameter-Efficient Group Dance Generation with Chain-of-Dancers</a>
+<a href="#paper-6">6. CloudEar: Integrating Perceptual, Diagnostic, and Cross-Modal Evidence for Music Evaluation</a>
+<a href="#paper-7">7. Randomized Scores and Diverse Timbres: Augmenting Automatic Music Transcription with Online-Generated Data</a>
+<a href="#paper-8">8. SEER: Source-Conditioned Emotion Enhancement via Retrieval for Cochlear-Implant Speech</a>
+<a href="#paper-9">9. Prosody-to-Text: Predicting text from low-pass filtered speech</a>
+<a href="#paper-10">10. Ambient Discrete Diffusion: Using the Wrong Data at the Right Time for Data Efficient Learning</a></details></aside><article><h3 id="paper-1">1. Edit Who Speaks, Control How They Speak: Global Timbre Editing and Local Instruction Control for TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11437" rel="noopener noreferrer" target="_blank">2610.11437</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Junchuan Zhao, Chenglin Xu, Wei Zeng, Haoyang Li, Yiwen Guo, Ye Wang</p>
+<p><strong>Affiliation</strong>: 1National University of Singapore | 3Nanyang Technological University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Instruction-based text-to-speech (TTS) offers control over voice characteristics and speech expression through interfaces including voice cloning and text-based voice design. Voice cloning reproduces a reference voice, whereas text-based voice design creates a voice from a natural-language description. However, neither interface directly enables users to modify the timbre of a given reference and synthesize speech with the modified voice. Meanwhile, utterance-level expressive instructions leave changes across individual text segments underspecified. We introduce \textbf{EDICT}, a framework that unifies global timbre editing and local expressive control by using an edited acoustic reference to anchor voice identity across segments. To enable synthesis with an instruction-edited voice, EDICT combines reference audio with structured timbre edits to generate an edited reference in codec-token space. This representation serves as a shared voice anchor for a frozen TTS backbone, allowing segment-specific natural-language instructions to guide expression. To accommodate instruction changes while supporting acoustic continuity, EDICT rebuilds the KV cache at each segment boundary, refreshing instruction conditioning while retaining bounded acoustic context from previously generated speech. Evaluations on our proposed TimbreEdit-Bench and IntraTTS-Bench demonstrate improved timbre editing and a favorable balance between local instruction adherence, speaker consistency, and transition quality. Audio demos are available.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 指出了一个真实的产品缺口：全局音色与局部表达控制此前无法同时满足。</p>
+<hr>
+<h3 id="paper-2">2. Beyond Speech Captions: Speech-Rewarded Style Planning for Conversational Text-to-Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11461" rel="noopener noreferrer" target="_blank">2610.11461</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio, rlhf | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Shiao Zhu, Lianbo Liu, Sizhen Lyu, Yuzhe Wang, Sheng Li, Takahiro Shinozaki</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Natural-language style descriptions provide an interpretable interface between large language models (LLMs) and controllable text-to-speech (TTS). However, using descriptions as pseudo-labels compresses target acoustics into text, and descriptive fidelity need not imply effective control of a particular synthesizer. We empirically show that speech-text alignment only weakly predicts downstream acoustic similarity among candidate instructions for the same utterance. We therefore propose Speech-Rewarded Style Planning (SRSP), which trains a text-based style planner through a frozen downstream TTS model. Given dialogue history and response text, the planner generates candidate instructions and is optimized with group-relative policy optimization (GRPO), using the teacher-forced likelihood of target speech tokens as the reward. On an English subset of the ISCSLP 2026 CoT-TTS corpus, SRSP achieves higher speech-style and emotion similarity to target speech and lower mel-cepstral distortion than the Base LLM and target-audio-informed captioning baselines. LLM-based expressive speech evaluation further shows gains over all baselines in contextual appropriateness and reference consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 「对齐好 ≠ 能控制」是本批最尖锐的一条，对整个用文本描述控制 TTS 的范式都有影响。</p>
+<hr>
+<h3 id="paper-3">3. SepGen: Multi-Stem Audio-Video Separation and Generation in a Single Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11361" rel="noopener noreferrer" target="_blank">2610.11361</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio, AIGC-video | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Aviad Dahan, Rajaei Khatib, Yonatan Bitton, Idan Szpektor, Lior Wolf, Raja Giryes</p>
+<p><strong>Affiliation</strong>: 1Tel Aviv University | (Xing et al., 2024). Proprietary systems such as Veo 3.1 Lite (Google DeepMind, 2026), which</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A 4D audio-visual scene comprises a video, the dynamic geometry it depicts, and the sound sources that populate it, each with its own position and trajectory. Rendering such a scene from a novel viewpoint requires that every source be available as an individual waveform, so that it can be localized in the scene and propagated to the observer before the signals are mixed. Joint audio-video generators can synthesize the video and its soundtrack, but the soundtrack is emitted as a single audio-mix in which the sources are not individually accessible. We present SepGen, which extends a pretrained audio-video generator to emit the video, the mixed soundtrack, and one waveform per captioned source in one joint sampling run. SepGen supports two complementary modes: generation and separation. In generation mode, each source caption specifies what its stem contains. A two-speaker dialogue, for example, comes out as one stem per speaker in the original turn order. In separation mode, the input audio-mix remains clean while the captions specify what to extract, so the model can decompose a recording from a free-text description. We evaluate generation on scenes synthesized from text, and separation on scenes rendered by other generators and on real recordings of speech, music, and sound effects. Given an audio-mix and captions that carry the spoken lines, SepGen outperforms language-conditioned separators, most clearly on speech, and it keeps the lead when the lines are removed from the captions. Code, checkpoints, and datasets are available at <a href="https://sepgen.github.io/" rel="noopener noreferrer" target="_blank">https://sepgen.github.io/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 把「渲染 4D 视听场景」这个需求明确拆解，决定了模型必须同时具备分离与生成能力。</p>
+<hr>
+<h3 id="paper-4">4. Reference-Free Singing Pitch Correction via Music-Constrained Sequence Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11524" rel="noopener noreferrer" target="_blank">2610.11524</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Biao Dong, Jiajun Li, Binzhen Zhu, Mingwei Yi, Tong Liu, Yuanhao Zhang, Jiqing Han, Yongjun He</p>
+<p><strong>Affiliation</strong>: 1Faculty of Computing, Harbin Institute of Technology, Harbin, China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Existing singing pitch correction approaches rely on target melodies or accompaniment tracks, which may be unavailable in practice. We formulate reference-free singing pitch correction as a music-constrained sequence editing task that determines whether and how each note should be corrected from the input performance alone. A pretrained symbolic music encoder with lightweight singing-domain adapters produces contextual representations of the singing MIDI. Based on these representations, two lightweight correction heads jointly model correction necessity and signed pitch modification through a factorized pitch-editing distribution. An input-dependent tonal prior derived from the estimated key distribution then reranks the candidate offsets, favoring tonally compatible corrections without target melodies or ground-truth key annotations. Experiments on real paired amateur and professional singing recordings show that the method improves note-level pitch accuracy from 73.25 to 83.43, outperforming a context-based baseline by 3.99 percentage points while balancing error correction and preservation of correctly performed notes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 去掉参考依赖后问题性质改变——从「对齐到给定目标」变成「判定哪些音需要改」。</p>
+<hr>
+<h3 id="paper-5">5. Breaking the Group Size Barrier: Parameter-Efficient Group Dance Generation with Chain-of-Dancers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11237" rel="noopener noreferrer" target="_blank">2610.11237</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CV, cs.SD | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jing Xu, Cunjian Chen, Qiuhong Ke</p>
+<p><strong>Affiliation</strong>: Monash University, Australia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Group dance generation aims to synthesize coordinated multi-dancer choreography from music, with broad applications in animation and interactive content creation. This task requires modeling dense inter-person dependencies to ensure spatial coordination, while naturally preserving individual dancer identities. Existing approaches model all dancers jointly with end-to-end transformers, which tie the architecture to a fixed group size and entangle per-dancer identities across frames. We propose ChainDance, a scalable framework that reformulates group dance generation as a Chain-of-Dancers: a sequential decomposition over per-dancer conditional distributions, allowing a single model to scale across variable group sizes without retraining and naturally preserving per-dancer identity. Built on a frozen single-dancer diffusion backbone, ChainDance introduces two lightweight modules: a Role-Aware Text Encoder (RATE) for per-dancer semantic conditioning, and a Group-Aware Motion Encoder (GAME) that aggregates previously generated dancers via a distance-weighted graph convolutional network, and incorporates a training-free noise optimization procedure at inference time to enforce global spatial coherence. Experiments on AIOZ-GDance demonstrate that ChainDance achieves state-of-the-art motion quality and group coordination while structurally preserving per-dancer identity, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math></span> fewer parameters and requiring <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6\times</annotation></semantics></math></span> less training time compared to prior approaches.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 把群体生成从联合建模改为链式分解，直接对应本批 RL 线的 GRPODropout「少即是多」。</p>
+<hr>
+<h3 id="paper-6">6. CloudEar: Integrating Perceptual, Diagnostic, and Cross-Modal Evidence for Music Evaluation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11672" rel="noopener noreferrer" target="_blank">2610.11672</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 3</p>
+<p><strong>Authors</strong>: Qiqi He, Anqi Huang</p>
+<p><strong>Affiliation</strong>: [not-found in PDF]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Evaluating generated music requires modeling perceptual quality, technical audio quality, and prompt alignment. Existing methods often overlook signal-level defects, produce compressed quality scores, and miss fine-grained musical attributes in text prompts. We propose CloudEar, a pairwise framework for evaluating musicality and prompt alignment. It comprises three components: i) a Perceptual Expert for song-quality assessment; ii) a Diagnostic Expert for learned and signal-level quality analysis; and iii) a Cross-modal Expert for prompt-song alignment based on musical attributes. Experiments show that CloudEar outperforms the compared baselines in pairwise preference accuracy and score correlation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 「压缩的质量分数」是一个具体的评测缺陷——它掩盖了信号级问题。</p>
+<hr>
+<h3 id="paper-7">7. Randomized Scores and Diverse Timbres: Augmenting Automatic Music Transcription with Online-Generated Data</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11197" rel="noopener noreferrer" target="_blank">2610.11197</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Haiwen Xia, Chao Zhang, Qiuqiang Kong</p>
+<p><strong>Affiliation</strong>: 1Peking University | 2Tsinghua University | 3The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Automatic music transcription (AMT) is limited by the scarcity of audio recordings paired with precise symbolic annotations. Synthetic data can provide supervision at scale, but it remains unclear whether effective transfer depends on realistic score structure or broad timbral coverage. We study these factors separately through an online sampler--renderer pipeline. A unified corruption sampler ranges from unmodified MIDI clips through partial corruption to deeply randomized note-event distributions. The renderer converts these events to audio while independently controlling instrument and timbral coverage. A fixed transcription model is trained jointly on offline recordings and newly rendered examples. Controlled ablations reveal an asymmetry between the two factors: moderate corruption of the note-event distribution does not impair transfer and can improve it, whereas broader renderer-side timbral support consistently improves out-of-domain generalization under a fixed note-event distribution. Finally, online-rendered examples complement real and existing synthetic data in a strong combined-data regime. These results suggest that synthetic AMT data should prioritize coverage of note-level attributes and their timbral realizations over realistic joint score structure.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 把「合成数据为什么有用」拆成两个可分离因素，是一个干净的消融设计。</p>
+<hr>
+<h3 id="paper-8">8. SEER: Source-Conditioned Emotion Enhancement via Retrieval for Cochlear-Implant Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11131" rel="noopener noreferrer" target="_blank">2610.11131</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.SD, eess.SP | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Hsing-Hang Chou, Yun-Shao Lin, Ching-Chin Sung, Chi-Chun Lee</p>
+<p><strong>Affiliation</strong>: 1Department of Electrical Engineering, National Tsing Hua University, Taiwan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Cochlear implants (CIs) restore speech access but weaken cues needed for vocal emotion recognition. Prior CI-oriented enhancement requires parallel normal/strong recordings and intensity labels. We propose SEER, a retrieval-based framework that learns which same-emotion reference helps each source remain recognizable after CI processing. A source-conditioned retriever learns CI-aware utility from sampled emotional voice conversion outcomes, while uncertainty-guided exploration avoids exhaustive pair evaluation; neither parallel recordings nor intensity labels are required. SEER improves Source macro-F1 at N8 by 7.30 points on RAVDESS and 11.66 points on ESD, with significant ESD gains across N4/N8/N16. Sixteen-listener RAVDESS gains are significant across all conditions. Exhaustive analysis finds an aggregate benefit from stronger references but little effect from matching gender or content.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 用检索替代平行数据录制，把标注成本从数据采集侧移到了已有库侧。</p>
+<hr>
+<h3 id="paper-9">9. Prosody-to-Text: Predicting text from low-pass filtered speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.11544" rel="noopener noreferrer" target="_blank">2610.11544</a> | <strong>Score</strong>: 6.3 (relevance 6 x 0.7 + quality 7 x 0.3) | <strong>Tags</strong>: AIGC-audio | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: David Porteš, Aleš Horák</p>
+<p><strong>Affiliation</strong>: Faculty of Informatics, Masaryk University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While predicting prosody from text is an established task in the field, the opposite direction, predicting text that fits a given prosodic pattern, remains largely overlooked. We find this unfortunate, because this opposite direction could lead to some very interesting use cases. Therefore, in this paper, we make the first steps in the prosody-to-text direction by inves- tigating how much of the original sentence can be recovered from its prosodic pattern. To this end, we fine-tune the Whis- per model using only the 12 lowest Mel bins (low-pass filter with approximately 450Hz cutoff), and obtain surprisingly accurate results (WER 36%), with 10% of utterances be- ing recovered perfectly, and 40% of utterances having Word Error Rate at or below 25%. We also find that, given the correct prefix, the next token was predicted correctly in 79% of cases. Our results suggest that the relationship between low-frequency speech features and lexical content is much stronger than previously thought, and we believe that direct- ing more attention to this topic might open the door to new applications, such as using prosody to guide text generation of modern LLMs</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 一个被忽视的反向任务，价值在于它把韵律从条件变成了目标。</p>
+<hr>
+<h3 id="paper-10">10. Ambient Discrete Diffusion: Using the Wrong Data at the Right Time for Data Efficient Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.12340" rel="noopener noreferrer" target="_blank">2610.12340</a> | <strong>Score</strong>: 6.0 (relevance 6 x 0.7 + quality 6 x 0.3) | <strong>Tags</strong>: AIGC-audio <code>[wild-card]</code> | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Julian Kleutgens, Mauricio Tec, Claudio Battiloro, Francesca Dominici, Giannis Daras</p>
+<p><strong>Affiliation</strong>: 1 ETH Zürich, 2 Harvard University, 3 MIT</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We introduce RefineMix, a framework for training discrete diffusion models under severe data scarcity, a common constraint in scientific applications. RefineMix uses out-of-distribution data at selected diffusion times to improve generalization without biasing the sampling distribution. Although this strategy has been explored in continuous diffusion, discrete diffusion presents a distinct challenge: unlike Gaussian noise, masking preserves domain information in surviving tokens, limiting the use of related data at high noise levels. At low noise levels, however, the domains effectively disjoint supports become an advantage, allowing the model to learn from both in-domain and out-of-distribution data without biasing the sampler. We formalize these intuitions and provide a theoretical analysis for the proposed method. Experimentally, across five domain-shift settings, RefineMix matches or outperforms in-domain finetuning and data mixing. For protein sequence generation, finetuning with just 197 in-domain examples nearly doubles the fraction of generated proteins that are simultaneously novel, foldable, and in-family compared to standard finetuning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: wild-card：把「数据少」问题转成「什么时候用哪些数据」的时间调度问题。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-09">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

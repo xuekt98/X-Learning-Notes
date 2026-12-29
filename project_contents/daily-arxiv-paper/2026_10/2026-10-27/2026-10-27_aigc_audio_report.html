@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10-27 · AIGC 音频生成 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-10-27">← Daily arXiv Digest</a><span>/</span><span>2026-10-27</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-10-27 &nbsp; / &nbsp; aigc audio</div><h1>AIGC 音频生成</h1></div>
+<div class="stats"><span><b>10</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 10 篇</summary><a href="#paper-1">1. ImageTTS: Repurposing Pretrained Image Diffusion Transformers for Speech Synthesis</a>
+<a href="#paper-2">2. When the Persona Contradicts the Line: Diagnosing Plan-to-Synthesis Failures in Chain-of-Thought TTS</a>
+<a href="#paper-3">3. TIMUSE: Text-Initialized Masked Semantic Token Modeling for Universal Speech Enhancement</a>
+<a href="#paper-4">4. From Speech Tokens to Stolen Voices: Attacker-Chosen-Text Speaker Impersonation via Representation Inversion</a>
+<a href="#paper-5">5. Realizing Low-Precision Storage and Sparse Execution in a Folded FPGA Speech Enhancer</a>
+<a href="#paper-6">6. The Voice on the Line</a>
+<a href="#paper-7">7. Graph Neural Network for Wide-Area 6DoF Ambisonic Rendering</a>
+<a href="#paper-8">8. Gangqinpu: A Multi-Genre, Multi-Task Piano Dataset with Aligned Audio, MIDI, and Musical Scores</a>
+<a href="#paper-9">9. A Robust, Explainable, and Efficient Deep Metric for Speech and General Audio Quality</a>
+<a href="#paper-10">10. Multimodal Concert Video Editing: System Design and Exploratory Evaluation</a></details></aside><article><h3 id="paper-1">1. ImageTTS: Repurposing Pretrained Image Diffusion Transformers for Speech Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34807" rel="noopener noreferrer" target="_blank">2610.34807</a> | <strong>Score</strong>: 9.7 (relevance 10.0 x 0.7 + quality 9.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, TTS, image-VAE, flow-matching, zero-shot, voice-cloning | <strong>Categories</strong>: cs.MM, cs.SD | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Hanchen Pei, Shujie Liu, Yayue Deng, Fangyun Wei, Yanqing Liu, Jianwei Yu, Gongping Huang</p>
+<p><strong>Affiliation</strong>: Wuhan University; Microsoft Corporation; The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pretrained image-generation models have been successfully repurposed for various downstream visual tasks. Whether their learned representations and generative priors can transfer beyond vision to other modalities remains largely unresolved, particularly for speech synthesis, which requires linguistic fidelity and preservation of speaker identity from a short reference. We present ImageTTS, which repurposes FLUX.2 for speech synthesis by encoding pseudo-RGB log-mel spectrograms with its frozen image VAE and adapting only its pretrained Diffusion Transformer (DiT) using conditional latent flow matching. This formulation disentangles two forms of vision-to-speech transfer: representation transfer through the image VAE and generative-prior transfer through DiT initialization. The frozen image VAE largely preserves intelligibility and speaker identity with 0.99 STOI and 0.95 speaker similarity, while image-pretrained DiT initialization accelerates convergence and improves linguistic accuracy, reducing WER from 4.2% to 2.7% at 100k matched updates relative to random initialization. The same framework supports both zero-shot and instruction-guided TTS and, when scaled to 100K hours of speech data, achieves 1.12% WER on Seed-TTS test-en and a Style-ACC of 0.66 on CapSpeech, outperforming speech-native baselines trained on comparable data across both tasks. These results suggest that pretrained image models can transfer beyond architectural reuse, supplying useful latent representations and generative priors for intelligible and controllable speech synthesis.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 把 FLUX.2 的图像 VAE 与 DiT 直接改造成语音合成器，是「图像生成先验能否跨模态迁移」最干净的一次实验。</p>
+<hr>
+<h3 id="paper-2">2. When the Persona Contradicts the Line: Diagnosing Plan-to-Synthesis Failures in Chain-of-Thought TTS</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35008" rel="noopener noreferrer" target="_blank">2610.35008</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, TTS, chain-of-thought, persona, emotion-vector, diagnostic-benchmark | <strong>Categories</strong>: cs.CL, cs.SD, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Joonyong Park, Jerry Li</p>
+<p><strong>Affiliation</strong>: Spellbrush</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Chain-of-thought TTS systems rely on language-model planners to translate persona and context into vocal delivery, but it is unclear where this intent is lost when the requested affect conflicts with lexical sentiment. We introduce a bilingual Japanese--English persona--line conflict benchmark in which each item pairs one line with congruent and conflicting personas and pre-declares the expected acoustic direction. We probe this direction in the planner-generated delivery phrase, the planner-written emotion vector, the QwenEmotion-generated vector, and the rendered waveform. Planner outputs are usually direction-correct, while downstream agreement can be substantially lower. Bypassing QwenEmotion provides only modest gains over the full planner-controlled Base. Supervising QwenEmotion raises the direction rate to 75% in Japanese and 84% in English. A learned text-to-latent interface reaches the highest English rate of 89% and the highest Japanese arousal rate of 88%. These results show that learned repair of the plan-to-synthesis interface can recover counter-textual delivery, although its effect differs across languages and acoustic axes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 用日英双语「人格与台词冲突」基准定位 CoT-TTS 的意图丢失环节，测出规划器已经说对了、但下游合成仍会跑偏。</p>
+<hr>
+<h3 id="paper-3">3. TIMUSE: Text-Initialized Masked Semantic Token Modeling for Universal Speech Enhancement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34814" rel="noopener noreferrer" target="_blank">2610.34814</a> | <strong>Score</strong>: 8.7 (relevance 9.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-enhancement, diffusion-language-model, flow-matching, discrete-token, LoRA | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Yiwei Guo, Hao Qiu, Mohan Ye, Zhijie Deng, Zehua Chen, Kai Yu</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Discrete-token-based universal speech enhancement (USE) enables strong sequence modeling but often suffers from a quality--fidelity trade-off, where perceptually plausible outputs may alter linguistic content or speaker characteristics. We present TIMUSE, a two-stage USE framework combining text-initialized masked semantic restoration with acoustic reconstruction. A pretrained diffusion language model (DLM) is adapted with LoRA to recover clean semantic tokens using masked generative modeling, while a conditional flow matching model reconstructs clean 24,kHz speech from the recovered semantic tokens and original degraded speech. Both system-level and controlled comparisons show that TIMUSE achieves a better balance between perceptual quality and fidelity than existing discrete USE models. Ablations further show that text DLM initialization brings a targeted gain under severe degradations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 用预训练扩散语言模型做掩码语义恢复、条件流匹配做声学重建，给通用语音增强重开「质量-保真」这条路。</p>
+<hr>
+<h3 id="paper-4">4. From Speech Tokens to Stolen Voices: Attacker-Chosen-Text Speaker Impersonation via Representation Inversion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34688" rel="noopener noreferrer" target="_blank">2610.34688</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-cloning, privacy, speech-representation, flow-matching, attack | <strong>Categories</strong>: cs.AI, cs.CR, cs.CV, cs.MM, cs.SD | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Ye Lu, Shen Wang, Runze Liu, Zhitao Ou, Haonan Huang, Yihan Yan, Fanghui Sun, Zhaoyang Zhang</p>
+<p><strong>Affiliation</strong>: Harbin Institute of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speech interaction systems have gradually evolved from traditional cascaded systems that use text as intermediate information to end-to-end speech language models that directly process speech representations. In some applications, the speech frontend runs on the user&#39;s device and sends speech representations to a remote server for inference, while the original audio remains local. However, these representations may still contain speaker identity information. If an attacker obtains them, it may use this information to imitate the user&#39;s voice, threatening their voice privacy. To investigate this risk, we propose \stia, a Speech Token Inversion Attack that generates speech with attacker-specified text in a victim&#39;s voice using a single short leaked representation, without access to the original audio or its transcript. Specifically, \stia converts discrete, continuous, or mixed speech representations into conditioning sequences and trains a conditional flow-matching speech generation model using pairs of different utterances from the same speaker in public speech datasets. The model combines speaker characteristics contained in the leaked representation with the specified text to generate speech in the victim&#39;s voice. Experiments show that, with a Moshi representation leak corresponding to 3 seconds of speech, \stia achieves an average CAM++ speaker cosine similarity of 0.78 and a target-text word error rate of 3.80%. These results show that speech frontend representations reveal reusable speaker identity information and highlight the need to consider privacy risks when designing speech frontend representation methods.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 证明端到端语音 LM 的前端表示仍残留可复用的说话人身份，3 秒泄漏即可用攻击者指定文本生成受害者语音。</p>
+<hr>
+<h3 id="paper-5">5. Realizing Low-Precision Storage and Sparse Execution in a Folded FPGA Speech Enhancer</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35144" rel="noopener noreferrer" target="_blank">2610.35144</a> | <strong>Score</strong>: 7.3 (relevance 7.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, speech-enhancement, FPGA, mixed-precision, structured-sparsity, hardware-aware | <strong>Categories</strong>: cs.AR, cs.LG, eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Clément Laroche</p>
+<p><strong>Affiliation</strong>: GN</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Hardware-aware training often optimizes FPGA resources, latency, or bit operations, but folding changes what compression saves: shared arithmetic decouples precision, weight storage, and scheduled work. We derive training objectives from the measured costs of a folded streaming speech-enhancement accelerator. Mixed-precision weights reduce on-chip storage; structured channel sparsity removes entire operations from the engine schedule. We deploy a bit-exact implementation on the Kria KV260. The best sparse model eliminates 47.3% of convolution MACs, cutting frame time by 45% (1.86 to 1.03 ms) and dynamic energy by 60% (83 to 33 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">μ</annotation></semantics></math></span>J/frame) against a storage-priced model measured in the same session, with higher speech quality. Relative to the most efficient dense build measured separately, frame time falls by 42% and energy by 48%. Reducing weight width from 8 to 6 bits lowers dynamic power by 27% but changes frame time by less than 5%. Plain channel group-lasso removes more work than cycle-cost-weighted lasso. Thus, folded-accelerator training should price storage and removable work separately, rather than rely on a single bit-operation metric.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 在折叠式 FPGA 加速器上分别给存储与可移除算力定价，稀疏模型砍掉 47.3% 卷积 MAC、帧时间降 45%。</p>
+<hr>
+<h3 id="paper-6">6. The Voice on the Line</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35272" rel="noopener noreferrer" target="_blank">2610.35272</a> | <strong>Score</strong>: 8.0 (relevance 8.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, voice-separation, causal-transformer, WavLM, livekit, CPU-inference | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 48</p>
+<p><strong>Authors</strong>: Husein Zolkepli</p>
+<p><strong>Affiliation</strong>: Scicom</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A transcriber listening through one microphone also hears everyone near it. We train causal voice isolators: masking transformers of 140M, 243M and 374M parameters, 20 ms of latency, enrolling the caller from the call itself. Short evaluation windows hide two failures that real calls expose: forgetting the caller when another voice talks alone for a while, and damaging a caller who is alone. Long calls with turns, memory beyond the attention window, real headset crosstalk and drifting caller levels address both, but each trades one against the other. WavLM-Large&#39;s own weights, made causal and trained with the model, move the trade: M with them (555M parameters) lowers the error on our development sets from 11.44% to 10.55%; a student trained from scratch to imitate WavLM does not, and w2v-BERT 2.0 and Whisper&#39;s encoder, pre-trained on far more audio, help less or not at all. A lone caller loses most at the start of a recording: no training call opened with someone already talking. Training on windows cut from longer calls lowers the error on clean development calls from 3.92% to 2.96%; this is our release. Live, the release makes 16.13% word errors on 60 s AMI windows, against 23.66% for VoxLock, the strongest open isolator, and 10.19% on its own AMI windows, against 11.71%; it is level on Krisp&#39;s benchmark (5.74% against 5.63%), and a caller who is alone still loses more words than with VoxLock (5.58% against 2.92% on clean test calls). Distilled into 22.1M parameters without WavLM, it runs live on one CPU thread inside a LiveKit agent, at 33% of a core per call in 20 ms frames, with 10.66% error on our development sets (the release 10.49%). We open-source the release and this CPU model, with a LiveKit plugin, at <a href="https://huggingface.co/collections/Scicom-intl/voice-isolator" rel="noopener noreferrer" target="_blank">https://huggingface.co/collections/Scicom-intl/voice-isolator</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 20 ms 延迟的因果语音隔离器，把电话转写场景下最容易被短评测窗口掩盖的两种失败（忘人、伤独语）暴露并解决。</p>
+<hr>
+<h3 id="paper-7">7. Graph Neural Network for Wide-Area 6DoF Ambisonic Rendering</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35741" rel="noopener noreferrer" target="_blank">2610.35741</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, spatial-audio, ambisonics, DirAC, graph-neural-network, 6DoF | <strong>Categories</strong>: cs.SD, eess.AS, eess.SP | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Gioele Greco, Filippo Marri, Mirco Pezzoli, Fabio Antonacci</p>
+<p><strong>Affiliation</strong>: Politecnico di Milano</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Wide-area 6DoF rendering from sparse Ambisonic recordings is commonly addressed by interpolating parametric spatial descriptors rather than the waveforms themselves. This preserves the fidelity of a nearby measured signal and avoids phase artifacts caused by mixing distant arrays. However, existing DirAC-based approaches rely on geometric interpolation weights that do not depend on the acoustic scene observed by the microphones. We propose a lightweight Graph Neural Network (GNN) that refines only this interpolation stage. The known Ambisonic arrays and the query position are represented as a graph whose nodes contain local DirAC features and whose edges encode relative distance and directional relations. The network predicts positive query-conditioned weights over the measured arrays, while the target energy, diffuseness, and direction of arrival are reconstructed by an analytical DirAC layer. Experiments on unseen rooms, unseen speech signals, and unseen array configurations show that the proposed weighting improves energy reconstruction and radiation-pattern similarity with respect to baseline interpolation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 只在 Ambisonic 插值这一层加一个 GNN，用麦克风实际听见的声学场景来加权阵元，而不是纯几何距离插值。  [wild-card]</p>
+<hr>
+<h3 id="paper-8">8. Gangqinpu: A Multi-Genre, Multi-Task Piano Dataset with Aligned Audio, MIDI, and Musical Scores</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.34694" rel="noopener noreferrer" target="_blank">2610.34694</a> | <strong>Score</strong>: 6.6 (relevance 6.0 x 0.7 + quality 8.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, music-generation, dataset, MIDI, score-alignment, expression-rendering | <strong>Categories</strong>: cs.AI, cs.SD, eess.AS | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Wei Zeng, Anvay Mathur, Ye Wang</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Singapore American School</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Aligned audio, performance MIDI, and musical scores provide valuable supervision for music analysis and performance modeling, yet datasets that jointly align all three modalities remain scarce and limited in scale and genre diversity. We introduce Gangqinpu, a multi-genre piano dataset containing 18,786 score-performance pairs and 1,007.1 hours of source audio, with automatic note-level alignments and derived beat/downbeat annotations. It spans diverse genres, including pop, classical, jazz, folk/traditional, rock, and blues. Our automated pipeline transcribes piano audio, aligns the resulting MIDI with musical scores, assigns genre labels, and filters out non-expressive performances with a score-informed binary classifier. We further construct joint splits with ASAP using conservative score-similarity grouping to reduce data leakage. We evaluate Gangqinpu on performance MIDI-to-score transcription, expressive performance rendering, and beat tracking. Downstream experiments demonstrate the value of Gangqinpu as complementary training data, with cross-dataset gains in beat tracking and primarily in-domain benefits for transcription and expressive performance rendering. The code and dataset are publicly available at <a href="https://github.com/wei-zeng98/gangqinpu" rel="noopener noreferrer" target="_blank">https://github.com/wei-zeng98/gangqinpu</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 18,786 条对齐的乐谱-演奏对、1,007 小时音频，是钢琴生成与表现力建模少见的全模态监督底座。  [wild-card]</p>
+<hr>
+<h3 id="paper-9">9. A Robust, Explainable, and Efficient Deep Metric for Speech and General Audio Quality</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35810" rel="noopener noreferrer" target="_blank">2610.35810</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, quality-metric, no-reference, contrastive-learning, pseudo-labels, saliency-map | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Konstantin Schmidt, Pablo M. Delgado, Andreas Brendel</p>
+<p><strong>Affiliation</strong>: Fraunhofer Institute for Integrated Circuits (IIS)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present a robust Speech and Audio Quality Metric (SAQM) that merges features of traditional quality metrics with a CNN trained on a large amount of data using contrastive learning methods. To overcome the problem of limited amounts of human-labeled training data, we propose two pretraining strategies relying on pseudo-labels. One uses an established objective metric PEAQ-2f (based on ITU-R BS.1387) as surrogate loss, the other is based on contrasting a wide range of coding modes by a rule-of-thumb ordering based on expected perceived quality. As a key novelty, our approach lets us generate saliency maps by propagating gradients to identify which feature has the greatest impact on the final metric outcome and enables our system to provide insights regarding the type and extent of distortions present in the tested audio signal. The resulting (SAQM) operates at low computational complexity, performs comparably to (SOTA) metrics on speech while still performing well on general audio content.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 无参考语音/音频质量度量，靠伪标签预训练与可解释显著性归因，给生成音频的效果评估补上可解释的一环。  [wild-card]</p>
+<hr>
+<h3 id="paper-10">10. Multimodal Concert Video Editing: System Design and Exploratory Evaluation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.35816" rel="noopener noreferrer" target="_blank">2610.35816</a> | <strong>Score</strong>: 6.3 (relevance 6.0 x 0.7 + quality 7.0 x 0.3) | <strong>Tags</strong>: AIGC-audio, AIGC-edit, multi-camera, beat-sync, interpretable-scoring, expert-study | <strong>Categories</strong>: cs.CV, cs.MM, cs.SD | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Lennart Schiweck, Adrian Kempf, Michelle Retig, Moritz Feucht, Tim Mangliers, Benjamin Himpel</p>
+<p><strong>Affiliation</strong>: Reutlingen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Editing multi-camera concerts requires coordinated decisions about musical relevance, visual quality and cut timing. We present a modular framework that combines instrument activity from multitrack audio, visible instruments and image sharpness with beat-based timing and probabilistic camera selection. An interpretable scoring model links these components to the choice of views over complete shot intervals. Component tests and an exploratory expert study on a four-camera concert yield mixed assessments across the editing variants. The findings motivate extending local audiovisual relevance with contextual and sequence-level criteria. The architecture provides a basis for testing these extensions and studying how component behaviour affects the quality of complete edits.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 多机位演唱会剪辑系统，把乐器活动、画面清晰度与节拍时间统一进一个可解释打分模型，并诚实报告专家评估结果不一致。  [wild-card]</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-10-27">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>
