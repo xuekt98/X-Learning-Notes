@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-30 · 全双工语音与语音 LM · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-30">← Daily arXiv Digest</a><span>/</span><span>2026-12-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-30 &nbsp; / &nbsp; duplex speech</div><h1>全双工语音与语音 LM</h1></div>
+<div class="stats"><span><b>8</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 8 篇</summary><a href="#paper-1">1. Realtime-Venus-Omni-1.5: Faster Responses, Enhanced Streaming Understanding, and Native Tool Use in Full-Duplex Interaction</a>
+<a href="#paper-2">2. VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</a>
+<a href="#paper-3">3. DuoRUA: Full-Duplex Human-Robot Interaction While Acting</a>
+<a href="#paper-4">4. TideSVC: Disentangled Bilingual Singing Voice Conversion with Pitch-Aware Interaction and Unified Streaming</a>
+<a href="#paper-5">5. Baram Technical Report: Real-Time Audio-Driven Talking-Avatar Video Generation</a>
+<a href="#paper-6">6. Long-Context Adaptation and Test-Time Self-Training for ASR on Dysarthric Speech</a>
+<a href="#paper-7">7. RAPTORS: Overlap-aware Speech-augmented Language Modeling for Speaker Diarization and Recognition via Overlap Event Vector</a>
+<a href="#paper-8">8. NAJD: A Parameter-Efficient End-to-End Speech-to-Speech Assistant for Gulf Arabic with a Focus on Najdi</a></details></aside><article><h3 id="paper-1">1. Realtime-Venus-Omni-1.5: Faster Responses, Enhanced Streaming Understanding, and Native Tool Use in Full-Duplex Interaction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45903" rel="noopener noreferrer" target="_blank">2612.45903</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-voice, speech-LM | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 38</p>
+<p><strong>Authors</strong>: Enzhi Zhou; Jiayi Zhou; Ruixiang Zhao; Yuandong Yang; Jiangkai Wu; Jincenzi Wu; Hualei Wang; Renhe Sun; Wuxuan Shi; Zihang Liu; Junan Lin; Changhao Zhang; Yongshuo Zhang; Nanjun Yu; Yuqian Ying; Yongxiang Xie; Zitong Wang; Bowen Sun; Kexin Shi; Chenfan Qu; Tong Niu; Jingjing Liu; Jinzhen Lin; Dong Fan; Hengshuo Chu; Yuhui Chen; Jian Liu; Yuge Huang; Junliang Xing; Yuntao Wang; Weiqiang Wang; Yanmei Liu; Chun Yu; Yuanchun Shi</p>
+<p><strong>Affiliation</strong>: Venus Team, Ant Group; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Full-duplex multimodal models allow users and assistants to speak and listen concurrently. Our previous model, Realtime-Venus-Omni, could sustain a conversation during task execution, yet its performance was limited by interaction latency and gaps in streaming audiovisual understanding. Interaction latency arose from one-second input chunks, natural-language delegation of every tool request to the backend, and delays between video frame arrival and sampling. Streaming audiovisual understanding remained challenging when recalling earlier sounds, timing alerts, or distinguishing acknowledgments from interruptions. Realtime-Venus-Omni-1.5 is a 9B model that retains the dual-loop architecture of Realtime-Venus-Omni. We shorten input chunks from 1 s to 500 ms and synchronize speech synthesis with turn-taking decisions. Native tool calling lets the frontend invoke available tools without an extra round of backend inference. At the system level, OmniBus optimizes transport to ensure timely delivery of audiovisual inputs, further reducing interaction latency. A unified data pipeline covers offline, streaming, and proactive QA, full-duplex dialogue, and asynchronous task delegation. Duplex State Transition Learning (Duplex-STL) teaches when to speak, continue, or yield. OmniStream Memory extends vision-driven memory by retaining audio and visual tokens independently. On Full-Duplex-Bench v1, Realtime-Venus-Omni-1.5 reduces mean turn-taking latency from 1.87 to 0.82 s relative to its predecessor. On Full-Duplex-Bench v3, it ranks first among evaluated open-source models with 69.0% Pass@1 for tool use with streaming speech. Realtime-Venus-Omni-1.5 outperforms Qwen3-Omni on seven of eight video understanding benchmarks and GPT-Realtime-2 on all five online video interaction benchmarks.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 9B 全双工多模态模型将输入块从 1 秒缩短至 500 毫秒并同步语音合成与轮次决策，Full-Duplex-Bench v1 平均轮次延迟从 1.87 降至 0.82 秒。</p>
+<hr>
+<h3 id="paper-2">2. VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46430" rel="noopener noreferrer" target="_blank">2612.46430</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-voice, speech-LM | <strong>Categories</strong>: cs.CV, cs.CL | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Kuang Wang; Yunxin Li; Zhaokai Sun; Zhenyu Liu; Yitian Rong; Longteng Zhao; Taihua Chen; Xuanyu Zhang; Yunrong Ma; Shuhan Zhang; Zhengjun Yue; Baotian Hu; Min Zhang; Haizhou Li</p>
+<p><strong>Affiliation</strong>: Shenzhen Loop Area Institute; Harbin Institute of Technology, Shenzhen; The Chinese University of Hong Kong, Shenzhen</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant&#39;s decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 发布 27.3K 小时音视频全双工对话数据集与基准，用流式因果视听 rollout 合成打断与句中自修正，微调 MiniCPM-o 4.5 在多项流式基准上显著提升。</p>
+<hr>
+<h3 id="paper-3">3. DuoRUA: Full-Duplex Human-Robot Interaction While Acting</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46803" rel="noopener noreferrer" target="_blank">2612.46803</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: duplex-voice, speech-LM | <strong>Categories</strong>: cs.RO, cs.AI, cs.HC | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yicheng Shi; Zhe Wu; Shiyuan Dong; Jianrong Cai; Yirun Sun; Xintao Chao; Peibo Sun; Yunkai Gao; Fang Chen; Yan Wang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Shanghai Jiao Tong University; University of Chinese Academy of Sciences; Fudan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent robot agents react quickly once a person has spoken, but when the person speaks, and whether they speak at all, is taken as given. We let the robot change both with one sentence, because people can only object to a step that they know about. DuoRUA is a full-duplex robot-use agent that says its next step as soon as it is known, hears the answer while it talks and moves, and changes only the step that the answer refers to. Its mouth, ear and hand share one clock and one agenda of steps written by a vision-language model, in which every step has its own version and point of no return. We test it in simulation, with synthetic voices, simulated people and, in most tests, known object positions. After a wrong first choice, the sentence raises on-time success from 44.0% to 67.8%, about as much as a perfect ear does, because people speak up more often and earlier. Using the answer takes full duplex: when people talk over the robot, closing its microphone while it speaks costs 46.1 points, and a robot that listens only between steps never takes back a choice that it is already carrying out. The same layer makes Fast-RUA, an agent that drives the arm with its own code, interruptible: 44 of 120 changed requests end on time instead of 1. The announcement itself adds nothing there, because this agent stands still for over half of the time and people can object anyway. The early sentence pays when time is short, and faster agents will leave less of it.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 全双工机器人使用智能体在说话和移动的同时听取反馈并只修改问题所指步骤，错误首步后按时成功率由 44.0% 提升至 67.8%。</p>
+<hr>
+<h3 id="paper-4">4. TideSVC: Disentangled Bilingual Singing Voice Conversion with Pitch-Aware Interaction and Unified Streaming</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45736" rel="noopener noreferrer" target="_blank">2612.45736</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: TTS-synthesis | <strong>Categories</strong>: cs.SD, cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Yingzhe Ma; Yuzhe Liang; Qixi Zheng; Haina Zhu; Kangwen Zhou; Jianwei Yu; Xie Chen</p>
+<p><strong>Affiliation</strong>: University of Electronic Science and Technology of China; Shanghai Jiao Tong University; Alibaba Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Bilingual singing voice conversion (SVC) must disentangle phonetic content, melody, and speaker identity under extreme vocal prosody. However, semantic-led representations lose acoustic continuity across pitch-shifted sustained vowels, full-residual audio codecs leak source timbre within local segments, and diffusion-based SVC models typically rely on full-utterance context rather than unified streaming. We present TideSVC, a single-checkpoint Mandarin-English SVC model supporting both offline synthesis and bounded-context streaming. Guided by codec subspace probing, TideSVC restricts source inputs to content codebooks with multilingual phonetic and identity supervision, and introduces Relative Pitch-Aware Neighborhood Interaction to preserve cross-pitch continuity under a shared offline-streaming window mask. Reference-relative alignment and deterministic denoiser weight fusion further balance identity, pitch accuracy, and naturalness at zero inference cost. Across bilingual benchmarks, cross-register and pitch-shift stress audits, and a 16-listener blind study, TideSVC achieves top objective similarity and pitch fidelity, cuts local timbre leakage, and ranks first in human naturalness, while its streaming mode reaches 0.035 RTF, 10.1 ms compute TTFB, and 0.68 GiB VRAM on RTX 4090. Code: <a href="https://github.com/ABLingss/TideSvc" rel="noopener noreferrer" target="_blank">https://github.com/ABLingss/TideSvc</a>; demos: <a href="https://ablingss.github.io/TideSvc-Demo/" rel="noopener noreferrer" target="_blank">https://ablingss.github.io/TideSvc-Demo/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 单检查点中英双语歌唱声音转换模型支持离线与有界上下文流式合成，流式模式 RTF 0.035、首块计算时延 10.1ms 且自然度盲评第一。</p>
+<hr>
+<h3 id="paper-5">5. Baram Technical Report: Real-Time Audio-Driven Talking-Avatar Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46015" rel="noopener noreferrer" target="_blank">2612.46015</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: TTS-synthesis, duplex-voice | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 59</p>
+<p><strong>Authors</strong>: Geonsu Lee; Hyuk-Gi Lee; Junseo Park; Seongtae Kim; Taewoo Kim; Younggun Lee</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Talking avatars give conversational agents a visual presence, but their cost limits real-time deployment. We introduce Baram, a real-time, 6.14B-parameter audio-driven talking-avatar video generator that turns one reference image, a speech track, and a text prompt into a lip-synchronized upper-body video at 480p. Baram builds on a 5B-parameter diffusion transformer: the reference and the previous chunk enter through frame-replacement conditioning, speech enters through audio blocks added to every transformer block, and generation streams chunk by chunk through a block-causal three-step student obtained by self-forcing distillation. The model is trained on 421k real clips (920 hours) curated from public, in-house, and self-collected video with the VideoSF pipeline, together with 11.2k synthetic animation clips from a human-reviewed corpus of 11.3k clips that we release. Two techniques improve the student without further distillation. A reward-trained adapter reduces camera-like shake in the bidirectional model and, merged into the student, raises its identity similarity from 0.754 to 0.822 and lowers its background jitter; scheduled position updates to the cached reference keys keep 60-minute streams closer to the reference at sampled time points (LPIPS 0.272 to 0.132). The serving stack sustains three concurrent real-time 480p streams on one GPU, measured on H100 and RTX PRO 6000. In a muted crowd study against one open-weight and two commercial avatar systems, raters prefer Baram to the two commercial real-time services (direct win-shares of 70.6% and 89.0%) and show no clear preference between Baram and the offline LongCat-Video-Avatar (47.8%), which has 2.58x the transformer parameters and, in the measured configurations, 59.4x the real-time factor and remains preferred on stylized characters. We release the distilled weights and the inference code for non-commercial use.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 6.14B 实时音频驱动说话数字人视频生成器，以块因果三步蒸馏按块流式生成 480p 视频，单 GPU 可并发三路实时流并在盲评中优于两个商用实时系统。</p>
+<hr>
+<h3 id="paper-6">6. Long-Context Adaptation and Test-Time Self-Training for ASR on Dysarthric Speech</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46818" rel="noopener noreferrer" target="_blank">2612.46818</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: speech-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Robert Flynn; Wing-Zin Leung; Heidi Christensen; Anton Ragni</p>
+<p><strong>Affiliation</strong>: Department of Computer Science, University of Sheffield</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recognition of dysarthric speech remains challenging, partly because substantial variation in articulation, phonation, speaking rate, and rhythm makes it difficult for ASR systems to generalise from speakers seen during training to unseen speakers at test time. Unlike short utterances, long-form recordings naturally provide repeated examples from the same speaker, creating an opportunity for speaker-specific adaptation from the current recording at test time. However, dysarthric speech data is scarce, and naturally long-form data is not available for this domain. The Speech Accessibility Project dataset provides many short utterances from each speaker, so concatenating utterances from the same speaker provides a practical way to create long-form dysarthric speech recordings. This allows the benefit of long-form data to be studied by applying and comparing two recently proposed long-form ASR adaptation methods, on dysarthric speech: in-context adaptation (ICA) and test-time self-training (TTST). ICA uses very long input sequences, allowing the ASR model to adapt implicitly based on the context, whereas TTST updates the model on its own predictions on the test recording. These methods are unsupervised at test time and rely only on audio from the current recording. While both approaches improve recognition in all evaluated settings, the results show that TTST works best zero-shot, before dysarthric-speech fine-tuning, reducing WER by up to 18.8% relative, while ICA works best after fine-tuning, with average relative WER reductions of up to 18%. Analysis shows that gains vary across disorders, with relative WER reductions from adaptation exceeding 25% for ALS speakers after fine-tuning. These findings demonstrate the utility of long-form data for adaptation to dysarthric ASR.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 将构音障碍语音短句拼接为长时录音，系统比较上下文适应与测试时自训练，零样本下测试时自训练相对 WER 最多降低 18.8%。</p>
+<hr>
+<h3 id="paper-7">7. RAPTORS: Overlap-aware Speech-augmented Language Modeling for Speaker Diarization and Recognition via Overlap Event Vector</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46221" rel="noopener noreferrer" target="_blank">2612.46221</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>duplex_speech_core</code> | <strong>Tags</strong>: speech-LM | <strong>Categories</strong>: eess.AS | <strong>Pages</strong>: 5</p>
+<p><strong>Authors</strong>: Jhih-Rong Guo; Bi-Cheng Yan; Tien-Hong Lo; Jeih-weih Hung; Berlin Chen</p>
+<p><strong>Affiliation</strong>: National Taiwan Normal University, Taiwan; National Chi Nan University, Taiwan</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speaker diarization and recognition (SDR) aims to jointly determine &#39;who spoke when and what was said,&#39; figuring prominently in conversational speech. Recent advances in large language models (LLMs) have catalyzed the development of unified speech-language models (SLMs), recasting SDR into next-word prediction. Despite impressive progress, the performance of SLM-based SDR models remains capped in overlapping regions, resulting in degraded transcription quality and diarization accuracy. To this end, we propose RAPTORS (Robust Acoustic Prompting for Temporal Overlap-aware Recognition with SLMs), a novel SLM-based SDR system augmenting the backbone LLM with overlap acoustic cues. To seamlessly integrate with any off-the-shelf overlapping speech detector, we introduce an overlap event vector for adapting speech representations in overlapped regions. Furthermore, a perturbation training strategy is devised to bolster model robustness against potential detection errors. Experiments on AMI-SDM and AliMeeting across performance levels of overlapping speech detectors demonstrate the superiority of RAPTORS over several cutting-edge baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 用重叠事件向量增强语音-语言模型做说话人日志与识别，在 AMI-SDM 与 AliMeeting 上缓解重叠语音区域的性能下降。</p>
+<hr>
+<h3 id="paper-8">8. NAJD: A Parameter-Efficient End-to-End Speech-to-Speech Assistant for Gulf Arabic with a Focus on Najdi</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46332" rel="noopener noreferrer" target="_blank">2612.46332</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>speech_rl</code> | <strong>Tags</strong>: speech-RL, speech-reward-model, speech-LM | <strong>Categories</strong>: cs.CL, cs.SD | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Jumana Alsubhi; Ahmed Alhusayni; Abdulrahman Gharawi; Israa Hamdine; Ibrahim Aldailami; Ahmad Shabana</p>
+<p><strong>Affiliation</strong>: Naseej Innovation Lab, Naseej Technical Company,Riyadh, Saudi Arabia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>End-to-end spoken language models have demonstrated significant advances in speech understanding and generation. However, Gulf Arabic dialects remain underrepresented in existing research. We introduce NAJD (Najdi Audio for Joint Dialogue), a parameter-efficient end-to-end speech-to-speech assistant for Gulf Arabic, with a particular focus on Najdi, the dialect of central Saudi Arabia. It extends a released two-billion- parameter audio language model to listen to a question, answer it in Najdi text and speak the answer, while its language model stays frozen. Listening and answering train only 24.1M parameters, about 1.4% of the size of the language model. The voice is trained separately and switched on only after the answer is written, so it leaves the text unchanged. A frozen Arabic self-supervised encoder with a small adapter, together with a low-rank adapter on the frozen language model and more training speech, lowers the character error rate (CER) on held-out Najdi speech from 64.0% to 7.7%, the second-lowest of the six systems tested. After training on synthetic conversations, the share of replies that only repeat the question falls from 85% to at most 2%. The talker reads held-out texts with a CER of 3.5% by our listening model and 4.1% by Whisper large-v3. We also show why standard preference optimisation fails on a small talker, and present a guarded version whose CER is about 5 points lower than that of the standard version. On 500 spoken Najdi questions, the system answers 26.6% correctly, against 1.2% for the released model, and two native speakers rate the clarity of 30 spoken answers 3.7 out of 5.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 参数高效端到端海湾阿拉伯语语音到语音助手冻结语言模型仅训练 24.1M 参数，并分析标准偏好优化在小 talker 上失败、提出护栏版本使 CER 降低约 5 点。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

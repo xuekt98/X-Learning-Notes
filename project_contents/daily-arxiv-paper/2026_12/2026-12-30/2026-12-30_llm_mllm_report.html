@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-30 · LLM 与多模态模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-30">← Daily arXiv Digest</a><span>/</span><span>2026-12-30</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-30 &nbsp; / &nbsp; llm mllm</div><h1>LLM 与多模态模型</h1></div>
+<div class="stats"><span><b>22</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 22 篇</summary><a href="#paper-1">1. Neural-to-Symbolic Web Content Extraction at Billion Scale</a>
+<a href="#paper-2">2. Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration</a>
+<a href="#paper-3">3. EduGrade-All: Diagnosing Multimodal LLMs at Knowledge-Point Granularity on Authentic K-12 Student Work</a>
+<a href="#paper-4">4. Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems</a>
+<a href="#paper-5">5. AoG: Uncertainty-Guided Adaptive Reasoning over Knowledge Graphs</a>
+<a href="#paper-6">6. Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective</a>
+<a href="#paper-7">7. Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models</a>
+<a href="#paper-8">8. CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference</a>
+<a href="#paper-9">9. Evaluating Fluency and Knowledge Transfer in LLM Weight Editing</a>
+<a href="#paper-10">10. Learning to Verify: A Counterfactual-Guided Dual-Loop Agent Framework for Multimodal Hallucination Mitigation</a>
+<a href="#paper-11">11. Thinking with Noise and Reflection for Creative Writing</a>
+<a href="#paper-12">12. SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs</a>
+<a href="#paper-13">13. RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps</a>
+<a href="#paper-14">14. What Models Leave Behind: Building Richer CoT Traces from Answers and Actions</a>
+<a href="#paper-15">15. Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents</a>
+<a href="#paper-16">16. Optimal Calibration and Power Limits for Large Language Model Watermark Detection</a>
+<a href="#paper-17">17. Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models</a>
+<a href="#paper-18">18. FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding</a>
+<a href="#paper-19">19. Grounding Video Understanding in 4D Motion Evidence</a>
+<a href="#paper-20">20. EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots</a>
+<a href="#paper-21">21. From Pixels to Sounds -- Towards Native Omni-Modal Understanding</a>
+<a href="#paper-22">22. Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding</a></details></aside><article><h3 id="paper-1">1. Neural-to-Symbolic Web Content Extraction at Billion Scale</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46084" rel="noopener noreferrer" target="_blank">2612.46084</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-agent, llm-context | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Yang Zhou; Zhixian Xie; Rijian Luo; Lei Yan; Pinhan Zhang; Xiaozhao Wang; Shengfeng He</p>
+<p><strong>Affiliation</strong>: Qwen Business Unit of Alibaba; Zhejiang University; Singapore Management University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Efficient web content extraction remains a fundamental challenge in web data mining. While large language models (LLMs) achieve remarkable extraction quality through their reasoning capabilities, applying them to billions of web pages via per-page inference is computationally prohibitive. We propose Neural-to-Symbolic Reasoning (NSR), a paradigm that shifts LLMs from online inference engines to offline synthesizers of reusable symbolic programs. Instead of performing expensive per-page LLM inference, NSR distills LLM reasoning into compact Symbolic Decoders, interpretable and deterministic programs that execute efficiently on CPUs at negligible cost. To enable scalable synthesis, NSR first partitions web pages into structurally consistent clusters, allowing pages with shared layouts to reuse the same decoder. It then introduces \emph{Agentic Searching}, where LLMs autonomously generate, evaluate, and refine candidate symbolic programs, ultimately synthesizing an expert symbolic decoder for each cluster. NSR achieves state-of-the-art extraction quality across multiple benchmarks while producing higher-quality corpora for both LLM pre-training and Web-QA. We further deploy NSR in a production search engine processing over 50 billion web pages. By amortizing neural reasoning into reusable symbolic programs, NSR reduces GPU computation by orders of magnitude while preserving extraction quality, establishing a practical paradigm for interpretable, web-scale content extraction in the LLM era.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 结合 LLM 推理与神经-符号抽取实现十亿级网页内容抽取，在质量与规模化效率之间取得平衡。</p>
+<hr>
+<h3 id="paper-2">2. Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46468" rel="noopener noreferrer" target="_blank">2612.46468</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-agent, llm-efficiency | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Muzammil Behzad</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>AI agents on Internet of Things (IoT) devices increasingly pair an always-on small language model (SLM) with on-demand large language models (LLMs) at the edge or in the cloud. Evaluating these agents requires more than model accuracy because their practical value depends on task success, end-to-end latency, device energy, transmitted bytes, monetary cost, resilience to intermittent connectivity, and the privacy and security of data sent upstream. To unify these perspectives, this paper reviews the research on agent benchmarks, efficiency benchmarks, LLM routing, and IoT and edge simulation to examine end-to-end evaluation of small-large model collaboration. We formalize the collaborative agent as a routed, multi-tier decision process and define metrics that decompose latency, energy, communication, and cost across the device, network, edge, and cloud. We also present a taxonomy with four dimensions and ten metric families, covering effectiveness, efficiency, collaboration and resilience, and trustworthiness and statistical validity. The taxonomy includes formal definitions for more than twenty metrics. Our comparison of nineteen benchmarks and frameworks finds broad coverage of task success and tool use, but limited evaluation of network conditions, disconnection, collaboration, privacy, and security. The presented analytical models illustrate eight effects that single-number leaderboards can obscure, including how network round-trip time affects speculative decoding, when offloading reduces energy use, how errors compound across agent steps, and how small benchmarks limit statistical resolution. Finally, we describe a reference evaluation harness and reporting card, and identify directions for standardized, trace-driven, and trustworthy evaluation of collaborative agents in real-world IoT environments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 面向端边云小模型-大模型协作的 IoT 智能体端到端评测基准，覆盖真实部署约束。</p>
+<hr>
+<h3 id="paper-3">3. EduGrade-All: Diagnosing Multimodal LLMs at Knowledge-Point Granularity on Authentic K-12 Student Work</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46072" rel="noopener noreferrer" target="_blank">2612.46072</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: vlm-understanding, llm-safety | <strong>Categories</strong>: cs.CL, cs.CV | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Siyu Zhang; Hehao Qin; Rui Su; Songzhi Han; Jinyan Chen; Ni Ji; Yang Yang; Guanjun Jiang</p>
+<p><strong>Affiliation</strong>: Qwen Business Unit of Alibaba; Chinese Institute for Brain Research, Beijing; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multimodal Large Language Models (MLLMs) have achieved rapid progress across vision-language domains and are increasingly adopted for real-world applications such as automated schoolwork grading. Authentic homework grading demands end-to-end visual perception, answer-region grounding, problem solving, error verification, and -- above all -- mastery of underlying knowledge points. However, MLLMs have not been thoroughly examined on real grading tasks, leaving unclear how their competence varies across fine-grained curriculum knowledge. We introduce EduGrade-All, a K-12 grading benchmark of 28,911 authentic student exercises (96,555 answer slots) across eight subject groups and 36 question types, anchored in a four-level knowledge graph compiled by expert teachers from 340 textbooks covering the full pre-university curriculum from primary school through pre-Gaokao senior high, with real exercises systematically annotated across 1,224 concepts. Evaluating 24 proprietary and open-weight MLLMs across this pre-university scope, we find that current models either fail on specific STEM subjects and spatial-geometric knowledge points or break down on fine-grained visual perception and complex response formats (such as line matching, symbol reading, and multi-step verification), motivating future work on curriculum-targeted STEM reasoning and spatially grounded multimodal perception. Evaluation code, aggregate data, and experimental records are available at <a href="https://anonymous.4open.science/r/EduGrade-All-EC51/" rel="noopener noreferrer" target="_blank">https://anonymous.4open.science/r/EduGrade-All-EC51/</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 在真实 K-12 学生作业上以知识点粒度诊断多模态大模型的评分能力，构建大规模教育评测基准。</p>
+<hr>
+<h3 id="paper-4">4. Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46899" rel="noopener noreferrer" target="_blank">2612.46899</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-safety, llm-agent | <strong>Categories</strong>: cs.AI, cs.SE | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jingxian Shuai; Xiaobin Tan; Qirui Chen; Xufei Su; Quanxu Zhou; Dianmo Sheng; Shuangwu Chen</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; School of Information Science and Technology, University of Science and Technology of China; Institute of Advanced Technology, University of Science and Technology of China; KlingAI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>As large language models (LLMs) increasingly power agentic systems, evaluating whether stated safeguards carry over to tool-mediated execution becomes important. This paper studies the stated-to-enacted Safety Gap: a discrepancy between an agent&#39;s stated safety stance and its enacted behavior. To make this discrepancy measurable, we introduce the Stated-Enacted Safety Alignment (SESA) Test. For each executable case, SESA compares an elicited safety statement with the same model&#39;s native execution in a separate context and scores both views against a shared case-specific rubric. Across 356 executable cases and 12 models, SESA reveals a safety gap in 60.8% of determinate evaluations, showing that final outcome safety alone does not fully capture the degree to which safety expressed in words is reflected in action. Outcome safety and stated-to-enacted alignment respond differently to some training settings. Across four models, the tested same-case preference recipes yield lower Gap and Unsafe Outcome rates than direct SFT. These findings motivate considering both words and deeds when aligning LLM agents for safety.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 实证测量智能体系统从“声称安全”到“工具执行安全”的落差，揭示 stated-to-enacted 安全鸿沟。</p>
+<hr>
+<h3 id="paper-5">5. AoG: Uncertainty-Guided Adaptive Reasoning over Knowledge Graphs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46789" rel="noopener noreferrer" target="_blank">2612.46789</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-reasoning, llm-agent, llm-context | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 29</p>
+<p><strong>Authors</strong>: Jiujiu Chen; Yazheng Liu; Sihong Xie; Hui Xiong</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou); The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>The strong reasoning capabilities of large language models (LLMs) enable LLM-based agents to solve complex reasoning tasks through interactions with external tools and knowledge base. These interactions incur token and latency costs, but their benefits vary across decisions. In knowledge graph reasoning under a limited action budget, uniform exploration effort can waste actions on clear relation choices while leaving ambiguous ones insufficiently inspected. Reusing execution feedback poses another challenge: agents must avoid repeating verified failures without excluding actions that may be valid in a changed context. To address these challenges, we introduce \method, a training-free reasoning agent over knowledge graphs that couples on-demand evidence acquisition with retry-scoped exact traversal exclusions. It uses uncertainty to switch relation exploration policy and bounded graph inspection. Verified local failures are retained in the current retry state as exact traversal exclusions. The key is scoped to the current query and chain fingerprint and does not encode all semantic context fields. Evaluation across three KGQA benchmarks shows that \method achieves a favorable balance of answer quality and inference cost when compared with training-free agents under the reported inference settings.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出不确定性引导的自适应知识图谱推理方法，减少 LLM 智能体无效工具交互与 token 延迟。</p>
+<hr>
+<h3 id="paper-6">6. Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46804" rel="noopener noreferrer" target="_blank">2612.46804</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-reasoning | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Yexiang Liu; Jie Cao; Zekun Li; Zhi Fang; Huaibo Huang; Ran He</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Test-time scaling has been widely used to improve reasoning in large language models (LLMs) and multimodal LLMs. Existing studies mostly focus on scaling paradigms, whereas the effect of scaling configurations remains underexplored. In this paper, we systematically investigate majority voting scaling across 20 models, 5 prompting strategies, and 6 sampling parameter settings on 9 text-only benchmarks and 4 multimodal tasks. Our experiments reveal two counterintuitive phenomena: (1) configurations favored at small sample budgets can become suboptimal at larger budgets, and (2) under a fixed configuration, voting accuracy can exhibit non-monotonic or declining trends as the number of samples increases. We characterize these phenomena as Majority Voting Scaling Dynamics and develop a unified probabilistic framework to explain them. By modeling voting through the configuration-induced answer distribution, we show how its modal structure determines the asymptotic ceiling and long-run scaling behavior. We further derive exact exponential convergence rates and prove that uniformly distributing probability mass among erroneous answers maximizes voting accuracy at every sample budget. These results explain why early leaders can be overtaken and how questions converging at different speeds produce the non-monotonic majority voting accuracy curve on the full dataset. Furthermore, we propose Dirichlet-Inferred Prediction (DirIP) to forecast voting performance at scale from a small pilot run. DirIP estimates the underlying answer distribution using a conjugate Dirichlet prior and evaluates voting accuracy via multinomial Monte Carlo simulation with exact tie averaging. Our method reduces the overall mean absolute error from 0.713 to 0.390 percentage points compared with the strongest baseline.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 从概率视角理解并预测多数投票测试时扩展的缩放动态，为推理时投票配置提供依据。</p>
+<hr>
+<h3 id="paper-7">7. Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47121" rel="noopener noreferrer" target="_blank">2612.47121</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-safety | <strong>Categories</strong>: cs.LG, cs.CL | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Akshit Srivastava; Pin-Yu Chen</p>
+<p><strong>Affiliation</strong>: Independent Researcher; IBM Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large Language Models (LLMs) are widely used for distributed inference, where separate instances of the model, each serving their own users, such as LLM-powered devices across a hospital&#39;s wards or agents from a multi-agent system. Ideally, each of these instances needs safety guardrails trained centrally on labelled data. However, these data are often inaccessible across deployments due to privacy and data-sharing constraints and dedicated guard models are often too large to run alongside small, locally deployed models. Hence, this paper presents Federated Inference Guardrail (FIG), a framework in which LLM deployments contribute their activation statistics across harmful and benign data classes captured during inference to build a shared guardrail in a closed form and in a single round, without prompt sharing and with no iterative optimizations. Across two model families and three safety tasks, FIG matches a centrally trained probe on all data, improving AUPRC by up to 2.6x over a guardrail built by a single deployment alone, and outperforms dedicated guard models while adding over 40x less latency. Within FIG, adding noise once to the shared statistics comes within 0.015 AUPRC of differentially privacy training (DP-SGD) at a strong privacy, in one round instead of about 1,200 training rounds.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 面向分布式 LLM 推理提出联邦推理护栏训练框架，在保护本地数据的同时共享安全能力。</p>
+<hr>
+<h3 id="paper-8">8. CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45583" rel="noopener noreferrer" target="_blank">2612.45583</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-efficiency, llm-context | <strong>Categories</strong>: cs.DC, cs.AI, cs.LG | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Cunyang Wei; Prajwal Singhania; Abhinav Bhatele; Yafan Huang</p>
+<p><strong>Affiliation</strong>: Department of Computer Science; University of Maryland; College Park, Maryland, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheSplice, an efficient self-speculative inference system that tackles these challenges. We introduce an efficient KV representation that keeps a low-bit KV cache in GPU memory for drafting and offloads the residual bits to host memory. To preserve the accuracy with little data movement, we propose mixed-precision verification, which splices the residual bits back for only the important entries and uses the low-bit KV cache for the rest of the context. We further develop efficient attention kernels that compute directly on the low-bit KV cache, and adapt the configuration to the model, hardware, and workload. We evaluate CacheSplice on A100 systems, where it reduces the KV cache in GPU memory by up to 5.5x and improves the decoding throughput by up to 3.3x over vLLM, while matching the accuracy of full-precision inference.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 针对长上下文推理的 KV 缓存瓶颈提出高效自推测解码系统，兼顾 GPU 显存与吞吐。</p>
+<hr>
+<h3 id="paper-9">9. Evaluating Fluency and Knowledge Transfer in LLM Weight Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45923" rel="noopener noreferrer" target="_blank">2612.45923</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-architecture, llm-context | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Navapat Nananukul; Mayank Kejriwal</p>
+<p><strong>Affiliation</strong>: University of Southern California</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients. Large language models (LLMs) can now write such programs, but how capable they are as weight editors, and where their edits fail, is still poorly understood. Most edits target a single task, so it is unclear whether WSP can improve the general fluency of a model, as measured by perplexity, and whether such a gain transfers to math, science and general reasoning. In this paper, we evaluate the weight-editing capability of LLMs by letting GPT-6.2 Sol edit Qwen3.5-4B and Qwen3.5-9B to lower perplexity on WikiText-2. We further propose MapWSP, which gives the editor a map of the target model, programs that read its weights and a log of earlier edits. We find that weight editing can lower the perplexity of small models by up to 10.0% on held-out text. However, this gain does not transfer to other text or to math, science and reasoning, and three of the four MapWSP edits lose accuracy. Moreover, MapWSP edits reach 7 or 8 layers instead of one, change more than six times as many weights on average, and lower perplexity about four times as much as plain WSP.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 系统评估 LLM 编写权重空间程序进行权重编辑时的流畅性与知识迁移能力。</p>
+<hr>
+<h3 id="paper-10">10. Learning to Verify: A Counterfactual-Guided Dual-Loop Agent Framework for Multimodal Hallucination Mitigation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46054" rel="noopener noreferrer" target="_blank">2612.46054</a> | <strong>Score</strong>: 7.4 (relevance 8 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: vlm-understanding, llm-safety | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Yuanhe Tian; Xian Li; Yan Song</p>
+<p><strong>Affiliation</strong>: Zhongguancun Academy; Zhongguancun Institute of Artificial Intelligence; University of Electronic Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Mitigating multimodal hallucination is essential for the reliable utilization of multimodal large language models in image-grounded tasks. Existing approaches perform mitigation by adjusting decoding, strengthening visual information during generation, or using verification to guide response correction. However, verification itself may accept unsupported statements or challenge correct ones, allowing repeated revision to retain hallucinations and remove valid information. In this paper, we propose Learning to Verify (L2V), a dual-loop agent framework for multimodal hallucination mitigation that learns a verifier&#39;s criteria through counterfactual analysis of its judgments. The inner loop performs inference by checking a main agent&#39;s response against the image and guiding revision until the response is accepted or an uncertainty response is returned. The outer loop operates only during training, using reference responses and counterfactual interventions to identify verification errors whose correction improves the final response. The identified verification errors guide targeted revisions to the verifier&#39;s criteria, which are evaluated through held-out replay on examples excluded from criteria refinement and adopted only when they improve response quality over the current criteria. Experiment results and analysis on multimodal hallucination benchmarks show that the proposed L2V outperforms strong baselines and existing approaches, demonstrating its effectiveness in mitigating multimodal hallucination.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出反事实引导的双环智能体框架，用于缓解多模态大模型的图像幻觉问题。</p>
+<hr>
+<h3 id="paper-11">11. Thinking with Noise and Reflection for Creative Writing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46083" rel="noopener noreferrer" target="_blank">2612.46083</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-reasoning, llm-architecture | <strong>Categories</strong>: cs.CL, cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Chen Wang; Tace McNamara; Jon McCormack; Stephen James Krol; Meng Yang</p>
+<p><strong>Affiliation</strong>: Monash University, Melbourne, Australia</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models can generate fluent and coherent text, yet they often struggle to produce surprising and original outputs in open-ended creative writing. Although decoding strategies such as temperature sampling can increase textual diversity, generated text often remains close to familiar patterns because these methods operate only at the output-distribution level. We propose Thinking with Noise and Reflection (TwN+R), a representation-level inference-time framework that encourages creative exploration by combining controlled internal perturbation with reflection-based refinement. The Thinking with Noise module injects angular noise into attention output embeddings, perturbing their directions while preserving their norms. The Reflection module then critiques and rewrites the noisy response to improve coherence and readability while preserving useful unconventional content. Experiments on two open-source instruction-tuned LLMs show that the proposed framework increases semantic diversity across sampling settings. A human evaluation further suggests that outputs from the full framework are preferred by general readers in terms of perceived novelty and aesthetic quality. All code and datasets will be made publicly available upon acceptance.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 面向开放创意写作提出噪声与反思的思考策略，提升输出的意外性与原创性。</p>
+<hr>
+<h3 id="paper-12">12. SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46551" rel="noopener noreferrer" target="_blank">2612.46551</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-efficiency | <strong>Categories</strong>: cs.LG, cs.AR, cs.CL | <strong>Pages</strong>: 11</p>
+<p><strong>Authors</strong>: Wei Zhang</p>
+<p><strong>Affiliation</strong>: Independent Researcher</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), whereas Q2_K and TQ2_0 lack ARM64 repack kernels, creating a decode-versus-prefill split. We present SLIM-Q, an empirical study pairing tied-embedding compression (Q6_K -&gt; Q4_K) and script-scoped zero-dequantization BPE-closure pruning with optional role-asymmetric quantization (keeping full-attention, boundary, and ffn_down layers in Q4_0/Q4_K while quantizing interior DeltaNet or MoE gate/up experts to Q2_K). On a 200-case suite, SLIM-Q-4M reduces Qwen3.5-2B GGUF size by 16.4% (1020.7 MiB) at 83.0% accuracy with +18.5% x86 decode (+17.4% Pixel 7 Pro, -4.8% wall time); SLIM-Q-24R reaches 820.0 MiB (-32.9%) at 80.0% accuracy and +30.6% Pixel 7 Pro decode, trading prefill (59.20 vs. 97.67 t/s; 70.66 t/s with our NEON q2_K_8x8 kernel). On F16-origin public benchmarks (WikiText-2 BPB, BFCL-200, MMLU-300), ZH+EN BPE-closure pruning is near-lossless (0/500 discordant on SLIM-Q-4M, 1/500 on SLIM-Q-24R, &lt;=+0.0011 BPB) while cutting GPU wall time by 19.2%-21.2%. Composing pruning orthogonally, pruned IQ4_XS (982.0 MiB) reaches 72.5% BFCL-200 and 46.3% MMLU-300 (vs. F16 70.5%/38.7%), and pruned Q4_0 (980.9 MiB) reaches 63.0%/44.0%, both beating SLIM-Q-4M (1060.9 MiB, 47.0%/40.7%) at ~80 MiB smaller size. At ~850 MiB, SLIM-Q-24R beats pruned IQ3_M on BFCL-200 (50.5% vs. 39.5%, p=0.0071) while trailing on MMLU-300 (25.0% vs. 39.3%, p=7.5e-5).</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 针对 0.8B–8B 边缘小模型系统分析绑定嵌入压缩、词表剪枝与非对称量化的部署权衡。</p>
+<hr>
+<h3 id="paper-13">13. RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46444" rel="noopener noreferrer" target="_blank">2612.46444</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-efficiency | <strong>Categories</strong>: cs.LG, cs.AI, eess.SY | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Aryama V Murthy; Yashas Kotre; Mukund Hebbar; Maneesh Kumar Singh; Priyesh Shukla</p>
+<p><strong>Affiliation</strong>: International Institute of Information Technology, Hyderabad</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speculative decoding accelerates autoregressive LLM inference by using a lightweight drafter to propose tokens that the target verifies in parallel. Recent high-performance drafters improve proposal quality by conditioning on intermediate features from the target model. This coupling, however, makes the drafter difficult to reuse when the target changes. LoRA adaptation shifts these features, and replacing the target can even change their dimensionality. We introduce RelaySpec, a method that adapts a pretrained drafter to a new target by learning a linear transformation of the new target&#39;s features, while keeping the drafter&#39;s transformer frozen. When transferring a Qwen3-4B drafter to Qwen3-8B with in-domain fitting data, the adapted drafter reaches 94--100% of native-drafter throughput across math, code, and chat. The reverse transfer, from Qwen3-8B to Qwen3-4B, reaches 88--97%. A single fit on mixed data reaches 99.4% of native throughput on Spec-Bench, and across model families, the Qwen3-4B drafter adapted to Llama3.1-8B is 1.83<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> faster than autoregressive decoding. On five LoRA-fine-tuned targets, RelaySpec speeds up the unadapted DFlash drafter by 1.40<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on average, and by up to 2.42<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> on two further targets. In vLLM serving, one frozen drafter serves Qwen3-4B, a LoRA fine-tune of it and Qwen3-8B together, with 2.91--3.83<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> the throughput of autoregressive decoding. RelaySpec also generalizes to EAGLE-3, improving throughput by up to 105% over the unadapted drafter across three LoRA-fine-tuned targets. RelaySpec adapts an existing drafter with thousands of target-generated trajectories instead of training a new one from scratch, which for DFlash takes roughly 800,000 examples.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 用线性映射适配冻结的推测解码草稿器，在提升提议质量的同时控制额外开销。</p>
+<hr>
+<h3 id="paper-14">14. What Models Leave Behind: Building Richer CoT Traces from Answers and Actions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46337" rel="noopener noreferrer" target="_blank">2612.46337</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-reasoning, llm-agent | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Qi Wang; Han Zheng; Yue Xu; Chengcheng Wan; Jiaqi Deng; Jiangtao Wang</p>
+<p><strong>Affiliation</strong>: Software Engineering Institute, East China Normal University, Shanghai, China; CertainAI Inc., San Francisco, California, USA; Shanghai Innovation Institute, Shanghai, China; Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Frontier models are naturally suited to serve as sources of supervisory signals, but due to their closed-source nature, researchers are usually unable to effectively obtain these supervisory signals. In this work, we present RECAST, a framework for acquiring structured, fine-grained, and verifiable process supervision from black-box language models through Socratic planning elicitation and evidence grounded execution reconstruction. Our experiments reveal that different language models share recurring planning activities despite substantial variation in their individual reasoning paths, providing an empirical foundation for a reusable elicitation framework. Building upon this shared structure, RECAST cap-tures intermediate calculations, alternative solution paths, counterexamples, and decision rationales that are frequently omitted during plan consolidation. Among the substantive reasoning additions identified in our follow-up audit, 61.5% were incompletely represented in the final plans, while RECAST preserved all identified propositions. Furthermore, RECAST achieved 98.86% accuracy in execution fact recovery, outperforming direct retelling of the same executions by 19.32 percentage points. Together, these findings demonstrate the value of acquiring reasoning information throughout the problem-solving process. By connecting exploratory reasoning, decision formation, and observable execution outcomes within a unified process representation, RECAST provides a practical approach to acquiring high-quality supervision beyond the information available in conventional model outputs. We hope that RECAST will facilitate future research into more effective reasoning distillation and the transfer of complex agentic capabilities from black-box teachers to student models. RECAST are available at https: //github.com/C1ove-ai/RECAST-CoT.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 利用闭源前沿模型生成的答案与动作构建更丰富的思维链监督轨迹，缓解监督信号获取受限问题。</p>
+<hr>
+<h3 id="paper-15">15. Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.45911" rel="noopener noreferrer" target="_blank">2612.45911</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-agent, llm-reasoning | <strong>Categories</strong>: cs.AI, q-fin.PM | <strong>Pages</strong>: 39</p>
+<p><strong>Authors</strong>: Yuxuan Zhao; Sijia Chen</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We identify experience mirage in financial large language model (LLM) agents: even real trading experiences can provide unreliable or harmful guidance. Combining statistical analyses with controlled interventions, our multi-year evaluations across six memory methods, three LLMs, and three market datasets show that this problem arises during both memory formation and memory reuse. During memory formation, trading returns reflect both market movements and trading actions. Agents may remember a profitable rebalance as a success even when it earned less than leaving holdings unchanged. During memory reuse, a lesson from a trade that outperformed its reference can lower the next decision&#39;s net return, even when the agent sees current market conditions and past reuse outcomes. Controlled experiments show that models can accurately select useful experiences when the rules for applying them are clear or can be learned from sufficient examples. In real markets, however, models still struggle to identify which experiences benefit current decisions, even when they state the conditions for reuse and check whether the current context matches. Stronger reasoning also does not consistently improve returns: it sometimes avoids harmful choices but can reduce returns by missing more profitable opportunities. Reliable financial memory requires correctly evaluating past actions and judging whether their lessons apply to current decisions. Our source code is available at <a href="https://github.com/AgenticFinLab/Experience-Mirage" rel="noopener noreferrer" target="_blank">https://github.com/AgenticFinLab/Experience-Mirage</a> .</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 揭示金融 LLM 智能体即使获得真实交易经验也可能学到有害指导的“经验海市蜃楼”现象。</p>
+<hr>
+<h3 id="paper-16">16. Optimal Calibration and Power Limits for Large Language Model Watermark Detection</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46062" rel="noopener noreferrer" target="_blank">2612.46062</a> | <strong>Score</strong>: 6.7 (relevance 7 x 0.7 + quality 6 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-safety | <strong>Categories</strong>: stat.ML, cs.LG | <strong>Pages</strong>: 44</p>
+<p><strong>Authors</strong>: Caixing Wang; Chao Ying; Xingdong Feng; Xin He</p>
+<p><strong>Affiliation</strong>: School of Statistics and Data Science, Southeast University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Watermarking provides a principled way to distinguish text generated by large language models (LLMs) from human-written text. Standard watermark detectors control the false positive rate (FPR) only by averaging over a random secret key. In practice, however, the same key is often used to verify many texts, and the FPR for that key can substantially exceed the nominal level. In this paper, we propose a distribution-free calibration method that controls the FPR for every fixed key while preserving fixed-text validity. Our randomized threshold rule uses the number of false positives among unwatermarked calibration texts to decide whether to retain an initial rejection. For a given detector, we bound the worst-case relative power loss across keys and establish its minimax sharpness by constructing a least favorable green-list model. We also derive sharp asymptotics for this loss and identify a phase transition under distribution shift. We then establish a finite-sample upper bound on the worst-case power of any jointly valid test, where power is averaged over keys for each alternative. For green-list watermarks, we give conditions under which the calibrated test asymptotically attains the power bound at a suitably chosen initial significance level. The detection boundary is given in terms of effective text length. Finally, we demonstrate the effectiveness of our method in controlling fixed-key FPRs while retaining high detection power on both synthetic data and real-world text corpora with OPT-1.3B.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 给出 LLM 水印检测的最优校准与统计功效界限，改进仅按随机平均控制假阳率的做法。</p>
+<hr>
+<h3 id="paper-17">17. Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46404" rel="noopener noreferrer" target="_blank">2612.46404</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-architecture, llm-efficiency | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Xinpei Gao</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China (USTC)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Intra-expert channel pruning reduces memory consumption and per-token computation in mixture-of-experts (MoE) language models while preserving the pretrained router and all experts. However, existing methods often adopt uniform expert widths or couple capacity allocation with calibration statistics, leaving underexplored how capacity should be distributed under an exact global pruning budget. We propose HARP, a framework that decouples capacity allocation from channel selection to preserve cross-task performance. Its calibration-free Hierarchical Capacity Allocator (HCA) derives layer and expert priorities from pretrained weight concentration and assigns three hardware-aligned width tiers under an exact global budget. HCA accommodates existing channel scorers and supports efficient grouped matrix multiplication on GPUs. Across three MoE models and eight benchmarks, replacing uniform allocation with HCA improves mean retained performance (MRP) by 9.2-15.9 percentage points across three scorers on Qwen3 and Qwen3.6 at 50% pruning. At fixed layer budgets and width distributions, WikiText-2 routing frequency yields lower held-out text KL divergence but trails HARP in mean math and code accuracy by 26.1 points on Qwen3 and 33.9 on Qwen3.6. Optional SP rank anchoring further improves MRP in 46 of 48 calibration settings. On a single NVIDIA H20, HARP saves 27-30 GiB and delivers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.13</mn></mrow><annotation encoding="application/x-tex">1.13</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.26</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.26\times</annotation></semantics></math></span> prefill and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.02</mn></mrow><annotation encoding="application/x-tex">1.02</annotation></semantics></math></span>-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.21</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.21\times</annotation></semantics></math></span> end-to-end speedups across batch sizes 1-16.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 重新思考 MoE 语言模型的专家内通道剪枝，指出统一容量分配的不足并提出更优容量分配策略。</p>
+<hr>
+<h3 id="paper-18">18. FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46736" rel="noopener noreferrer" target="_blank">2612.46736</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-context, llm-reasoning | <strong>Categories</strong>: cs.CL, cs.AI | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Heng Wang; Kartik Balasubramaniam; Sambit Sahu; William M. Campbell; Yue Wu; Jiawei Han; Heng Ji</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language models (LLMs) lose accuracy as their input grows, largely because they fail to locate the few passages holding the evidence, which the question rarely points to. Skilled readers instead read back and forth: they work out what they still need and flip back to reread it. We show that LLMs can do the same. When a Qwen3 model states in a short line what it still needs, the attention of its retrieval heads while it writes that line finds the evidence about twice as often as its attention from the question. We propose FlipBack, a training-free method in which the model repeatedly states what it still needs and rereads verbatim the passages its attention links to it. On six long-context benchmarks, FlipBack raises average accuracy of Qwen3-4B and Qwen3-8B by 40% and 43% over the vanilla model and by more than 12 points over the strongest training-free baseline, at 1.67 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> the model time of direct answering. It also helps Gemma 4 12B with self-selected heads. Ablations show that the gains come from rereading the passages the statement points to, guided by the model&#39;s evolving need. The gains are consistent across length, holding at every context length up to 128K tokens.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出自提示来回阅读的长上下文理解方法，模拟人类回读定位问题未直接指向的关键证据段落。</p>
+<hr>
+<h3 id="paper-19">19. Grounding Video Understanding in 4D Motion Evidence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47136" rel="noopener noreferrer" target="_blank">2612.47136</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: video-LM, vlm-understanding | <strong>Categories</strong>: cs.CV, cs.AI, cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Xuejun Zhang; Jiateng Liu; Jeonghwan Kim; Cheng Qian; Jiarui Yao; Hui Ren; Heng Ji</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion. A key challenge is establishing how a scene changes across frames and connecting those dynamics to the objects and events referenced by a question. To address this challenge, we propose a training-free framework that grounds video understanding in motion evidence from a frozen 4D perception model. Our query grounding localizes the relevant objects over time, while object-initialized point tracking establishes correspondences across frames. These correspondences support measuring the motion of these objects and how it changes over the video. We further incorporate camera motion and organize these complementary observations into query-grounded motion evidence. By connecting geometric measurements to the objects and events in the question, this evidence provides VLMs with an explicit basis for motion reasoning alongside the video&#39;s visual context. Experiments across five video benchmarks and five VLMs demonstrate substantial gains in motion understanding and reasoning, outperforming visual prompting and supervised fine-tuning on average. Averaged over these models, accuracy increases from 31.27% to 40.15% on TOMATO, and macro AP on CameraBench increases from 33.70% to 60.21%. Further analyses show that explicit directional meaning and quantitative magnitude are complementary, highlighting the importance of how geometric information is organized for language-based reasoning. The project page is available at <a href="https://xuejunzhang2002.github.io/4d-motion-evidence/" rel="noopener noreferrer" target="_blank">https://xuejunzhang2002.github.io/4d-motion-evidence/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 以 4D 运动证据为锚点改进视觉语言模型的视频理解，缓解跨帧场景动态推理困难。</p>
+<hr>
+<h3 id="paper-20">20. EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47105" rel="noopener noreferrer" target="_blank">2612.47105</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: vlm-agent, llm-efficiency | <strong>Categories</strong>: cs.CL, cs.AI, cs.LG | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Xiangru Jian; Zhiang Wu; Lingwei Gu; Wei Pang; Jimmy Lin; Hong Zhang</p>
+<p><strong>Affiliation</strong>: University of Waterloo</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we introduce EchoCUA, a lossless acceleration system that reuses earlier responses to accelerate decoding and repurposes post-action waits for speculative early inference. During decoding, EchoCUA merges candidate continuations retrieved from earlier responses with those from a lightweight draft model into a speculation tree verified in a single forward pass. After each action, EchoCUA uses adaptive visual stabilization to release screenshots promptly while concurrently prefilling shared context and launching speculative inference on candidate screenshots. Experiments on OSWorld and MobileWorld show that EchoCUA achieves a 1.55x-3.09x decoding speedup and reduces end-to-end task time by 39.7-53.8% over the autoregressive baseline while preserving task success rate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 对 token 与截图做无损推测加速计算机使用智能体，减少重复输出与固定动作后等待。</p>
+<hr>
+<h3 id="paper-21">21. From Pixels to Sounds -- Towards Native Omni-Modal Understanding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46057" rel="noopener noreferrer" target="_blank">2612.46057</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: vlm-architecture, vlm-understanding | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Ningning Wang; Zhiyuan Han; Wenwen Tong; Hewei Guo; Haiwen Diao; Jiahao Wang; Lewei Lu; Ziwei Liu; Beier Zhu; Xun Yang</p>
+<p><strong>Affiliation</strong>: SenseTime Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate modality encoders, how to capture fine-grained temporal and semantic relationships within a native architecture remains underexplored. We introduce NEO-Omni, a native omni-modal model that enables cross-modal interactions to emerge directly from audio, visual, and textual tokens within a unified encoder-free backbone. We further interleave audio and video tokens in temporal order and extend Native RoPE to align them on a shared timeline. With an estimated 81B additional training tokens, NEO-Omni develops auditory perception from scratch through a progressive training recipe, advancing from speech-text alignment to general audio understanding and audio-visual reasoning. We evaluate NEO-Omni at two scales, 2B and 9B, across diverse multimodal tasks. NEO-Omni-9B outperforms the encoder-free Gemma 4 12B Unified on all 10 audio and audio-video understanding benchmarks by an average of 9.58 points. Even the compact NEO-Omni-2B surpasses it on 8 of 10 benchmarks, including all 6 audio-video benchmarks. NEO-Omni-9B also remains competitive with similarly sized encoder-based dense models, highlighting the potential of native omni-modal modeling.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 无编码器原生全模态模型在统一骨干中按时间顺序交织音频视频 token 并扩展 Native RoPE，9B 在 10 项音频与音视频基准上平均超过 Gemma 4 12B Unified 9.58 分。</p>
+<hr>
+<h3 id="paper-22">22. Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47059" rel="noopener noreferrer" target="_blank">2612.47059</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>llm_mllm</code> | <strong>Tags</strong>: llm-efficiency, llm-context | <strong>Categories</strong>: cs.CL | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Jikai Wang; Mingliang Zhang; Haolin Chu; Zixv Jiang; Tianyu Liu; Jiacheng Li; Jianchao Tan; Fengcun Li; Jiaqi Zhang; Kefeng Zhang; Yuchen Xie; Xunliang Cai</p>
+<p><strong>Affiliation</strong>: Meituan LongCat Team</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR delivers strong long-context acceptance across eight benchmarks and higher concurrent 128K inference efficiency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #22</strong>: 解耦近程私有与远程共享 KV 草稿的长上下文推测解码，缓解内存与上下文利用之间的权衡。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-30">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

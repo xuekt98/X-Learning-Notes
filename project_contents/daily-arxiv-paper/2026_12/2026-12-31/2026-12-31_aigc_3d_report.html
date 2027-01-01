@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-31 · AIGC 与 3D 重建 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-31">← Daily arXiv Digest</a><span>/</span><span>2026-12-31</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-31 &nbsp; / &nbsp; aigc 3d</div><h1>AIGC 与 3D 重建</h1></div>
+<div class="stats"><span><b>30</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 30 篇</summary><a href="#paper-1">1. A Unified 3D Generation Model for the Agent Era</a>
+<a href="#paper-2">2. Horizon4D: Scaling Text-Driven 4D Mesh Generation with Compact Trajectory Voxel Latents</a>
+<a href="#paper-3">3. R-DiT: Recursive Diffusion Transformers</a>
+<a href="#paper-4">4. Image Generation Is Not Pixel Reconstruction</a>
+<a href="#paper-5">5. Empowering Video Generators with High Dynamic Range via Decoupled Diffusion</a>
+<a href="#paper-6">6. DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation</a>
+<a href="#paper-7">7. Learning from Reflection: On-Policy Self-Distillation for Text-to-Image Generation</a>
+<a href="#paper-8">8. CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation</a>
+<a href="#paper-9">9. ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation</a>
+<a href="#paper-10">10. MotionFuse: Multi-Stream Motion Fusion for Motion Generation</a>
+<a href="#paper-11">11. ENCORE: Training-Free Few-Step Diffusion Sampling with Terminal Moment Correction</a>
+<a href="#paper-12">12. DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory</a>
+<a href="#paper-13">13. JOEP: Joint Observation-Extrapolation Planning for Diffusion Caching</a>
+<a href="#paper-14">14. CamDoctor: Benchmarking, Diagnosing, and Correcting Failures in Camera-Controlled Video Generation</a>
+<a href="#paper-15">15. When Do Spatial Relations Become Predictable in Diffusion Models?</a>
+<a href="#paper-16">16. Learning Motion Correspondence for Generative Line-Art Inbetweening</a>
+<a href="#paper-17">17. Fine-grained Safety-Critical Event Generation via a Vision-as-Inverse Graphics pipeline with Verifiable Feedback</a>
+<a href="#paper-18">18. What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests</a>
+<a href="#paper-19">19. LoopEdit: Towards Training-free Looped Image Editing</a>
+<a href="#paper-20">20. Spacetimer: Space-Time Video Reshooting from Correspondence Alone</a>
+<a href="#paper-21">21. DS-Edit: Attribute Disentanglement and Semantic Steering for Image Editing</a>
+<a href="#paper-22">22. FlashIn: Fast and Accurate Image Inversion for Real-time Image Editing</a>
+<a href="#paper-23">23. RestoreJev: Learning Agentic Image Restoration with System One Decisions</a>
+<a href="#paper-24">24. CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction</a>
+<a href="#paper-25">25. ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction</a>
+<a href="#paper-26">26. What Honest Evaluation Changes in Few-View Gaussian Splatting: Poses, Protocols and Geometry</a>
+<a href="#paper-27">27. PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos</a>
+<a href="#paper-28">28. GaIR-Agent: Gaussian Inverse Rendering via Closed-Loop Reasoning and Physical Refinement</a>
+<a href="#paper-29">29. Lightning-GS: Geometry-Guided LiDAR-Camera 3D Gaussian Splatting for Novel View Synthesis</a>
+<a href="#paper-30">30. City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction</a></details></aside><article><h3 id="paper-1">1. A Unified 3D Generation Model for the Agent Era</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49085" rel="noopener noreferrer" target="_blank">2612.49085</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D, AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 45</p>
+<p><strong>Authors</strong>: Jianfeng Xiang; Sicheng Xu; Ruicheng Wang; Zelong Lv; Yue Dong; Jiaolong Yang</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Microsoft Research; University of Science and Technology of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In the agent era, 3D creation is increasingly shifting from single-pass synthesis toward closed-loop workflows that flexibly compose generation, inspection, and modification. Existing 3D generative systems, however, typically rely on specialized models trained for individual stages of a predefined workflow. We introduce TRELLIS.3, a unified 3D generative foundation model that decouples model training from workflow design. We formulate diverse 3D operations as conditional geometry generation within a designated spatial domain, guided by semantic references, 3D spatial cues, and clean geometric context. By varying the domain, resolution, and conditions, an agent can use the same model to generate coarse shapes, refine surface details, complete missing regions, edit local geometry, extend scenes, or synthesize individual parts from references. To realize this formulation, we develop a VAE-free, local-global 3D Diffusion Transformer that performs flow matching directly on an explicit surface-displacement field, supporting open and non-manifold topologies while preserving untouched regions without re-encoding drift. Despite being designed to support a wide range of 3D operations, TRELLIS.3 achieves state-of-the-art image-to-3D generation quality. Beyond standalone generation, agents can compose its capabilities at inference time, independently or in collaboration with human creators, to enable diverse workflows, including ultra-high-resolution asset generation, large-scale scene generation, reference-guided part decomposition, multi-turn editing, and generative 3D reconstruction. By unifying diverse geometric operations within a single model, TRELLIS.3 opens new possibilities for flexible, agent-driven 3D content creation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 提出统一 3D 生成基础模型 TRELLIS.3，以局部-全局 3D DiT 在表面位移场上做流匹配，支持生成、局部编辑、补全与场景扩展，并达到 SOTA 图生 3D 质量。</p>
+<hr>
+<h3 id="paper-2">2. Horizon4D: Scaling Text-Driven 4D Mesh Generation with Compact Trajectory Voxel Latents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47492" rel="noopener noreferrer" target="_blank">2612.47492</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-3D | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Zhangyu Jin; Chao Li; Xin Tong; Yuanming Hu; Andrew Feng</p>
+<p><strong>Affiliation</strong>: University of Southern California, Institute for Creative Technologies; Meshy AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating realistic 4D mesh animations from text is a significant challenge in 3D content creation. While recent methods achieve promising results, they struggle to generate spatially and temporally complex motions over long sequences. In this paper, we propose Horizon4D, a text-driven framework that achieves highly naturalistic and coherent 4D mesh animation. We also curate Horizon-1600h, a new 4D mesh dataset created by designers and artists, offering greater duration and diversity than existing datasets. First, we introduce Trajectory Voxels (T-Voxels), a 4D mesh representation that binds motion to both position and mesh connectivity, which supports spatially complex motions and allows touching surfaces to move independently while keeping the topology consistent. Second, to handle dense meshes and long sequences, we compress T-Voxels in both space and time into a compact latent space, enabling scalable 4D generation. Finally, the proposed architecture produces coherent long-sequence generation that follows sequential text prompts. Evaluations show superior performance compared to baselines in geometry fidelity, motion quality, and text alignment, for both short and long sequences.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 提出紧凑轨迹体素潜变量与 Horizon-1600h 数据集，实现可扩展的文本驱动长时 4D 网格动画生成，在几何保真、运动质量与文本对齐上优于基线。</p>
+<hr>
+<h3 id="paper-3">3. R-DiT: Recursive Diffusion Transformers</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48479" rel="noopener noreferrer" target="_blank">2612.48479</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Hojung Jung; Youngrok Park; Sihyun Yu; Jaehyeong Jo; Sangwon Jang; Juhyeong Kim; Sangmin Bae; Se-Young Yun</p>
+<p><strong>Affiliation</strong>: KAIST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math></span>. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 提出递归扩散 Transformer，通过共享块递归调制与时间自适应递归增加计算深度，仅 3 个 Transformer 块即在 ImageNet 256 取得 1.65 FID，文生图 GenEval 从 13.46 提升到 81.12。</p>
+<hr>
+<h3 id="paper-4">4. Image Generation Is Not Pixel Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49053" rel="noopener noreferrer" target="_blank">2612.49053</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Kam Woh Ng; Zhong Ken Hew; Chee Seng Chan</p>
+<p><strong>Affiliation</strong>: Independent Researcher; Universiti Malaya</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step. How much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching. Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state. On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested. This finding suggests that a generative prior can benefit from leaving fine details to the renderer. With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE decoding pass alone. With the State Prior frozen, four epochs of renderer fine-tuning yield 2.02 FID on ImageNet-512. Project page: <a href="https://kamwoh.github.io/gir" rel="noopener noreferrer" target="_blank">https://kamwoh.github.io/gir</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 提出“先生成场景、再渲染细节”的 GiR 框架，用紧凑场景状态先验加单步随机渲染器，在 ImageNet-512 上以更低算力达到 2.02 FID。</p>
+<hr>
+<h3 id="paper-5">5. Empowering Video Generators with High Dynamic Range via Decoupled Diffusion</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47711" rel="noopener noreferrer" target="_blank">2612.47711</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 10</p>
+<p><strong>Authors</strong>: Panjun Liu; Yuanshen Guan; Jiyuan Xia; Shida Sun; Yong Li; Zhiqiang Lang; Ruikang Xu; Chang Chen; Dehua Song; Fenglong Song; Zhiwei Xiong</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Huawei Technologies Ltd.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>While standard-dynamic-range (SDR) video generation has achieved remarkable success, high-dynamic-range (HDR) video generation remains largely unexplored. Adapting pretrained SDR generators to the HDR domain poses a fundamental dilemma: direct fine-tuning on scarce HDR data corrupts generative priors by entangling content synthesis with dynamic range expansion, while cascaded SDR-to-HDR pipelines suffer from irreversible highlight clipping and temporal flickering. In this paper, we propose a decoupled diffusion framework that empowers pretrained SDR video generators with HDR capabilities by decomposing generation into SDR content and gain-map synthesis. This dual-branch design preserves original generative priors while enabling flexible dynamic range expansion. To ensure cross-branch structural fidelity and computational efficiency, we devise two tailored mechanisms: Shared-Latent Coupling, which enforces spatiotemporal synchronization across branches by sharing early-stage latent trajectories; and Token Cache, which exploits the spatiotemporal sparsity of gain maps via selective token updates, achieving a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.5\times</annotation></semantics></math></span> real-world speedup in gain-map synthesis while preserving visual fidelity. Finally, to facilitate research in this direction, we curate HDRVid-18K, a high-quality dataset comprising over 18K text-annotated SDR-HDR video pairs. Extensive experiments demonstrate that our framework significantly outperforms baselines in both quality and efficiency, while transferring seamlessly across diverse video generation and editing workflows within a shared latent space without task-specific optimization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 将预训练 SDR 视频生成器解耦为内容与增益图双分支以支持 HDR 视频生成，并构建 HDRVid-18K 数据集，在质量与效率上显著优于基线。</p>
+<hr>
+<h3 id="paper-6">6. DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47762" rel="noopener noreferrer" target="_blank">2612.47762</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video, AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Xulu Zhang; Yuanhang Li; Taiheng Zhang; Shujie Luo; Huaxin Zhang; Yizhen Shao; Min Chen; Longtao Wang; Junze Yu; Han Zhang</p>
+<p><strong>Affiliation</strong>: AI Interaction Group, Douyin, ByteDance</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming. Our training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements. On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute. This cost is 6-34 times lower than those of the evaluated real-time configurations. Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 面向低成本实时数字人生成，结合多模态驱动、偏好优化与 Rolling Forcing 蒸馏，在昇腾 910B4 上以 5B 模型实现 832×480@24FPS 且成本降低 6–34 倍。</p>
+<hr>
+<h3 id="paper-7">7. Learning from Reflection: On-Policy Self-Distillation for Text-to-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47972" rel="noopener noreferrer" target="_blank">2612.47972</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Jiayang Sun; Huaibo Huang; Pin Wang; Zhe Jing; Ran He</p>
+<p><strong>Affiliation</strong>: University of Chinese Academy of Sciences; Institute of Automation, Chinese Academy of Sciences; Minzu University of China</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Unified multimodal models can diagnose errors in their own generations, providing image-level feedback for text-to-image post-training. However, existing methods typically use this feedback as sparse rewards to optimize the model, making it difficult to assign credit to individual generation states across timesteps. We propose Text-to-Image On-Policy Self-Distillation (T2I-OPSD), which turns textual reflections into dense state-level supervision, providing explicit velocity correction targets to improve prompt alignment. Specifically, the current model acts as both student and self-teacher, with the latter additionally conditioned on the student&#39;s generated image and textual reflection. By matching their velocity predictions at shared student-induced states, we turn image-specific feedback into dense directional supervision that shapes the student&#39;s velocity field for subsequent prompt-only generation. Furthermore, to stabilize supervision as the student evolves, we use reference-centered residual distillation to interpolate self-teacher predictions with those of a frozen prompt-only reference. We evaluate T2I-OPSD on multiple text-to-image benchmarks, achieving leading performance in compositional generation without additional sampling steps or inference memory.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 将统一多模态模型对生成图像的文字反思转为状态级稠密速度监督，通过在线自蒸馏提升组合式文生图对齐且不增加采样步数或推理内存。</p>
+<hr>
+<h3 id="paper-8">8. CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48799" rel="noopener noreferrer" target="_blank">2612.48799</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Minghong Cai; Zhenhao Yang; Kaixin Ding; Xiao Fu; Peiwen Sun; Yilei Jiang; Yuang Ai; Jiadi You; Xuyuan Xiong; Kaiqi Liu; Chuang Yu; Xiangyu Yue</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong; The University of Hong Kong; Peking University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating coherent long-form audio-visual narratives requires preserving character and scene identities while maintaining the continuity of motion and sound across shots. This calls for training data annotations that connect local events across a narrative and a memory mechanism that retrieves useful context from an expanding, imperfect generation history. To this end, we construct CineLong-709K, a long-video dataset comprising 708,794 videos totaling approximately 20k hours, with individual sequences lasting up to 148 seconds. Its global-to-local annotations link persistent identities to local events, dialogue, and cross-chunk dependencies. Building on this dataset, we propose CineLong, a framework for long-horizon audio-visual generation that combines long-term memory for recalling characters, voices, and scenes with short-term memory for continuing ongoing actions and speech. At inference, a Goal-Driven Memory Agent (GDMA) uses the target prompt to select relevant historical chunks and the most useful keyframe within each of their shots, retaining the associated audio as context. To improve robustness, Audio-Visual Error Recycling (AVER) introduces model-derived visual and acoustic errors into memory during training. On CineLong-Bench, CineLong outperforms existing baselines in subject and background recall, cross-chunk audio continuity, and script adherence, while maintaining competitive visual quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 构建 70.8 万段、约 2 万小时长视频数据集并设计长短时记忆与音视频错误回收机制，实现跨镜头一致的长时多镜头音视频生成。</p>
+<hr>
+<h3 id="paper-9">9. ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48955" rel="noopener noreferrer" target="_blank">2612.48955</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Minghe Li; Yang Sui; Xiao Jin; Yu Cheng; Bo Yuan</p>
+<p><strong>Affiliation</strong>: Johns Hopkins University; Microsoft AI; Visko Platform, Inc.; Nanyang Technological University; Rutgers University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context. This design, however, introduces two complementary inference bottlenecks: attention computation becomes concentrated at late, high-resolution scales, while reusable history creates a persistent KV cache. A natural solution is to sparsify attention and compress historical KV, but the two are typically optimized with different proxy objectives. We observe that once omitted attention is replaced by a cheap pooled correction, the relevant quantity is no longer raw attention importance or standalone tensor reconstruction error, but the output residual left unexplained by the approximate attention operator. Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation. We instantiate this principle with Output-Sensitive Routing (OSR), which allocates token-level attention using a proxy for post-correction residual risk, and Residual-Interaction Quantization (RIQ), which preserves pooled statistics and fits low-bit history representations to residual K-V interactions. On InfinityStar, OSR achieves up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.86</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.86\times</annotation></semantics></math></span> end-to-end acceleration at native 720p/5s, while an orthogonal FFN FP8 optimization increases the complete-system speedup to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.01</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2.01\times</annotation></semantics></math></span>. At 480p/10s, OSR+RIQ achieves up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.50</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1.50\times</annotation></semantics></math></span> speedup and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.74</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">5.74\times</annotation></semantics></math></span> retained-history KV compression. Across both settings and tasks, these configurations largely preserve generation quality, with at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.31</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.31\%</annotation></semantics></math></span> relative degradation in VBench and VBench-I2V scores.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 针对时空自回归视频生成设计残差中心推理框架，结合输出敏感路由与残差交互量化，在 720p/5s 上实现 2.01× 端到端加速且 VBench 相对下降不超 0.31%。</p>
+<hr>
+<h3 id="paper-10">10. MotionFuse: Multi-Stream Motion Fusion for Motion Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47675" rel="noopener noreferrer" target="_blank">2612.47675</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: E-Ro Nguyen; Hieu Le; Long Mai; Subhojyoti Mukherjee; Franck Dernoncourt; Dimitris Samaras; Michael S. Ryoo; Trung Bui; Branislav Kveton; Viet Dac Lai</p>
+<p><strong>Affiliation</strong>: Stony Brook University; University of North Carolina at Charlotte; Adobe Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Creating a new motion often means combining existing ones, such as the arms from one clip and the footwork from another. We introduce multi-stream motion fusion, a new task that combines multiple reference motions under natural-language control, allowing users to specify which body parts to take from each source while generating the remaining movements. To learn fusion without any fused examples, we propose part-atomic self-supervision, which splits any motion clip by body part across virtual streams, leaves some parts unassigned, and trains the model to reconstruct the original. Our model, MotionFuse, builds on a flow-matching motion transformer with a head to assign each part to a reference, and additional part-level tokens, used for both conditioning and denoising, that keep each part faithful to its assigned reference stream. On 750 cross-video samples, MotionFuse lowers the time-aligned rotation error to the references to 10.0 degrees, against 25.5 degrees for a ViMoGen+Gemini baseline, and a VLM judge prefers it on 52-64% of samples. In a human study, annotators prefer MotionFuse to this baseline in 67.4% of their answers, against 20.0% for this baseline. On MBench, it raises motion consistency from 0.53 to 0.60 and cuts jitter from 0.0108 to 0.0077 relative to ViMoGen.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出多流动作融合任务与部件级自监督方法，在流匹配动作 Transformer 上按身体部位组合参考动作，旋转误差从 25.5° 降至 10.0° 且人类偏好率 67.4%。</p>
+<hr>
+<h3 id="paper-11">11. ENCORE: Training-Free Few-Step Diffusion Sampling with Terminal Moment Correction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47778" rel="noopener noreferrer" target="_blank">2612.47778</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.LG, cs.CV | <strong>Pages</strong>: 41</p>
+<p><strong>Authors</strong>: Jinwoo Jung; DongHoon Lim; Joon-Hyuk Chang; Defang Chen</p>
+<p><strong>Affiliation</strong>: Hanyang University; University of California, Berkeley</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion models achieve state-of-the-art quality in visual and audio generation, but sampling requires many evaluations of an expensive denoising network, and fewer steps severely degrade sample quality. Existing approaches either design fast ODE solvers or rely on auxiliary trained networks for post-hoc refinement. We show that even with optimized ODE solvers, few-step generation deviates systematically from many-step runs in two distributional ways: (i) a loss of power across frequency bands and (ii) a mean shift in a feature space. Because both are distribution-level properties, they cannot be precisely measured or corrected along a single sampling trajectory: the large per-sample variance masks the overall mean shift and distorts frequency measurements. To address this issue, we propose ENCORE, a training-free, post-hoc correction that reuses the differences between denoising outputs at consecutive steps, which the sampler otherwise discards, and thus requires no additional network evaluation. In a spectral-then-mean (S2M) pipeline, ENCORE first compensates for the per-band power loss via magnitude scaling and then realigns the sample centroid in a pre-trained feature space by ridge regression over these differences. Because it operates after sampling, ENCORE is plug-and-play and yields further gains on top of sampler-level optimizations. Evaluations across pixel-space, image latent, and audio latent diffusion models demonstrate that ENCORE improves sample quality with negligible overhead. Code is available at <a href="https://github.com/jinwoo0302/ENCORE" rel="noopener noreferrer" target="_blank">https://github.com/jinwoo0302/ENCORE</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 诊断少步扩散采样在频谱功率与特征均值上的系统性偏移，提出无需训练的后修正方法，在图像与音频潜扩散模型上以极小开销改善样本质量。</p>
+<hr>
+<h3 id="paper-12">12. DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48156" rel="noopener noreferrer" target="_blank">2612.48156</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Jiaxin Wei; Jiancheng Wang; Xiong Wei; Boni Hu; Haoming Huang; Dongzhuo Wang; Wei Bi; Kaixuan Wang; Xiaozhi Chen</p>
+<p><strong>Affiliation</strong>: Technical University of Munich; Jilin University; ZYT AI Team; Hunan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Closed-loop simulation requires timely visual feedback for planned maneuvers, whereas a recorded driving log can only provide a specific viewpoint. Therefore, we study log-conditioned driving video generation as a rendering component. Given an initial frame, a posed log video, and a query trajectory, a model should be able to autoregressively generate the recorded place from the requested viewpoints. Most existing video generators either imagine a plausible scene, or re-render a source video from explicitly reconstructed geometry. In this work, we present DriveROM, which treats the recording as fixed, read-only memory. Camera pose signals enter the generator at two scales, with absolute extrinsics and relative ego-motion increments canonicalized to a shared coordinate frame. Asymmetric attention preserves one-way information flow from the log to the target frames, and the same asymmetry carries over to a key--value cache for a 4-step frame-wise autoregressive rollout. Extensive experiments on real driving videos demonstrate that DriveROM achieves the best PSNR and trajectory accuracy among the evaluated methods while remaining competitive in perceptual quality. Our quantitative protocol measures the same-scene trajectory continuation, complemented by qualitative trajectory queries that diverge from the recorded path. Code: <a href="https://github.com/ZYT-AIM/DriveROM" rel="noopener noreferrer" target="_blank">https://github.com/ZYT-AIM/DriveROM</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 提出日志条件自回归驾驶视频生成框架，以只读记忆和非对称注意力从任意查询轨迹重渲染记录场景，PSNR 与轨迹精度最优。</p>
+<hr>
+<h3 id="paper-13">13. JOEP: Joint Observation-Extrapolation Planning for Diffusion Caching</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48391" rel="noopener noreferrer" target="_blank">2612.48391</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image, AIGC-video | <strong>Categories</strong>: cs.LG, cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Yixin Wang; Wenjie Chen; Dewei Zuo; Evgeny Burnaev; Jie Sun; Jinqiao Duan; Ting Gao</p>
+<p><strong>Affiliation</strong>: Huazhong University of Science and Technology; Sun Yat-sen University; Great Bay University; National University of Singapore; Skolkovo Institute of Science and Technology; Huawei Technologies Ltd.; Guangdong Provincial Key Laboratory of Mathematics; Wuhan Institute for Mathematical Exploration</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Diffusion caching lets one denoiser evaluation guide several later steps. Forecasts can carry an outdated guidance correction beyond the next refresh. We introduce Joint Observation-Extrapolation Planning (JOEP) to allocate a call budget between observations and guidance refreshes. Over a reuse interval, the difference between two endpoint responses captures the cumulative effect of a shared guidance error. JOEP uses this identity to minimize a propagation bound by exact dynamic programming across error scales. We compare candidates on shared inputs and deploy one fixed schedule. JOEP achieves the lowest mean LPIPS to full sampling in nine matched-latency comparisons across Wan, Klein and SANA. Near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math></span> speedup, it reduces mean LPIPS by 50.3% on Wan and 52.9% on Klein relative to DPCache adaptations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 将扩散缓存建模为观测与引导刷新之间的调用预算分配，用动态规划得到固定调度，在 Wan/Klein/SANA 上约 2× 加速并把 LPIPS 较 DPCache 降低约 50%。</p>
+<hr>
+<h3 id="paper-14">14. CamDoctor: Benchmarking, Diagnosing, and Correcting Failures in Camera-Controlled Video Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48447" rel="noopener noreferrer" target="_blank">2612.48447</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Haoyu Tang; Lisheng Wen; Lei Zhang</p>
+<p><strong>Affiliation</strong>: Chongqing University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Camera-controlled video generation enables viewpoint control through prescribed camera trajectories, yet existing models remain susceptible to three typical failure modes: camera under-following (UF), background geometry drift (BG), and subject collapse (SC). Despite advances in camera-controlled video generation, video evaluation and video refinement, systematic diagnosis and targeted correction of these failures remain underexplored. To address this gap, we introduce CamDoctor, a training-free, plug-and-play framework that unifies failure diagnosis and targeted correction in a closed loop. For cross-generator evaluation, we introduce CamFailBench, a structured benchmark comprising 960 prompt-trajectory pairs formed by crossing 120 prompts balanced across five scene categories with eight camera-trajectory settings. CamDoctor first performs shared subject and background analysis on generated videos to diagnose failures. These diagnoses and the shared analysis further guide camera-response refinement, background repair, and subject restoration to produce candidate videos. These candidates are then re-diagnosed and accepted only when they resolve the target failures and pass all safeguards. Across seven camera-controlled generators, CamDoctor achieves a macro-averaged complete correction rate of 83.45% on initially flagged videos. Controlled validation and human annotations support diagnostic reliability, while human evaluation indicates that correction clearly improves visual quality.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 针对相机控制视频生成建立 CamFailBench 并诊断三类失效，以无需训练即插即用的闭环修正框架在七个生成器上达到 83.45% 完整修正率。</p>
+<hr>
+<h3 id="paper-15">15. When Do Spatial Relations Become Predictable in Diffusion Models?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47597" rel="noopener noreferrer" target="_blank">2612.47597</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Song Yan; Wei Zhai; Zixun Fang; Yawen Shao; Chenfeng Wang; Tao Zhang; Min Li; Zheng-Jun Zha</p>
+<p><strong>Affiliation</strong>: University of Science and Technology of China; Tongyi Lab, Alibaba Group; LiAuto Inc.; Huazhong University of Science and Technology; Xi&#39;an High-tech Research Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Understanding how visual information emerges and evolves during generation is essential to explaining how diffusion models work and reducing inference costs. Researchers often track this process by predicting final outcomes from intermediate representations. Prediction accuracy, however, depends on both the representation and how it is read out. We study spatial relations using a framework that separates these two factors. Transferring fixed predictors across denoising steps shows that early gains in spatial predictability largely arise as the evolving representations become easier to read. The signal distinguishing final layouts is stronger in the text stream of SD3.5-Medium and the image stream of FLUX.1-dev. Late in FLUX.1-dev, two readouts of identical activations follow markedly different trajectories, ending 19.55 percentage points apart in accuracy. These findings show how denoising stage, modality, and readout choice jointly shape our ability to track spatial representations and anticipate generation outcomes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 系统分离扩散模型去噪阶段、模态与读出方式，发现空间关系可预测性主要来自表示可读性提升且不同模态承载布局信号不同。</p>
+<hr>
+<h3 id="paper-16">16. Learning Motion Correspondence for Generative Line-Art Inbetweening</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47616" rel="noopener noreferrer" target="_blank">2612.47616</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video, AIGC-image | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 13</p>
+<p><strong>Authors</strong>: Yinhan Zhang; Xuyi Yang; Haoran Mo; Yue Ma; Zeyu Wang; Anyi Rao</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology; South China University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出生成式线稿中间帧框架，用端点约束轨迹预测与运动稀疏注意力保持细笔画连续，合成基准 Chamfer 距离降低 61% 且注意力计算减半。</p>
+<hr>
+<h3 id="paper-17">17. Fine-grained Safety-Critical Event Generation via a Vision-as-Inverse Graphics pipeline with Verifiable Feedback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47764" rel="noopener noreferrer" target="_blank">2612.47764</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-video, AIGC-3D | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Raahim Arbaz; Walid Khalid; Muhammad Ibrahim Khalid; Daneyal Rafique; Irtaza Khalid</p>
+<p><strong>Affiliation</strong>: Gray Scrubs AI; Lahore University of Management Sciences; The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Deployment of physical AI in settings like autonomous driving, warehouse automation and surgical robotics, face safety-critical scenarios that manifest in the long-tail and are rarely encountered, yet incredibly costly when they occur. Synthesizing such rare, out-of-distribution data is one way to mitigate failure modes that arise when models meet them. Towards that end, we present a novel rare-event synthesis technique that preserves fine-grained features via a novel 2D-to-3D video generation pipeline, reconstructing scene geometry and key features in a domain-agnostic manner. Further, building on recent advances in fine-grained segmentation and Vision-as-Inverse-Graphics (VIG) via coding agents with verifiable feedback as code and physics engine simulations, we construct realistic, controllable rare events that match or outperform state-of-the-art baselines including zero-shot/fine-tuned text-to video diffusion and vanilla VIG approaches at qualitative macro (e.g. FVD) and micro-level (e.g. DINOv3 patch-MMD) visual metrics whilst retaining realism in terms of physics constraint violations and outperforming downstream classifiers trained on these synthetic data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 结合视觉逆图形与编码智能体的可验证反馈构建 2D→3D 细粒度安全关键事件生成管线，在物理一致性与下游分类上优于文生视频扩散基线。</p>
+<hr>
+<h3 id="paper-18">18. What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48847" rel="noopener noreferrer" target="_blank">2612.48847</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_generation</code> | <strong>Tags</strong>: AIGC-image | <strong>Categories</strong>: cs.CV, cs.GR | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Bo-Kai Liao</p>
+<p><strong>Affiliation</strong>: National Taiwan Ocean University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present DreamDraw v40, an open text-to-vector generator that produces layered, editable colour SVG illustrations natively: a 420M-parameter transformer generates an unordered set of path tokens by rectified flow, with no raster model, tracing or templates at generation time. Its training data are flat illustrations drawn offline by an openly licensed raster teacher, then vectorized and filtered. On MMSVG-Bench a vision-language judge finds 32% of its drawings clear, against 15% for OmniSVG-8B, a 20 times larger network (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>.001</mn></mrow><annotation encoding="application/x-tex">p&lt;.001</annotation></semantics></math></span>). In a blind study with 12 independent raters and 200 prompts, raters who chose between the two systems took our drawing in 86-89% of the cases on illustrations, general prompts and everyday objects, and showed no clear preference on icons (54%). We also report what improved the model, based on 43 blind pairwise tests judged during development by one rater, the developer. Most gains came from the data: a better teacher, the removal of poor sources (30:14) and pictures of concepts that had almost none (30:14 and 25:7 in the last two rounds). A larger model paid off only after the data were cleaned, and a clean retrain beat a model continued across many data versions (30:12). Descriptive captions kept long prompts clear (29% vs. 18%). A held-out loss resolved by noise level showed gains from longer training that the average loss hid. Changes to the architecture, the loss terms and the path codec did not help, and automatic metrics were useful for filtering data but not for choosing between models. Weights and inference code are public.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出 420M 参数原生 SVG 矢量插图生成器，用整流流生成路径 token 集合，在盲测中 86–89% 胜出 20 倍大的 OmniSVG-8B。</p>
+<hr>
+<h3 id="paper-19">19. LoopEdit: Towards Training-free Looped Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48609" rel="noopener noreferrer" target="_blank">2612.48609</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-edit | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Kairan Zhang; Zeyu Wang; Xinyu Wang; Chao Liu; Mark Fong; Yinhan Zhang</p>
+<p><strong>Affiliation</strong>: City University of Hong Kong; The Hong Kong University of Science and Technology; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present LoopEdit, a training-free image editing framework built on a pixel-space looped diffusion transformer. LoopEdit replaces external spatial constraints and output-level corrections with inversion-free residual control inside the recurrent denoiser. Specifically, intrinsic scope localization identifies coherent editable regions from early hidden states, avoiding rigid masks and resolving mask locking. Subspace residual projection confines visual updates to the editable region while keeping text conditioning unrestricted, preventing intra-pass leakage. Damped trajectory contraction combines difference-gated guidance with adaptive source-residual suppression to prevent cross-step background drift and source ghosting. On PIE-Bench, LoopEdit outperforms 2B--12B baselines in both background preservation and CLIP alignment, ranking first on six of seven standard metrics with only 4.4 GiB of memory.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 在像素空间循环扩散 Transformer 内做无反转残差控制，结合固有范围定位与阻尼轨迹收缩，以 4.4GiB 显存在 PIE-Bench 七项指标中六项第一。</p>
+<hr>
+<h3 id="paper-20">20. Spacetimer: Space-Time Video Reshooting from Correspondence Alone</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47338" rel="noopener noreferrer" target="_blank">2612.47338</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-edit | <strong>Categories</strong>: cs.CV, cs.AI, cs.GR | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Denis Rozumny; Christian Richardt; Romain Prévost; Marco Dal Farra; Peter Kontschieder</p>
+<p><strong>Affiliation</strong>: Meta Reality Labs</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Video models can reshoot a video along a new camera path, but each output frame still shows the same instant as its input frame. We introduce Spacetimer, which follows a new camera path and a time map (the source instant each output frame shows), enabling bullet time, slow motion, reversal and other video effects. Training it needs videos of the same scene from another camera at other instants, which a monocular video cannot provide. We create them from ordinary monocular videos: two moving crops act as synchronized cameras, and reading one crop at other instants gives real-footage examples. Smaller-scale multi-view video, re-indexed in time the same way, adds parallax. The model gets no explicit camera or time inputs: an anchor video of the requested frames sets the time, and its token positions, computed from estimated depth, set the camera. On held-out synthetic and real multi-view ground truth, Spacetimer matches or exceeds every published method. Without retraining, it converts video to stereo better than all compared methods, and stabilizes handheld video with less jitter than full-frame stabilizers.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 提出仅凭对应关系的时空视频重拍模型，用锚视频同时指定新相机路径与时间映射，实现子弹时间、慢动作与立体转换且无需重训。</p>
+<hr>
+<h3 id="paper-21">21. DS-Edit: Attribute Disentanglement and Semantic Steering for Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47819" rel="noopener noreferrer" target="_blank">2612.47819</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-edit | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 14</p>
+<p><strong>Authors</strong>: Shuokang Sun; Pengfei Wei</p>
+<p><strong>Affiliation</strong>: Hainan Tropical Ocean University; Sun Yat-sen University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Text-guided image editing often requires changing one attribute of an object while preserving others at the same location. A diffusion model can respond strongly to a prompt change in its intermediate features even when the requested edit is absent from the output. We present DS-Edit, a training-free method that converts these responses into local steering vectors. At a shared inversion state, we use the magnitude of the feature difference between prompts to locate the edit and its direction to guide generation. To disentangle overlapping attribute changes, we reinforce the intended shift with a target anchor estimated across contexts and project the combined update onto the orthogonal complement of an image-specific protection subspace. Spatially adaptive norm recovery then adjusts steering strength while preserving orthogonality. On PIE-Bench, DS-Edit achieves the best structural distance, background LPIPS, MSE, and SSIM among the methods compared. Paired experiments show that steering improves alignment with the target prompt under the same spatial mask. Project repository: <a href="https://github.com/B-D-Q-X/DS-Edit" rel="noopener noreferrer" target="_blank">https://github.com/B-D-Q-X/DS-Edit</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 将提示变化引起的中间特征差异转化为局部引导向量，并通过正交投影保护子空间实现训练自由的属性解耦图像编辑，PIE-Bench 多项保持指标最优。</p>
+<hr>
+<h3 id="paper-22">22. FlashIn: Fast and Accurate Image Inversion for Real-time Image Editing</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48538" rel="noopener noreferrer" target="_blank">2612.48538</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-edit | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Guangzhi Wang</p>
+<p><strong>Affiliation</strong>: [unverified]</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Given an image and a descriptive prompt, image inversion seeks an initial noise sample that reconstructs the image when denoised. Denoising the same noise with a modified prompt enables text-guided image editing. Many iterative inversion methods require numerous steps, increasing latency and allowing reconstruction errors to accumulate. We propose FlashIn, a learned inversion framework for real- time image editing with few-step generative models. Synthetic images provide known noise targets for training, but a network trained solely on these pairs can lose fine details on real images. FlashIn combines supervision in both noise and latent spaces with adversarial training that encourages reconstructed latents to follow the distribution of real image latents. The network can predict noise in one step or refine its prediction using previous reconstructions. With Flux.1-Schnell and four inversion steps, FlashIn takes 1.05 seconds on average for inversion and editing on a single GPU. On PIE-Bench, it achieves a background PSNR of 31.91 dB and an edited-region CLIP similarity of 23.9.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #22</strong>: 提出少步生成模型的快速图像反演框架，融合噪声与潜空间监督及对抗训练，在 Flux.1-Schnell 上单卡 1.05 秒完成反演与编辑。</p>
+<hr>
+<h3 id="paper-23">23. RestoreJev: Learning Agentic Image Restoration with System One Decisions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49100" rel="noopener noreferrer" target="_blank">2612.49100</a> | <strong>Score</strong>: 7.0 (relevance 7 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>aigc_editing</code> | <strong>Tags</strong>: AIGC-edit | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Song Fei; Tian Ye; Sicheng Yang; Wenxue Li; Lei Zhu</p>
+<p><strong>Affiliation</strong>: The Hong Kong University of Science and Technology (Guangzhou); The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Real-world photographs often exhibit interacting degradations, making restoration quality sensitive to the order of operations. For many restoration agents, planning with language or vision-language models and testing candidate tools introduce substantial inference latency. We introduce RestoreJev, which reformulates agentic image restoration as sequential decision making under Jev&#39;s System One paradigm. Given the current image and goal, RestoreJev predicts a probability distribution over 23 tools spanning eight degradation types and the option to stop in one forward pass. A tool&#39;s contribution to the final image depends on subsequent operations and the restoration goal. We therefore derive goal-conditioned supervision from offline trajectories evaluated for fidelity, perceptual quality, and a balance of both. At each state, we value each tool by the highest-scoring trajectory that applies it next. The resulting targets favor stopping when further gains are marginal. Across all three MiO100 degradation groups, RestoreJev achieves the lowest LPIPS in balanced mode and the highest scores on all three no-reference metrics in perceptual mode among all compared methods. With models preloaded, balanced RestoreJev delivers end-to-end speedups of about 60x over 4KAgent and 15x over AgenticIR. Project page: <a href="https://w2genai-lab.github.io/RestoreJev/" rel="noopener noreferrer" target="_blank">https://w2genai-lab.github.io/RestoreJev/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #23</strong>: 将智能体图像复原重构为单次前向的顺序决策，直接从离线轨迹学习 23 种工具选择，在 MiO100 上取得最优感知指标并较 4KAgent 提速约 60 倍。</p>
+<hr>
+<h3 id="paper-24">24. CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48844" rel="noopener noreferrer" target="_blank">2612.48844</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-3dgs, recon-mv | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Fance Wei; Yanan He; Zhetong Yan; Siwen Quan; Pei An; Jiaqi Yang</p>
+<p><strong>Affiliation</strong>: Northwestern Polytechnical University; Chang&#39;an University; Huazhong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Feed-forward Gaussian Splatting enables efficient surface reconstruction from sparse views, yet the geometry of its predicted primitives remains ambiguous under rendering-driven supervision. Specifically, distinct primitive configurations can produce similar renderings, as geometric errors can be compensated for by adjustments to appearance parameters. To resolve this ambiguity, we propose CoSplat, a feed-forward 2DGS framework that explicitly constrains surfel geometry. We first introduce Geometry-Calibrated Normal Supervision to directly regularize primitive orientations and mitigate geometric drift caused by geometry-appearance compensation. Since local normal constraints are insufficient to recover globally coherent geometry from sparse views, we further propose Confidence-Guided Tangent-Plane Depth Propagation, which translates reliable local orientations into surface-aligned depth hypotheses and validates them using multi-view geometric evidence, thereby promoting globally coherent surface reconstruction. Experiments on DTU show that CoSplat achieves state-of-the-art surface reconstruction accuracy among feed-forward Gaussian methods while retaining efficient inference. Zero-shot evaluations on DTU, BlendedMVS, and ETH3D further demonstrate strong cross-dataset generalization.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #24</strong>: 提出前馈 2D 高斯泼溅框架，以几何校准法线监督和置信度引导切平面深度传播约束 surfel 几何，在 DTU 上达到前馈高斯方法 SOTA 表面重建。</p>
+<hr>
+<h3 id="paper-25">25. ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48539" rel="noopener noreferrer" target="_blank">2612.48539</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-occupancy, recon-mv | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 21</p>
+<p><strong>Authors</strong>: Yingbo Xiao; Zhenyu Li; Bin Hu; Liujia Ma; Zhengwentai Sun; Mutian Xu; Yuantao Chen; Jiahao Chang; Xiaoguang Han</p>
+<p><strong>Affiliation</strong>: GenuX; The Chinese University of Hong Kong, Shenzhen; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes. We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback. On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #25</strong>: 结合专用 3D 对象生成模型与编码智能体提升开源 VLM 的可编辑室内场景重建，在 ScanNet++ 上同时改善渲染质量与深度精度。</p>
+<hr>
+<h3 id="paper-26">26. What Honest Evaluation Changes in Few-View Gaussian Splatting: Poses, Protocols and Geometry</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47553" rel="noopener noreferrer" target="_blank">2612.47553</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-3dgs, recon-mv | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Kunal Chavan</p>
+<p><strong>Affiliation</strong>: University of Massachusetts Amherst</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Few view novel view synthesis is almost always evaluated with camera poses that COLMAP estimates from all images of a scene, including the held out test views. We present a controlled study of what this protocol hides. In 4,244 runs on LLFF, Mip-NeRF 360 and DTU, we replace these poses with poses estimated from the training images alone, matching the initial point cloud and test time pose refinement so that only the poses differ. With feedforward estimators (VGGT, Depth Anything 3, MASt3R), the cost of honest poses grows with the number of views although their error does not: from nothing at 3 views to 0.93 dB at 9 LLFF views, 1.84 dB at 9 DTU views and 3.07 dB at 48 Mip-NeRF 360 views, and from 0.25 to 0.50 mm in DTU Chamfer distance. COLMAP on the training images alone costs at most 0.6 dB where it registers every view, but on Mip-NeRF 360 it does so in only 1 or 2 of 7 scenes. The usual protocol hides most of the cost: without test pose refinement it is two to four times larger, a sparse SfM initialisation flips its sign at 3 views, and scoring on a held out half of each test image removes the apparent 3 view advantage of honest poses. Refining the training poses recovers about two thirds of it. We release code, splits and all per run results, and recommend how few view results should be reported.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #26</strong>: 以 4,244 次实验系统审计少视角高斯泼溅评测中测试视角参与 COLMAP 位姿估计的协议偏差，量化诚实位姿带来的性能代价并给出报告建议。</p>
+<hr>
+<h3 id="paper-27">27. PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48124" rel="noopener noreferrer" target="_blank">2612.48124</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-mv, recon-occupancy | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Jiahe Zhu; Boyao Zhou; Shunyuan Zheng; Yujun Shen; Jing Tian; Xun Cao; Hao Zhu</p>
+<p><strong>Affiliation</strong>: Nanjing University; Ant Group</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We present Point-based Hand-Object Interaction Reconstruction (PHOIR), which recovers 3D Hand-Object Interaction (HOI) in world space from monocular egocentric videos. Recent state-of-the-art methods align hands and objects with 2D image evidence through heavy test-time optimization and reduce observed 3D geometry to an auxiliary cue. Instead, we build on a 3D reconstruction foundation model and ground HOI reconstruction in the hand and object geometry. Specifically, we design a transformer model to predict hand landmarks and complete partial object points into topology-consistent point clouds. Since each landmark and completed point tracks the same point on the hand or object across frames, the resulting correspondence yields closed-form 6-DoF object poses and makes fitting MANO to the landmarks efficient. This accurate initialization enables lightweight optimization, which makes PHOIR more than an order of magnitude faster than optimization-heavy baselines. To increase the diversity of objects used to train the proposed model, we develop an automated synthetic data pipeline and construct the SynEgoHOI dataset. Experiments show that PHOIR achieves superior zero-shot accuracy on ARCTIC and HO-Cap.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #27</strong>: 基于 3D 重建基础模型从单目第一视角视频重建世界空间手物交互，以点级对应实现闭式 6-DoF 位姿求解，零样本精度优于基线且快一个数量级以上。</p>
+<hr>
+<h3 id="paper-28">28. GaIR-Agent: Gaussian Inverse Rendering via Closed-Loop Reasoning and Physical Refinement</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48566" rel="noopener noreferrer" target="_blank">2612.48566</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-3dgs | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Siming Li; Renkai Luo; Cheng Dai; Guanfeng Tang</p>
+<p><strong>Affiliation</strong>: AIR, Tsinghua University; Qiuzhen College, Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recovering editable materials and illumination from 3D Gaussian scenes is challenging because photometric fitting can entangle these factors, while dense material supervision incurs substantial generation costs. We propose GaIR-Agent, the first agentic framework for Gaussian inverse rendering, which couples visual reasoning with physically based optimization to adapt supervision and fitting to scene evidence. A Scene Analysis Agent initializes illumination and groups related views for joint material-target generation. An Evaluator Agent diagnoses attribute-specific defects through explicit scoring rules, while a Planner Agent integrates visual evidence, optimization feedback, and fitting priors to select group-attribute supervision and configure the optimization strategy for each round. Emitter-Aware Physical Optimization (EAPO) further improves material-lighting separation through source calibration and scene-specific light transport under accumulated material constraints. On FIPT-Synthetic and NeuSky Synthetic, GaIR-Agent achieves state-of-the-art relighting, outperforming the external baselines in PSNR, LPIPS, and MAE on both benchmarks. Compared with the corresponding non-agentic pipeline, GaIR-Agent further improves relighting quality and simultaneously reduces measured material-target generation time by 85.6% indoors and 90.2% outdoors, substantially lowering the overall runtime. Time- and step-matched ablations show that EAPO improves material recovery and relighting beyond the gains from additional fitting alone.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #28</strong>: 提出首个面向高斯逆渲染的智能体框架，通过场景分析、评估与规划智能体闭环协作和发射体感知物理优化，在多基准达到 SOTA 重光照并减少 85–90% 材质监督生成时间。</p>
+<hr>
+<h3 id="paper-29">29. Lightning-GS: Geometry-Guided LiDAR-Camera 3D Gaussian Splatting for Novel View Synthesis</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48734" rel="noopener noreferrer" target="_blank">2612.48734</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-3dgs, recon-nerf | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Yang Liu; Ran Yang; Liuzhao Li; Xiang Gao</p>
+<p><strong>Affiliation</strong>: Genisom AI, Beijing; Chinese Academy of Surveying and Mapping</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>3D Gaussian splatting (3DGS) enables photorealistic scene reconstruction and real-time rendering of novel views. Conventional 3DGS pipelines typically rely on computationally expensive structure from motion to estimate camera poses and initialize scene geometry. LiDAR-camera systems, however, can directly leverage existing trajectories and point clouds for initialization. Even with accurate initialization, photometric optimization can move Gaussians away from measured surfaces to compensate for errors in supervision or sensor alignment. To address this problem, we introduce Lightning-GS, an offline 3DGS framework that uses LiDAR geometry throughout reconstruction. First, we adapt Gaussian sampling to local surface geometry and impose direction-dependent bounds on center displacement. Second, the framework projects the map into training views to correct semantic masks and exclude occluded points from depth supervision. Third, spatiotemporal self-calibration accounts for shared extrinsic and timing errors as well as frame-specific trajectory errors. Extensive experiments on public datasets and real-world data collected across diverse platforms demonstrate that Lightning-GS achieves higher-quality novel-view synthesis with improved surface coverage and geometric consistency.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #29</strong>: 将 LiDAR 几何贯穿 3DGS 重建，以局部表面采样、方向位移约束与时空自标定获得更优新视角合成质量与几何一致性。</p>
+<hr>
+<h3 id="paper-30">30. City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48892" rel="noopener noreferrer" target="_blank">2612.48892</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>recon_3d</code> | <strong>Tags</strong>: recon-occupancy, recon-mv | <strong>Categories</strong>: cs.CV, cs.AI, cs.GR | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Sourav Ghosh; Sayan Paul; Soumyadip Maity; Siddharth Katageri; Sanjana Sinha</p>
+<p><strong>Affiliation</strong>: TCS Research, India</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>High-fidelity, simulation-ready city-scale 3D mesh reconstruction from multi-view RGB images remains an open challenge due to the scale and geometric complexity of recovering fine-grained urban surfaces solely from 2D image cues. Existing scalable approaches typically adopt hierarchical pipelines based on scene partitioning, per-partition Gaussian or mesh reconstruction, and subsequent global geometry merging. However, these methods often produce irregular mesh surfaces and structural distortions that limit their suitability for downstream simulation applications. In this paper, we propose a novel mesh optimization framework based on a three-stage hybrid optimization strategy that jointly improves convergence, geometric fidelity, and surface regularity while preserving fine-grained urban details. We further introduce a detail-aware surface regularization loss that suppresses local mesh artifacts, including noise and geometric distortions. City-Mesh3R-v2 also enhances the scalability of city-scale reconstruction through boundary-aware partition optimization, which stabilizes mesh refinement. Experiments on large-scale urban reconstruction benchmarks demonstrate that City-Mesh3R-v2 achieves higher geometric accuracy and superior mesh quality than the compared state-of-the-art city-scale reconstruction methods. The proposed frozen boundary support band enables up to a 3<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> speedup in mesh refinement relative to City-Mesh3R, while the complete pipeline achieves the lowest average end-to-end runtime to reconstruct the mesh surface from the sparse SFM, among the evaluated methods. These results highlight the effectiveness of City-Mesh3R-v2 for scalable, efficient, and simulation-ready city-scale 3D mesh reconstruction.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #30</strong>: 面向城市级多视图 RGB 网格重建提出三阶段混合优化与细节感知表面正则，网格精度与质量优于对比方法并将网格细化提速至 3×。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-31">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

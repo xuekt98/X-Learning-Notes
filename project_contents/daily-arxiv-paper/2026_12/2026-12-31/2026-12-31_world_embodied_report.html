@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-31 · 具身智能与世界模型 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-31">← Daily arXiv Digest</a><span>/</span><span>2026-12-31</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-31 &nbsp; / &nbsp; world embodied</div><h1>具身智能与世界模型</h1></div>
+<div class="stats"><span><b>18</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 18 篇</summary><a href="#paper-1">1. WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model</a>
+<a href="#paper-2">2. Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation</a>
+<a href="#paper-3">3. Toward Faithful Surgical World Models: Co-Evolving State and Video via Bidirectional Coupling</a>
+<a href="#paper-4">4. Successor Targets for Representation Alignment in Decoder-Free World Models</a>
+<a href="#paper-5">5. S$^2$-JEPA: Self-Indexed Slots for Reconstruction-Free Structured World Models</a>
+<a href="#paper-6">6. Prediction Error Is Not Change: What Teaches a World Model to Notice That the World Changed</a>
+<a href="#paper-7">7. COMB:A Factorized Object-Centric World Model, and What Its Structure Buys a Policy</a>
+<a href="#paper-8">8. AnthroVLA: Towards Human-Like Whole-Body Intelligence</a>
+<a href="#paper-9">9. Dobot Robotics: Lean Vision-Language Flow Matching for Whole-Body Humanoid Loco-Manipulation</a>
+<a href="#paper-10">10. MEMI: Reverse-Engineering What Robots Should Remember</a>
+<a href="#paper-11">11. TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</a>
+<a href="#paper-12">12. BasisMerge: Continual Merging of Vision-Language-Action Policies with Protected Singular Subspaces</a>
+<a href="#paper-13">13. PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation</a>
+<a href="#paper-14">14. CR-VLA: Compression-Robust Vision-Language-Action Models for Remote Deployment</a>
+<a href="#paper-15">15. Interject: Measuring the Value of Interrupting a Robot Policy</a>
+<a href="#paper-16">16. When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models</a>
+<a href="#paper-17">17. RoboDB: Retrieval-Augmented Robot In-Context Learning from Internet Demonstrations</a>
+<a href="#paper-18">18. ICLDuo: Dual-System Robotic In-Context Learning via Human-to-Robot Video Translation</a></details></aside><article><h3 id="paper-1">1. WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48085" rel="noopener noreferrer" target="_blank">2612.48085</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.RO, cs.AI, cs.CV | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Guanjie Chen; Runjia Qian; Zile Wang; Kai Zou; Jiaxing Li; Fan Wu; Yuhan Zhou; Boyi Jiang; Yunyi Li; Yuzhong Wu; Fan Xie; Yaokun Li; Xingyu Lai; Jihai Zhang; Zidong Wang; Ping Liu; Jingqi Tong; Yurong Mou; Zexiang Liu; Fei Kang; Mengyin An; Jiancheng He; Hua Xue; Bolun Wang; Yu Cheng; Yang Liu; Yaohui Wang; Yangguang Li</p>
+<p><strong>Affiliation</strong>: Riemann Dynamics; Shanghai Jiao Tong University; University of Science and Technology of China; Nanyang Technological University; Tsinghua University; Fudan University; The Chinese University of Hong Kong</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and heterogeneous actions, and future-video latency before acting. We present WeaveWAM, a ~31B causal WAM pre-trained and mid-trained exclusively on publicly available open-source and open-access data, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from action-conditioned future dynamics for sparse goal reuse and video-free closed-loop updates. Anchored at the sequence origin without task duration upfront, this self-generated goal decouples horizon from refresh rate, unifying episode-terminal and periodic local guidance while staying robust to imperfect goals via noisy and dropout training. Across four stages, a curated data engine processes 60,000+ hours of egocentric video via camera-jump filtering, 3D hand-camera reconstruction, and VLM-audited anti-hindsight captions with radial tanh PRoPE, then bridges low-motion hands to grippers and unifies filtered robot logs into observed end-effector trajectories. Downstream, WeaveWAM reaches 96.37% on RoboTwin 2.0 (highest overall among baselines), 28.53% bare (31.48% with low-touch harnesses) in exploratory RoboDojo evaluation, and 90.0% / 80.0% real-world dual-arm success on one RTX 5090 under W4A16 (37.8 to 50.0 actions/s). Together, weaving public human and robotic data builds a scalable foundation for generalist manipulation without proprietary teleoperation fleets.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 提出 31B 因果世界-动作模型，完全以公开人类与机器人数据经四阶段数据引擎训练，以稀疏视频骨干加动作专家实现 RoboTwin 2.0 96.37% 与真实双臂操作成功。</p>
+<hr>
+<h3 id="paper-2">2. Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48815" rel="noopener noreferrer" target="_blank">2612.48815</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model, embodied-ai | <strong>Categories</strong>: cs.RO, cs.CV | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Chen Gao; Ke Jin; Yuhang Zheng; Xiangrun Meng; Tianye Zhou; Zekai Huang; Jiayi Luo; Jingxiang Guo; Weize Li; Yujie Zang; Wei Huang; Xiaobin Hu; Yue Liao; Shuicheng Yan</p>
+<p><strong>Affiliation</strong>: National University of Singapore; Romoya Inc</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation. However, three limitations remain in existing methods: (1) generated robot motion gradually drifts from the given actions over long horizons; (2) each new embodiment requires a separately fine-tuned model; and (3) the proprioceptive state needed for policy training and evaluation is missing or inaccurate. In contrast, a physics simulator explicitly computes robot kinematics and states for any specified embodiment, naturally compensating for these limitations. To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former&#39;s kinematic fidelity with the latter&#39;s visual realism. Specifically, Dual-Sim casts world prediction as a conditional transport from simulated kinematics to the target video and proprioceptive state. This transport is learned by a video-state Mixture-of-Transformers, whose video and state experts exchange features along a shared flow to predict both modalities jointly. We further propose kinematic seeding, which replaces the Gaussian flow source with a noisy inversion of the simulated kinematics, so that the generative simulator refines the robot and completes the scene rather than imagining the future from scratch. Dual-Sim surpasses existing methods in long-horizon action following, zero-shot cross-embodiment generalization, and proprioceptive state accuracy. Closed-loop experiments further demonstrate its utility for real-world policy evaluation and training data generation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 将物理仿真器与生成式视频仿真器以视频-状态 Mixture-of-Transformers 和运动学种子条件互锁，提升长时动作跟随、跨本体泛化与本体感受状态精度。</p>
+<hr>
+<h3 id="paper-3">3. Toward Faithful Surgical World Models: Co-Evolving State and Video via Bidirectional Coupling</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48626" rel="noopener noreferrer" target="_blank">2612.48626</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 30</p>
+<p><strong>Authors</strong>: Junhao Wu; Huahui Yi; Rui Wu; Guo Li; Haodong Cui; Runzhe Zhan; Hao Wu; Kun Wang; Qiankun Li; Linsey Pang; Ravid Shwartz-Ziv; Yang Liu; Yu Cheng</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; PayPal; New York University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Surgical world models learn environmental dynamics to predict the consequences of surgeons&#39; actions. Accurate surgical simulation requires precise prediction of instrument motion and tissue deformation, whereas the same scene state may admit diverse visual appearances. To reconcile these distinct modeling requirements, we propose SurgDuo, a surgical world model that decouples scene dynamics from visual appearance through deterministic state regression and conditional video sampling. A hybrid state representation combines explicit instrument masks and scene depth with latent JEPA features to capture complementary geometric and dynamic information. Through bidirectional coupling, the state and video world models co-evolve to maintain consistency between predicted states and generated observations. On clinical recordings, SurgDuo outperforms three public surgical world models across all nine metrics. Compared with its video-only backbone, it improves instrument consistency by 14% and tissue tracking by 25%, while reducing perceptual error by 13%. Across four external datasets, tissue tracking performance nearly doubles without additional training. The learned state further enables controllable generation and integration with physics engines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 提出解耦场景动力学与视觉外观的手术世界模型，以显式器械掩码/深度与 JEPA 特征混合状态双向耦合视频生成，在 9 项指标上全面超越三个公开手术世界模型。</p>
+<hr>
+<h3 id="paper-4">4. Successor Targets for Representation Alignment in Decoder-Free World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48464" rel="noopener noreferrer" target="_blank">2612.48464</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Zeqiang Zhang; Zhao Yang; Fabian Wurzberger; Vincent François-Lavet; Arne Peter Raulf; Daniel Alexander Braun</p>
+<p><strong>Affiliation</strong>: Universität Ulm, Institut für Neuroinformatik; Vrije Universiteit Amsterdam; German Aerospace Center (DLR)</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A representation-learning target commits a world model to a temporal horizon, yet current objectives rarely require latent states to capture structure that stays stable over long timescales: reconstruction and embedding-alignment objectives ground the target in the current frame, and predictive variants look one step ahead or at the individual steps of a short fixed window. However, many embodied tasks are governed by slowly drifting hidden factors, visible only through noisy instantaneous cues. We treat this horizon as an explicit choice for decoder-free world models. Replacing instantaneous embedding alignment with a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">γ</annotation></semantics></math></span>-discounted successor-alignment target yields a spectrum of objectives with two familiar endpoints: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">γ=0</annotation></semantics></math></span> recovers the instantaneous R2-Dreamer objective exactly, while the limit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">γ\rightarrow 1</annotation></semantics></math></span> yields a Barlow-Twins form of Slow Feature Analysis. We propose STREAM, which instantiates the interior of this spectrum inside a split RSSM, pairing a fast stream for reactive control with a slow stream that low-passes a bootstrapped successor target into a stable task context. Empirically, STREAM outperforms or matches baselines on most tasks in slow-context DMC and Meta-World, and on standard benchmarks where no slow factor exists, it stays close to R2-Dreamer. Probing analyses show that the split routes the slow context into the slow stream, and that this structure remains more stable throughout multi-step imagination compared to single-horizon baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 将无解码器世界模型的表示目标推广为 γ-折扣后继对齐，并以快慢双流 RSSM 分别处理反应控制与慢变任务上下文，在慢上下文任务上优于基线。</p>
+<hr>
+<h3 id="paper-5">5. S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-JEPA: Self-Indexed Slots for Reconstruction-Free Structured World Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48468" rel="noopener noreferrer" target="_blank">2612.48468</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.CV, cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Zeqiang Zhang; Zhao Yang; Julian Zeitler; Fabian Wurzberger; Maximilian Otte; Xinrui Zu; Jacob Eeuwe Kooi; Lincen Yang; Shujian Yu; Daniel Alexander Braun</p>
+<p><strong>Affiliation</strong>: Universität Ulm; Vrije Universiteit Amsterdam; Leiden University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Joint-embedding predictive architectures (JEPAs) enable effective model-predictive control in latent space without decoders, rewards, or pixel reconstruction. However, standard single-vector embeddings compress visual scenes into monolithic representations, exposing no internal spatial structure or object-level correspondence. Existing structured alternatives address this limitation by relying on pixel decoders, explicit temporal trackers, or heavy pretrained foundation models. In this work, we demonstrate that persistent slot identity can emerge purely from an ordered slot architecture coupled with a non-contrastive predictive objective, where slot index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> binds to the same physical entity across independently encoded frames without requiring any auxiliary machinery. We introduce S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-JEPA, an end-to-end, reconstruction-free world model that represents each frame as an ordered set of keypoint slots. Trained strictly from scratch without decoders or pretrained features, S<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>-JEPA matches its single-vector baseline (LeWM) across standard benchmarks with fewer parameters and faster planning speed. Furthermore, this keypoint formulation resolves single-vector failure modes on multi-object environments and achieves remarkable visual robustness under out-of-distribution goal recoloring, offering an efficient and structurally interpretable path for latent-space planning.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 仅用有序关键点槽与非对比预测目标即从零训练无重建结构化世界模型，在多物体环境与分布外目标重着色下优于单向量基线且规划更快。</p>
+<hr>
+<h3 id="paper-6">6. Prediction Error Is Not Change: What Teaches a World Model to Notice That the World Changed</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48619" rel="noopener noreferrer" target="_blank">2612.48619</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.RO, cs.CV, cs.LG | <strong>Pages</strong>: 28</p>
+<p><strong>Authors</strong>: Shubh Garg; Divyansh Pandey; Kapil Wanaskar; Aman Chadha; Vinija Jain; Gaytri Jena; Amit Sheth</p>
+<p><strong>Affiliation</strong>: Indian AI Research Organisation (IAIRO), India; Independent Researcher; Canva, USA; Google, USA; University of California, Berkeley, USA</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>World models are often read through their surprise: an observation they failed to predict is taken as news about the world. A robot returning to a room needs exactly this news, but a moved object and a change of daylight, dust or exposure surprise a world model alike. Prediction error says that something is different, not that the world changed. We show that, even in a linear-Gaussian model, training to predict cannot guarantee telling the two apart. In our tests, a large video world model (V-JEPA 2) finds a lighting change more surprising than a moved object once the camera has turned. What separates them is paired supervision, and a robot collects it for free. Each time it opens a drawer or moves an object, its own before/after views show what changed and where. Interaction contrast (IC) adds one term to an action-conditioned patch JEPA. It pushes apart the patches the robot changed and pulls together those it did not, without manual annotations. In held-out simulated houses, IC raises the AUC for &quot;did anything change while I was away?&quot; from 0.54 to 0.77 and beats all seven world-model baselines. On a balanced test where the new view alone carries no answer, only models that combine these pairs with an action-conditioned world model rise above chance (IC 0.64, a supervised loss on the same pairs 0.64). Choosing where to look again by IC&#39;s residual makes a robot&#39;s memory more accurate, closing 40% of the gap between random choice and an oracle. The gain carries over to an unseen simulator under darkness and dust (+0.28 AUC over DINOv3), to real kitchen videos (+0.17) and to training on 3,753 real robot episodes (+0.09). A world model&#39;s surprise is only as meaningful as the pairs it was trained to separate.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 指出现有世界模型的预测误差无法区分真实世界变化与光照/灰尘等干扰，提出机器人可免费获得的交互对比监督，将变化检测 AUC 从 0.54 提升到 0.77。</p>
+<hr>
+<h3 id="paper-7">7. COMB:A Factorized Object-Centric World Model, and What Its Structure Buys a Policy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48739" rel="noopener noreferrer" target="_blank">2612.48739</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>world_model</code> | <strong>Tags</strong>: world-model | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 32</p>
+<p><strong>Authors</strong>: Stefano Ferraro; Akihiro Nakano; Tal Daniel; Masahiro Suzuki; Yutaka Matsuo</p>
+<p><strong>Affiliation</strong>: Ghent University; The University of Tokyo; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Object-centric world models decompose scenes into entities, but each entity is typically represented by a single unstructured embedding. We study whether policy learning also benefits from a second decomposition, in which each entity is represented by named attributes such as position and appearance. This factorization can, in principle, support transfer to attribute combinations that were never observed during training. We introduce COMB, an object-centric world model with explicitly factorized per-entity latents, learned without attribute supervision and trained for online model-based RL in imagination. It achieves the highest or tied-highest return on eight 2D and 3D manipulation tasks and leads the baselines on held-out attribute combinations. To separate representation format from information content, we freeze COMB and insert an invertible map between its representation and the policy heads. The map preserves all information, changes only the coordinates in which it is expressed, and can be varied continuously. On 2D and 3D tasks with held-out position--colour combinations, entangling the attributes reduces return by 31-37% at a fixed budget, with larger losses at higher doses, and reduces held-out return by up to 30% at matched in-distribution skill. Linear scrambling produces no resolvable loss. These results suggest that, once entities are separated, policy learning benefits from making task-relevant attributes linearly readable; the effect therefore depends on both the representation and the head that reads it.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 提出实体属性分解的对象中心世界模型，可在无属性监督下在线基于模型 RL 训练，在 8 个 2D/3D 操作任务上取得最高或并列最高回报并提升未见属性组合泛化。</p>
+<hr>
+<h3 id="paper-8">8. AnthroVLA: Towards Human-Like Whole-Body Intelligence</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49157" rel="noopener noreferrer" target="_blank">2612.49157</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: VLA, embodied-ai | <strong>Categories</strong>: cs.RO, cs.AI, cs.CV | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Xuchuan Chen; Zekun Qi; Yintianrun Zhang; Ruixi Yu; Dairu Liu; Luyang Niu; Yuxuan Wan; Weiheng Liu; Zekai Li; Chenghuai Lin; Yingsheng Zhang; Zhuo Cao; He Wang; Li Yi</p>
+<p><strong>Affiliation</strong>: Tsinghua University; Peking University; Galbot</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion. Humans, in contrast, show whole-body intelligence (WBI): spatially, they coordinate the whole body to accomplish a task, and temporally, they move smoothly and continuously. We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI. Since a task constrains the body only through hand-object contact and foot placement, its high-level policy, System 1 (S1), predicts only the poses of the wrists and ankles and is pretrained on about 50,000 hours of egocentric human video. Its whole-body tracker, System 0 (S0), is trained once on over 4,000 hours of human motion and generates human-like motion for the rest of the body. Because a walking robot predicts each action chunk in a body frame that keeps moving while the chunk is executed and continued, anchored real-time chunking (A-RTC) executes each chunk in the frame in which it was predicted and transitions to the next without pausing. We show that this requires localization to be consistent between training and deployment, not accurate, so that leg odometry suffices. On a Unitree G1, AnthroVLA completes four loco-manipulation tasks, learned from 200 robot and 1,000 human demonstrations each, with a mean success rate of 82.5% and chains all four in one episode. Its motion is smoother than human teleoperation of the same robot, and A-RTC transitions between chunks as smoothly as within them, whereas common execution schemes jump about ten times more in simulation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出类人全身智能人形机器人系统，高层策略预测腕/踝位姿并由 4,000 小时人体动作训练的低层跟踪器执行，配合锚定实时分块在 Unitree G1 上取得 82.5% 平均成功率。</p>
+<hr>
+<h3 id="paper-9">9. Dobot Robotics: Lean Vision-Language Flow Matching for Whole-Body Humanoid Loco-Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47654" rel="noopener noreferrer" target="_blank">2612.47654</a> | <strong>Score</strong>: 8.4 (relevance 9 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: VLA, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Jingsheng Shi; Yakun Shi</p>
+<p><strong>Affiliation</strong>: Dobot</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Whole-body humanoid loco-manipulation from head-only egocentric RGB requires coordinating bipedal balance, bimanual reaching, and multi-finger contact over 180 s (50 Hz) without wrist cameras or privileged poses. Frontier humanoid VLAs often rely on large-scale external robot pretraining (e.g., &gt;100,000 h in Xiaomi-Robotics-1) or auxiliary world-model bridges, leaving open how far a single-GPU policy with zero external robot pretraining can reach. We present Dobot Robotics, a standalone vision-language flow-matching policy initialized solely from general-purpose Qwen3.5-4B (0 h external robot pretraining) and fine-tuned on official HumanoidDojo demonstrations (50 demos/task; Main-44: 3.37M frames = 18.74 h, ~5,336x or ~3.7 orders of magnitude fewer robot hours than &gt;100,000 h pretraining; both fine-tune on the same 50 official sim demos/task). Dobot Robotics pairs Qwen3.5-4B (unfrozen ViT, LoRA r=32, cross-layer fusion) with a 14-layer FP32 OT-CFM Action-Chunk DiT (d=768, H=32, 629.9M trainable / 4.84B total). Training-only Roll-JEPA (4x8 BPTT + dual-end action anchor) and ProgressHead add zero inference cost, while ContactGatedTacEncoder guarantees exact 0.0 zero-contact drift with WujiDex20SynergyHead. Deployment uses K=4 geometric-medoid 8-step Heun ODE sampling, a SONIC slew guard (r=4.2/s), and a strict-past ring buffer. On the complete official Main-40 800-episode protocol (40x20 at 180 s), one checkpoint (56.3 h on 1xB300) reaches 38.34% PS (95% CI [36.22, 40.58]) and 23.25% SR (186/800, [20.88, 25.62]), exceeding Fast-WAM PS (38.1%) and pi_0.5 (36.0% / 21.5%), leading Industry (46.12%), with 40/40 nonzero tasks (26/40 solved) and 0/800 falls (0/1,432 total). On Wuji-8 Tac-4, it reaches 30.44% PS / 25.0% SR (0.00 pp tactile drop). Six ablations quantify mono-bridge pruning, &gt;60 s solves (32.3%), medoid K=4, soup collapse (-10.52 pp), and length reweighting.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 仅从通用 Qwen3.5-4B 初始化、零外部机器人预训练的视觉-语言-流匹配全身人形策略，在 HumanoidDojo Main-40 上达到 38.34% PS 与 23.25% SR 并超越 pi_0.5。</p>
+<hr>
+<h3 id="paper-10">10. MEMI: Reverse-Engineering What Robots Should Remember</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48606" rel="noopener noreferrer" target="_blank">2612.48606</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 26</p>
+<p><strong>Authors</strong>: Sooyoung Ryu; Yinpei Dai; Yilun Du; Chelsea Finn; Yuejiang Liu</p>
+<p><strong>Affiliation</strong>: Seoul National University; University of Michigan; Harvard University; Stanford University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Long-horizon robotic tasks often require memory, yet identifying what information should be remembered remains a fundamental challenge. Existing approaches typically rely on human-written or model-generated annotations, such as textual summaries or visual keyframes. Unlike demonstrated actions, however, the memories underlying them are not directly observable, making such prescribed annotations potentially suboptimal as training targets. To address this, we introduce MEMI, a framework that casts robot memory modeling as an inverse problem: reasoning backward from demonstrated actions to infer the memories that support them. We constrain this underdetermined problem with three principles: (i) sufficiency, preserving the information needed to reproduce demonstrated actions; (ii) predictability, ensuring that memory can be reliably reconstructed from experience; and (iii) necessity, excluding information irrelevant to downstream actions. We instantiate MEMI using reasoning models in two complementary roles, each guided by its own prompt. An annotator model infers memory targets from complete demonstrations, and a policy model updates memory and predicts actions from its previous memory and current observation. By iteratively refining both prompts from the prediction errors, MEMI enables robot memory to self-improve beyond its initial supervision. Across 16 RoboMME, 5 MIKASA, and 2 real-world tasks, MEMI substantially boosts the performance of reasoning models on history-critical robotic manipulation. MEMI with GPT-6 Astra achieves 97.0% end-to-end success on RoboMME without a low-level controller and 99.4% when paired with one, nearly solving the benchmark for the first time.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 将机器人记忆建模为从演示动作反推的逆问题，用充足性、可预测性与必要性三原则训练推理模型自改进记忆，在 RoboMME 上端到端成功率达 97.0%。</p>
+<hr>
+<h3 id="paper-11">11. TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47800" rel="noopener noreferrer" target="_blank">2612.47800</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO, cs.LG | <strong>Pages</strong>: 44</p>
+<p><strong>Authors</strong>: Chak-Wing Mak; Zewen Yang; Xiaojie Zhang; Guanyu Zhu; Yuhan Rui; Yu-Kai Wang; Yinyu Wu; Chuyao Fu; Kuangzhi Ge; Shengjie Gao; Kevin Zhang; Xiaowei Chi; Yike Guo; Sirui Han; Shanghang Zhang</p>
+<p><strong>Affiliation</strong>: State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University; The Hong Kong University of Science and Technology; Muka Robotics</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Complex robotic manipulation requires interpreting visual scenes and reasoning over physical interactions whose consequences compound across steps, yet existing benchmarks largely focus on short-horizon skills where actions remain weakly coupled. We introduce TOWER, a physically grounded benchmark for contact-rich, long-horizon bimanual manipulation, in which actions alter object contacts, structural stability, and the feasibility of subsequent interactions. Built on repeatable Jenga structures, TOWER defines six configurable task families spanning bimanual coordination and tool use across twelve two- and three-layer configurations, with 6,000 teleoperated real and 6,000 scripted simulated demonstrations. A measurement-grounded Real2Sim pipeline calibrates scene geometry, camera views, robot dynamics, and contact friction to construct aligned simulated counterparts for scalable evaluation. Evaluating four policy architectures across 48 paired real-sim settings (960 human-scored rollouts), our progress and disturbance metrics uncover substantial partial completion (11.9%-77.5%) hidden by zero binary task success, lower progress in five of six tasks at greater height, and strong real-sim correspondence (Pearson r = 0.880, normalized MMRV 0.1217). TOWER provides a unified, reproducible testbed for studying how policies respond to interaction-induced structural change and supports systematic policy evaluation across reality and simulation. Project materials are available at <a href="https://tower-benchmark.com" rel="noopener noreferrer" target="_blank">https://tower-benchmark.com</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 构建基于可重复叠叠乐结构的接触丰富长程双臂操作基准，含 6,000 真实遥操作与 6,000 脚本仿真示范及 Real2Sim 对齐，揭示二元成功率掩盖的部分完成度差异。</p>
+<hr>
+<h3 id="paper-12">12. BasisMerge: Continual Merging of Vision-Language-Action Policies with Protected Singular Subspaces</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47872" rel="noopener noreferrer" target="_blank">2612.47872</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: VLA, embodied-ai | <strong>Categories</strong>: cs.RO, cs.LG | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Weidong Wang; Yifan Han; Ruojiang Bai; Lu Yin; Hanqing Wang; Weiyu Guo; Qianyi Cai; Keyu Zhu; Weiqing Shen; Wenzhao Lian</p>
+<p><strong>Affiliation</strong>: Shanghai Jiao Tong University; Xiamen University; The Hong Kong University of Science and Technology (Guangzhou); The Hong Kong University of Science and Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Merging multi-task vision-language-action (VLA) policies adapted from a common base lets a robot acquire new skills without jointly retraining its backbone on earlier demonstrations. Under a fixed rank budget, however, each new update can displace directions that earlier policies rely on. Even when a direction is preserved, the shared backbone&#39;s response along it may already differ from the response an earlier action head was trained to use. We propose BasisMerge, a framework that uses the accumulated update as the reference for merging and each source update as the reference for execution. During merging, BasisMerge protects the dominant left and right singular subspaces of the accumulated update. For these fixed subspaces, we derive the compatible residual that minimizes Frobenius reconstruction error within the remaining rank budget. To construct each execution branch, we use the source update&#39;s right singular vectors as input directions and retain the shared response wherever its weighted reconstruction cost is lower than the cost of suppressing it. A prototype router selects the resulting branch from the initial images and instruction. Extensive evaluations on LIBERO, LIBERO-Plus, RoboTwin 2.0, and real-world multi-task manipulation demonstrate that BasisMerge integrates skills into a shared weight update while maintaining strong performance across tasks, embodiments, and environments.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 提出用累积更新奇异子空间保护实现 VLA 策略持续合并，并保留各源更新执行分支与原型路由器，在多基准与真实多任务操作中维持跨任务/本体性能。</p>
+<hr>
+<h3 id="paper-13">13. PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47921" rel="noopener noreferrer" target="_blank">2612.47921</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai, VLA | <strong>Categories</strong>: cs.RO, cs.AI, cs.LG | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Yizhuo Wu; Bingxuan Li; Huan Zhang</p>
+<p><strong>Affiliation</strong>: University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models (VLMs) have recently shown strong promise for robot control, yet existing approaches rely on slow, coarse text-command generation. In this work, we demonstrate that the frozen VLM already encodes the intended arm trajectory in its hidden states prior to decoding. To read this trajectory hierarchically, we introduce PreMo-Tok, a prefix-executable, coarse-to-fine B-spline tokenization in which every prefix decodes into a complete trajectory. Probing through this representation reveals that deep hidden states capture both the destination and the global path of the intended motion. Executed directly, these trajectories achieve a success rate on LIBERO comparable to that of the VLM&#39;s own text commands. Building on these findings, we propose PreMo, which reads this coarse trajectory in a single prefill pass and lets a lightweight, geometry-conditioned policy supply the finer levels by continuing the same token sequence. On LIBERO, PreMo improves the success rate by 8.8 percentage points over the text-generating agent built on the same VLM and harness while reducing time to success by 54%. It also transfers zero-shot to unseen tasks and environments, including real-world manipulation, achieving a 93.3% success rate across four tasks on a physical robot.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 发现冻结 VLM 隐藏状态已编码目标手臂轨迹，提出前缀可执行 B 样条轨迹表示 PreMo-Tok 与轻量几何条件策略，LIBERO 成功率提升 8.8 点且真实机器人达 93.3%。</p>
+<hr>
+<h3 id="paper-14">14. CR-VLA: Compression-Robust Vision-Language-Action Models for Remote Deployment</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48262" rel="noopener noreferrer" target="_blank">2612.48262</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: VLA, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 9</p>
+<p><strong>Authors</strong>: Chang Wu; Yuqi Zhu; Gang He; Jiahao Shi; Guancheng Quan; Kepeng Xu; Weiran Wang</p>
+<p><strong>Affiliation</strong>: Xidian University; China Electronics Standardization Institute</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Under limited bandwidth, remotely deployed Vision-Language-Action (VLA) models often require visual compression to meet runtime frequency demands, which inevitably degrades perception and manipulation performance. To address this issue, we propose a Compression-Robust VLA (CR-VLA) for remote deployment, enabling fast adaptation to varying compression levels while preserving task performance. Specifically, we design a two-stage compression adapter, consisting of Compression Prior Extraction (CPE) and Compression-Aware Modulation (CAM). CPE employs a pretrained compression-adaptive extractor to derive a compact compression prior from compressed inputs and aligns it with the scale of the vision tokens. CAM uses these priors to refine visual tokens. During training, an auxiliary head aligns intermediate VLM features with their clean counterparts, efficiently improves the model&#39;s perception and understanding under compression. To enhance manipulation robustness, the compression prior is further injected into the action expert to guide correct action generation. Extensive experiments in both simulation and real-world settings demonstrate that CR-VLA maintains robust performance across varying compression levels while requiring substantially fewer task-specific training iterations.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 针对远程部署带宽受限提出压缩鲁棒 VLA，通过压缩先验提取与压缩感知调制适配不同压缩级别，在仿真与真实场景保持操作性能并减少任务微调迭代。</p>
+<hr>
+<h3 id="paper-15">15. Interject: Measuring the Value of Interrupting a Robot Policy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48327" rel="noopener noreferrer" target="_blank">2612.48327</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: VLA, embodied-ai | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 82</p>
+<p><strong>Authors</strong>: Ziying Song; Zejian Kang; Lei Yang; Lin Liu; Shaoqing Xu; Mingyu Ma; Helong Huang; Peiliang Wu; Caiyan Jia; Xiangru Huang; Chen Lv</p>
+<p><strong>Affiliation</strong>: Nanyang Technological University; Zhejiang University; Westlake University; Dalian University of Technology; University of Macau; Northwestern Polytechnical University; Yanshan University; Beijing Jiaotong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A language model can correct a vision-language-action (VLA) policy at run time, but an episode that succeeds after a correction does not show that the correction helped. The policy may have recovered on its own, and the supervisor may only know its tasks. We introduce Interject, a protocol that measures what an interruption adds to a frozen VLA. From one simulator state it runs every correction and an uninterrupted continuation under the same deadline, and credits only the margin over a second, fresh continuation. In closed loop it pairs whole episodes from the same start and adds a task lookup and held-out tasks as controls. For three policies on LIBERO-PRO, RoboCasa365 and RoboTwin 2.0, these controls change which interventions look useful. On LIBERO-PRO, repositioning the gripper gains 9.0 points at likely failures but costs 38.3 at likely successes. At stalls where the policy fails 74% of the time, it changes success by -2.4 points [-8.3, 4.2]. On RoboCasa365, a stall rule turns 180 failures into successes, yet in 109 of them it never acted. On 2,048 shared LIBERO-PRO starts, supervisors trained with the task succeed 6.4 points more often [2.6, 10.2] than those trained without it. No controller reliably beats a task lookup that judges no image but, on LIBERO-PRO, knows the perturbation type. A supervisor should be credited only with what it adds to letting the robot continue and to knowing the task.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 提出测量打断 VLA 策略净增益的配对协议与对照，揭示多个策略/基准中修正收益受自身恢复与任务先验混淆，强调只能归因于额外贡献。</p>
+<hr>
+<h3 id="paper-16">16. When the Robot&#39;s Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48454" rel="noopener noreferrer" target="_blank">2612.48454</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai, VLA | <strong>Categories</strong>: cs.RO, cs.CV | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Xiyue Xu; Xuanhan Wang; Taotao Lu; Duo Peng; Pengpeng Zeng; Ying Cheng; Peng-Fei Zhang; Yinjie Lei; Jingkuan Song</p>
+<p><strong>Affiliation</strong>: Tongji University; Sichuan University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Robot foundation models (RFMs) have made remarkable progress in general-purpose robotic manipulation, yet our empirical analysis shows that such models acquire object-anchored visual shortcuts, driven by the frequent co-occurrence of affordance-rich objects with contact-rich actions in training data. In open-world settings, these objects often appear only as task-irrelevant distractors, capturing attention and degrading manipulation sharply.To address this issue, we introduce COPC (Contact-Object Preference Calibrator), a training-free plug-in for any RFM that redirects robot from contact-object preference to the instructed target, counteracting adverse effect of learned shortcuts, with no retraining required. Specifically, COPC first probes a RFM with semantically inconsistent language prompts and treats the regions that remain highly activated in RFM across all prompts as shortcut candidates, since no instruction alone can account for that activation. Then, semantic grounding of the instruction-referred region supplies the counter-evidence of what the task actually needs. Guided jointly by this candidate saliency and task-grounded evidence, COPC suppresses the biased response and redirects robot from visual shortcuts to task-relevant objects. Experiments on mainstream RFMs, including vision-language-action models (VLAs) and world-action models (WAMs), show that COPC reduces shortcut-driven attention and significantly improves robustness of existing RFMs in simulation and real-world scenes for reliable robot control.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 诊断机器人基础模型中的物体锚定视觉捷径并提出免训练插件，通过语义不一致提示定位捷径区域并用任务语义反证重定向注意，提升仿真与真实场景鲁棒性。</p>
+<hr>
+<h3 id="paper-17">17. RoboDB: Retrieval-Augmented Robot In-Context Learning from Internet Demonstrations</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48582" rel="noopener noreferrer" target="_blank">2612.48582</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO, cs.IR | <strong>Pages</strong>: 20</p>
+<p><strong>Authors</strong>: Wenqi Jiang; Qi Wen</p>
+<p><strong>Affiliation</strong>: National University of Singapore</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Frontier models such as GPT-6 Astra and Claude Opus 5.6 have shown strong robotics capabilities, controlling real robots directly without robot-specific training. While they already perform well on simple tasks, recent work shows that on more complex tasks they benefit from in-context learning with demonstrations of the same task, collected beforehand on the same robot in the same scene. In this paper, we show that robots can instead benefit from experience retrieved from internet-scale robot data, an approach we call Robot RAG. Specifically, we build RoboDB, a database that cleans and indexes robot episodes from more than 11K datasets on Hugging Face. At execution time, a robot-use agent (RUA) queries RoboDB with its task instruction and a photo of its scene, and selects the useful ones among the retrieved episodes, which were recorded on other robots. It then reasons about how this experience carries over to its own scene before it acts. On several real-world tasks with an SO-101 arm, demonstrations retrieved from the internet significantly improve task success, from 47% to 67%, and raise the mean progress score from 70 to 84.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 构建索引 11K+ Hugging Face 机器人数据集的 Robot RAG 数据库，使机器人使用智能体从互联网示范检索并推理迁移经验，真实 SO-101 任务成功率从 47% 提升至 67%。</p>
+<hr>
+<h3 id="paper-18">18. ICLDuo: Dual-System Robotic In-Context Learning via Human-to-Robot Video Translation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48670" rel="noopener noreferrer" target="_blank">2612.48670</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>embodied</code> | <strong>Tags</strong>: embodied-ai | <strong>Categories</strong>: cs.RO, cs.AI | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Ziyu Wei; Ziqin Wang; Liyao Wang; Yulu Gao; Bo Wang; Zhigang Li; Si Liu</p>
+<p><strong>Affiliation</strong>: Beihang University; Huawei Technologies Ltd., Beijing</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Recently, human demonstration videos have gained attention in robot learning for their ability to capture hand-object interactions at scale. A promising application is robotic in-context learning, where videos provide richer task specifications than language alone. However, end-to-end policies often require costly human-robot video pairs with action labels, while agent-based systems can lose motion detail when converting demonstrations into text or action plans. We introduce ICLDuo, a dual-system framework for robotic in-context learning that comprises two modules. Given the robot&#39;s initial observation, ICLDuo-Brain translates a human demonstration into a scene-aligned robot reference video, while ICLDuo-Act uses this reference and live observations to jointly predict future frames and action chunks. Separating video translation from action prediction allows Brain to learn from human-robot video pairs and Act from robot video-action trajectories. We also introduce SceneDuo, a dataset with multiple tasks sharing the same initial scene, to encourage demonstration following. On seven unseen RoboTwin tasks, ICLDuo achieves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60.05</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">60.05\%</annotation></semantics></math></span> mean success, exceeding the strongest baseline by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13.10</mn></mrow><annotation encoding="application/x-tex">13.10</annotation></semantics></math></span> percentage points. On three real-world tasks evaluating grounding, trajectory understanding, and instruction following, it improves success over the strongest baseline by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40.0</mn></mrow><annotation encoding="application/x-tex">40.0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn></mrow><annotation encoding="application/x-tex">10.0</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33.3</mn></mrow><annotation encoding="application/x-tex">33.3</annotation></semantics></math></span> percentage points, respectively. Ablations show complementary pretraining gains and benefits of robot-video conditioning over text and direct human-video inputs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 提出双系统机器人上下文学习框架，Brain 将人类演示翻译为场景对齐机器人参考视频，Act 联合预测未来帧与动作块，在 7 个 RoboTwin 任务上平均成功率 60.05% 领先 13.10 点。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-31">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>

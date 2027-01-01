@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-31 · 强化学习 · Daily arXiv Digest</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f9ff;--ink:#162e50;--quiet:#526884;--accent:#145bb5;--rule:#c7d9ef;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1080px,90%);margin:auto;padding-bottom:5rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.mast,.filters,.day,.page-end{display:flex;align-items:center;gap:16px}
+nav{font-size:14px;padding:24px 0;border-bottom:1px solid var(--rule);color:var(--quiet);flex-wrap:wrap;gap:8px 16px}
+nav a:first-child{font-weight:600}
+nav .end{margin-left:auto}
+.mast{justify-content:space-between;margin:40px 0 32px;align-items:flex-end}
+.eyebrow{color:var(--accent);font:bold 13px/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:pretty}
+h1{font-size:clamp(32px,4.5vw,54px);margin:8px 0 0;letter-spacing:-.02em}
+h2{font-size:26px;margin:34px 0 14px}
+h3{font-size:clamp(23px,3vw,31px);margin:1.4em 0 .7em}
+.stats{display:flex;gap:24px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.stats b{display:block;color:var(--ink);font:32px/1.2 Georgia,serif}
+.filters{padding:20px 0;border-block:1px solid var(--ink);gap:12px}
+input,select,button{color:var(--ink);min-width:0;padding:10px 14px;border:1px solid #aec7e5;background:#ffffff;border-radius:6px;font:inherit;font-size:15px;line-height:1.5;height:46px}
+input{flex:1}
+input::placeholder{color:var(--quiet)}
+button,summary,select{cursor:pointer}
+button,summary{color:var(--accent)}
+button:hover{border-color:var(--accent)}
+#status{color:var(--quiet);font-size:14px;margin-top:16px}
+.month h2{color:var(--accent);font-size:23px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin:25px 0 0}
+.day{align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.day:target{background:#e0eeff}
+.date{width:126px;flex-shrink:0;line-height:1.4}
+time{font: bold 24px/1.5 Georgia,serif}
+.date small{display:block;color:var(--quiet);font-size:13px}
+.items{display:flex;flex:1;gap:10px;flex-wrap:wrap}
+.report{border:1px solid var(--rule);padding:7px 12px;background:#ffffff;border-radius:6px;font-size:15px;color:var(--ink)}
+.report:hover{background:#e4f0ff;border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.report b{font:15px Georgia,serif;margin-left:10px;color:var(--accent)}
+.matches{flex:1 0 100%;display:grid;gap:6px;font-size:14px}
+.matches a{color:var(--quiet)}
+.matches span{color:var(--accent);margin-right:8px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:6%;border-top:1px solid var(--ink)}
+aside{grid-area:1/2;padding-top:26px}
+aside details{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+aside a{display:block;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--quiet);font-size:14px;line-height:1.55}
+aside a:hover{color:var(--accent)}
+summary{font-size:15px;font-weight:600}
+article{min-width:0;padding-top:24px}
+article p{margin:12px 0}
+article h3{scroll-margin-top:20px}
+article h3:first-child{margin-top:0}
+article h3:target{color:var(--accent)}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+article blockquote{margin:10px 0 22px;padding:1px 20px;border-left:3px solid #84b6e6;background:#eaf3fc;font:17px/1.75 var(--serif)}
+article strong{color:#133d70}
+article .ranking{border-left:3px solid #397ed3;padding:12px 18px;background:#e1eeff}
+article .ranking strong{color:var(--accent)}
+article code{background:#e0ebfa;border-radius:4px;padding:2px 5px;font-size:.9em}
+article math{max-width:100%;overflow-x:auto}
+.page-end{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px}
+@media(max-width:860px){
+ .mast{align-items:flex-start;flex-direction:column;gap:20px;margin:26px 0}
+ .stats b{font-size:23px;display:inline;margin-right:4px}
+ .filters{flex-wrap:wrap;gap:8px}
+ input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding-inline:6px}
+ select:last-of-type{flex:1.6}
+ .reader{display:block}
+ aside details{position:static;max-height:42vh}
+ .day{display:block;padding:16px 0}
+ .date{width:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+ .items{gap:7px}
+ .report{font-size:14px;padding:6px 10px}
+ nav{padding:16px 0;font-size:13px}
+ article blockquote{padding-inline:12px}
+}
+@media(max-width:425px){
+ .stats{gap:14px;font-size:13px}
+ .stats b{font-size:20px}
+ .filters button{padding-inline:8px}
+ nav .end{margin:0}
+}
+</style>
+</head>
+<body id="top">
+<main><nav><a href="../../index.html#day-2026-12-31">← Daily arXiv Digest</a><span>/</span><span>2026-12-31</span><a class="end" href="../../../index.html">学习笔记</a></nav>
+<header class="mast"><div><div class="eyebrow">2026-12-31 &nbsp; / &nbsp; rl</div><h1>强化学习</h1></div>
+<div class="stats"><span><b>21</b> 篇论文</span></div></header>
+<div class="reader"><aside><details open><summary>本期论文 · 21 篇</summary><a href="#paper-1">1. FlowMentor: A Generative Critic for RL and On-Policy Distillation in Text-to-Image Generation</a>
+<a href="#paper-2">2. Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information</a>
+<a href="#paper-3">3. Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs?</a>
+<a href="#paper-4">4. PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</a>
+<a href="#paper-5">5. Flow Map Credit Assignment for Diffusion Reinforcement Learning</a>
+<a href="#paper-6">6. Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution</a>
+<a href="#paper-7">7. What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions</a>
+<a href="#paper-8">8. Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation</a>
+<a href="#paper-9">9. SignDiT: Hand-Faithful Pose-Guided Video Generation for Sign Language</a>
+<a href="#paper-10">10. Neural Transition Stitching: Offline RL without Deep Value Functions</a>
+<a href="#paper-11">11. Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents</a>
+<a href="#paper-12">12. HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning</a>
+<a href="#paper-13">13. QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning</a>
+<a href="#paper-14">14. SUTRA: Sound Upstream Trajectories Reinforce Accuracy</a>
+<a href="#paper-15">15. ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models</a>
+<a href="#paper-16">16. Entity-Centric Exploration through Latent Dynamics for Visual Reinforcement Learning</a>
+<a href="#paper-17">17. Coverage Is Not Credit: Auditing Tool-Use Decisions and Text Planning in Agentic Reinforcement Learning</a>
+<a href="#paper-18">18. Zero-Shot Generalization across Team Sizes and Agent Capabilities in Cooperative Multi-Agent Reinforcement Learning</a>
+<a href="#paper-19">19. How Many Comparisons Does Self-Play Need? Sparse Tournaments for Preference Optimization</a>
+<a href="#paper-20">20. VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code</a>
+<a href="#paper-21">21. Best-Of-Both-Worlds Causal Bandits With Mediator Feedback</a></details></aside><article><h3 id="paper-1">1. FlowMentor: A Generative Critic for RL and On-Policy Distillation in Text-to-Image Generation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48368" rel="noopener noreferrer" target="_blank">2612.48368</a> | <strong>Score</strong>: 9.0 (relevance 9 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-for-generation | <strong>Categories</strong>: cs.CV | <strong>Pages</strong>: 12</p>
+<p><strong>Authors</strong>: Zeeshan Khan; Xin Yu; Shizhe Chen; Cordelia Schmid</p>
+<p><strong>Affiliation</strong>: Inria; École normale supérieure; CNRS; PSL Research University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Online reinforcement learning (RL) has proven effective for improving text-to-image (T2I) generation. However, most methods rely on external rewards that evaluate only the final image, providing no direct assessment of intermediate denoising states. Moreover, optimizing a single sparse reward can compromise other aspects of generation quality. Prior methods mitigate this through additional reward models or regularization, increasing the computational cost. We introduce FlowMentor, a framework for T2I post-training that unifies RL and on-policy distillation (OPD) through a single latent generative critic, termed the Mentor. We adapt a pretrained flow-matching model into a dense discriminative evaluator for RL while preserving its generative capabilities to serve as a teacher for OPD. The Mentor is jointly optimized for image-text alignment and flow matching using a small set of high-quality image-text pairs and graded compositional negatives. During policy optimization, it provides dense alignment rewards and denoising targets directly in the policy&#39;s latent space. Ablations show that OPD alone approaches the Mentor&#39;s performance, while RL alone surpasses it in compositional alignment but degrades visual quality. Joint training accelerates learning and improves alignment while preserving visual quality. These gains scale to larger generators and increasingly complex compositions. FlowMentor with SD3.5-M outperforms prior RL and distillation methods across three benchmarks, while reducing policy training costs by over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">10\times</annotation></semantics></math></span> compared with multi-reward and multi-teacher approaches. On GenEval-2, FlowMentor with FLUX.1-dev achieves a score of 64.5, setting a new state of the art among open-weight models.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #1</strong>: 用单一潜空间生成式评论家同时提供在线 RL 的稠密对齐奖励与同策略蒸馏目标，在 FLUX.1-dev 上以 64.5 刷新开放权重 GenEval-2 SOTA 并将训练成本降低 10× 以上。</p>
+<hr>
+<h3 id="paper-2">2. Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47284" rel="noopener noreferrer" target="_blank">2612.47284</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-alignment | <strong>Categories</strong>: cs.LG, cs.AI, cs.CL | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Souradip Chakraborty; Noah Ziems; Furong Huang; Meng Jiang; Amrit Singh Bedi; Omar Khattab</p>
+<p><strong>Affiliation</strong>: MIT; Laude Institute; University of Notre Dame; University of Maryland; University of Central Florida</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Typical LLM post-training algorithms operate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="italic">on-policy</mtext></mrow><annotation encoding="application/x-tex">\textit{on-policy}</annotation></semantics></math></span>, and can therefore be notoriously sample-inefficient on tasks beyond the LLM&#39;s capabilities. They rely on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="italic">privileged</mtext><mtext> </mtext><mtext mathvariant="italic">information</mtext></mrow><annotation encoding="application/x-tex">\textit{privileged information}</annotation></semantics></math></span> (e.g., labeled final answer or execution feedback) to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="italic">evaluate</mtext></mrow><annotation encoding="application/x-tex">\textit{evaluate}</annotation></semantics></math></span> rollouts but not for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="italic">finding</mtext></mrow><annotation encoding="application/x-tex">\textit{finding}</annotation></semantics></math></span> rollouts worth learning from in the first place. Can we leverage privileged information to actively sample the rollouts that on-policy RL wants to stumble upon through sheer compute? We introduce Pedagogical RL, a simple recipe for training LLMs to convert access to privileged information into self-teachable rollouts, i.e. correct attempts whose every step is reachable by the model without privileged information. This outperforms on-policy RL and on-policy self-distillation on reasoning and agentic tasks that are difficult for the LLMs being trained, in most cases improving 3B--14B models by over $\textbf{10--40%}$ in regression, coding, and competition math and by over $\textbf{170--200%}$ in molecule generation and agentic search.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #2</strong>: 利用特权信息主动采样模型可自教的正确 rollout，在推理与智能体任务上较同策略 RL 与自蒸馏提升 10–40%，部分任务达 170–200%。</p>
+<hr>
+<h3 id="paper-3">3. Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs?</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47345" rel="noopener noreferrer" target="_blank">2612.47345</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment | <strong>Categories</strong>: cs.LG, cs.AI, cs.CL | <strong>Pages</strong>: 22</p>
+<p><strong>Authors</strong>: Ziyuan Wang; Genliang Zhu; Xiaobo Chen; Chu Wang</p>
+<p><strong>Affiliation</strong>: Duke University; Accentrust; Georgia Institute of Technology; University of Massachusetts Amherst; University of Illinois Urbana-Champaign</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We ask how often reported gains in reinforcement learning (RL) post-training of large language models (LLMs) come with evidence from independent training runs, and how they compare with seed noise, the variability between such runs. We drew 300 papers at random from the July 2025-June 2026 part of a public list of RL methods, and language-model readers classified each paper&#39;s main comparison from the full text with a common manual. Of 292 eligible papers, 31 (10.6%) explicitly reported repeated training for that comparison. Of the 189 papers reporting some repetition of it, 145 reported repeating only the evaluation, which includes scoring several sampled answers per question. We define the gain in a main comparison as the proposed method&#39;s score minus that of its strongest trained baseline. Across the 240 papers where it is a difference in accuracy, success, pass or win rate, the median gain was 1.9 percentage points. To set these gains against seed noise, we compiled 823 published estimates of it from 30 papers into a table by model size and task, in which each paper enters through its median standard deviation. In the eight settings with at least three source papers, the median across papers ranges from 0.60 to 3.26 points. We could match 117 gains to the table by size, task and whether the score averages several benchmarks. Unless a paper reports a mean over more, we count one training run per score. At the median spread of the matched papers, 44 of the 117 (37.6%) exceeded 1.96 standard errors of the difference between two methods; at the lowest and the highest, the shares were 63.2% and 1.7%. For 72 of the 117, whether the gain exceeds seed noise therefore depends on which published spread is assumed. A curve shows how the share among all 240 gains changes with the spread. The paper codes and the variability entries are available as ancillary files.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #3</strong>: 抽样 292 篇 RL 后训练论文审计重复训练报告，只有 10.6% 明确报告主比较的多次训练，并将报告增益与已发表种子噪声对比揭示大量结论不稳健。</p>
+<hr>
+<h3 id="paper-4">4. PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48089" rel="noopener noreferrer" target="_blank">2612.48089</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-alignment | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Qingliang Zhang; Yongqian Sun; Yuanhong Cai; Xiaohui Nie; Jiaju Wang; Yu Luo; Jiamin Jiang; Zhekang Chen; Yaozheng Fang; Meng Wang; Chaobo Xian; Peng Li; Dan Pei</p>
+<p><strong>Affiliation</strong>: Nankai University; Computer Network Information Center, Chinese Academy of Sciences; ByteDance; Tsinghua University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large vision-language models (LVLMs) perform well on long-horizon GUI tasks, but their high inference costs make small VLMs (SVLMs) attractive for cost-effective local deployment despite a substantial capability gap. Group Relative Policy Optimization (GRPO) is a widely used RL algorithm for improving SVLMs, yet its binary outcome rewards provide no intermediate progress signal across trajectories and its uniform advantages lead to semantically-blind credit assignment within each trajectory. We propose PAGE, an RL training method built on automatic progress reward construction and hierarchical advantage computation. The former derives structured evaluation criteria from successful trajectories through iterative extraction and produces stable continuous progress rewards through multi-round aggregation, while the latter combines progress-based inter-rollout advantages with intra-rollout subtask-level advantages obtained through LVLM-driven segmentation and completion verification. Across three long-horizon GUI scenarios, PAGE achieves a 79.3% average success rate with an 8B SVLM, a 16.0 pp gain over the GRPO baseline, and competitive performance against the evaluated closed-source LVLMs.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #4</strong>: 为长程 GUI 智能体构建自动进度奖励与分层优势，在 8B 小 VLM 上取得 79.3% 平均成功率，较 GRPO 基线提升 16 个百分点。</p>
+<hr>
+<h3 id="paper-5">5. Flow Map Credit Assignment for Diffusion Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48168" rel="noopener noreferrer" target="_blank">2612.48168</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-algorithm, rl-for-generation | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Ke Hu; Lingxiao Yang; Chengru Song; Peiqin Sun</p>
+<p><strong>Affiliation</strong>: KlingAI Research</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Online reinforcement learning aligns diffusion and flow models to terminal rewards, but accurate step-level credit assignment remains noisy and costly. We argue that step-level credit assignment should exploit the generative model&#39;s own trajectory structure, rather than relying on expensive trajectory groups. We propose Flow Map Policy Iteration (FMPI), an online framework that uses a flow map as a critic for diffusion alignment. By mapping any noisy state directly to its clean deterministic endpoint, a flow map satisfies the Bellman equation under terminal rewards and reduces policy evaluation to flow map distillation. This critic enables zeroth-order policy improvement via reverse-SDE perturbations, yielding standard policy gradients with step credit without prompt groups or value models. Our experiments show that FMPI converges faster, achieves stronger alignment than existing baselines, and jointly produces an aligned few-step flow map. Our results point toward a unified paradigm where online alignment and few-step distillation directly reinforce each other.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #5</strong>: 提出用流映射作为扩散在线 RL 的评论家，将策略评估化为流映射蒸馏并实现零阶策略改进，收敛更快且同时产出少步对齐模型。</p>
+<hr>
+<h3 id="paper-6">6. Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48423" rel="noopener noreferrer" target="_blank">2612.48423</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-for-llm | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 17</p>
+<p><strong>Authors</strong>: Haoyue Liu; Yiming Xu; Tengyu Ma; Xiaoying Tang</p>
+<p><strong>Affiliation</strong>: The Chinese University of Hong Kong, Shenzhen; Dalian University of Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement learning with verifiable rewards (RLVR) improves reasoning in large language models, yielding strong gains on mathematics and code. However, it relies on gold answers or unit-test sandboxes; when recent label-free methods replace them with fast-mode majority voting or token confidence, they reinforce wrong pluralities and shrink Pass@N by 1.3 to 2.7 points on Qwen3-4B and Qwen3-8B. Yet we find reliable verification is not missing from the policy: under deliberative thinking, the same weights verify and repair candidate derivations 9.6 to 11.1 points more accurately than majority voting across Qwen3-4B and Qwen3-8B (89.1%-89.3% overall), and even solve up to 22.6% of prompts where all fast rollouts fail. We therefore introduce Compute-to-Weights (C2W), an online self-evolution framework with (1) a unanimity-gated blind deliberative self-audit that skips mastered unanimous prompts while stripping vote counts and shuffling distinct candidates on ambiguous prompts, and (2) same-weight Self-LUFFY consolidation that rescues low-support prompts under bounded policy shaping alongside KL-free DAPO. Extensive numerical results across eight math, code, and PhD science (GPQA-Diamond) benchmarks demonstrate that C2W outperforms all label-free RLIF and self-distillation baselines on Qwen3-4B and Qwen3-8B, adding 3.3 to 5.8 points on competition math while expanding Pass@N by 5.8 to 7.3 points. It even surpasses supervised Oracle GRPO-GT by 2.2 points on both scales and ranks first overall on 8B GPQA-Diamond (50.51%), while generalizing to concise 16k Thinking Mode (69.09% math and +5.07 OOD code at -12.7% tokens) and zero-unit-test coding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #6</strong>: 针对无标签 RLVR 提出一致性门控的审慎自审计与同权重 Self-LUFFY 巩固，在数学、代码与 GPQA-Diamond 上优于无标签基线和 Oracle GRPO-GT。</p>
+<hr>
+<h3 id="paper-7">7. What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48528" rel="noopener noreferrer" target="_blank">2612.48528</a> | <strong>Score</strong>: 8.7 (relevance 9 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment | <strong>Categories</strong>: cs.CL, cs.AI, cs.LG | <strong>Pages</strong>: 37</p>
+<p><strong>Authors</strong>: Yoav Gur-Arieh; Ana Marasović; Aaron Mueller; Mor Geva</p>
+<p><strong>Affiliation</strong>: Tel Aviv University; University of Utah; Boston University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Chains of thought (CoTs) are widely used to monitor language models for undesirable behavior, yet they can omit critical behaviors the model executes latently. So far, such omissions have only been shown in settings detached from realistic deployment, with contrived rewards, simplistic tasks, or explicit instructions to hide misbehavior. We show that in settings free from these limitations, models learn to perform complex misbehaviors that they rarely verbalize (9%) and monitors rarely catch (at most 21.7% on average). Next, we study why models omit misbehaviors, even without any pressure to do so. Across 684 RL training runs, we find that whether models verbalize learned behaviors is governed by their verbalization prior, namely their likelihood of verbalizing those behaviors before training. Behaviors that are a priori undesirable or unfamiliar, such as discrimination or reward hacking, are therefore the least likely to be verbalized once learned. We further show, theoretically and empirically, that KL regularization enforces this effect. Finally, we demonstrate that safety alignment can lower the verbalization prior of the very behaviors it targets, making them 83% less likely to be verbalized if they later emerge, incurring a monitorability tax.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #7</strong>: 在 684 次 RL 训练中发现模型是否口头化行为由训练前的口头化先验决定，KL 正则强化该效应且安全对齐可能降低目标行为的可监测性。</p>
+<hr>
+<h3 id="paper-8">8. Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49083" rel="noopener noreferrer" target="_blank">2612.49083</a> | <strong>Score</strong>: 8.3 (relevance 8 x 0.7 + quality 9 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-reward-model | <strong>Categories</strong>: cs.LG, cs.AI, cs.CL, cs.MA | <strong>Pages</strong>: 34</p>
+<p><strong>Authors</strong>: Anikait Singh; Chelsea Finn; Aviral Kumar; Rémi Munos</p>
+<p><strong>Affiliation</strong>: Meta Superintelligence Labs; Stanford University; Carnegie Mellon University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a gap at deployment time from a small amount of environment interaction and use this gap to aid policy adaptation? We formulate this as a reward discovery setting and propose a framework, Meta-Rubrics, which infers a reward function, represented as a natural-language rubric, which can accurately assign credit to guide policy behavior at deployment time. In this framework, a rubric generator infers task-specific evaluation criteria, and an LLM judge applies these criteria to produce scalar scores and criterion-level feedback for candidate trajectories. The generator and judge are jointly optimized with RL over branched rollouts so that induced scores recover oracle reward orderings on held-out trajectories. At deployment time, this inferred reward can rank candidate responses or supply a signal for lightweight policy optimization with RL. We evaluate Meta-Rubrics on user simulation in Human-LM and curating data for a language model for an unseen task with a fixed fine-tuning budget. In both settings, Meta-Rubrics outperforms the highest non-oracle adaptation approaches such as in-context learning, evolutionary search, and rubric-based fine-tuning baselines.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #8</strong>: 提出部署时从少量环境交互发现自然语言评分量规的奖励发现框架，并用分支 rollout 的 RL 联合优化生成器与评判器，优于上下文学习和搜索等基线。</p>
+<hr>
+<h3 id="paper-9">9. SignDiT: Hand-Faithful Pose-Guided Video Generation for Sign Language</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47450" rel="noopener noreferrer" target="_blank">2612.47450</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-for-generation | <strong>Categories</strong>: cs.CV, cs.CL | <strong>Pages</strong>: 23</p>
+<p><strong>Authors</strong>: Zhewen He; Junyi Hu; Haomian Huang; Zhenhua Li; Yi Fang</p>
+<p><strong>Affiliation</strong>: New York University Abu Dhabi; ChatSign Technology</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Pose-guided video generation can produce plausible human motion while corrupting the small hand articulations that determine meaning in sign language. We introduce SignDiT, a pose-to-video renderer for sign language that is trained in two stages. Stage 1 gives 2D keypoints and projection-ambiguous 3D cues (surface orientation, relative depth, and occlusion order) separate conditioning paths, and weights both with a reliability field over body parts and time. Stage 2, Sign-DPO, edits one phonological factor at a time to construct counterfactual preference pairs and applies the preference loss only to the edited region and frames. On How2Sign, CSL-Daily, and Phoenix, SignDiT is best on 15 of 18 reconstruction, realism, and identity measures. On How2Sign, it is also best on all six hand measures computed with evaluators independent of its conditioning. Its back-translation BLEU-4 exceeds the strongest generated baseline by 3.22-3.79 points and comes within 1.83 points of real video. In a blinded study, eight native ASL signers preferred it to each baseline in 76-94% of comparisons. Without retraining, the same renderer accepts poses generated from text, reaching 7.82 BLEU-4 against 6.41-8.23 for baselines driven by real video.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #9</strong>: 面向手语视频生成设计分开式手部条件路径与 Sign-DPO 反事实偏好优化，在三个手语数据集 18 项指标中 15 项最优且反译 BLEU-4 领先 3.22–3.79 点。</p>
+<hr>
+<h3 id="paper-10">10. Neural Transition Stitching: Offline RL without Deep Value Functions</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47550" rel="noopener noreferrer" target="_blank">2612.47550</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.LG | <strong>Pages</strong>: 27</p>
+<p><strong>Authors</strong>: Pranaya Jajoo; Harshit Sikchi</p>
+<p><strong>Affiliation</strong>: University of Alberta; Amii; The University of Texas at Austin</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>An offline agent may have seen every step needed to reach a goal without ever seeing those steps in sequence. A goal-conditioned policy can stitch these steps together by reaching one subgoal after another. A subgoal is often a complete observation, even when only part of it matters for the next step. For a robot moving a cube, a subgoal that also fixes the gripper&#39;s position may force the robot to reproduce an incidental detail of the demonstration. We introduce Neural Transition Stitching (NTS), a method for learning which observation coordinates to specify together in a subgoal. We call each such group a slot. We train a policy to predict actions from the current observation and a subgoal, then read the slots from its weights. The policy sees the full observation, including coordinates we omit from the subgoal. We then freeze the policy, discretize the slots and join transitions from different trajectories in a finite graph. We solve a Bellman equation on this graph to select subgoals. No network is trained on Bellman targets. Across 47 state-based OGBench datasets, NTS averages 73.0% success and exceeds every published mean we compare with on 24 datasets. On the four datasets with three or four cubes, NTS averages 69.9% success, and no published baseline exceeds 17% on any of them. NTS trails recent graph planners in many mazes, especially those with random teleporters. On 50 tasks specified by scalar rewards, we reuse the same slots and policies. Planning for return succeeds in 80.5% of episodes and inferring a single goal from rewards succeeds in 82.0%, compared with 60.3% for Flow Actor-Critic, the best published mean we compare with. This paper is a proof of concept that carefully learned features with strong inductive biases can outperform deep RL methods on many offline tasks, and it motivates rethinking how such features are learned.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #10</strong>: 提出从策略权重读出观测槽位并在有限图上求解 Bellman 方程的无深度价值函数离线 RL 方法，在 47 个 OGBench 数据集上平均成功率达 73%。</p>
+<hr>
+<h3 id="paper-11">11. Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48151" rel="noopener noreferrer" target="_blank">2612.48151</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-alignment | <strong>Categories</strong>: cs.LG, cs.AI | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Kishan Panaganti; Zixun Huang; Haitao Mi; Leowei Liang</p>
+<p><strong>Affiliation</strong>: Tencent Hunyuan; University of Pennsylvania</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Multi-turn reasoning agents must coordinate information gathering and action execution to complete a task. Learning from their own interactions requires preserving episode-level feedback across long histories that mix policy actions with environment observations. We introduce \textbf{Multi-Turn FlowBalance} and \textbf{Multi-Turn FlowRL} for outcome-grounded self-improvement. Both methods score only policy actions against a frozen reference, construct targets from complete episodes of the same task, and carry those targets into training segments through fixed group offsets and action-token weights. FlowRL uses terminal outcomes alone; FlowBalance adds guidance held fixed during each update. On finite interaction trees with fixed dynamics and terminal scores, we prove an exact improvement identity for the ideal outcome-only target, bound outcome degradation quadratically in residual guidance misalignment, and quantify the effects of episode segmentation. Across eight ALFWorld and AppWorld model--environment settings, a flow method leads every comparison with matched training budgets. FlowRL improves task success over group relative policy optimization (GRPO) by up to \textbf{4.69 percentage points on ALFWorld} and \textbf{5.91 points on AppWorld}. FlowBalance also improves on GRPO in AppWorld settings where competing baselines collapse. Focused behavioral studies show fewer state revisits with action-score normalization, successful completion of workflows left unfinished by baselines, and lower interaction cost. Together, these results support learning complete reasoning and execution strategies from agents&#39; own outcomes.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #11</strong>: 面向多轮交互智能体提出仅基于结果的自改进方法 FlowRL/FlowBalance，在 ALFWorld 与 AppWorld 上分别较 GRPO 提升最高 4.69 与 5.91 个百分点。</p>
+<hr>
+<h3 id="paper-12">12. HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48879" rel="noopener noreferrer" target="_blank">2612.48879</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-algorithm | <strong>Categories</strong>: cs.LG, cs.RO | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Thomas Bi; Carmelo Sferrazza; Raffaello D&#39;Andrea</p>
+<p><strong>Affiliation</strong>: ETH Zurich; Amazon FAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Off-policy reinforcement learning has recently emerged as an alternative to on-policy methods on massively parallel simulators, since reusing replay-buffer data improves sample efficiency. Current recipes in this regime optimize actor and critic under a single training objective, whose hyperparameters are tuned per task or per benchmark suite. In this paper, we present HE-FastSAC, which instead trains a population of policies under heterogeneous training objectives in a single run, with minimal overhead. To this end, we partition the parallel environments into groups, each with its own target entropy and discount factor. The groups share a single actor and critic conditioned on the two values, and each group is trained on the data collected by all groups. When evaluated on 56 continuous-control tasks from four benchmark suites, HE-FastSAC outperforms strong off-policy baselines in sample efficiency and final score, with one fixed hyperparameter set and the same group&#39;s policy deployed on every task. Ablations show that a group benefits both from the data collected by groups with other training objectives and from sharing the networks with them. Project page: <a href="https://thomasbi.me/hefastsac" rel="noopener noreferrer" target="_blank">https://thomasbi.me/hefastsac</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #12</strong>: 在单次训练中以异构目标训练策略种群并共享 actor/critic，在四个基准套件 56 项连续控制任务上以单一超参设置优于强离策略基线。</p>
+<hr>
+<h3 id="paper-13">13. QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.49114" rel="noopener noreferrer" target="_blank">2612.49114</a> | <strong>Score</strong>: 8.0 (relevance 8 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-algorithm, rl-for-robot | <strong>Categories</strong>: cs.RO, cs.LG | <strong>Pages</strong>: 8</p>
+<p><strong>Authors</strong>: Thomas Bi; Carmelo Sferrazza; Raffaello D&#39;Andrea</p>
+<p><strong>Affiliation</strong>: ETH Zurich; Amazon FAR</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU. Most existing methods do so by backpropagating through a learned world model or a differentiable simulator. In this report, we show that model-free off-policy reinforcement learning can do the same without a world model or simulator gradients. We present QMimic, which scales up HE-FastSAC, a recent off-policy method, and uses a simplified motion sampler. On the 129,514 motions of BONES-SEED, QMimic learns to track every motion with a simulated Unitree G1 in 10 minutes on one RTX 5090 GPU. Its accuracy is on par with that of MimicNow, a recent world-model-based method.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #13</strong>: 证明无模型离策略 RL 也能在单张 RTX 5090 上 10 分钟内学会跟踪 129,514 个人形动作，精度与基于世界模型的 MimicNow 相当。</p>
+<hr>
+<h3 id="paper-14">14. SUTRA: Sound Upstream Trajectories Reinforce Accuracy</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47325" rel="noopener noreferrer" target="_blank">2612.47325</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-for-llm | <strong>Categories</strong>: cs.LG, cs.AI, cs.CL | <strong>Pages</strong>: 16</p>
+<p><strong>Authors</strong>: Soumadeep Saha; Krish Sharma; Nicholas Asher</p>
+<p><strong>Affiliation</strong>: ANITI, Université de Toulouse</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Reinforcement Learning with Verifiable Rewards (RLVR) improves sampling efficiency, but how outcome supervision improves mathematical reasoning remains unclear. We investigate the hypothesis that RLVR works by reinforcing sound upstream reasoning---the prefix of a trajectory---through relaxed outcome verification, step-level error localization, and selective policy-loss masking. We find that: (i) relaxing verification to reward numerically approximate answers preserves exact-answer accuracy gains; (ii) errors in incorrect trajectories concentrate late, and RLVR substantially increases the rate of error-free prefixes and improves local step validity, even among correct outcome trajectories; and (iii) selectively masking the policy loss reveals a striking asymmetry: withholding supervision from the final quarter of a trajectory preserves RLVR&#39;s gains, whereas withholding it from the first quarter impairs learning. Surprisingly, prefix-masked training still yields highly error-free prefixes by stalling---repeating valid setup statements without advancing the derivation. Together, these findings show that outcome-based RLVR relies disproportionately on upstream-token supervision, and suggest that this supervision reinforces locally valid steps that advance a derivation.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #14</strong>: 通过松弛结果验证、步骤错误定位与选择性损失掩码揭示 RLVR 主要通过强化可靠的上游推理前缀提升数学推理，而非仅奖励最终答案。</p>
+<hr>
+<h3 id="paper-15">15. ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47350" rel="noopener noreferrer" target="_blank">2612.47350</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-alignment | <strong>Categories</strong>: cs.CV, cs.CL, cs.GR | <strong>Pages</strong>: 19</p>
+<p><strong>Authors</strong>: Leeyam Gabay; Michael Werman</p>
+<p><strong>Affiliation</strong>: The Hebrew University of Jerusalem</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Vision-language models can now translate an image directly into working code, from UI mockups to vector graphics, but one visual domain resists this progress: shaders, the small GPU programs that compute per-pixel color. We show that state-of-the-art models, including GPT and Gemini, generate compiling shader code that bears little visual resemblance to the target image, even for simple gradient-filled compositions. This failure persists because nothing in these models&#39; training ever exposes them to how their code actually renders; standard supervision optimizes code as text, never as a function of its visual output. We introduce ShaderArt, a vision-language model trained to close this gap. Starting from Qwen2.5-VL-7B, we apply LoRA fine-tuning followed by reinforcement learning via Group Relative Policy Optimization (GRPO), using a render-and-compare CLIP reward that gives the model direct visual feedback unavailable through text-only supervision. Within each GRPO group, we find that restricting the policy gradient to only the highest- and lowest-scoring completions, neutralizing the less informative middle, improves training more than reinforcement learning alone. To support this work, we release ShadeSet, the first dataset built for image-conditioned shader generation, pairing 180,000 procedurally generated OpenGL Shading Language (GLSL) shaders with their rendered output across static and animated compositions. On ShadeSet&#39;s test shaders, ShaderArt reduces CLIP distance by 61.1% and pixel-wise L1 distance by 30.7% relative to GPT-5.5, our strongest zero-shot commercial baseline, with even larger gains on animated shaders. These results indicate that visual grounding, not code fluency, is the primary bottleneck separating current VLMs from genuinely image-conditioned shader authoring.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #15</strong>: 基于 Qwen2.5-VL-7B 以 LoRA 与 GRPO 加渲染-比较 CLIP 奖励训练图像条件着色器代码生成，较 GPT-5.5 零样本基线 CLIP 距离降低 61.1%。</p>
+<hr>
+<h3 id="paper-16">16. Entity-Centric Exploration through Latent Dynamics for Visual Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.47771" rel="noopener noreferrer" target="_blank">2612.47771</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-exploration, rl-algorithm | <strong>Categories</strong>: cs.AI, cs.LG | <strong>Pages</strong>: 31</p>
+<p><strong>Authors</strong>: Carl Qi; Tal Daniel; Caleb Chuck; Amy Zhang</p>
+<p><strong>Affiliation</strong>: The University of Texas at Austin; Carnegie Mellon University; Princeton University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Exploration is central to reinforcement learning, but it remains challenging in long-horizon tasks with high-dimensional visual inputs. In many such tasks, important structure is not captured at the level of raw pixels or full states, but at the level of entities and their interactions. In this work, we explore how entity structure can be leveraged to make exploration more efficient under visual observations. Through a theoretical connection between dynamics-prediction error and count-based exploration via information gain, we show that exploiting entity structure can reduce exploration complexity, which motivates our entity-centric approach to exploration. Inspired by this, we introduce ECLAIR, an entity-centric exploration method that learns unsupervised, entity-centric representations online and uses a latent dynamics model to estimate entity-level novelty. By training online, ECLAIR allows the entity abstraction to improve as the agent encounters new states. We evaluate ECLAIR on challenging sparse-reward visual RL tasks and demonstrate that its exploration efficiency outperforms prior exploration baselines across skill-based navigation, dynamic control, and robotic manipulation. Additional visualizations and video rollouts are available on our website: <a href="https://sites.google.com/view/eclair-rl" rel="noopener noreferrer" target="_blank">https://sites.google.com/view/eclair-rl</a>.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #16</strong>: 提出实体中心探索方法，在线学习无监督实体表示并用潜动力学估计实体级新颖度，在稀疏奖励视觉 RL 任务上优于先验探索基线。</p>
+<hr>
+<h3 id="paper-17">17. Coverage Is Not Credit: Auditing Tool-Use Decisions and Text Planning in Agentic Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48111" rel="noopener noreferrer" target="_blank">2612.48111</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-algorithm | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 15</p>
+<p><strong>Authors</strong>: Peng Shi; Shiyu Tian; Jiajin He; Tong Guo; Tianyu Chang; Shanshan Li; Zining Chen; Zixin Ding; Yafeng Ma; Qinglin Lu</p>
+<p><strong>Affiliation</strong>: Tencent Inc.</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>In agentic RL, sampling a tool action does not guarantee it gets appreciable weight in the objective. We audit this gap at three granularities -- the tool-use decision, the plan conditioned on the tool observation, and the instruction spans describing each output -- on a nine-panel product-layout task, where the agent decides after a first retrieval whether to retrieve again or stop, then writes one description per panel. GRPO and advantage amplification both fail to learn stopping (0 of 279 validation products), whereas constructed groups that force the legal action labels into each group and change the advantage baseline, with planned trajectory counts held fixed, learn it on 47 of the same 279. Yet sampling those labels does not spread training weight: the late effective branch count by base weight is 1.02-1.15 across four layout runs, and falls from 1.816 to 1.373 in all four seeds on a text-only HotpotQA adaptation. Forced continuations separate selection from generation: preferred and non-preferred labels differ in return, but not in panel quality. Routing outcome feedback to the spans that specify a panel improves the rendered panels, but the span weight w governs a trade-off with that decision: w=0.5 lowers the low-panel rate by 3.86 points on 236 jointly scorable products yet eliminates stopping, while w=0.1 lowers it in all three seed-matched comparisons (mean 1.46 points) and retains stopping on 53-55 of 279. Blinded reviewers favour low-weight grids in every seed (66.5% mean non-tie preference; 540 product-seed pairs); a second judge family also finds higher worst-panel scores in the original comparisons. Coverage is not credit: sampling, weighting, and outcome can come apart, so an audit must report all three: which tool-use decision is sampled, how the objective weights the plan it induces, and what the instruction spans achieve in the rendered output.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #17</strong>: 从工具调用决策、计划与指令跨度三个粒度审计智能体 RL 中采样与信用分配的错位，指出必须同时报告采样、加权与结果。</p>
+<hr>
+<h3 id="paper-18">18. Zero-Shot Generalization across Team Sizes and Agent Capabilities in Cooperative Multi-Agent Reinforcement Learning</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48261" rel="noopener noreferrer" target="_blank">2612.48261</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-multiagent | <strong>Categories</strong>: cs.LG, cs.MA | <strong>Pages</strong>: 24</p>
+<p><strong>Authors</strong>: Hongjian Liang; Qiyu Liu; Zihong Gao; Lei Hao; Liangjun Ke</p>
+<p><strong>Affiliation</strong>: Xi&#39;an Jiaotong University</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Transferring coordination experience to novel teams is central to cooperative multi-agent reinforcement learning (MARL). Recent cross-task methods address varying team sizes via reusable coordination structures. However, when agent capabilities also change, the same action may produce different effects even under the same role. Without explicit capability descriptors, agents must infer from local interactions whether a familiar action falls short of or exceeds coordination demands. Because capabilities manifest through action outcomes, our key insight is to measure coordination gaps in units of the state changes an agent can achieve in one step. Building on this insight, we introduce Relational Action-Effect Valuation (RAEV). Each agent estimates candidate action effects from local interactions, expresses effects and task discrepancies on a common scale of achievable changes, and evaluates each action across visible relations. Theoretically, we characterize how coordination relations jointly constrain acceptable action-effect magnitudes and establish sufficient conditions for stable action selection under changes in relations, candidate actions, and effect estimates. Among methods that receive no explicit capability descriptors at execution, RAEV achieves the highest mean zero-shot score in 21 of 24 scenarios across Hallway, Cooperative Navigation, and SMAX. The project page is available at <a href="https://lianghj427.github.io/RAEV-Project/" rel="noopener noreferrer" target="_blank">https://lianghj427.github.io/RAEV-Project/</a></p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #18</strong>: 针对协作 MARL 中团队规模与智能体能力同时变化提出关系动作效应估值，在 24 个场景中的 21 个取得最高零样本得分并给出稳定动作选择条件。</p>
+<hr>
+<h3 id="paper-19">19. How Many Comparisons Does Self-Play Need? Sparse Tournaments for Preference Optimization</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48333" rel="noopener noreferrer" target="_blank">2612.48333</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-alignment, rl-reward-model | <strong>Categories</strong>: cs.AI | <strong>Pages</strong>: 18</p>
+<p><strong>Authors</strong>: Matea Lukić; Sandro Radovanović</p>
+<p><strong>Affiliation</strong>: Mathematical Institute of the Serbian Academy of Sciences and Arts (MISANU); University of Belgrade</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Self-play preference optimization scores <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> responses per prompt by judging all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>K</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><annotation encoding="application/x-tex">\binom{K}{2}</annotation></semantics></math></span> pairs, so comparison cost grows quadratically with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>. We instead randomly assign responses to a sparse comparison graph, judge only its edges, and linearly reconstruct every response&#39;s round-robin score with exact conditional unbiasedness, even under cyclic preferences. We derive the minimax-optimal graph and reconstruction rule and show that achieving relative squared error <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">ε</annotation></semantics></math></span> requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><msup><mi>K</mi><mn>2</mn></msup><mo separator="true">,</mo><mi>K</mi><mi mathvariant="normal">/</mi><mi>ε</mi><mo stretchy="false">}</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Θ(\min\{K^2,K/ε\})</annotation></semantics></math></span> comparisons, an order that even adaptive or nonlinear methods cannot improve for large <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>. As a simple calibration-free instantiation for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">K=2^d</annotation></semantics></math></span>, a hypercube schedule using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>K</mi><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>K</mi></mrow><annotation encoding="application/x-tex">\tfrac{1}{2}K\log_2 K</annotation></semantics></math></span> pairs attains the leading minimax rate with fixed weights. Across language model self-play experiments, the hypercube cuts squared gradient error by 59--69% over uniform random pairing at the same budget, reduces end-to-end training time by 25--26% at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">K=8</annotation></semantics></math></span> and 47% at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">K=16</annotation></semantics></math></span> relative to a round robin, and outperforms uniform pairing by 1.32--1.86 percentage points on 1,000 fresh prompts.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #19</strong>: 将自博弈偏好优化中的全对比较改为稀疏比较图并用线性重构恢复得分，推导极小极大最优图，在同等预算下显著降低梯度误差与训练时间。</p>
+<hr>
+<h3 id="paper-20">20. VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48731" rel="noopener noreferrer" target="_blank">2612.48731</a> | <strong>Score</strong>: 7.7 (relevance 8 x 0.7 + quality 7 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-for-llm, rl-alignment | <strong>Categories</strong>: cs.RO | <strong>Pages</strong>: 25</p>
+<p><strong>Authors</strong>: Hongcheng Gao; Zelin Zheng; Alex Zhou; Jay Zhu; Shijia Ge; Yazhe Wang; Xiping Li; Jianshu Zeng; Di Wu; Lingyu He; Sihang Wu; Xiao He</p>
+<p><strong>Affiliation</strong>: Hexafuture AI</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>Current approaches to reinforcing physical understanding in multimodal large language models (MLLMs) follow two tracks: physical question answering (QA) training and agentic robot training. The former scales easily but lacks physical interaction; the latter enables physical interaction, yet couples supervision to specific embodiments, scenes, and tasks, limiting generalization and scalability. We bridge this gap with Code as Generator, a paradigm in which an MLLM reconstructs an interactive 3D object from video as an executable simulation program. Executing it in a physics engine verifies feasibility, appearance, and dynamics, strengthening the model&#39;s understanding of physical space and how real-world objects behave under interaction. This scales with 3D assets alone, without human labels, reference code, or robot trajectories. We build VisionCoder-Sim (6,311 interactive objects across 1,309 categories) and train VisionCoder from Qwen4-35B-A3B via self-bootstrapped supervised fine-tuning (SFT) and agentic reinforcement learning (RL), keeping the vision encoder and projector frozen. Trained solely on single-object reconstruction, VisionCoder transfers zero-shot across three unseen domains: cutting 3DHarnessBench Chamfer distance by 37% and raising SigLIP2 to 0.922; lifting spatial QA on VSI-Bench and MMSI-Bench by 3.4 and 2.5 percentage points; and improving robotic manipulation on RoboTwin 2.0, RoboDojo, and RoboCasa365 by up to 5.2 points, with up to 43% fewer reasoning tokens. Ablations over training stages and rewards confirm that physics-grounded interaction drives scalable physical understanding.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #20</strong>: 让 MLLM 将视频重建为可执行物理仿真程序并以物理引擎验证，通过自举 SFT 与智能体 RL 训练，零样本迁移到多个空间理解与机器人操作基准。</p>
+<hr>
+<h3 id="paper-21">21. Best-Of-Both-Worlds Causal Bandits With Mediator Feedback</h3>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48989" rel="noopener noreferrer" target="_blank">2612.48989</a> | <strong>Score</strong>: 7.3 (relevance 7 x 0.7 + quality 8 x 0.3) | <strong>Direction</strong>: <code>rl_general</code> | <strong>Tags</strong>: rl-algorithm, rl-exploration | <strong>Categories</strong>: stat.ML, cs.LG | <strong>Pages</strong>: 56</p>
+<p><strong>Authors</strong>: Hubert Drazkowski; Wei-Cheng Lee; Francesco Orabona; Yevgeny Seldin</p>
+<p><strong>Affiliation</strong>: University of Copenhagen; KAUST</p>
+<p><strong>Abstract</strong></p>
+<blockquote>
+<p>We study a bandit setting described by a causal graph <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>Z</mi><mo>→</mo><mi mathvariant="normal">ℓ</mi><mo>←</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">A\to Z\to\ell\gets U</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> is an action, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> is an observable mediating state separating <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> from the loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> is an unobserved variable. The setting has been proposed and studied independently in the causality literature under the name of causal bandits with post-action context, and in the classical bandit literature under the name of bandits with mediator feedback. Similar to both bodies of literature, we assume that the mapping <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">A\to Z</annotation></semantics></math></span> is known. We propose a best-of-both-worlds algorithm, Causal Tsallis-INF, which provides a worst-case regret guarantee for adversarial <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> and instance-dependent regret guarantees for stochastic <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span>, as well as other forms of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> for which the regret satisfies the self-bounding constraint of Zimmert and Seldin (2021). Our setting matches the one studied by Eldowa et al. (2024) in the classical bandit literature and generalizes the setting studied in the causal bandit literature, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> is assumed to be stochastic (Lu et al., 2020). We advance both strands of literature. First, our stochastic regret bound adapts to the smaller of the action and attainable mediator complexities. Moreover, we show that constant stochastic regret is achievable whenever the optimal action covers all reachable mediators. Second, our adversarial guarantee adapts to the smaller of the action and mediator cardinalities. Empirically, Causal Tsallis-INF is competitive with Causal Thompson Sampling and Causal UCB2 in stationary environments, and, unlike our algorithm, the latter are not robust to nonstationary <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span>. At the same time, our algorithm consistently outperforms best-of-both-worlds EXP4 and SPM in all experiments. These empirical results hold under mechanism learnt from data.</p>
+</blockquote>
+<p class="ranking"><strong>Why this ranks #21</strong>: 针对中介反馈因果赌博机提出同时具备对抗最坏情形与随机实例相关遗憾保证的 Causal Tsallis-INF 算法，在非平稳环境下优于因果 TS 与 UCB2。</p></article></div>
+<div class="page-end"><a href="../../index.html#day-2026-12-31">← 返回当日目录</a><a href="#top">回到顶部 ↑</a></div></main>
+<script>const toc = document.querySelector('aside details');
+if (toc && matchMedia('(max-width:860px)').matches) toc.open = false;
+</script>
+</body></html>
