@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深度生成模型 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; flex-shrink: 0; }
+    header p + p { margin-top: 12px; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+      .chapter { text-wrap: balance; }
+    }
+    @media (max-width: 365px) {
+      details .chapter { margin-left: 4px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#generative">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">DEEP GENERATIVE MODELS</div>
+        <h1>深度生成模型</h1>
+        <p>看到一张图，怎样推测它是怎么生成的？学会描述数据的分布后，又怎样生成新的样本？</p>
+        <p><a href="../../deep_generative_models/index.html">配套阅读 · 深度生成模型读书笔记（8 章） →</a></p>
+      </div>
+      <svg viewBox="0 0 300 150" aria-hidden="true" fill="none">
+        <path d="M12 130H290" stroke="#a2bedb"/>
+        <path d="M12 127.39 L14 126.91 L16 126.34 L18 125.70 L20 124.96 L22 124.13 L24 123.18 L26 122.11 L28 120.91 L30 119.57 L32 118.08 L34 116.44 L36 114.63 L38 112.66 L40 110.52 L42 108.20 L44 105.71 L46 103.05 L48 100.22 L50 97.22 L52 94.08 L54 90.80 L56 87.40 L58 83.89 L60 80.30 L62 76.66 L64 72.99 L66 69.31 L68 65.67 L70 62.09 L72 58.62 L74 55.27 L76 52.10 L78 49.12 L80 46.38 L82 43.91 L84 41.74 L86 39.88 L88 38.37 L90 37.21 L92 36.44 L94 36.05 L96 36.05 L98 36.44 L100 37.21 L102 38.37 L104 39.88 L106 41.74 L108 43.91 L110 46.38 L112 49.12 L114 52.10 L116 55.27 L118 58.62 L120 62.09 L122 65.67 L124 69.31 L126 72.99 L128 76.66 L130 80.30 L132 83.89 L134 87.40 L136 90.80 L138 94.08 L140 97.22 L142 100.22 L144 103.05 L146 105.71 L148 108.20 L150 110.52 L152 112.66 L154 114.63 L156 116.44 L158 118.08 L160 119.57 L162 120.91 L164 122.11 L166 123.18 L168 124.13 L170 124.96 L172 125.70 L174 126.34 L176 126.91 L178 127.39 L180 127.81 L182 128.17 L184 128.47 L186 128.74 L188 128.96 L190 129.14 L192 129.30 L194 129.43 L196 129.53 L198 129.62 L200 129.70 L202 129.76 L204 129.81 L206 129.85 L208 129.88 L210 129.90 L212 129.92 L214 129.94 L216 129.95 L218 129.96 L220 129.97 L222 129.98 L224 129.98 L226 129.99 L228 129.99 L230 129.99 L232 129.99 L234 130.00 L236 130.00 L238 130.00 L240 130.00 L242 130.00 L244 130.00 L246 130.00 L248 130.00 L250 130.00 L252 130.00 L254 130.00 L256 130.00 L258 130.00 L260 130.00 L262 130.00 L264 130.00 L266 130.00 L268 130.00 L270 130.00 L272 130.00 L274 130.00 L276 130.00 L278 130.00 L280 130.00 L282 130.00 L284 130.00 L286 130.00 L288 130.00V130H12Z" fill="#dcecff" stroke="#5693d3" stroke-dasharray="4 4"/>
+        <path d="M12 130.00 L14 130.00 L16 130.00 L18 130.00 L20 130.00 L22 130.00 L24 130.00 L26 130.00 L28 130.00 L30 129.99 L32 129.99 L34 129.99 L36 129.99 L38 129.99 L40 129.98 L42 129.98 L44 129.98 L46 129.97 L48 129.96 L50 129.96 L52 129.95 L54 129.94 L56 129.92 L58 129.91 L60 129.89 L62 129.87 L64 129.84 L66 129.81 L68 129.78 L70 129.74 L72 129.69 L74 129.64 L76 129.57 L78 129.50 L80 129.42 L82 129.32 L84 129.21 L86 129.09 L88 128.95 L90 128.79 L92 128.61 L94 128.41 L96 128.18 L98 127.92 L100 127.64 L102 127.32 L104 126.97 L106 126.58 L108 126.14 L110 125.67 L112 125.15 L114 124.58 L116 123.95 L118 123.27 L120 122.54 L122 121.74 L124 120.89 L126 119.97 L128 118.98 L130 117.93 L132 116.81 L134 115.62 L136 114.36 L138 113.04 L140 111.65 L142 110.20 L144 108.68 L146 107.11 L148 105.48 L150 103.80 L152 102.07 L154 100.31 L156 98.51 L158 96.69 L160 94.85 L162 93.00 L164 91.15 L166 89.31 L168 87.49 L170 85.70 L172 83.95 L174 82.26 L176 80.62 L178 79.05 L180 77.56 L182 76.17 L184 74.87 L186 73.69 L188 72.62 L190 71.68 L192 70.88 L194 70.21 L196 69.68 L198 69.30 L200 69.08 L202 69.00 L204 69.08 L206 69.30 L208 69.68 L210 70.21 L212 70.88 L214 71.68 L216 72.62 L218 73.69 L220 74.87 L222 76.17 L224 77.56 L226 79.05 L228 80.62 L230 82.26 L232 83.95 L234 85.70 L236 87.49 L238 89.31 L240 91.15 L242 93.00 L244 94.85 L246 96.69 L248 98.51 L250 100.31 L252 102.07 L254 103.80 L256 105.48 L258 107.11 L260 108.68 L262 110.20 L264 111.65 L266 113.04 L268 114.36 L270 115.62 L272 116.81 L274 117.93 L276 118.98 L278 119.97 L280 120.89 L282 121.74 L284 122.54 L286 123.27 L288 123.95V130H12Z" fill="#c6efe4" fill-opacity=".75" stroke="#198575" stroke-dasharray="4 4"/>
+        <path d="M12 127.39 L14 126.90 L16 126.34 L18 125.70 L20 124.96 L22 124.12 L24 123.17 L26 122.10 L28 120.90 L30 119.56 L32 118.07 L34 116.43 L36 114.62 L38 112.65 L40 110.50 L42 108.18 L44 105.69 L46 103.02 L48 100.18 L50 97.18 L52 94.03 L54 90.73 L56 87.32 L58 83.80 L60 80.19 L62 76.53 L64 72.83 L66 69.12 L68 65.45 L70 61.83 L72 58.31 L74 54.91 L76 51.67 L78 48.62 L80 45.80 L82 43.23 L84 40.95 L86 38.97 L88 37.32 L90 36.00 L92 35.05 L94 34.46 L96 34.23 L98 34.36 L100 34.85 L102 35.69 L104 36.85 L106 38.31 L108 40.06 L110 42.05 L112 44.27 L114 46.67 L116 49.23 L118 51.89 L120 54.63 L122 57.42 L124 60.20 L126 62.95 L128 65.64 L130 68.23 L132 70.70 L134 73.02 L136 75.16 L138 77.12 L140 78.87 L142 80.41 L144 81.73 L146 82.82 L148 83.68 L150 84.32 L152 84.73 L154 84.94 L156 84.95 L158 84.77 L160 84.42 L162 83.91 L164 83.26 L166 82.49 L168 81.62 L170 80.67 L172 79.66 L174 78.60 L176 77.52 L178 76.44 L180 75.37 L182 74.34 L184 73.35 L186 72.43 L188 71.58 L190 70.83 L192 70.17 L194 69.63 L196 69.22 L198 68.93 L200 68.77 L202 68.76 L204 68.88 L206 69.15 L208 69.56 L210 70.11 L212 70.80 L214 71.62 L216 72.58 L218 73.65 L220 74.85 L222 76.15 L224 77.55 L226 79.04 L228 80.61 L230 82.25 L232 83.95 L234 85.70 L236 87.49 L238 89.31 L240 91.15 L242 93.00 L244 94.85 L246 96.69 L248 98.51 L250 100.31 L252 102.07 L254 103.80 L256 105.48 L258 107.11 L260 108.68 L262 110.20 L264 111.65 L266 113.04 L268 114.36 L270 115.62 L272 116.81 L274 117.93 L276 118.98 L278 119.97 L280 120.89 L282 121.74 L284 122.54 L286 123.27 L288 123.95" stroke="#185c9e" stroke-width="3"/>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="variational-inference" open>
+        <summary><span>01</span><strong>变分推断</strong><small lang="en">Variational Inference</small></summary>
+        <a class="chapter" href="./variational_inference/01.html">第 01 章　观测、潜变量与后验 →</a>
+        <a class="chapter" href="./variational_inference/02.html">第 02 章　边际似然与变分下界 →</a>
+        <a class="chapter" href="./variational_inference/03.html">第 03 章　近似后验与 KL 散度 →</a>
+        <a class="chapter" href="./variational_inference/04.html">第 04 章　用样本估计期望和梯度 →</a>
+      </details>
+      <details id="autoregressive">
+        <summary><span>02</span><strong>自回归模型</strong><small lang="en">Autoregressive Models</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>概率链式法则与生成顺序</li>
+          <li>最大似然与教师强制</li>
+          <li>掩码卷积与因果注意力</li>
+          <li>温度、截断与采样偏差</li>
+        </ol>
+      </details>
+      <details id="vae">
+        <summary><span>03</span><strong>变分自编码器</strong><small lang="en">Variational Autoencoders</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从变分下界到编码器和解码器</li>
+          <li>高斯潜变量与重参数化</li>
+          <li>重建分布与 KL 权重</li>
+          <li>后验坍塌与潜空间评估</li>
+        </ol>
+      </details>
+      <details id="gan">
+        <summary><span>04</span><strong>生成对抗网络</strong><small lang="en">Generative Adversarial Networks</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>生成器与判别器</li>
+          <li>最优判别器与分布差异</li>
+          <li>非饱和损失与训练稳定性</li>
+          <li>Wasserstein 距离与梯度惩罚</li>
+        </ol>
+      </details>
+      <details id="normalizing-flows">
+        <summary><span>05</span><strong>归一化流</strong><small lang="en">Normalizing Flows</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>变量替换与概率密度</li>
+          <li>雅可比行列式与多层变换</li>
+          <li>仿射耦合与可逆网络</li>
+          <li>连续归一化流与散度</li>
+        </ol>
+      </details>
+      <details id="diffusion">
+        <summary><span>06</span><strong>扩散模型</strong><small lang="en">Diffusion Models</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>前向加噪与信噪比</li>
+          <li>反向条件分布与去噪目标</li>
+          <li>噪声预测与分数函数</li>
+          <li>从随机反向采样到 DDIM</li>
+          <li>条件生成与无分类器引导</li>
+        </ol>
+      </details>
+      <details id="flow-matching">
+        <summary><span>07</span><strong>流匹配</strong><small lang="en">Flow Matching</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从噪声到数据的概率路径</li>
+          <li>条件速度与边际速度</li>
+          <li>流匹配目标与回归</li>
+          <li>常微分方程采样与误差</li>
+        </ol>
+      </details>
+    </section>
+    <footer><a href="../index.html#generative">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
