@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机科学与编程 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#computer-science">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">COMPUTER SCIENCE &amp; PROGRAMMING</div>
+        <h1>计算机科学与编程</h1>
+        <p>从五张图片的标注开始，学会写程序、分析性能和复现实验。</p>
+      </div>
+      <svg viewBox="0 0 300 150" fill="none" stroke="#2164b8" stroke-width="2" aria-hidden="true">
+        <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".95" fill="#a3c2e9" stroke="none"/></pattern></defs>
+        <rect width="300" height="150" fill="url(#dots)" stroke="none"/>
+        <g stroke-linejoin="round"><path d="M25 41H58L83 66H112M36 91H112M273 36H246L226 56H188M185 92H221L244 115H277M150 12V138M124 12V138M176 12V138"/>
+        <rect x="97" y="26" width="106" height="98" rx="12" fill="#daeaff"/>
+        <rect x="108" y="37" width="84" height="76" rx="6" fill="#f5f9ff"/>
+        <path d="M135 61L121 75L135 89M165 61L179 75L165 89M156 53L144 97" stroke-width="4"/></g>
+        <g fill="#2164b8"><circle cx="25" cy="41" r="4"/><circle cx="36" cy="91" r="4"/><circle cx="273" cy="36" r="4"/><circle cx="277" cy="115" r="4"/></g>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="python" open>
+        <summary><span>01</span><strong>Python 编程</strong><small lang="en">Python Programming</small></summary>
+        <a class="chapter" href="./python/01.html">第 01 章　对象、变量与可变性 →</a>
+        <a class="chapter" href="./python/02.html">第 02 章　函数、作用域与迭代器 →</a>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>数组、形状与向量化</li>
+          <li>文件、异常与测试</li>
+        </ol>
+      </details>
+      <details id="algorithms">
+        <summary><span>02</span><strong>数据结构与算法</strong><small lang="en">Data Structures and Algorithms</small></summary>
+        <ol>
+          <li>复杂度与动态数组</li>
+          <li>哈希表、栈与队列</li>
+          <li>树、堆与图搜索</li>
+          <li>排序、二分查找与动态规划</li>
+        </ol>
+      </details>
+      <details id="computer-organization">
+        <summary><span>03</span><strong>计算机组成</strong><small lang="en">Computer Organization</small></summary>
+        <ol>
+          <li>位、整数与字节序</li>
+          <li>指令与处理器</li>
+          <li>存储层次与缓存局部性</li>
+          <li>并行计算与数据传输</li>
+        </ol>
+      </details>
+      <details id="cpp">
+        <summary><span>04</span><strong>C++ 编程</strong><small lang="en">C++ Programming</small></summary>
+        <ol>
+          <li>类型、引用与对象生命周期</li>
+          <li>容器、迭代器与标准算法</li>
+          <li>资源管理与移动语义</li>
+          <li>编译、链接与 Python 接口</li>
+        </ol>
+      </details>
+      <details id="operating-systems">
+        <summary><span>05</span><strong>操作系统</strong><small lang="en">Operating Systems</small></summary>
+        <ol>
+          <li>进程、线程与调度</li>
+          <li>地址空间与虚拟内存</li>
+          <li>文件系统与输入输出</li>
+          <li>并发、同步与数据加载</li>
+        </ol>
+      </details>
+      <details id="networks">
+        <summary><span>06</span><strong>计算机网络</strong><small lang="en">Computer Networks</small></summary>
+        <ol>
+          <li>分层、地址与路由</li>
+          <li>传输层与可靠交付</li>
+          <li>HTTP 与流式传输</li>
+          <li>吞吐量、延迟与分布式通信</li>
+        </ol>
+      </details>
+      <details id="git">
+        <summary><span>07</span><strong>Git 与实验管理</strong><small lang="en">Version Control with Git</small></summary>
+        <ol>
+          <li>工作区、暂存区与提交</li>
+          <li>分支与合并</li>
+          <li>远程协作与代码审阅</li>
+          <li>版本定位与实验复现</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer><a href="../index.html#computer-science">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
