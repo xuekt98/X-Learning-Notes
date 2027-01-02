@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机视觉 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; flex-shrink: 0; }
+    header p + p { margin-top: 12px; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+      .chapter { text-wrap: balance; }
+    }
+    @media (max-width: 365px) {
+      details .chapter { margin-left: 4px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#vision">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">COMPUTER VISION</div>
+        <h1>计算机视觉</h1>
+        <p>相机怎样把眼前的物体变成一张图？从一个点的位置和颜色出发，学习怎样匹配两张照片里的同一个点，再让模型识别物体、画框并描出轮廓。</p>
+      </div>
+      <svg viewBox="0 0 300 150" aria-hidden="true" fill="none">
+        <g stroke="#9bbada" stroke-width="1.5">
+          <path d="M24 75 264 15V135L24 75 216 126V24Z" stroke-dasharray="5 4"/>
+          <path d="M24 75H280" stroke-dasharray="3 4"/>
+          <path fill="#e5f0ff" fill-opacity=".85" d="M109 28 146 16V112L109 134Z"/>
+          <path d="M121 24V127M134 20V119M109 55 146 40M109 81 146 64M109 108 146 88"/>
+        </g>
+        <path d="M24 75 237 40V108L24 75" stroke="#155bae" stroke-width="2.5"/>
+        <path d="M237 40V108M128 58V91" stroke="#007566" stroke-width="5"/>
+        <circle cx="24" cy="75" r="7" fill="#155bae"/>
+        <g fill="#007566"><circle cx="128" cy="58" r="5"/><circle cx="237" cy="40" r="7"/></g>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="image-formation" open>
+        <summary><span>01</span><strong>图像形成</strong><small lang="en">Image Formation</small></summary>
+        <a class="chapter" href="./image_formation/01.html">第 01 章　三维点怎样落到像素上 →</a>
+        <a class="chapter" href="./image_formation/02.html">第 02 章　视场、裁剪与缩放 →</a>
+        <a class="chapter" href="./image_formation/03.html">第 03 章　曝光、噪声与饱和 →</a>
+        <a class="chapter" href="./image_formation/04.html">第 04 章　从传感器读数到彩色图像 →</a>
+        <a class="chapter" href="./image_formation/05.html">第 05 章　线性光、显示编码与亮度 →</a>
+      </details>
+      <details id="sampling-filtering" open>
+        <summary><span>02</span><strong>采样与滤波</strong><small lang="en">Sampling and Filtering</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>采样频率与混叠</li>
+          <li>图像滤波与边界</li>
+          <li>高斯平滑与图像金字塔</li>
+          <li>插值与反向映射</li>
+          <li>梯度与边缘检测</li>
+        </ol>
+      </details>
+      <details id="feature-matching" open>
+        <summary><span>03</span><strong>局部特征与匹配</strong><small lang="en">Local Features and Matching</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从局部变化寻找角点</li>
+          <li>尺度空间与关键点定位</li>
+          <li>方向与局部描述子</li>
+          <li>近邻匹配与歧义</li>
+          <li>几何一致性与随机采样</li>
+        </ol>
+      </details>
+      <details id="image-classification" open>
+        <summary><span>04</span><strong>图像分类</strong><small lang="en">Image Classification</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>标注、划分与数据泄漏</li>
+          <li>裁剪、归一化与数据增强</li>
+          <li>从特征图到类别分数</li>
+          <li>迁移学习与微调</li>
+          <li>分类评估与分布偏移</li>
+        </ol>
+      </details>
+      <details id="object-detection" open>
+        <summary><span>05</span><strong>目标检测</strong><small lang="en">Object Detection</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>边界框与交并比</li>
+          <li>多尺度特征与候选框</li>
+          <li>样本分配与检测损失</li>
+          <li>重复检测与集合预测</li>
+          <li>精确率、召回率与平均精度</li>
+        </ol>
+      </details>
+      <details id="segmentation" open>
+        <summary><span>06</span><strong>图像分割</strong><small lang="en">Image Segmentation</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从分类到逐像素预测</li>
+          <li>分辨率恢复与跳跃连接</li>
+          <li>掩码损失与类别不平衡</li>
+          <li>实例分割与全景分割</li>
+          <li>提示分割与掩码评估</li>
+        </ol>
+      </details>
+    </section>
+    <footer><a href="../index.html#vision">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
