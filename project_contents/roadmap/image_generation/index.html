@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像生成与编辑 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; gap: clamp(16px, 3vw, 36px); border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; flex-shrink: 0; }
+    header p + p { margin-top: 12px; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+      .chapter { text-wrap: balance; }
+    }
+    @media (max-width: 365px) {
+      details .chapter { margin-left: 4px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#images">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">IMAGE GENERATION &amp; EDITING</div>
+        <h1>图像生成与编辑</h1>
+        <p>一张照片变成潜特征图后，哪些细节还能找回来？从编码和重建开始，学习怎样让文字、草图和局部掩码控制生成结果，再检查该保留的地方有没有变。</p>
+      </div>
+      <svg viewBox="0 0 300 150" aria-hidden="true" fill="none">
+        <defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" stroke="#91afd2" stroke-width="1.5"/></pattern></defs>
+        <g stroke="#9bbada" stroke-dasharray="4 3"><path d="M98 28 126 56H168L196 28M98 126 126 98H168L196 126"/></g>
+        <path fill="#dcecff" d="M0 28H98V126H0ZM196 28H294V126H196Z"/>
+        <path fill="#145bb5" d="M14 70H56V56H70V70H84V84H70V98H56V84H14Z"/>
+        <path fill="#007566" d="M238 112V70H224V56H238V42H252V56H266V70H252V112Z"/>
+        <path fill="url(#grid)" stroke="#88acd6" d="M0 28H98V126H0ZM196 28H294V126H196Z"/>
+        <path fill="#155bae" d="M126 56H168V98H126Z"/><path fill="#58b5a0" d="M140 56H154V70H168V84H140ZM126 84H140V98H126Z"/>
+        <path stroke="white" d="M140 56V98M154 56V98M126 70H168M126 84H168"/>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="image-encoding" open>
+        <summary><span>01</span><strong>图像编码</strong><small lang="en">Image Encoding</small></summary>
+        <a class="chapter" href="./image_encoding/01.html">第 01 章　从像素到潜特征图 →</a>
+        <a class="chapter" href="./image_encoding/02.html">第 02 章　下采样与细节损失 →</a>
+        <a class="chapter" href="./image_encoding/03.html">第 03 章　连续潜变量与尺度校准 →</a>
+        <a class="chapter" href="./image_encoding/04.html">第 04 章　离散码本与向量量化 →</a>
+        <a class="chapter" href="./image_encoding/05.html">第 05 章　重建误差与感知质量 →</a>
+      </details>
+      <details id="latent-diffusion">
+        <summary><span>02</span><strong>潜空间扩散</strong><small lang="en">Latent Diffusion</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>编解码器与去噪器的分工</li>
+          <li>潜空间信噪比与训练样本</li>
+          <li>噪声、原图与速度预测</li>
+          <li>从时间步到采样轨迹</li>
+          <li>文生图管线与误差定位</li>
+        </ol>
+      </details>
+      <details id="diffusion-transformers">
+        <summary><span>03</span><strong>扩散 Transformer</strong><small lang="en">Diffusion Transformers</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>潜特征分块与序列长度</li>
+          <li>空间位置与长宽比</li>
+          <li>时间条件与自适应归一化</li>
+          <li>图文联合注意力</li>
+          <li>输出还原与计算开销</li>
+        </ol>
+      </details>
+      <details id="conditioning">
+        <summary><span>04</span><strong>条件控制</strong><small lang="en">Conditional Generation</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>文本条件与交叉注意力</li>
+          <li>引导强度与负面提示</li>
+          <li>边缘与深度控制</li>
+          <li>参考图与风格条件</li>
+          <li>多条件组合与冲突</li>
+        </ol>
+      </details>
+      <details id="image-editing">
+        <summary><span>05</span><strong>图像编辑</strong><small lang="en">Image Editing</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从原图加噪到图生图</li>
+          <li>局部重绘与掩码边界</li>
+          <li>图像反演与重建偏差</li>
+          <li>局部修改与内容保持</li>
+          <li>扩图、接缝与超分辨率</li>
+        </ol>
+      </details>
+      <details id="image-evaluation">
+        <summary><span>06</span><strong>图像质量评估</strong><small lang="en">Image Evaluation</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>像素误差与结构相似性</li>
+          <li>感知距离与局部保真度</li>
+          <li>分布距离与样本量</li>
+          <li>图文一致性与组合关系</li>
+          <li>人工偏好与成对比较</li>
+        </ol>
+      </details>
+    </section>
+    <footer><a href="../index.html#images">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
