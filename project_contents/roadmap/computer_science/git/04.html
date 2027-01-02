@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>版本定位与实验复现 · Git 与实验管理 04 · 学习笔记</title>
+  <style>
+/* KaTeX
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+
+
+    :root {
+      --ink:#162e50; --blue:#145bb5; --muted:#526884; --line:#c7d9ef;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f9ff; color:var(--ink); font:17px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+    main { width:min(1070px,91%); margin:auto }
+    a { color:var(--blue); text-underline-offset:4px }
+    nav a, aside a, footer a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid #1967cf; outline-offset:4px }
+    button,summary { font:inherit; cursor:pointer; color:var(--blue) }
+    button { background:white; border:1px solid #afc6e3; border-radius:6px; padding:5px 12px }
+    nav,footer { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:16px 0 }
+    nav { border-bottom:1px solid var(--line) }
+    nav a:last-child, footer a:last-child { margin-left:auto }
+    header { padding:34px 0 28px; border-bottom:1.5px solid var(--ink) }
+    .label { display:flex; gap:12px; align-items:center; font:bold 13px/1.5 Georgia,serif; color:var(--blue); letter-spacing:.13em }
+    .label::before { content:''; width:34px; height:2px; background:currentColor }
+    h1,h2,h3 { margin:0; font:700 26px/1.45 var(--serif); text-wrap:pretty }
+    h1 { font-size:clamp(31px,4.1vw,49px); margin:9px 0 11px; letter-spacing:.03em }
+    header p { margin:0; max-width:40em; font-size:18px; color:var(--muted); line-height:1.8 }
+    .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:6%; align-items:start; margin:32px 0 }
+    aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; font-size:14px; scrollbar-width:thin }
+    aside summary { font-weight:600; padding:3px 0 10px }
+    aside a { display:flex; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding:8px 4px; color:var(--muted); line-height:1.6 }
+    aside a[aria-current] { color:var(--blue); font-weight:700 }
+    aside i, h2 i { color:var(--blue); font-family:Georgia,serif; font-weight:400 }
+    aside i { flex:none }
+    h2 i { font-size:.86em; margin-right:14px }
+    section { scroll-margin-top:18px }
+    section + section { padding-top:26px; border-top:1px solid var(--line); margin-top:40px }
+    h3 { margin:26px 0 10px; font-size:21px }
+    p { margin:14px 0 }
+    strong { color:#104e95 }
+    code { font: .92em/1.6 var(--mono); background:#e6f0fc; padding:.09em .28em; border-radius:4px }
+    :is(p,li) code { display:inline-block; max-width:100%; vertical-align:baseline }
+    article ul { padding-left:1.4em }
+    article li + li { margin-top:8px }
+    pre { margin:15px 0; padding:18px 20px; color:#eff6ff; background:#142e4c; border-radius:8px; overflow:auto; line-height:1.55; font-size:16px }
+    pre code { padding:0; background:none; color:inherit }
+    pre .comment { color:#a9dcca }
+    blockquote { margin:21px 0; padding:1px 18px; border-left:3px solid #6598d5; background:#ebf3fe; font-size:16px; line-height:1.85 }
+    figure,#lab { margin:23px 0; padding:24px; background:white; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:15px }
+    .answer { margin:10px 0 28px; border-left:2px solid #9abce5; padding-left:17px }
+    .answer summary { font-size:16px; font-weight:600 }
+    #sources { font-size:15px }
+    #sources ul { padding-left:1.35em }
+    #sources li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding-bottom:40px }
+    @media(max-width:960px) {
+      .layout { display:block; margin-top:16px }
+      aside { position:static; max-height:none; margin-bottom:20px }
+      main { max-width:770px }
+    }
+    @media(max-width:600px) {
+      body { font-size:16px; line-height:1.86 }
+      nav,footer { font-size:13px; gap:6px 10px }
+      header { padding:22px 0 }
+      header p { font-size:16px }
+      h1 { font-size:clamp(22px,6.8vw,34px); letter-spacing:0 }
+      h2 { font-size:22px }
+      h3 { font-size:19px }
+      .label { font-size:11px }
+      figure,#lab { padding:18px 12px }
+      .row { gap:15px }
+      pre { font-size:14px; padding:12px }
+      table { font-size:14px }
+      th,td { padding:7px 9px }
+      blockquote { font-size:15px; padding:1px 13px }
+      .readout { min-width:0 }
+    }
+    @media print {
+      nav, aside,footer,#reset { display:none }
+      .layout { display:block }
+      body { font-size:12pt; color:#000; background:white }
+      figure,#lab,table { break-inside:avoid; print-color-adjust:exact }
+      pre { white-space:pre-wrap; color:#111; background:none }
+      pre .comment { color:#333 }
+      .scroll { overflow:visible }
+    }
+
+    figure svg, #plot svg { display:block; width:100%; max-width:465px; margin:auto }
+    figure svg text, #plot text { font-family:"Segoe UI","Microsoft YaHei",sans-serif; paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round }
+    .caption,figcaption { font-size:14px; color:var(--muted); margin-top:12px; text-align:center; text-wrap:balance }
+    .equation { padding:2px; overflow-x:auto; font-size:1.03em }
+    .equation .katex-display { margin:.7em 0 }
+    .equation .katex-display>.katex { width:max-content; margin:auto }
+    article .katex { font-size:1.07em }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+    .presets button { flex:1; min-height:42px; white-space:nowrap; padding:5px 7px }
+    .presets button[aria-pressed=true] { color:white; background:#145bb5; border-color:#145bb5 }
+    input[type=range] { width:100%; display:block; accent-color:var(--blue); margin:0 0 12px; height:28px; cursor:pointer }
+    label { display:flex; justify-content:space-between }
+    output { color:var(--blue); font-weight:700 }
+    #lab {text-align:left;scroll-margin-top:12px;padding:20px}
+    #lab .presets {margin-bottom:0}
+    .charts,.inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+    .view {text-align:center;font-size:15px}
+    .view svg {display:block;width:100%;max-width:385px;margin:2px auto 0}
+    .legend {display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+    .legend span:before {content:'';display:inline-block;width:17px;border-top:3px solid var(--c);margin-right:4px;vertical-align:middle}
+    .legend .dash:before {border-top-style:dashed}
+    .inputs {padding-top:10px;border-top:1px solid var(--line);margin-bottom:4px}
+    .inputs input[type=range]{margin-bottom:0}
+    .measures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 16px;text-align:center;background:#f3f7fc;color:var(--muted);font-size:14px}
+    .measures div {padding:6px 0}
+    .measures .active {background:#dcf4ef;color:#006453}
+    .measures dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+    @media(max-width:680px),(min-width:901px) and (max-width:1000px){
+      .charts {grid-template-columns:1fr;gap:14px}
+      .view {font-size:14px}
+      .view svg {max-width:290px}
+      .view svg text {font-size:17px}
+    }
+    @media(max-width:520px){.measures dd{font-size:13px}.measures{font-size:13px}#lab {padding:14px 9px}}
+    .equation {margin:6px 0}
+    h1 {text-wrap:balance}
+    :not(pre)>code {font-size:.92em;background:#ebf2fc;color:#154273;border-radius:.2em;padding:.06em .24em}
+    @media(min-width:721px) and (max-width:1080px){.panel{display:block}.knobs{margin:16px auto 0;max-width:370px}}
+    @media(min-width:721px) and (max-width:1080px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+    @media(max-width:720px) {
+      .panel { display:block }
+      .knobs { margin-top:14px }
+      .presets { gap:5px; font-size:14px }
+      .presets button { padding:3px 5px }
+      .equation { font-size:.94em }
+      #coords,#vectors { font-size:14px }
+      .experiment {padding:14px 10px}
+    }
+    article table.counts{width:100%;border-collapse:collapse;margin:20px 0;font-variant-numeric:tabular-nums;font-size:16px}
+    .counts th,.counts td{border:none;padding:9px 14px;text-align:right;border-bottom:1px solid #d9e3ef}
+    .counts thead th{background:#e4edf9;color:#193f77}
+    .counts tr>:first-child{text-align:left}
+    .counts tbody tr:nth-child(2) td{background:#e7f1ff;color:#154884}
+    h1{text-wrap:balance}
+    :not(pre)>code{font-size:.93em;color:#164976;background:#eaf2fe;border-radius:4px;padding:.06em .22em;overflow-wrap:anywhere}
+    pre{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+    #lab{font-variant-numeric:tabular-nums;line-height:1.65;scroll-margin-top:16px}
+    #lab .presets{margin:0 0 14px}
+    #lab .run{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+    #lab button{min-height:40px;flex:1;padding:4px 8px}
+    #lab button:disabled{opacity:.5;cursor:default}
+    #lab .run button:last-child{color:white;background:#145bb5}
+    #lab .panelrow{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:7px 0;border-bottom:1px solid #dfe9f4}
+    #lab .step{color:#1561ae;font-weight:bold}
+    #lab .expr{font:15px/1.6 var(--mono);overflow-wrap:anywhere;color:white;background:#142e4c;margin:6px 0 10px;padding:12px;border-radius:7px;white-space:pre-wrap}
+    #lab .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #lab .cell{background:#f2f7fe;padding:11px 13px;border-radius:7px;overflow-wrap:anywhere}
+    #lab .cell b{display:block;color:#105ba1}
+    #lab .cell:last-child{background:#eff9f6}
+    #lab .cell:last-child b{color:#006556}
+    #lab .value{font:15px/1.65 var(--mono);margin:6px 0}
+    #lab .result{color:#174e85;font-weight:600;overflow-wrap:anywhere}
+    @media(max-width:600px){#lab{padding:12px 10px;font-size:14px}#lab .cells{grid-template-columns:1fr;gap:6px}#lab .cell{padding:6px 10px}#lab .expr,#lab .value{font-size:14px}#lab button{font-size:14px;padding:3px 4px}#lab .run{gap:4px}.presets{gap:5px}pre{font-size:13px}nav span{display:none}}
+    #lab select{font:inherit;color:#164976;padding:7px 5px;display:block;border-radius:5px;background:white;border:1px solid #a0bfde}
+    #lab .sets{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+    #lab .sets label{align-items:center;gap:6px;flex-wrap:wrap}
+    #lab .warn{color:#a33a10;background:#fff3e7}
+    #lab #reset{background:white;color:#145bb5} #lab .trace{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;gap:4px;margin:12px 0} #lab .trace div{padding:6px 0;border:1px solid #d6e5fc;border-radius:6px} #lab .trace .check{background:#145bb5;color:white} #lab .pass{background:#e3f6eb;color:#00554e} #lab #message{min-height:26px}
+  </style>
+</head>
+<body id="top">
+<main>
+  <nav><a href="../index.html#git">← 计算机科学与编程</a><span>/　Git 与实验管理</span><a href="../../../index.html">学习笔记首页</a></nav>
+  <header>
+    <div class="label" lang="en">VERSION CONTROL WITH GIT　/　CHAPTER 04</div>
+    <h1>版本定位与实验复现</h1>
+    <p>上周能通过的图像预处理检查，今天突然失败了。这几天一共改了四次配置。能不能只试其中两个中间版本，就知道第一次失败发生在哪次提交？</p>
+  </header>
+  <div class="layout">
+    <aside><details open><summary>本章目录</summary>
+<a href="#criterion"><i>01</i>给“失败”一个明确的定义</a>
+<a href="#bisect"><i>02</i>把下一次测试放在中间</a>
+<a href="#worktree"><i>03</i>把基准版本放在旁边</a>
+<a href="#reproduce"><i>04</i>让一条实验记录足以重跑</a>
+<a href="#practice"><i>05</i>练习与解答</a>
+<a href="#references"><i>06</i>参考资料</a>
+    </details></aside>
+    <article>
+<section id="criterion">
+<h2><i>01</i>给“失败”一个明确的定义</h2>
+<p>假设图像预处理程序把照片裁成正方形小块。下游接口要求每块的边长最多为 32 像素。配置文件 <code>side.txt</code> 里只有一个正整数，表示边长。这里的检查很简单，读出的数字小于或等于 32 就通过，大于 32 就失败。</p>
+<p>先在其他项目之外新建一个空目录。使用 PowerShell 7 和 Git 2.28 或更新版本，依次运行本章命令。在练习仓库里造出一段可以反复核对的历史。身份字段中的 learner 只是本地占位值。</p>
+<pre><code class="language-powershell">git init -b main crop-lab
+Set-Location -LiteralPath &#39;crop-lab&#39;
+git config --local user.name Learner
+git config --local user.email learner
+Set-Content -LiteralPath &#39;side.txt&#39; -Value &#39;16&#39;
+git add -- side.txt
+git commit -m &quot;C0: Start at 16&quot;
+git tag baseline
+</code></pre>
+<p><code>git tag baseline</code> 给当前提交取了一个便于记忆的名字。这是一个轻量标签。继续在 main 上提交，main 会跟着新提交移动，baseline 仍然指向原来的那一次提交。记录实验时，最好同时保存完整提交标识，标签可以被人为改动。</p>
+<pre><code class="language-powershell">Set-Content -LiteralPath &#39;side.txt&#39; -Value &#39;24&#39;
+git add -- side.txt
+git commit -m &quot;C1: Try 24&quot;
+Set-Content -LiteralPath &#39;side.txt&#39; -Value &#39;32&#39;
+git add -- side.txt
+git commit -m &quot;C2: Try 32&quot;
+Set-Content -LiteralPath &#39;side.txt&#39; -Value &#39;48&#39;
+git add -- side.txt
+git commit -m &quot;C3: Try 48&quot;
+Set-Content -LiteralPath &#39;side.txt&#39; -Value &#39;64&#39;
+git add -- side.txt
+git commit -m &quot;C4: Try 64&quot;
+git log --oneline --reverse
+git status --short
+</code></pre>
+<p>从旧到新，五份配置如下。C0 到 C4 是提交说明中的简写。只有 baseline 是我们刚才实际创建的标签。</p>
+<table class="counts" aria-label="Git 与实验管理">
+<thead>
+<tr>
+<th>提交</th>
+<th>边长</th>
+<th>不超过 32 像素吗？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C0</td>
+<td>16</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>24</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>32</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>48</td>
+<td>失败</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>64</td>
+<td>失败</td>
+</tr>
+</tbody></table>
+<p>我们能看到整张表，是因为例子只有一行配置。实际项目可能有几百次提交，每次验证可能还要重建环境、加载模型和运行测试。先考虑只知道 C0 通过、C4 失败的情形。</p>
+</section>
+<section id="bisect">
+<h2><i>02</i>把下一次测试放在中间</h2>
+<p>这里的关键假设是，沿这段线性历史，某个版本第一次失败后，后面一直失败。由此可以用二分查找。把已知通过和已知失败的位置分别记成左右边界。第一次失败只能比左边界晚，并且不晚于右边界。换句话说，左边界已经排除，右边界还在候选里。</p>
+<p>先测 C2。结果通过，说明 C1 和 C2 都不可能是首次失败，候选只剩 C3、C4。再测 C3。结果失败，于是第一次失败就在 C3。此时左边界 C2 与右边界 C3 相邻，已经没有其他候选。</p>
+<div id="lab" role="group" aria-label="二分定位首次失败"><div class="sets"><label>边长上限（px）<select id="limit"><option value="0">16</option><option value="1">24</option><option value="2" selected>32</option><option value="3">48</option></select></label></div><div aria-live="polite"><div class="cells"><div class="cell">已知通过<b id="lo"></b></div><div class="cell">已知失败<b id="hi"></b></div></div><div class="trace"><div id="rev0">C0<br>16</div><div id="rev1">C1<br>24</div><div id="rev2">C2<br>32</div><div id="rev3">C3<br>48</div><div id="rev4">C4<br>64</div></div><div class="expr" id="mid"></div><div class="result" id="message"></div></div><div class="run"><button id="reset">复位</button><button id="bad">失败</button><button id="good">通过</button></div></div>
+
+<p>把边长上限改成 24，判定规则仍然是“小于或等于上限就通过”。此时第一次测试 C2 会失败，下一次该去测更早的 C1。试着解释，为什么 C2 失败之后，C3 和 C4 都不可能是第一次失败？</p>
+<h3>让 Git 切换待测版本</h3>
+<p>下面的 Git 实操恢复使用 32 像素的上限。先确认工作区干净，再对两个端点使用同一条检查规则。PowerShell 中 <code>[int]</code> 把文本转成整数，<code>-le</code> 表示小于或等于。</p>
+<pre><code class="language-powershell">[int](git show baseline:side.txt) -le 32
+[int](Get-Content -LiteralPath &#39;side.txt&#39;) -le 32
+git bisect start HEAD baseline
+git log -1 --oneline
+[int](Get-Content -LiteralPath &#39;side.txt&#39;) -le 32
+</code></pre>
+<p>前两个结果依次是 True 和 False。<code>git bisect start</code> 在这里先接已知失败的版本 HEAD（此时是 C4），再接已知通过的版本 baseline（C0）。Git 在工作区中检出中间的 C2，让 HEAD 临时指向它，main 仍然留在 C4。最后一条命令返回 True，所以用 <code>good</code> 把这次结果告诉 Git。</p>
+<pre><code class="language-powershell">git bisect good
+git log -1 --oneline
+[int](Get-Content -LiteralPath &#39;side.txt&#39;) -le 32
+</code></pre>
+<p>接下来是 C3，返回 False。实际排查时，每次都要先看输出，再根据它选择 good 或 bad。这个练习的结果已知，下面把它标为 <code>bad</code>，查看 Git 的定位结果和测试记录，最后退出本次二分。</p>
+<pre><code class="language-powershell">git bisect bad
+git bisect log
+git bisect reset
+git branch --show-current
+</code></pre>
+<p>Git 会把 C3 报告为第一个坏提交。<code>git bisect reset</code> 结束这次查找，回到开始时的 main。这里的 good 和 bad 都取决于选定的判据。C3 引入了超出接口限制的边长，至于应该改配置还是改接口，还要回到项目需求上判断。</p>
+<h3>哪些情况会让二分误导你？</h3>
+<p>如果 C1 失败、C2 又恢复、C3 再失败，这条历史就不满足上面的假设。看到 C2 通过后跳过 C1，会错过更早的故障。如果同一版本有时通过、有时失败，也不能把一次波动轻易当成分界线。</p>
+<p>遇到某个版本无法构建，无法判断它是否有目标问题，可以使用 <code>git bisect skip</code> 跳过。跳过的版本若正好靠近边界，最后可能只剩下一组无法区分的候选。遇到带合并的历史，Git 处理的是提交之间的祖先关系，不能照着时间戳排成一列来手算。</p>
+</section>
+<section id="worktree">
+<h2><i>03</i>把基准版本放在旁边</h2>
+<p>回到 main 以后，想继续保留现在的配置，又想检查最初那一版。可以为同一仓库再创建一个工作区（worktree），放在相邻的新目录里。</p>
+<pre><code class="language-powershell">git worktree add --detach ../baseline-view baseline
+git worktree list
+git rev-parse HEAD
+git -C ../baseline-view rev-parse HEAD
+Get-Content -LiteralPath &#39;side.txt&#39;
+Get-Content -LiteralPath &#39;../baseline-view/side.txt&#39;
+</code></pre>
+<p><code>--detach</code> 让新工作区的 HEAD 直接指向选定的提交，不跟随某个本地分支。<code>git -C</code> 让那条 Git 命令在指定路径运行。两个完整提交标识分别对应 C4 和 C0，读到的边长依次为 64 和 16。两个工作区共享提交历史，各自有自己的文件、HEAD 和暂存区。</p>
+<p>新工作区能取回提交里的文件，还原不了当时没有记录的命令行参数、外部数据和运行环境。比如同一版代码一次用原始验证集，一次用筛选过的子集，两次准确率就很难直接比较。</p>
+</section>
+<section id="reproduce">
+<h2><i>04</i>让一条实验记录足以重跑</h2>
+<p>假设准备比较两个图像分类器。先用一个固定的小样本检查输入形状、类别映射和输出，再正式评估。开始之前可以按下面的表逐项记录，完成后把结果和本次运行使用的标识放在一起。</p>
+<table class="counts" aria-label="Git 与实验管理">
+<thead>
+<tr>
+<th>项目</th>
+<th>要记录的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>程序</td>
+<td>完整提交标识、工作区状态、运行命令、配置和覆盖参数</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>操作系统、依赖锁定文件、框架与驱动版本、设备型号及数量</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>数据和预训练权重版本、训练与验证划分、预处理和标签映射</td>
+</tr>
+<tr>
+<td>随机性</td>
+<td>各随机源的种子、采样顺序、确定性设置</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>评估脚本版本、指标定义、样本数、重复次数和逐次结果</td>
+</tr>
+</tbody></table>
+<p>若运行中用到了未提交的更改，单写一句“工作区有修改”不足以找回它们。最好先整理成可核对的提交，或另存实际差异及所需的新文件。数据和权重需要有可访问的版本副本。随机种子也不能保证跨设备或跨版本逐位一致。</p>
+<p>在边长例子里，同一份输入可以要求检查结果完全一致。评估训练效果时，则要事先约定比较方法。例如固定验证集，记录多次训练的准确率及其波动。下一门课进入机器学习，第一步就是分清模型学到了什么、用什么数据检验它。</p>
+</section>
+<section id="practice">
+<h2><i>05</i>练习与解答</h2>
+<h3>01 · 上限改成 48</h3>
+<p>仍然已知 C0 通过，C4 失败。二分先后检查哪两次提交，第一次失败在哪里？</p>
+<details class="answer"><summary>查看解答</summary><p>C2 的边长是 32，通过。C3 的边长是 48，也通过。只剩 C4，边长为 64，第一次失败在这里。</p>
+</details>
+<h3>02 · 为什么不能直接找日期？</h3>
+<p>两次提交在同一天完成，实验记录里只有当天日期。怎样让下一次定位更准确？</p>
+<details class="answer"><summary>查看解答</summary><p>保存实际运行版本的完整提交标识，并确认工作区和运行参数。日期不足以区分同一天的提交，也不能证明当时使用了哪些文件。</p>
+</details>
+<h3>03 · 跳过了关键版本</h3>
+<p>已知 C2 通过，C4 失败，C3 因缺少依赖无法测试。单凭这些信息能确定第一次失败是 C4 吗？</p>
+<details class="answer"><summary>查看解答</summary><p>不能。C3 和 C4 都可能是第一次失败。需要尽量恢复 C3 所需的依赖，或寻找能区分这两个版本的其他证据。</p>
+</details>
+<h3>04 · 同一个提交，准确率却变了</h3>
+<p>两个同事运行同一份评估代码，一个用全部验证样本，另一个只用其中容易识别的样本。可以据此断定后者的模型更好吗？</p>
+<details class="answer"><summary>查看解答</summary><p>不能。应在同一评估划分、预处理和指标定义下比较，并核对模型权重版本。仅有相同的代码提交还没有控制住输入差异。</p>
+</details>
+</section>
+<section id="references">
+<h2><i>06</i>参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/docs/git-bisect">Git · bisect</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/docs/git-worktree">Git · worktree</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/docs/git-tag">Git · tag</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/docs/git-rev-parse">Git · rev-parse</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/docs/git-log">Git · log</a></li>
+</ul>
+</section>
+    </article>
+  </div>
+  <footer><a href="03.html">← 上一章</a><a href="../index.html#git">Git 与实验管理目录</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const put=(id,str)=>el(id).textContent=str;
+ const set=(id,attr)=>Object.entries(attr).forEach(([k,v])=>el(id).setAttribute(k,v));
+ const limit=el('limit'),sides=[16,24,32,48,64];
+ let left=0,right=4;
+ function show(){
+   const done=right-left===1,m=(left+right)>>1;
+   put('lo','C'+left);put('hi','C'+right);
+   sides.forEach((s,i)=>el('rev'+i).className=i<=left?'pass':i>=right?'warn':i===m?'check':'');
+   put('mid',done?'首次失败 · C'+right:'C'+m+' · '+sides[m]+' px');
+   put('message',done?'两端相邻，查找结束。':'当前边长是否小于或等于上限？');
+   el('bad').disabled=el('good').disabled=done;
+ }
+ function choose(good){
+   const m=(left+right)>>1,cap=sides[+limit.value];
+   if(good!==(sides[m]<=cap)){put('message','再比一次，边长 '+sides[m]+'，上限 '+cap+'。');return}
+   if(good)left=m;else right=m;show();
+ }
+ function start(){left=0;right=4;show()}
+ limit.onchange=start;el('reset').onclick=()=>{limit.value=2;start()};
+ el('bad').onclick=()=>choose(false);el('good').onclick=()=>choose(true);show();
+})();
+    const toc = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:960px)');
+    toc.open = !narrow.matches;
+    narrow.addEventListener('change', e => { toc.open = !e.matches; });
+    const entries = [...toc.querySelectorAll('a')];
+    const sections = entries.map(a=>document.querySelector(a.hash));
+    function highlight() {
+      let current = Math.max(0, sections.findLastIndex(s=>s.getBoundingClientRect().top <= 55));
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const index = entries.findIndex(a => a.hash === location.hash);
+        current = index >= 0 && sections[index].getBoundingClientRect().top >= 0 ? index : entries.length - 1;
+      }
+      entries.forEach((a,i) => {
+        if (i === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll',highlight,{passive:true});
+    addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>
