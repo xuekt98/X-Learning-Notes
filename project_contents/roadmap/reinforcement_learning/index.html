@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>强化学习 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; flex-shrink: 0; }
+    header p + p { margin-top: 12px; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+      .chapter { text-wrap: balance; }
+    }
+    @media (max-width: 365px) {
+      details .chapter { margin-left: 4px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#reinforcement">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">REINFORCEMENT LEARNING</div>
+        <h1>强化学习</h1>
+        <p>机器人该立刻送货，还是先充电？从一次选择出发，学习怎样估计长期回报、改进策略，再看语言模型如何利用奖励学习。</p>
+      </div>
+      <svg viewBox="0 0 300 150" aria-hidden="true" fill="none">
+        <path d="M30 75L134 34 258 19M134 34L258 63M30 75L134 116 258 130M134 116L258 90" stroke="#9bbada" stroke-width="2.5"/>
+        <path d="M30 75L134 34 258 63" stroke="#155bae" stroke-width="3.5"/>
+        <g fill="#f5f9ff" stroke="#155bae" stroke-width="3">
+          <circle cx="30" cy="75" r="11"/><circle cx="134" cy="34" r="10"/><circle cx="134" cy="116" r="10"/>
+        </g>
+        <path fill="#90b4d8" d="M250 11h16v16h-16zM250 82h16v16h-16zM250 122h16v16h-16z"/>
+        <rect x="248" y="53" width="20" height="20" fill="#007566" rx="3"/>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="mdp" open>
+        <summary><span>01</span><strong>马尔可夫决策过程</strong><small lang="en">Markov Decision Processes</small></summary>
+        <a class="chapter" href="./mdp/01.html">第 01 章　奖励、回报与时间范围 →</a>
+        <a class="chapter" href="./mdp/02.html">第 02 章　状态、动作与转移概率 →</a>
+        <a class="chapter" href="./mdp/03.html">第 03 章　策略与轨迹分布 →</a>
+        <a class="chapter" href="./mdp/04.html">第 04 章　状态价值与动作价值 →</a>
+        <a class="chapter" href="./mdp/05.html">第 05 章　贝尔曼方程与动态规划 →</a>
+      </details>
+      <details id="value-learning" open>
+        <summary><span>02</span><strong>价值估计与控制</strong><small lang="en">Value Learning and Control</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>蒙特卡洛估计与采样误差</li>
+          <li>时序差分与自举</li>
+          <li>探索、SARSA 与 Q 学习</li>
+          <li>深度 Q 网络与目标网络</li>
+          <li>离线数据与分布偏移</li>
+        </ol>
+      </details>
+      <details id="policy-gradients" open>
+        <summary><span>03</span><strong>策略梯度</strong><small lang="en">Policy Gradients</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>从随机策略到对数概率梯度</li>
+          <li>轨迹梯度与未来回报</li>
+          <li>基线、优势与演员评论家</li>
+          <li>多步回报与广义优势估计</li>
+        </ol>
+      </details>
+      <details id="ppo" open>
+        <summary><span>04</span><strong>近端策略优化</strong><small lang="en">Proximal Policy Optimization</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>重要性采样与旧策略</li>
+          <li>PPO 的裁剪目标</li>
+          <li>价值损失、熵与批量更新</li>
+          <li>策略漂移与训练诊断</li>
+        </ol>
+      </details>
+      <details id="reward-post-training" open>
+        <summary><span>05</span><strong>基于奖励的后训练</strong><small lang="en">Reward-Based Post-Training</small></summary>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>语言生成中的状态与动作</li>
+          <li>偏好比较与奖励模型</li>
+          <li>参考策略与 KL 正则化</li>
+          <li>从偏好对到直接偏好优化</li>
+          <li>可验证奖励与组内比较</li>
+          <li>奖励投机与独立评估</li>
+        </ol>
+      </details>
+    </section>
+    <footer><a href="../index.html#reinforcement">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
