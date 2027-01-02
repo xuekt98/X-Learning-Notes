@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>类型、引用与对象生命周期 · C++ 编程 01 · 学习笔记</title>
+  <style>
+/* KaTeX
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+
+
+    :root {
+      --ink:#162e50; --blue:#145bb5; --muted:#526884; --line:#c7d9ef;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f9ff; color:var(--ink); font:17px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+    main { width:min(1070px,91%); margin:auto }
+    a { color:var(--blue); text-underline-offset:4px }
+    nav a, aside a, footer a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid #1967cf; outline-offset:4px }
+    button,summary { font:inherit; cursor:pointer; color:var(--blue) }
+    button { background:white; border:1px solid #afc6e3; border-radius:6px; padding:5px 12px }
+    nav,footer { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:16px 0 }
+    nav { border-bottom:1px solid var(--line) }
+    nav a:last-child, footer a:last-child { margin-left:auto }
+    header { padding:34px 0 28px; border-bottom:1.5px solid var(--ink) }
+    .label { display:flex; gap:12px; align-items:center; font:bold 13px/1.5 Georgia,serif; color:var(--blue); letter-spacing:.13em }
+    .label::before { content:''; width:34px; height:2px; background:currentColor }
+    h1,h2,h3 { margin:0; font:700 26px/1.45 var(--serif); text-wrap:pretty }
+    h1 { font-size:clamp(31px,4.1vw,49px); margin:9px 0 11px; letter-spacing:.03em }
+    header p { margin:0; max-width:40em; font-size:18px; color:var(--muted); line-height:1.8 }
+    .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:6%; align-items:start; margin:32px 0 }
+    aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; font-size:14px; scrollbar-width:thin }
+    aside summary { font-weight:600; padding:3px 0 10px }
+    aside a { display:flex; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding:8px 4px; color:var(--muted); line-height:1.6 }
+    aside a[aria-current] { color:var(--blue); font-weight:700 }
+    aside i, h2 i { color:var(--blue); font-family:Georgia,serif; font-weight:400 }
+    aside i { flex:none }
+    h2 i { font-size:.86em; margin-right:14px }
+    section { scroll-margin-top:18px }
+    section + section { padding-top:26px; border-top:1px solid var(--line); margin-top:40px }
+    h3 { margin:26px 0 10px; font-size:21px }
+    p { margin:14px 0 }
+    strong { color:#104e95 }
+    code { font: .92em/1.6 var(--mono); background:#e6f0fc; padding:.09em .28em; border-radius:4px }
+    :is(p,li) code { display:inline-block; max-width:100%; vertical-align:baseline }
+    article ul { padding-left:1.4em }
+    article li + li { margin-top:8px }
+    pre { margin:15px 0; padding:18px 20px; color:#eff6ff; background:#142e4c; border-radius:8px; overflow:auto; line-height:1.55; font-size:16px }
+    pre code { padding:0; background:none; color:inherit }
+    pre .comment { color:#a9dcca }
+    blockquote { margin:21px 0; padding:1px 18px; border-left:3px solid #6598d5; background:#ebf3fe; font-size:16px; line-height:1.85 }
+    figure,#lab { margin:23px 0; padding:24px; background:white; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:15px }
+    .answer { margin:10px 0 28px; border-left:2px solid #9abce5; padding-left:17px }
+    .answer summary { font-size:16px; font-weight:600 }
+    #sources { font-size:15px }
+    #sources ul { padding-left:1.35em }
+    #sources li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding-bottom:40px }
+    @media(max-width:960px) {
+      .layout { display:block; margin-top:16px }
+      aside { position:static; max-height:none; margin-bottom:20px }
+      main { max-width:770px }
+    }
+    @media(max-width:600px) {
+      body { font-size:16px; line-height:1.86 }
+      nav,footer { font-size:13px; gap:6px 10px }
+      header { padding:22px 0 }
+      header p { font-size:16px }
+      h1 { font-size:clamp(22px,6.8vw,34px); letter-spacing:0 }
+      h2 { font-size:22px }
+      h3 { font-size:19px }
+      .label { font-size:11px }
+      figure,#lab { padding:18px 12px }
+      .row { gap:15px }
+      pre { font-size:14px; padding:12px }
+      table { font-size:14px }
+      th,td { padding:7px 9px }
+      blockquote { font-size:15px; padding:1px 13px }
+      .readout { min-width:0 }
+    }
+    @media print {
+      nav, aside,footer,#reset { display:none }
+      .layout { display:block }
+      body { font-size:12pt; color:#000; background:white }
+      figure,#lab,table { break-inside:avoid; print-color-adjust:exact }
+      pre { white-space:pre-wrap; color:#111; background:none }
+      pre .comment { color:#333 }
+      .scroll { overflow:visible }
+    }
+
+    figure svg, #plot svg { display:block; width:100%; max-width:465px; margin:auto }
+    figure svg text, #plot text { font-family:"Segoe UI","Microsoft YaHei",sans-serif; paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round }
+    .caption,figcaption { font-size:14px; color:var(--muted); margin-top:12px; text-align:center; text-wrap:balance }
+    .equation { padding:2px; overflow-x:auto; font-size:1.03em }
+    .equation .katex-display { margin:.7em 0 }
+    .equation .katex-display>.katex { width:max-content; margin:auto }
+    article .katex { font-size:1.07em }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+    .presets button { flex:1; min-height:42px; white-space:nowrap; padding:5px 7px }
+    .presets button[aria-pressed=true] { color:white; background:#145bb5; border-color:#145bb5 }
+    input[type=range] { width:100%; display:block; accent-color:var(--blue); margin:0 0 12px; height:28px; cursor:pointer }
+    label { display:flex; justify-content:space-between }
+    output { color:var(--blue); font-weight:700 }
+    #lab {text-align:left;scroll-margin-top:12px;padding:20px}
+    #lab .presets {margin-bottom:0}
+    .charts,.inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+    .view {text-align:center;font-size:15px}
+    .view svg {display:block;width:100%;max-width:385px;margin:2px auto 0}
+    .legend {display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+    .legend span:before {content:'';display:inline-block;width:17px;border-top:3px solid var(--c);margin-right:4px;vertical-align:middle}
+    .legend .dash:before {border-top-style:dashed}
+    .inputs {padding-top:10px;border-top:1px solid var(--line);margin-bottom:4px}
+    .inputs input[type=range]{margin-bottom:0}
+    .measures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 16px;text-align:center;background:#f3f7fc;color:var(--muted);font-size:14px}
+    .measures div {padding:6px 0}
+    .measures .active {background:#dcf4ef;color:#006453}
+    .measures dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+    @media(max-width:680px),(min-width:901px) and (max-width:1000px){
+      .charts {grid-template-columns:1fr;gap:14px}
+      .view {font-size:14px}
+      .view svg {max-width:290px}
+      .view svg text {font-size:17px}
+    }
+    @media(max-width:520px){.measures dd{font-size:13px}.measures{font-size:13px}#lab {padding:14px 9px}}
+    .equation {margin:6px 0}
+    h1 {text-wrap:balance}
+    :not(pre)>code {font-size:.92em;background:#ebf2fc;color:#154273;border-radius:.2em;padding:.06em .24em}
+    @media(min-width:721px) and (max-width:1080px){.panel{display:block}.knobs{margin:16px auto 0;max-width:370px}}
+    @media(min-width:721px) and (max-width:1080px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+    @media(max-width:720px) {
+      .panel { display:block }
+      .knobs { margin-top:14px }
+      .presets { gap:5px; font-size:14px }
+      .presets button { padding:3px 5px }
+      .equation { font-size:.94em }
+      #coords,#vectors { font-size:14px }
+      .experiment {padding:14px 10px}
+    }
+    article table.counts{width:100%;border-collapse:collapse;margin:20px 0;font-variant-numeric:tabular-nums;font-size:16px}
+    .counts th,.counts td{border:none;padding:9px 14px;text-align:right;border-bottom:1px solid #d9e3ef}
+    .counts thead th{background:#e4edf9;color:#193f77}
+    .counts tr>:first-child{text-align:left}
+    .counts tbody tr:nth-child(2) td{background:#e7f1ff;color:#154884}
+    h1{text-wrap:balance}
+    :not(pre)>code{font-size:.93em;color:#164976;background:#eaf2fe;border-radius:4px;padding:.06em .22em;overflow-wrap:anywhere}
+    pre{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+    #lab{font-variant-numeric:tabular-nums;line-height:1.65;scroll-margin-top:16px}
+    #lab .presets{margin:0 0 14px}
+    #lab .run{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+    #lab button{min-height:40px;flex:1;padding:4px 8px}
+    #lab button:disabled{opacity:.5;cursor:default}
+    #lab .run button:last-child{color:white;background:#145bb5}
+    #lab .panelrow{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:7px 0;border-bottom:1px solid #dfe9f4}
+    #lab .step{color:#1561ae;font-weight:bold}
+    #lab .expr{font:15px/1.6 var(--mono);overflow-wrap:anywhere;color:white;background:#142e4c;margin:6px 0 10px;padding:12px;border-radius:7px;white-space:pre-wrap}
+    #lab .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #lab .cell{background:#f2f7fe;padding:11px 13px;border-radius:7px;overflow-wrap:anywhere}
+    #lab .cell b{display:block;color:#105ba1}
+    #lab .cell:last-child{background:#eff9f6}
+    #lab .cell:last-child b{color:#006556}
+    #lab .value{font:15px/1.65 var(--mono);margin:6px 0}
+    #lab .result{color:#174e85;font-weight:600;overflow-wrap:anywhere}
+    @media(max-width:600px){#lab{padding:12px 10px;font-size:14px}#lab .cells{grid-template-columns:1fr;gap:6px}#lab .cell{padding:6px 10px}#lab .expr,#lab .value{font-size:14px}#lab button{font-size:14px;padding:3px 4px}#lab .run{gap:4px}.presets{gap:5px}pre{font-size:13px}nav span{display:none}}
+
+    .coords{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+    .coords div{text-align:center;color:#184981;background:#edf5ff;padding:10px 2px;border-radius:6px}
+    .coords div:nth-child(2){background:#e2f5ef;color:#006355}
+    .coords b{display:block;font:bold 18px/1.6 var(--mono)}
+    #hint{margin-top:10px;color:#526884}
+    @media(max-width:530px){.coords{grid-template-columns:1fr}.coords div{display:flex;align-items:center;justify-content:space-between;padding:6px 12px}.coords b{font-size:16px}}
+  </style>
+</head>
+<body id="top">
+<main>
+  <nav><a href="../index.html#cpp">← 计算机科学与编程</a><span>/　C++ 编程</span><a href="../../../index.html">学习笔记首页</a></nav>
+  <header>
+    <div class="label" lang="en">C++ PROGRAMMING　/　CHAPTER 01</div>
+    <h1>类型、引用与对象生命周期</h1>
+    <p>把图像上的一个点向右移 8 个像素。函数里打印的横坐标已经是 9，回到调用处却还是 1。给参数类型添上一个符号，调用处也变成了 9。这个符号改变了谁的坐标？</p>
+  </header>
+  <div class="layout">
+    <aside><details open><summary>本章目录</summary>
+<a href="#first-program"><i>01</i>先读懂一个能运行的程序</a>
+<a href="#parameters"><i>02</i>先问函数拿到的是谁</a>
+<a href="#reference"><i>03</i>一个引用能换到另一个点上吗？</a>
+<a href="#pointer"><i>04</i>指针能表示“没有选中任何点”</a>
+<a href="#lifetime"><i>05</i>名字离开作用域以后</a>
+<a href="#practice"><i>06</i>练习与解答</a>
+<a href="#references"><i>07</i>参考资料</a>
+    </details></aside>
+    <article>
+<section id="first-program">
+<h2><i>01</i>先读懂一个能运行的程序</h2>
+<p>本章用 C++17。每个代码框都是一份完整的程序。选一段保存成 <code>point.cpp</code>，用支持 C++17 的编译器编译后运行。例如，如果已经安装 Zig，可以在源文件所在目录执行 <code>zig c++ -std=c++17 point.cpp -o point.exe</code>，再用 Windows PowerShell 执行 <code>.\point.exe</code>。这里先假定像素坐标都很小，做完加法仍在整数类型的范围内。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+struct Point {
+    int x;
+    int y;
+};
+
+void shift(Point q) {
+    q.x += 8;
+    std::cout &lt;&lt; q.x &lt;&lt; &#39;\n&#39;;
+}
+
+int main() {
+    Point p{1, 2};
+    shift(p);
+    std::cout &lt;&lt; p.x &lt;&lt; &#39;\n&#39;;
+    return 0;
+}
+</code></pre>
+<p>输出正是两行，先是 9，再是 1。想知道原因，先从 <code>main</code> 读起。</p>
+<p><code>int main()</code> 定义程序的主函数。花括号里是它要做的事，大部分语句用分号结束。<code>return 0;</code> 表示主函数正常结束，把成功状态交还给运行环境。后面的例子省略了这一句。C++ 对 <code>main</code> 有一条特别的规则，执行到函数末尾也相当于返回 0。</p>
+<p><code>Point p{1, 2};</code> 定义了一个叫 p 的对象，类型是 Point。类型说明能在这个对象中放什么，能对它做哪些操作。往上找到 <code>struct Point</code>，就能看到我们用结构体把两个整数放到了一起。成员按声明顺序初始化，所以 <code>p.x</code> 为 1，<code>p.y</code> 为 2。留意结构体定义结束的右花括号后还有一个分号。</p>
+<p><code>#include &lt;iostream&gt;</code> 让编译器看到标准输入输出库中相关的声明。<code>std::cout</code> 是标准输出流，<code>std::</code> 表明到标准库的命名空间里找这个名字。这里的 <code>&lt;&lt;</code> 把右边的值送进输出流，<code>&#39;\n&#39;</code> 表示换行。上一门课用两个整数做左移时也见过 <code>&lt;&lt;</code>，这个符号执行哪种操作，和两边的类型有关。</p>
+</section>
+<section id="parameters">
+<h2><i>02</i>先问函数拿到的是谁</h2>
+<p>回到 <code>void shift(Point q)</code>。函数名是 shift，圆括号里声明形参 q，前面的 <code>void</code> 表示函数不返回一个结果值。调用 <code>shift(p)</code> 时，形参 q 用 p 来初始化。这里参数的类型是 Point，采用<strong>按值传递</strong>。这里的 q 是另一个点，两个整数成员的初值从 p 复制过来。</p>
+<p><code>q.x += 8;</code> 把 q 的横坐标从 1 改为 9。这次调用完成后，到下一条语句执行时，形参 q 的生命周期已经结束。外面的 p 一直都在，横坐标仍为 1。</p>
+<p>对照 Python 第一章的列表例子。Python 函数里的形参和调用者的名字可以指向同一个列表。想在 C++ 函数里直接改调用者的点，可以把参数声明成 <code>Point&amp; q</code>。这里的 <code>&amp;</code> 表示<strong>引用</strong>。q 是已有对象的另一个名字，给 <code>q.x</code> 赋值也就改了 <code>p.x</code>。</p>
+<h3>修改原始点，还是生成一份新标注？</h3>
+<p>有时想保留原始点，又想拿到平移后的结果。第三种写法是按值接收一个点，改好后把它作为返回值交出去。把三种函数放在一起比较，每次都从同样的坐标出发。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+struct Point {
+    int x;
+    int y;
+};
+
+void shift_copy(Point q) {
+    q.x += 8;
+}
+
+void shift_in_place(Point&amp; q) {
+    q.x += 8;
+}
+
+Point shifted(Point q) {
+    q.x += 8;
+    return q;
+}
+
+int main() {
+    Point a{1, 2};
+    Point b{1, 2};
+    Point c{1, 2};
+    shift_copy(a);
+    shift_in_place(b);
+    Point result = shifted(c);
+    std::cout &lt;&lt; a.x &lt;&lt; &#39; &#39; &lt;&lt; b.x &lt;&lt; &#39; &#39;
+              &lt;&lt; c.x &lt;&lt; &#39; &#39; &lt;&lt; result.x &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><code>&#39; &#39;</code> 是一个空格，用来分隔输出中的四个数。程序打印 <code>1 9 1 9</code>。第一种写法只改了局部副本，调用者拿不到它。第二种直接改了 b。第三种保留 c，<code>result</code> 保存了新坐标。这里 <code>Point shifted(Point q)</code> 最前面的 Point 表示返回类型。</p>
+<div id="lab" role="group" aria-label="交互实验"><div class="presets"><button type="button" data-mode="0" aria-pressed="true">按值</button><button type="button" data-mode="1" aria-pressed="false">按引用</button><button type="button" data-mode="2" aria-pressed="false">按值返回</button></div><div aria-live="polite" aria-atomic="true"><div class="step" id="step"></div><div class="expr" id="expr"></div><div class="coords"><div><span>调用处 p</span><b id="p"></b></div><div><span>函数内 q</span><b id="q"></b></div><div><span>返回结果 result</span><b id="result"></b></div></div><div class="panelrow">p 和 q 是同一个对象吗？<b id="same"></b></div><div id="hint"></div></div><div class="run"><button type="button" id="back">上一步</button><button type="button" id="reset">重置</button><button type="button" id="next">下一步</button></div></div>
+
+<p>实验把三次调用的原始点都记成 p。先停在第 1 步。虽然三个版本里 p 和 q 的坐标都相同，只有按引用传递时这两个名字才表示同一个对象。再走到第 2 步，切换不同的参数传递方式。三个版本里的 <code>q.x</code> 都是 9，只有引用版本的 <code>p.x</code> 跟着变成 9。再走到第 3 步。按值返回的版本里，函数外已经不能用名字 q，却仍然能从 result 读到 9。</p>
+<p>按值传递究竟复制了什么，要看类型。本例的 Point 只有两个整数。将来如果结构体里放了一个指向图像的指针，复制指针本身，两个指针仍可能指向同一片像素。</p>
+</section>
+<section id="reference">
+<h2><i>03</i>一个引用能换到另一个点上吗？</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+struct Point {
+    int x;
+    int y;
+};
+
+void show(const Point&amp; q) {
+    std::cout &lt;&lt; q.x &lt;&lt; &#39; &#39; &lt;&lt; q.y &lt;&lt; &#39;\n&#39;;
+}
+
+int main() {
+    Point p{1, 2};
+    Point other{7, 8};
+    Point&amp; alias = p;
+    const Point&amp; view = p;
+    alias = other;
+    other.x = 3;
+    show(view);
+    show(other);
+}
+</code></pre>
+<p>先看 <code>Point&amp; alias = p;</code>。这行是在初始化引用，确定它要绑定哪个对象。后面的 <code>alias = other;</code> 执行赋值，已经绑定好的引用会把这次赋值作用在 p 上。于是 p 的两个成员变成 7 和 8。接下来改动 other 的横坐标，p 不会跟着变。输出依次为 <code>7 8</code> 和 <code>3 8</code>。</p>
+<p><code>const Point&amp;</code> 通常叫常量引用。含义是通过这个引用只能读取这个点，不能写 <code>view.x = 5;</code>。如果原对象本来就是可修改的，其他能写它的名字仍然可以改变它。上面 view 绑定时看到的是原来的点，等到打印时它已经能看到新的坐标了。</p>
+<p>函数 <code>show</code> 只负责打印。用 <code>const Point&amp;</code> 表示它可以读取传进来的点，又不必为这个形参复制整个 Point。</p>
+</section>
+<section id="pointer">
+<h2><i>04</i>指针能表示“没有选中任何点”</h2>
+<p>标注工具打开时可能还没有选中关键点。可以用一个指针表示当前选择。指针有自己的值，可以保存某个对象的地址，也可以用 <code>nullptr</code> 表示没有指向对象。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+struct Point {
+    int x;
+    int y;
+};
+
+void move_selected(Point* selected) {
+    if (selected != nullptr) {
+        selected-&gt;x += 8;
+    }
+}
+
+int main() {
+    Point p{1, 2};
+    Point* current = nullptr;
+    move_selected(current);
+    std::cout &lt;&lt; p.x &lt;&lt; &#39;\n&#39;;
+    current = &amp;p;
+    move_selected(current);
+    std::cout &lt;&lt; (*current).x &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p>第一次传入空指针，条件不成立，输出 1。第二次传入 p 的地址，函数修改那个地址处的点，输出 9。这个例子中，调用者保证非空指针总是指向一个仍然有效的 Point。</p>
+<p>这里有两个容易混淆的符号。声明 <code>Point* current</code> 中的星号说明 current 是一个指向 Point 的指针。表达式 <code>*current</code> 中的星号表示沿指针取得那个对象，叫作<strong>解引用</strong>。<code>current-&gt;x</code> 是 <code>(*current).x</code> 的简写。</p>
+<p><code>Point&amp; alias</code> 中的 <code>&amp;</code> 用来声明引用。<code>&amp;p</code> 中的 <code>&amp;</code> 出现在表达式里，用来取得 p 的地址。函数按值接收指针。第二次调用时复制的是 p 的地址。通过这个地址修改点，调用者可以看到变化。</p>
+</section>
+<section id="lifetime">
+<h2><i>05</i>名字离开作用域以后</h2>
+<p><strong>作用域</strong>关心在代码的哪些位置可以使用一个名字。<strong>生命周期</strong>关心某个对象从什么时候开始存在，到什么时候结束。观察下面花括号内外的两个点。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+struct Point {
+    int x;
+    int y;
+};
+
+int main() {
+    Point saved{0, 0};
+    {
+        Point local{1, 2};
+        local.x += 8;
+        saved = local;
+    }
+    std::cout &lt;&lt; saved.x &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p>执行到内层右花括号时，局部对象 local 的生命周期结束，外面也看不到 local 这个名字。saved 在外层定义，之前已经接收了两个整数的值，所以最后仍能打印 9。</p>
+<p>如果外层保留的是指向 local 的指针，内层结束时就失去了可用的目标。非空检查无法判断目标还在不在。这种指针叫作<strong>悬空指针</strong>。引用所绑定的对象也可能先于引用结束生命周期，留下悬空引用。不要通过它们去读写已经销毁的点，那会导致未定义行为，程序没有可以依赖的结果。</p>
+<p>因此，一个函数如果在内部新建了一个点，想把它交给别人继续使用，可以像 <code>shifted</code> 那样按值返回。若返回对函数退出时就会销毁的局部点的引用，调用者得到它时，原对象的生命周期已经结束。下章会看到另一种容易忽略的情况，装点的容器还活着，其中某个元素的地址却已经不能用了。</p>
+</section>
+<section id="practice">
+<h2><i>06</i>练习与解答</h2>
+<h3>01 · 两次调用</h3>
+<p>从 <code>Point p{1, 2};</code> 开始，依次调用 <code>shift_copy(p)</code> 和 <code>shift_in_place(p)</code>。最终 p 的横坐标是多少？</p>
+<details class="answer"><summary>查看解答</summary><p>是 9。第一次只改局部副本，p 仍从 1 开始。第二次直接改 p，横坐标增加 8。</p>
+</details>
+<h3>02 · 引用赋值</h3>
+<p><code>Point a{1, 2}; Point b{3, 4}; Point&amp; r = a;</code>，再执行 <code>r = b; r.y = 7;</code>，a 和 b 分别是什么？</p>
+<details class="answer"><summary>查看解答</summary><p>a 为 <code>{3, 7}</code>，b 为 <code>{3, 4}</code>。r 始终绑定 a，第一次赋值复制两个成员，第二次只改 a 的纵坐标。</p>
+</details>
+<h3>03 · 只读接口</h3>
+<p>函数只检查一个已存在的点是否在图像内，调用时一定有点，想避免复制，也不允许通过参数修改坐标。可以用哪种形参？</p>
+<details class="answer"><summary>查看解答</summary><p>用 <code>const Point&amp; p</code>。调用者要保证这个点在读取时依旧有效。若还需要表示没有选中点，则可以考虑 <code>const Point*</code>，并处理 <code>nullptr</code>。</p>
+</details>
+<h3>04 · 函数返回以后</h3>
+<p>一个函数在函数体内创建普通局部变量 <code>Point p{1, 2};</code>，最后写 <code>return p;</code>。返回类型是 <code>Point</code> 或 <code>Point&amp;</code>，哪一种能让调用者安全使用结果？</p>
+<details class="answer"><summary>查看解答</summary><p>按值返回 Point 可以。若返回类型是 <code>Point&amp;</code>，返回的引用绑定的是即将结束生命周期的局部对象，不能用它在调用后读取坐标。</p>
+</details>
+</section>
+<section id="references">
+<h2><i>07</i>参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/main_function.html">cppreference · 主函数</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/aggregate_initialization.html">cppreference · 聚合初始化</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/reference.html">cppreference · 引用声明</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/pointer.html">cppreference · 指针</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/lifetime.html">cppreference · 对象生命周期</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/copy_elision.html">cppreference · 复制消除与返回对象</a></li>
+</ul>
+</section>
+    </article>
+  </div>
+  <footer><a href="../computer_organization/04.html">← 计算机组成第 04 章</a><a href="../index.html#cpp">C++ 编程目录</a><a href="02.html">下一章 →</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const put=(id,str)=>el(id).textContent=str;
+ const set=(id,attr)=>Object.entries(attr).forEach(([k,v])=>el(id).setAttribute(k,v));
+ function show(){
+  const active=step===1||step===2;
+  const names=['shift_copy','shift_in_place','shifted'];
+  const comments=['从一个原始点开始。','q 收到一份独立的坐标。','只改了副本，p 保持原值。','函数结束，q 不再可用。'];
+  if(mode===1){comments[1]='q 是 p 的另一个名字。';comments[2]='改写 q.x 也就改写了 p.x。';comments[3]='q 不再可用，p 仍保留修改后的坐标。'}
+  if(mode===2)comments[3]='函数外可以继续读取 result，原始点保持不变。';
+  put('p',step>=2&&mode===1?'(9, 2)':'(1, 2)');
+  put('q',active?step===1?'(1, 2)':'(9, 2)':'—');
+  put('result',mode===2&&step===3?'(9, 2)':'—');
+  put('same',active?(mode===1?'是':'否'):'—');
+  put('expr',['Point p{1, 2};',(mode===1?'Point& q':'Point q')+'  ←  p','q.x += 8;',mode===2?'Point result = shifted(p);':names[mode]+'(p);  // 调用结束'][step]);
+  put('hint',comments[step]);
+ }
+
+ let mode=0,step=0;
+ const modes=[...document.querySelectorAll('[data-mode]')];
+ function render(){
+   modes.forEach((btn,i)=>btn.setAttribute('aria-pressed',mode===i));
+   put('step','第 '+step+' / 3 步');
+   el('back').disabled=step===0;
+   el('next').disabled=step===3;
+   show();
+ }
+ modes.forEach((btn,i)=>btn.onclick=()=>{mode=i;render()});
+ el('back').onclick=()=>{if(step>0)step--;render()};
+ el('next').onclick=()=>{if(step<3)step++;render()};
+ el('reset').onclick=()=>{mode=0;step=0;render()};
+ render();
+
+})();
+    const toc = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:960px)');
+    toc.open = !narrow.matches;
+    narrow.addEventListener('change', e => { toc.open = !e.matches; });
+    const entries = [...toc.querySelectorAll('a')];
+    const sections = entries.map(a=>document.querySelector(a.hash));
+    function highlight() {
+      let current = Math.max(0, sections.findLastIndex(s=>s.getBoundingClientRect().top <= 55));
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const index = entries.findIndex(a => a.hash === location.hash);
+        current = index >= 0 && sections[index].getBoundingClientRect().top >= 0 ? index : entries.length - 1;
+      }
+      entries.forEach((a,i) => {
+        if (i === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll',highlight,{passive:true});
+    addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>

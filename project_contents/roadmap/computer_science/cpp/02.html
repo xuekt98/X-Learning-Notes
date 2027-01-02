@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>容器、迭代器与标准算法 · C++ 编程 02 · 学习笔记</title>
+  <style>
+/* KaTeX
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+
+
+    :root {
+      --ink:#162e50; --blue:#145bb5; --muted:#526884; --line:#c7d9ef;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f9ff; color:var(--ink); font:17px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+    main { width:min(1070px,91%); margin:auto }
+    a { color:var(--blue); text-underline-offset:4px }
+    nav a, aside a, footer a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid #1967cf; outline-offset:4px }
+    button,summary { font:inherit; cursor:pointer; color:var(--blue) }
+    button { background:white; border:1px solid #afc6e3; border-radius:6px; padding:5px 12px }
+    nav,footer { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:16px 0 }
+    nav { border-bottom:1px solid var(--line) }
+    nav a:last-child, footer a:last-child { margin-left:auto }
+    header { padding:34px 0 28px; border-bottom:1.5px solid var(--ink) }
+    .label { display:flex; gap:12px; align-items:center; font:bold 13px/1.5 Georgia,serif; color:var(--blue); letter-spacing:.13em }
+    .label::before { content:''; width:34px; height:2px; background:currentColor }
+    h1,h2,h3 { margin:0; font:700 26px/1.45 var(--serif); text-wrap:pretty }
+    h1 { font-size:clamp(31px,4.1vw,49px); margin:9px 0 11px; letter-spacing:.03em }
+    header p { margin:0; max-width:40em; font-size:18px; color:var(--muted); line-height:1.8 }
+    .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:6%; align-items:start; margin:32px 0 }
+    aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; font-size:14px; scrollbar-width:thin }
+    aside summary { font-weight:600; padding:3px 0 10px }
+    aside a { display:flex; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding:8px 4px; color:var(--muted); line-height:1.6 }
+    aside a[aria-current] { color:var(--blue); font-weight:700 }
+    aside i, h2 i { color:var(--blue); font-family:Georgia,serif; font-weight:400 }
+    aside i { flex:none }
+    h2 i { font-size:.86em; margin-right:14px }
+    section { scroll-margin-top:18px }
+    section + section { padding-top:26px; border-top:1px solid var(--line); margin-top:40px }
+    h3 { margin:26px 0 10px; font-size:21px }
+    p { margin:14px 0 }
+    strong { color:#104e95 }
+    code { font: .92em/1.6 var(--mono); background:#e6f0fc; padding:.09em .28em; border-radius:4px }
+    :is(p,li) code { display:inline-block; max-width:100%; vertical-align:baseline }
+    article ul { padding-left:1.4em }
+    article li + li { margin-top:8px }
+    pre { margin:15px 0; padding:18px 20px; color:#eff6ff; background:#142e4c; border-radius:8px; overflow:auto; line-height:1.55; font-size:16px }
+    pre code { padding:0; background:none; color:inherit }
+    pre .comment { color:#a9dcca }
+    blockquote { margin:21px 0; padding:1px 18px; border-left:3px solid #6598d5; background:#ebf3fe; font-size:16px; line-height:1.85 }
+    figure,#lab { margin:23px 0; padding:24px; background:white; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:15px }
+    .answer { margin:10px 0 28px; border-left:2px solid #9abce5; padding-left:17px }
+    .answer summary { font-size:16px; font-weight:600 }
+    #sources { font-size:15px }
+    #sources ul { padding-left:1.35em }
+    #sources li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding-bottom:40px }
+    @media(max-width:960px) {
+      .layout { display:block; margin-top:16px }
+      aside { position:static; max-height:none; margin-bottom:20px }
+      main { max-width:770px }
+    }
+    @media(max-width:600px) {
+      body { font-size:16px; line-height:1.86 }
+      nav,footer { font-size:13px; gap:6px 10px }
+      header { padding:22px 0 }
+      header p { font-size:16px }
+      h1 { font-size:clamp(22px,6.8vw,34px); letter-spacing:0 }
+      h2 { font-size:22px }
+      h3 { font-size:19px }
+      .label { font-size:11px }
+      figure,#lab { padding:18px 12px }
+      .row { gap:15px }
+      pre { font-size:14px; padding:12px }
+      table { font-size:14px }
+      th,td { padding:7px 9px }
+      blockquote { font-size:15px; padding:1px 13px }
+      .readout { min-width:0 }
+    }
+    @media print {
+      nav, aside,footer,#reset { display:none }
+      .layout { display:block }
+      body { font-size:12pt; color:#000; background:white }
+      figure,#lab,table { break-inside:avoid; print-color-adjust:exact }
+      pre { white-space:pre-wrap; color:#111; background:none }
+      pre .comment { color:#333 }
+      .scroll { overflow:visible }
+    }
+
+    figure svg, #plot svg { display:block; width:100%; max-width:465px; margin:auto }
+    figure svg text, #plot text { font-family:"Segoe UI","Microsoft YaHei",sans-serif; paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round }
+    .caption,figcaption { font-size:14px; color:var(--muted); margin-top:12px; text-align:center; text-wrap:balance }
+    .equation { padding:2px; overflow-x:auto; font-size:1.03em }
+    .equation .katex-display { margin:.7em 0 }
+    .equation .katex-display>.katex { width:max-content; margin:auto }
+    article .katex { font-size:1.07em }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+    .presets button { flex:1; min-height:42px; white-space:nowrap; padding:5px 7px }
+    .presets button[aria-pressed=true] { color:white; background:#145bb5; border-color:#145bb5 }
+    input[type=range] { width:100%; display:block; accent-color:var(--blue); margin:0 0 12px; height:28px; cursor:pointer }
+    label { display:flex; justify-content:space-between }
+    output { color:var(--blue); font-weight:700 }
+    #lab {text-align:left;scroll-margin-top:12px;padding:20px}
+    #lab .presets {margin-bottom:0}
+    .charts,.inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+    .view {text-align:center;font-size:15px}
+    .view svg {display:block;width:100%;max-width:385px;margin:2px auto 0}
+    .legend {display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+    .legend span:before {content:'';display:inline-block;width:17px;border-top:3px solid var(--c);margin-right:4px;vertical-align:middle}
+    .legend .dash:before {border-top-style:dashed}
+    .inputs {padding-top:10px;border-top:1px solid var(--line);margin-bottom:4px}
+    .inputs input[type=range]{margin-bottom:0}
+    .measures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 16px;text-align:center;background:#f3f7fc;color:var(--muted);font-size:14px}
+    .measures div {padding:6px 0}
+    .measures .active {background:#dcf4ef;color:#006453}
+    .measures dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+    @media(max-width:680px),(min-width:901px) and (max-width:1000px){
+      .charts {grid-template-columns:1fr;gap:14px}
+      .view {font-size:14px}
+      .view svg {max-width:290px}
+      .view svg text {font-size:17px}
+    }
+    @media(max-width:520px){.measures dd{font-size:13px}.measures{font-size:13px}#lab {padding:14px 9px}}
+    .equation {margin:6px 0}
+    h1 {text-wrap:balance}
+    :not(pre)>code {font-size:.92em;background:#ebf2fc;color:#154273;border-radius:.2em;padding:.06em .24em}
+    @media(min-width:721px) and (max-width:1080px){.panel{display:block}.knobs{margin:16px auto 0;max-width:370px}}
+    @media(min-width:721px) and (max-width:1080px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+    @media(max-width:720px) {
+      .panel { display:block }
+      .knobs { margin-top:14px }
+      .presets { gap:5px; font-size:14px }
+      .presets button { padding:3px 5px }
+      .equation { font-size:.94em }
+      #coords,#vectors { font-size:14px }
+      .experiment {padding:14px 10px}
+    }
+    article table.counts{width:100%;border-collapse:collapse;margin:20px 0;font-variant-numeric:tabular-nums;font-size:16px}
+    .counts th,.counts td{border:none;padding:9px 14px;text-align:right;border-bottom:1px solid #d9e3ef}
+    .counts thead th{background:#e4edf9;color:#193f77}
+    .counts tr>:first-child{text-align:left}
+    .counts tbody tr:nth-child(2) td{background:#e7f1ff;color:#154884}
+    h1{text-wrap:balance}
+    :not(pre)>code{font-size:.93em;color:#164976;background:#eaf2fe;border-radius:4px;padding:.06em .22em;overflow-wrap:anywhere}
+    pre{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+    #lab{font-variant-numeric:tabular-nums;line-height:1.65;scroll-margin-top:16px}
+    #lab .presets{margin:0 0 14px}
+    #lab .run{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+    #lab button{min-height:40px;flex:1;padding:4px 8px}
+    #lab button:disabled{opacity:.5;cursor:default}
+    #lab .run button:last-child{color:white;background:#145bb5}
+    #lab .panelrow{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:7px 0;border-bottom:1px solid #dfe9f4}
+    #lab .step{color:#1561ae;font-weight:bold}
+    #lab .expr{font:15px/1.6 var(--mono);overflow-wrap:anywhere;color:white;background:#142e4c;margin:6px 0 10px;padding:12px;border-radius:7px;white-space:pre-wrap}
+    #lab .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #lab .cell{background:#f2f7fe;padding:11px 13px;border-radius:7px;overflow-wrap:anywhere}
+    #lab .cell b{display:block;color:#105ba1}
+    #lab .cell:last-child{background:#eff9f6}
+    #lab .cell:last-child b{color:#006556}
+    #lab .value{font:15px/1.65 var(--mono);margin:6px 0}
+    #lab .result{color:#174e85;font-weight:600;overflow-wrap:anywhere}
+    @media(max-width:600px){#lab{padding:12px 10px;font-size:14px}#lab .cells{grid-template-columns:1fr;gap:6px}#lab .cell{padding:6px 10px}#lab .expr,#lab .value{font-size:14px}#lab button{font-size:14px;padding:3px 4px}#lab .run{gap:4px}.presets{gap:5px}pre{font-size:13px}nav span{display:none}}
+    #lab select{font:inherit;color:#164976;padding:7px 5px;display:block;border-radius:5px;background:white;border:1px solid #a0bfde}
+    #lab .sets{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+    #lab .sets label{align-items:center;gap:6px;flex-wrap:wrap}
+    #lab .warn{color:#a33a10;background:#fff3e7}
+    #lab #reset{background:white;color:#145bb5}
+    #lab .sets{justify-content:space-between}
+    #boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:15px 0 10px;min-height:96px}
+    .slot{text-align:center;background:#e3f3f1;color:#006555;padding:4px 0;border:1px solid #a1d7cb;border-radius:6px}
+    .slot b{font:700 19px/1.3 var(--mono);display:block}
+    .slot span{display:block;font-size:12px}
+    #lab .unknown{color:#5c6b84;background:#edf2f9;border:1px dashed #9bafc8}
+    #boxes .empty{grid-column:1/-1;display:grid;place-content:center;border:1px dashed #b6c4d4}
+    #note{margin-top:10px;color:#526884}
+  </style>
+</head>
+<body id="top">
+<main>
+  <nav><a href="../index.html#cpp">← 计算机科学与编程</a><span>/　C++ 编程</span><a href="../../../index.html">学习笔记首页</a></nav>
+  <header>
+    <div class="label" lang="en">C++ PROGRAMMING　/　CHAPTER 02</div>
+    <h1>容器、迭代器与标准算法</h1>
+    <p>目标检测模型给出五个候选框。我们想留下分数不低于 70 的框，按分数从高到低排列。筛选函数已经找出了三个合格框，容器却仍然说自己装着五个。剩下的两个位置里是什么？</p>
+  </header>
+  <div class="layout">
+    <aside><details open><summary>本章目录</summary>
+<a href="#container"><i>01</i>先把候选框装进容器</a>
+<a href="#iterators"><i>02</i>迭代器可以停在最后一个元素之后</a>
+<a href="#filter"><i>03</i>先把合格的框集中到前面</a>
+<a href="#stable"><i>04</i>分数相同的框，谁排在前面？</a>
+<a href="#erase"><i>05</i>删完一个元素，下一步从哪里继续？</a>
+<a href="#practice"><i>06</i>练习与解答</a>
+<a href="#references"><i>07</i>参考资料</a>
+    </details></aside>
+    <article>
+<section id="container">
+<h2><i>01</i>先把候选框装进容器</h2>
+<p>把分数简化成 0 到 100 的整数。每个框还有坐标、宽高等信息，本章只留下编号和分数。A 到 E 是模型输出的原始顺序。本章每个代码框都可以单独保存为 <code>.cpp</code> 文件，按上一章的方法用 C++17 编译运行。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+struct Box {
+    char id;
+    int score;
+};
+
+int main() {
+    std::vector&lt;Box&gt; boxes;
+    boxes.reserve(5);
+    std::cout &lt;&lt; boxes.size() &lt;&lt; &#39; &#39;
+              &lt;&lt; (boxes.capacity() &gt;= 5) &lt;&lt; &#39;\n&#39;;
+
+    boxes.push_back({&#39;A&#39;, 82});
+    boxes.push_back({&#39;B&#39;, 55});
+    boxes.push_back({&#39;C&#39;, 82});
+    boxes.push_back({&#39;D&#39;, 70});
+    boxes.push_back({&#39;E&#39;, 40});
+
+    for (const Box&amp; box : boxes) {
+        std::cout &lt;&lt; box.id &lt;&lt; box.score &lt;&lt; &#39; &#39;;
+    }
+    std::cout &lt;&lt; &#39;\n&#39; &lt;&lt; boxes.at(3).id &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><code>char</code> 在这里用来保存单个英文字母。<code>std::vector&lt;Box&gt;</code> 是一个能动态改变长度的容器，尖括号里写的是元素类型。对这里的 Box，它把对象本身连续放在一段存储空间中。程序开头还没有元素。</p>
+<p><code>reserve(5)</code> 要求至少预留五个元素的空间。<code>size()</code> 数已经有几个元素，<code>capacity()</code> 表示在不重新分配存储的前提下可以容纳的元素个数。于是第一行输出 <code>0 1</code>，后面的 1 是条件为真的默认打印结果。标准允许容量大于 5，不能把具体容量写死。</p>
+<p><code>push_back</code> 每次向末尾追加一个框。循环中的 <code>for (const Box&amp; box : boxes)</code> 表示依次用只读引用访问每一个元素。第二行依次输出 <code>A82 B55 C82 D70 E40</code>。第三行输出 D，下标 3 对应第四个元素。</p>
+<h3>预留空间以后能直接往下标 0 写吗？</h3>
+<p>只调用 <code>reserve(5)</code> 时，长度还是 0，连第一个 Box 都还没有。此时 <code>boxes.at(0)</code> 会抛出 <code>std::out_of_range</code> 异常。若在 C++17 中用 <code>boxes[0]</code> 访问，违反下标必须小于长度的要求，会引发未定义行为。别用越界读取实验来判断它是否“刚好能用”。</p>
+<p>如果一开始就想得到五个可赋值的元素，可以写 <code>std::vector&lt;Box&gt; boxes(5);</code>。这时长度是 5。若元素一个个到来，像上面那样逐个追加就很自然。</p>
+</section>
+<section id="iterators">
+<h2><i>02</i>迭代器可以停在最后一个元素之后</h2>
+<p>下标用数字标位置。标准库的许多算法则用<strong>迭代器</strong>表示位置。对于装着五个框的 vector，<code>boxes.begin()</code> 指向 A。若 <code>it</code> 指向一个元素，<code>*it</code> 取得这个元素，<code>it-&gt;score</code> 读取它的分数，<code>++it</code> 移到下一处。</p>
+<p><code>boxes.end()</code> 表示最后一个元素之后的位置。它可以拿来判断是否走完，不能对它解引用。整段范围常写成 <code>[begin, end)</code>，左边包含，右边排除。对空容器，两个位置相等，循环一次也不执行。</p>
+<p>以上面的五个框为例，<code>boxes.begin() + 3</code> 指向 D。把它用作右端，得到半开区间 <code>[boxes.begin(), boxes.begin() + 3)</code>。这里面只有 A、B、C。用后一个位置减去前一个位置，得到距离 3。这里能够直接加减位置，依赖 vector 的迭代器支持随机访问。</p>
+<p>接下来要用到两个末尾。一个是容器本身的 <code>end()</code>，另一个是算法整理完以后，最后一个保留元素的下一个位置。</p>
+</section>
+<section id="filter">
+<h2><i>03</i>先把合格的框集中到前面</h2>
+<p>下面这份完整程序里，<code>show</code> 只打印指定范围中的元素。参数类型 <code>It</code> 是我们给只读迭代器取的别名，<code>auto</code> 让编译器根据初始化表达式推断变量的类型。</p>
+<pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+struct Box {
+    char id;
+    int score;
+};
+
+using It = std::vector&lt;Box&gt;::const_iterator;
+
+void show(It first, It last) {
+    for (auto it = first; it != last; ++it) {
+        std::cout &lt;&lt; it-&gt;id &lt;&lt; &#39; &#39;;
+    }
+    std::cout &lt;&lt; &#39;\n&#39;;
+}
+
+int main() {
+    std::vector&lt;Box&gt; boxes{
+        {&#39;A&#39;, 82}, {&#39;B&#39;, 55}, {&#39;C&#39;, 82},
+        {&#39;D&#39;, 70}, {&#39;E&#39;, 40}
+    };
+    int threshold = 70;
+    auto low = [threshold](const Box&amp; box) {
+        return box.score &lt; threshold;
+    };
+
+    auto cut = std::remove_if(boxes.begin(), boxes.end(), low);
+    std::cout &lt;&lt; boxes.size() &lt;&lt; &#39; &#39;
+              &lt;&lt; (cut - boxes.begin()) &lt;&lt; &#39;\n&#39;;
+    show(boxes.begin(), cut);
+
+    boxes.erase(cut, boxes.end());
+    std::cout &lt;&lt; boxes.size() &lt;&lt; &#39;\n&#39;;
+
+    std::stable_sort(boxes.begin(), boxes.end(),
+        [](const Box&amp; a, const Box&amp; b) {
+            return a.score &gt; b.score;
+        });
+    show(boxes.begin(), boxes.end());
+}
+</code></pre>
+<p>先看 <code>low</code>。这里直接在函数体内写了一个小函数对象，这种写法叫 <strong>lambda 表达式</strong>。<code>[threshold]</code> 表示按值捕获当前的阈值。之后即使外部变量改了，已经创建的 low 仍然使用当时保存的 70。圆括号里是要检查的框，花括号里是判断条件。</p>
+<p><code>std::remove_if</code> 对每个元素调用这个判断。条件为真的元素会从逻辑结果中排除，所以我们写的是 <code>score &lt; threshold</code>。分数正好是 70 的 D 会保留。如果把符号改为 <code>&lt;=</code>，D 就会被排除。</p>
+<h3>两个末尾之间的内容能用吗？</h3>
+<p>算法按原顺序把留下的框集中到前面，依次是 A、C、D，返回指向这三项之后的迭代器 cut。此时程序先输出 <code>5 3</code>，再输出 <code>A C D</code>。5 是容器实际长度，3 是保留区间的长度。</p>
+<p><code>[cut, boxes.end())</code> 内仍有两个对象。它们处于有效但值未指定的状态。不能假设这里装着被筛掉的 B 和 E，也不能把它们算进筛选结果。展示候选框时，先把 cut 当作临时终点。</p>
+<p><code>boxes.erase(cut, boxes.end())</code> 才真正从容器中删除尾部两个元素，把长度改成 3。新长度会打印在第三行。这里没有要求把预留空间也缩小。完成这次非空删除后，原来的 cut 已失效，后续操作重新调用 <code>end()</code> 取得末尾。</p>
+<div id="lab" role="group" aria-label="筛选和稳定排序"><div class="sets"><label>最低分数<select id="threshold"><option value="0">0</option><option value="1">40</option><option value="2">55</option><option value="3" selected>70</option><option value="4">82</option><option value="5">90</option></select></label><span class="step" id="step"></span></div><div aria-live="polite"><div class="expr" id="expr"></div><div id="boxes"></div><div class="panelrow">容器长度 size<b id="actual"></b></div><div class="panelrow">逻辑范围内的框数<b id="length"></b></div><div class="panelrow">逻辑末尾的位置<b id="endIndex"></b></div><div id="note"></div></div><div class="run"><button id="back">上一步</button><button id="reset">复位</button><button id="next">下一步</button></div></div>
+
+<p>实验每次调整阈值，都会从原始五个框重新开始，并用新阈值重新创建 low。把阈值设为 70，先对比整理后和删除后的状态，看看问号什么时候从容器里消失。再把阈值设为 90，五个框都不合格，此时 cut 和 begin 相等。调用 <code>erase</code> 后，容器才真正变空。</p>
+</section>
+<section id="stable">
+<h2><i>04</i>分数相同的框，谁排在前面？</h2>
+<p>把阈值改成 55，B 也能留下。整理后是 A、B、C、D，分数分别为 82、55、82、70。排序后应为 A、C、D、B。如果我们希望同为 82 分的 A 仍然先于 C，就用 <code>std::stable_sort</code> 做稳定排序。<code>std::sort</code> 也能按分数排好，却不承诺保留同分项的相对顺序。</p>
+<p>比较器 <code>[](const Box&amp; a, const Box&amp; b)</code> 不需要读外层变量，所以捕获列表是空的。它回答的是“a 要排在 b 前面吗”。比较器用 <code>&gt;</code>，分数大的排前面。遇到同分项，两个方向都得到假，排序就把它们视为等价。</p>
+<p>不能为了表示“至少一样高”把 <code>&gt;</code> 改成 <code>&gt;=</code>。排序需要比较器给出<strong>严格弱序</strong>。对这样的次序，若甲排在乙前面、乙排在丙前面，甲也得排在丙前面。由两个方向比较都为假定义的等价关系也要有传递性。还有一条基本要求，任何元素都不能排在它自己前面。用 <code>&gt;=</code> 比较一个框和它自己会得到真，连这条要求也不满足。对本章的整数分数，直接比较大小已经给出了所需的次序。</p>
+<p>使用默认阈值 70 时，最后一行依旧是 <code>A C D</code>，因为筛选完成时这三项已经排好了。改成 55，才会看见 B 被移到 D 后面。</p>
+</section>
+<section id="erase">
+<h2><i>05</i>删完一个元素，下一步从哪里继续？</h2>
+<p>当 vector 重新分配底层存储时，原来指向元素的指针、引用和迭代器都会失效。即使没有重新分配，删除一个元素也会让删除位置和它之后的迭代器、引用失效，原来的末尾迭代器也不能再用。</p>
+<p>若需要边遍历边删除，可以接住 <code>erase</code> 返回的新位置。下面只看编号。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; ids{1, 2, 4, 5};
+    auto it = ids.begin();
+    while (it != ids.end()) {
+        if (*it % 2 == 0) {
+            it = ids.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    for (int id : ids) {
+        std::cout &lt;&lt; id &lt;&lt; &#39; &#39;;
+    }
+    std::cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p>输出 <code>1 5</code>。删掉 2 后，原来的 4 移到刚才的位置。返回的迭代器正好指向它，下一轮就能检查 4。如果删除后再额外前进一步，就会漏掉它。删掉最后一个元素时，返回的是新的 end，循环自然结束。</p>
+<p>这种写法容易看懂，但在 vector 中间频繁删除，后面的元素可能反复向前搬。大量过滤时，用一遍 <code>remove_if</code> 整理，再一次性删除尾部，可以避免这种重复搬移。</p>
+<p>还要区分位置和记录。即使一轮整理没有让迭代器失效，原来的第二个位置也可能从 B 变成 C。若下一步要追踪同一张图里的同一个候选框，应保留能识别它的编号。下一章继续追问，容器搬移对象时，对象里面的一整块图像数据也必须跟着复制吗？</p>
+</section>
+<section id="practice">
+<h2><i>06</i>练习与解答</h2>
+<h3>01 · 边界分数</h3>
+<p>阈值为 82，<code>remove_if</code> 之后容器长度是多少？逻辑范围有哪些框？删除和稳定排序之后呢？</p>
+<details class="answer"><summary>查看解答</summary><p>容器长度暂时仍为 5，逻辑范围只有 A、C。删除后长度变成 2，稳定排序后仍是 A、C。</p>
+</details>
+<h3>02 · 没有需要删除的元素</h3>
+<p>阈值为 40，cut 在哪里？<code>erase(cut, boxes.end())</code> 会删掉 E 吗？</p>
+<details class="answer"><summary>查看解答</summary><p>cut 等于 end。E 的分数为 40，不小于阈值。删除的是空区间，所以五个框都保留。</p>
+</details>
+<h3>03 · 修改了阈值却没生效</h3>
+<p>以 <code>threshold = 70</code> 创建 low 后，再把外面的 threshold 改为 90。把 82 分的 A 传给原来的 low，返回什么？</p>
+<details class="answer"><summary>查看解答</summary><p>返回假。lambda 按值保存的是 70，检查的是 82 是否小于 70。若想使用新值，可以重新构造判断函数。</p>
+</details>
+<h3>04 · 预留容量能保护迭代器吗？</h3>
+<p>假定 vector 已有五个元素，容量至少为十。保存第一个元素的迭代器和原来的 end，然后在末尾追加一项。二者都还能用吗？</p>
+<details class="answer"><summary>查看解答</summary><p>这次追加不会引起重新分配，第一个元素的迭代器仍有效。原来的 end 已经失效，需要重新调用 <code>end()</code>。</p>
+</details>
+</section>
+<section id="references">
+<h2><i>07</i>参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/container/vector.html">cppreference · vector 的容量与迭代器失效</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/algorithm/remove.html">cppreference · remove 与 remove_if</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/algorithm/stable_sort.html">cppreference · 稳定排序</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/language/lambda.html">cppreference · lambda 表达式与捕获</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://en.cppreference.com/w/cpp/iterator/distance.html">cppreference · 迭代器距离</a></li>
+</ul>
+</section>
+    </article>
+  </div>
+  <footer><a href="01.html">← 上一章</a><a href="../index.html#cpp">C++ 编程目录</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const put=(id,str)=>el(id).textContent=str;
+ const set=(id,attr)=>Object.entries(attr).forEach(([k,v])=>el(id).setAttribute(k,v));
+ const scores={A:82,B:55,C:82,D:70,E:40};
+ const select=el('threshold');
+ let step=1;
+ function render(){
+  const t=+select.selectedOptions[0].text;
+  const ids=Object.keys(scores).filter(key=>!step||scores[key]>=t);
+  if(step===3)ids.sort((a,b)=>scores[b]-scores[a]);
+  const length=ids.length,size=step>=2?length:5;
+  put('step','第 '+(step+1)+' / 4 幅');
+  put('expr',['原始候选框','remove_if · 整理','erase · 删除尾部','stable_sort · 稳定排序'][step]);
+  put('actual',size);put('length',length);put('endIndex',length);
+  const boxes=el('boxes');boxes.replaceChildren();
+  for(let i=0;i<size;i++){
+    const key=ids[i],node=document.createElement('div');
+    node.className=key?'slot':'slot unknown';
+    const idx=document.createElement('span'),id=document.createElement('b');
+    idx.textContent='['+i+']';id.textContent=key||'?';
+    node.append(idx,id,key?String(scores[key]):'—');boxes.append(node);
+  }
+  if(!size){const e=document.createElement('div');e.className='empty';e.textContent='空容器';boxes.append(e)}
+  put('note',['从五个原始框开始。',size>length?'问号表示值未指定。只读取 cut 之前的框。':'所有框都保留，cut 等于 end。','尾部已删除，当前的末尾是新的 end。','分数从高到低，同分保留原顺序。'][step]);
+  el('back').disabled=step===0;el('next').disabled=step===3;
+ }
+ select.onchange=render;
+ el('back').onclick=()=>{step--;render()};
+ el('next').onclick=()=>{step++;render()};
+ el('reset').onclick=()=>{step=1;select.value='3';render()};
+ render();
+})();
+    const toc = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:960px)');
+    toc.open = !narrow.matches;
+    narrow.addEventListener('change', e => { toc.open = !e.matches; });
+    const entries = [...toc.querySelectorAll('a')];
+    const sections = entries.map(a=>document.querySelector(a.hash));
+    function highlight() {
+      let current = Math.max(0, sections.findLastIndex(s=>s.getBoundingClientRect().top <= 55));
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const index = entries.findIndex(a => a.hash === location.hash);
+        current = index >= 0 && sections[index].getBoundingClientRect().top >= 0 ? index : entries.length - 1;
+      }
+      entries.forEach((a,i) => {
+        if (i === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll',highlight,{passive:true});
+    addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>
