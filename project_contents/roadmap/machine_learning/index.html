@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器学习 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#machine-learning">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">MACHINE LEARNING</div>
+        <h1>机器学习</h1>
+        <p>从估计一张图片的处理耗时开始，学习怎样拟合模型、比较预测，再检验模型在新数据上的表现。</p>
+      </div>
+      <svg viewBox="0 0 300 150" fill="none" stroke-width="2" aria-hidden="true">
+        <path d="M34 18V128H284" stroke="#516d94"/>
+        <path d="M34 42H280 M34 71H280 M34 100H280" stroke="#c9ddf5" stroke-dasharray="3 5"/>
+        <path d="M48 114L271 21" stroke="#145bb5" stroke-width="3"/>
+        <path d="M65 107V92 M98 93V110 M135 78V63 M170 63V76 M212 46V32 M246 32V48" stroke="#b26b18" stroke-dasharray="4 2"/>
+        <g fill="#087963"><circle cx="65" cy="92" r="5"/><circle cx="98" cy="110" r="5"/><circle cx="135" cy="63" r="5"/><circle cx="170" cy="76" r="5"/><circle cx="212" cy="32" r="5"/><circle cx="246" cy="48" r="5"/></g>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="supervised-learning" open>
+        <summary><span>01</span><strong>回归与分类</strong><small lang="en">Regression and Classification</small></summary>
+        <a class="chapter" href="./supervised_learning/01.html">第 01 章　从样本到预测 →</a>
+        <a class="chapter" href="./supervised_learning/02.html">第 02 章　线性回归与正则化 →</a>
+        <p class="plan">后续学习主题</p>
+        <ol>
+          <li>逻辑回归与决策阈值</li>
+          <li>近邻分类与特征尺度</li>
+          <li>间隔与支持向量机</li>
+        </ol>
+      </details>
+      <details id="trees">
+        <summary><span>02</span><strong>树模型</strong><small lang="en">Tree Models</small></summary>
+        <ol>
+          <li>决策树与划分准则</li>
+          <li>回归树与剪枝</li>
+          <li>装袋法与随机森林</li>
+          <li>梯度提升树</li>
+        </ol>
+      </details>
+      <details id="unsupervised-learning">
+        <summary><span>03</span><strong>聚类与降维</strong><small lang="en">Clustering and Dimensionality Reduction</small></summary>
+        <ol>
+          <li>K 均值与聚类目标</li>
+          <li>高斯混合与 EM</li>
+          <li>层次聚类与密度聚类</li>
+          <li>主成分分析与重建</li>
+          <li>非线性嵌入与可视化</li>
+        </ol>
+      </details>
+      <details id="bayesian-learning">
+        <summary><span>04</span><strong>贝叶斯推断</strong><small lang="en">Bayesian Inference</small></summary>
+        <ol>
+          <li>朴素贝叶斯与文本分类</li>
+          <li>贝叶斯线性回归</li>
+          <li>后验预测与不确定性</li>
+          <li>高斯过程回归</li>
+        </ol>
+      </details>
+      <details id="evaluation">
+        <summary><span>05</span><strong>泛化与评估</strong><small lang="en">Generalization and Evaluation</small></summary>
+        <ol>
+          <li>泛化误差与偏差方差</li>
+          <li>数据划分与交叉验证</li>
+          <li>分类指标与排序曲线</li>
+          <li>概率校准与决策成本</li>
+          <li>分布变化与模型选择</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer><a href="../index.html#machine-learning">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
