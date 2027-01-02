@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP 与流式传输 · 计算机网络 03 · 学习笔记</title>
+  <style>
+/* KaTeX
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+
+
+    :root {
+      --ink:#162e50; --blue:#145bb5; --muted:#526884; --line:#c7d9ef;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f9ff; color:var(--ink); font:17px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+    main { width:min(1070px,91%); margin:auto }
+    a { color:var(--blue); text-underline-offset:4px }
+    nav a, aside a, footer a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid #1967cf; outline-offset:4px }
+    button,summary { font:inherit; cursor:pointer; color:var(--blue) }
+    button { background:white; border:1px solid #afc6e3; border-radius:6px; padding:5px 12px }
+    nav,footer { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:16px 0 }
+    nav { border-bottom:1px solid var(--line) }
+    nav a:last-child, footer a:last-child { margin-left:auto }
+    header { padding:34px 0 28px; border-bottom:1.5px solid var(--ink) }
+    .label { display:flex; gap:12px; align-items:center; font:bold 13px/1.5 Georgia,serif; color:var(--blue); letter-spacing:.13em }
+    .label::before { content:''; width:34px; height:2px; background:currentColor }
+    h1,h2,h3 { margin:0; font:700 26px/1.45 var(--serif); text-wrap:pretty }
+    h1 { font-size:clamp(31px,4.1vw,49px); margin:9px 0 11px; letter-spacing:.03em }
+    header p { margin:0; max-width:40em; font-size:18px; color:var(--muted); line-height:1.8 }
+    .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:6%; align-items:start; margin:32px 0 }
+    aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; font-size:14px; scrollbar-width:thin }
+    aside summary { font-weight:600; padding:3px 0 10px }
+    aside a { display:flex; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding:8px 4px; color:var(--muted); line-height:1.6 }
+    aside a[aria-current] { color:var(--blue); font-weight:700 }
+    aside i, h2 i { color:var(--blue); font-family:Georgia,serif; font-weight:400 }
+    aside i { flex:none }
+    h2 i { font-size:.86em; margin-right:14px }
+    section { scroll-margin-top:18px }
+    section + section { padding-top:26px; border-top:1px solid var(--line); margin-top:40px }
+    h3 { margin:26px 0 10px; font-size:21px }
+    p { margin:14px 0 }
+    strong { color:#104e95 }
+    code { font: .92em/1.6 var(--mono); background:#e6f0fc; padding:.09em .28em; border-radius:4px }
+    :is(p,li) code { display:inline-block; max-width:100%; vertical-align:baseline }
+    article ul { padding-left:1.4em }
+    article li + li { margin-top:8px }
+    pre { margin:15px 0; padding:18px 20px; color:#eff6ff; background:#142e4c; border-radius:8px; overflow:auto; line-height:1.55; font-size:16px }
+    pre code { padding:0; background:none; color:inherit }
+    pre .comment { color:#a9dcca }
+    blockquote { margin:21px 0; padding:1px 18px; border-left:3px solid #6598d5; background:#ebf3fe; font-size:16px; line-height:1.85 }
+    figure,#lab { margin:23px 0; padding:24px; background:white; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:15px }
+    .answer { margin:10px 0 28px; border-left:2px solid #9abce5; padding-left:17px }
+    .answer summary { font-size:16px; font-weight:600 }
+    #sources { font-size:15px }
+    #sources ul { padding-left:1.35em }
+    #sources li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding-bottom:40px }
+    @media(max-width:960px) {
+      .layout { display:block; margin-top:16px }
+      aside { position:static; max-height:none; margin-bottom:20px }
+      main { max-width:770px }
+    }
+    @media(max-width:600px) {
+      body { font-size:16px; line-height:1.86 }
+      nav,footer { font-size:13px; gap:6px 10px }
+      header { padding:22px 0 }
+      header p { font-size:16px }
+      h1 { font-size:clamp(22px,6.8vw,34px); letter-spacing:0 }
+      h2 { font-size:22px }
+      h3 { font-size:19px }
+      .label { font-size:11px }
+      figure,#lab { padding:18px 12px }
+      .row { gap:15px }
+      pre { font-size:14px; padding:12px }
+      table { font-size:14px }
+      th,td { padding:7px 9px }
+      blockquote { font-size:15px; padding:1px 13px }
+      .readout { min-width:0 }
+    }
+    @media print {
+      nav, aside,footer,#reset { display:none }
+      .layout { display:block }
+      body { font-size:12pt; color:#000; background:white }
+      figure,#lab,table { break-inside:avoid; print-color-adjust:exact }
+      pre { white-space:pre-wrap; color:#111; background:none }
+      pre .comment { color:#333 }
+      .scroll { overflow:visible }
+    }
+
+    figure svg, #plot svg { display:block; width:100%; max-width:465px; margin:auto }
+    figure svg text, #plot text { font-family:"Segoe UI","Microsoft YaHei",sans-serif; paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round }
+    .caption,figcaption { font-size:14px; color:var(--muted); margin-top:12px; text-align:center; text-wrap:balance }
+    .equation { padding:2px; overflow-x:auto; font-size:1.03em }
+    .equation .katex-display { margin:.7em 0 }
+    .equation .katex-display>.katex { width:max-content; margin:auto }
+    article .katex { font-size:1.07em }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+    .presets button { flex:1; min-height:42px; white-space:nowrap; padding:5px 7px }
+    .presets button[aria-pressed=true] { color:white; background:#145bb5; border-color:#145bb5 }
+    input[type=range] { width:100%; display:block; accent-color:var(--blue); margin:0 0 12px; height:28px; cursor:pointer }
+    label { display:flex; justify-content:space-between }
+    output { color:var(--blue); font-weight:700 }
+    #lab {text-align:left;scroll-margin-top:12px;padding:20px}
+    #lab .presets {margin-bottom:0}
+    .charts,.inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+    .view {text-align:center;font-size:15px}
+    .view svg {display:block;width:100%;max-width:385px;margin:2px auto 0}
+    .legend {display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+    .legend span:before {content:'';display:inline-block;width:17px;border-top:3px solid var(--c);margin-right:4px;vertical-align:middle}
+    .legend .dash:before {border-top-style:dashed}
+    .inputs {padding-top:10px;border-top:1px solid var(--line);margin-bottom:4px}
+    .inputs input[type=range]{margin-bottom:0}
+    .measures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 16px;text-align:center;background:#f3f7fc;color:var(--muted);font-size:14px}
+    .measures div {padding:6px 0}
+    .measures .active {background:#dcf4ef;color:#006453}
+    .measures dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+    @media(max-width:680px),(min-width:901px) and (max-width:1000px){
+      .charts {grid-template-columns:1fr;gap:14px}
+      .view {font-size:14px}
+      .view svg {max-width:290px}
+      .view svg text {font-size:17px}
+    }
+    @media(max-width:520px){.measures dd{font-size:13px}.measures{font-size:13px}#lab {padding:14px 9px}}
+    .equation {margin:6px 0}
+    h1 {text-wrap:balance}
+    :not(pre)>code {font-size:.92em;background:#ebf2fc;color:#154273;border-radius:.2em;padding:.06em .24em}
+    @media(min-width:721px) and (max-width:1080px){.panel{display:block}.knobs{margin:16px auto 0;max-width:370px}}
+    @media(min-width:721px) and (max-width:1080px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+    @media(max-width:720px) {
+      .panel { display:block }
+      .knobs { margin-top:14px }
+      .presets { gap:5px; font-size:14px }
+      .presets button { padding:3px 5px }
+      .equation { font-size:.94em }
+      #coords,#vectors { font-size:14px }
+      .experiment {padding:14px 10px}
+    }
+    article table.counts{width:100%;border-collapse:collapse;margin:20px 0;font-variant-numeric:tabular-nums;font-size:16px}
+    .counts th,.counts td{border:none;padding:9px 14px;text-align:right;border-bottom:1px solid #d9e3ef}
+    .counts thead th{background:#e4edf9;color:#193f77}
+    .counts tr>:first-child{text-align:left}
+    .counts tbody tr:nth-child(2) td{background:#e7f1ff;color:#154884}
+    h1{text-wrap:balance}
+    :not(pre)>code{font-size:.93em;color:#164976;background:#eaf2fe;border-radius:4px;padding:.06em .22em;overflow-wrap:anywhere}
+    pre{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+    #lab{font-variant-numeric:tabular-nums;line-height:1.65;scroll-margin-top:16px}
+    #lab .presets{margin:0 0 14px}
+    #lab .run{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+    #lab button{min-height:40px;flex:1;padding:4px 8px}
+    #lab button:disabled{opacity:.5;cursor:default}
+    #lab .run button:last-child{color:white;background:#145bb5}
+    #lab .panelrow{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:7px 0;border-bottom:1px solid #dfe9f4}
+    #lab .step{color:#1561ae;font-weight:bold}
+    #lab .expr{font:15px/1.6 var(--mono);overflow-wrap:anywhere;color:white;background:#142e4c;margin:6px 0 10px;padding:12px;border-radius:7px;white-space:pre-wrap}
+    #lab .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #lab .cell{background:#f2f7fe;padding:11px 13px;border-radius:7px;overflow-wrap:anywhere}
+    #lab .cell b{display:block;color:#105ba1}
+    #lab .cell:last-child{background:#eff9f6}
+    #lab .cell:last-child b{color:#006556}
+    #lab .value{font:15px/1.65 var(--mono);margin:6px 0}
+    #lab .result{color:#174e85;font-weight:600;overflow-wrap:anywhere}
+    @media(max-width:600px){#lab{padding:12px 10px;font-size:14px}#lab .cells{grid-template-columns:1fr;gap:6px}#lab .cell{padding:6px 10px}#lab .expr,#lab .value{font-size:14px}#lab button{font-size:14px;padding:3px 4px}#lab .run{gap:4px}.presets{gap:5px}pre{font-size:13px}nav span{display:none}}
+    #lab select{font:inherit;color:#164976;padding:7px 5px;display:block;border-radius:5px;background:white;border:1px solid #a0bfde}
+    #lab .sets{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+    #lab .sets label{align-items:center;gap:6px;flex-wrap:wrap}
+    #lab .warn{color:#a33a10;background:#fff3e7}
+    #lab #reset{background:white;color:#145bb5} #lab .cells{margin-top:10px} #decoded{white-space:pre-wrap;background:#eff6fc;font-family:var(--mono)}
+  </style>
+</head>
+<body id="top">
+<main>
+  <nav><a href="../index.html#networks">← 计算机科学与编程</a><span>/　计算机网络</span><a href="../../../index.html">学习笔记首页</a></nav>
+  <header>
+    <div class="label" lang="en">COMPUTER NETWORKS　/　CHAPTER 03</div>
+    <h1>HTTP 与流式传输</h1>
+    <p>同一个识图服务，下载示例图片时可以等整张图传完，生成描述时却希望一有文字就显示。接收程序读到一批字节，怎么知道它拿到了半个汉字、一条回答，还是整个响应？</p>
+  </header>
+  <div class="layout">
+    <aside><details open><summary>本章目录</summary>
+<a href="#http"><i>01</i>先读一份有明确长度的响应</a>
+<a href="#chunked"><i>02</i>不知道总长度，也能开始发送吗？</a>
+<a href="#sse"><i>03</i>一条事件可以分两次读到</a>
+<a href="#decoder"><i>04</i>用 Python 保留两种未完成的数据</a>
+<a href="#practice"><i>05</i>练习与解答</a>
+<a href="#references"><i>06</i>参考资料</a>
+    </details></aside>
+    <article>
+<section id="http">
+<h2><i>01</i>先读一份有明确长度的响应</h2>
+<p>假设浏览器请求一张猫的照片。为方便观察，先看 HTTPS 通信中加密前的 HTTP/1.1 文本。下面省略与例子无关的字段。请求行里，<code>GET</code> 是方法，表示希望取回资源的内容，这里是一份 JPEG 图片，<code>/cat.jpg</code> 是请求目标。<code>Host</code> 指明要访问的主机。</p>
+<pre><code class="language-http">GET /cat.jpg HTTP/1.1
+Host: models.example
+</code></pre>
+<p>服务器找到图片，可能返回这样的响应头。实际传输中，首部字段后面还有一行空行，接下来才是图片字节。</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: image/jpeg
+Content-Length: 12000
+ETag: &quot;cat-v1&quot;
+</code></pre>
+<p>状态码 <code>200</code> 说明这次请求成功。<code>Content-Type</code> 说明正文应当按 JPEG 图片来理解。这里没有使用传输编码，<code>Content-Length</code> 表明正文有 12000 字节。它不包含状态行和首部，也不保证第一次读取就能拿到这么多字节。</p>
+<p>如果第一次只读到 4000 字节正文，接收端还要再读 8000 字节。收满 12000 字节，这个响应就结束了，底层连接可以留给下一次请求。假如连接提前关闭，下载程序需要把这份响应当成不完整的响应来处理。</p>
+<h3>同一张图片有两个常见问题</h3>
+<p><strong>已经下载一部分，能从断点继续吗？</strong> 假设客户端留下了前 4000 字节，知道原来的强验证标记是 <code>&quot;cat-v1&quot;</code>。同一资源可能有几种形式，HTTP 把选中的那一份称为资源的“表示”。ETag 是服务器为它设置的版本标记，这里的强标记可以用来检查字节内容是否仍然一致。请求里可以带上下面两个字段。</p>
+<pre><code class="language-http">Range: bytes=4000-
+If-Range: &quot;cat-v1&quot;
+</code></pre>
+<p>字节位置从 0 开始，已经保存的是 0 到 3999。如果标记依然匹配，服务器也愿意满足这次范围请求，就可以返回 <code>206 Partial Content</code>，并带上 <code>Content-Range: bytes 4000-11999/12000</code>。检查版本和范围无误，再把返回的 8000 字节接到本地文件后面。这里假设前后两次请求选择同一形式的图片，HTTP 层没有再对 JPEG 字节做额外的内容编码。</p>
+<p>如果图片已经换了版本，服务器可能直接返回 <code>200</code> 和完整的新图片。服务器也可能忽略范围请求。把完整正文接到旧文件后面，图片就会出错。遇到这种响应，应当用新的完整内容重新保存。</p>
+<p><strong>完整图片已经缓存，还要再传一遍吗？</strong> 需要向服务器验证时，可以在 GET 请求里带上 <code>If-None-Match: &quot;cat-v1&quot;</code>。如果验证后可以继续使用原来的副本，服务器可以返回 <code>304 Not Modified</code>。这份响应不带图片正文，客户端使用已有的完整副本。</p>
+</section>
+<section id="chunked">
+<h2><i>02</i>不知道总长度，也能开始发送吗？</h2>
+<p>图片文件通常已经存在，模型生成的文字却可能还没写完。如果服务器必须等到最后才计算长度，第一个字也得跟着等。HTTP/1.1 提供了一种办法，把正文分块传送。下面用两个英文单词演示这种编码。</p>
+<pre><code class="language-text">5\r\nhello\r\n
+3\r\ncat\r\n
+0\r\n\r\n
+</code></pre>
+<p>每一行里的 <code>\r\n</code> 表示实际的回车和换行，排版换行不额外计入。每个普通块前面是十六进制的字节数。第一块有 5 字节，第二块有 3 字节，最后用长度为 0 的块和空行收尾。这个例子没有尾部字段。移除分块格式后，正文是 <code>hellocat</code>。</p>
+<p>这里使用 <code>Transfer-Encoding: chunked</code>，发送方不能在这份消息里再发 <code>Content-Length</code>。HTTP/2 把内容放进数据帧，用流结束标志等机制确定边界。HTTP/3 使用 QUIC 流传递 HTTP 消息。后两个版本都不用 HTTP/1.1 的分块编码。</p>
+<p>分块解决了 HTTP 怎样传送长度未知的正文。应用还有一个问题，什么时候应该把一条新消息显示出来？一个 HTTP 块里可以有好几条消息，一条消息也可以横跨好几个块。模型每生成一个词元（token），也未必马上对应一次网络读取。</p>
+</section>
+<section id="sse">
+<h2><i>03</i>一条事件可以分两次读到</h2>
+<p>服务器发送事件（SSE）是一种把事件按文本格式放进响应正文的办法。服务器用 <code>Content-Type: text/event-stream</code> 声明这种格式，按 UTF-8 编码。下面这段正文有两条事件，每一条都由一个 <code>data:</code> 行和一个空行组成。用 <code>\n</code> 表示一个换行字节。</p>
+<pre><code class="language-text">data: 猫\n\ndata: 狗\n\n
+</code></pre>
+<p>开头的 <code>data:</code> 和紧随其后的一个空格共占 6 字节。“猫”占 3 个字节，十六进制依次是 <code>e7 8c ab</code>。最后两个换行又占 2 字节。第一条事件合起来有 11 字节。假设第一次读到 7 字节，你拿到了<code>data:</code>、一个空格和“猫”的首字节 <code>e7</code>。</p>
+<p>单独把这 7 字节按 UTF-8 严格解码会失败。<strong>增量解码器</strong>可以先交出完整字符，把不够组成一个字符的字节留到下次。第 9 字节送到时，已经能看见“猫”。等到第 11 字节送到，解析器才看见空行，可以把“猫”这条事件交给应用。</p>
+<div id="lab" role="group" aria-label="按字节切分事件流"><label for="cut">第一批字节数<output id="count"></output></label><input id="cut" type="range" min="0" max="22" value="7"><div aria-live="polite"><div class="expr">第一批　<span id="front"></span><br>第二批　<span id="rear"></span></div><div class="panelrow">第一批解码结果（↵ 表示 LF）<strong id="decoded"></strong></div><div class="panelrow">已缓存的未解码字节数<b id="left"></b></div><div class="cells"><div class="cell">第一批已完成事件<b id="first"></b></div><div class="cell">两批累计事件<b id="events"></b></div></div></div><div class="run"><button id="reset">复位</button></div></div>
+
+<p>先把切分点从 7 拖到 9，再拖到 11。看一看哪个时刻只是字符完整，哪个时刻事件也完整。再试试 21。第二条事件还差最后一个换行。按照 SSE 规则，流结束本身不能代替这个空行。</p>
+<p>即使服务器已经写出一条完整事件，应用框架、代理和客户端也可能暂时缓存数据。排查首字等待时间时，可以分别记录服务端生成、写出以及客户端解析出事件的时刻。跨机器比较时间戳时还要考虑两台机器的时钟偏差。</p>
+</section>
+<section id="decoder">
+<h2><i>04</i>用 Python 保留两种未完成的数据</h2>
+<p>下面的输入已经去掉 HTTP 传输格式。我们只解析刚才的子集，每条事件恰有一行以 <code>data:</code> 加一个空格开头，行尾只用 LF（即 <code>\n</code>）。真实 SSE 还允许多行数据、注释、其他行尾形式和事件字段。</p>
+<pre tabindex="0"><code class="language-python">import codecs
+
+body = &quot;data: 猫\n\ndata: 狗\n\n&quot;.encode(&quot;utf-8&quot;)
+
+def parse(chunks):
+    decoder = codecs.getincrementaldecoder(&quot;utf-8&quot;)()
+    tail = &quot;&quot;
+    for chunk in chunks:
+        tail += decoder.decode(chunk)
+        while &quot;\n\n&quot; in tail:
+            record, tail = tail.split(&quot;\n\n&quot;, 1)
+            if record.startswith(&quot;data: &quot;):
+                yield record[6:]
+    decoder.decode(b&quot;&quot;, final=True)
+
+print(list(parse([body[:7], body[7:]])))
+</code></pre>
+<p><code>decoder</code> 记住还没凑齐的字符字节，<code>tail</code> 留下已经解码、还没读到空行的文字。<code>while</code> 让一次读取可以交出多条事件。循环结束时，<code>final=True</code> 会检查有没有残缺的 UTF-8 字符，遇到残缺字符会报错。剩下没有空行结束的事件不会被发出。</p>
+<p>程序输出 <code>[&#39;猫&#39;, &#39;狗&#39;]</code>。把切分点从 7 改成任意位置，两条完整事件的内容都不变。这里用短字符串演示边界，实际使用时应当限制缓存大小，采用能完整处理相应协议的库。</p>
+</section>
+<section id="practice">
+<h2><i>05</i>练习与解答</h2>
+<h3>01 · 已经有前 5000 字节</h3>
+<p>仍是 12000 字节的同一张图片。只想取剩余内容，起始位置应写多少？假设服务器在一个 206 响应中以单段形式完整返回请求的剩余范围，正文有多长？</p>
+<details class="answer"><summary>查看解答</summary><p>用 <code>Range: bytes=5000-</code>。前 5000 字节的最后一个编号是 4999，剩下 5000 到 11999，共 7000 字节。接入旧文件前还要核对状态、范围和版本。单看 206 不能确定这次拿到了全部 7000 字节。比如 <code>Content-Range: bytes 5000-8999/12000</code> 表明这次只返回了 4000 字节，后面还有 3000 字节。</p>
+</details>
+<h3>02 · 没有本地文件</h3>
+<p>本地只记得 ETag，图片本身丢了。收到了 304，能从中恢复图片吗？</p>
+<details class="answer"><summary>查看解答</summary><p>不能。304 不带图片正文。需要重新取得完整表示，例如发起不带条件和范围的 GET 请求。</p>
+</details>
+<h3>03 · 一块能放几条事件？</h3>
+<p>服务器把示例的两条事件合在一个 HTTP/1.1 分块中发送。这一块的长度字段写什么？</p>
+<details class="answer"><summary>查看解答</summary><p>两条事件总共 22 字节。22 等于 1 乘 16 加 6，长度字段写十六进制的 <code>16</code>。解析正文仍然会得到两条事件。</p>
+</details>
+<h3>04 · 只拿到前 10 字节</h3>
+<p>把代码改成 <code>list(parse([body[:10]]))</code>，会报解码错误、得到一条事件，还是得到空列表？</p>
+<details class="answer"><summary>查看解答</summary><p>得到空列表。“猫”已经完整，后面只有一个换行。解码器没有残缺字符，事件却少了结束用的空行。</p>
+</details>
+</section>
+<section id="references">
+<h2><i>06</i>参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 · HTTP 语义、条件和范围请求</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC 9111 · HTTP 缓存验证</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9112.html">RFC 9112 · HTTP/1.1 分块传输</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9113.html">RFC 9113 · HTTP/2</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc9114.html">RFC 9114 · HTTP/3</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://html.spec.whatwg.org/multipage/server-sent-events.html">HTML 标准 · 服务器发送事件</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/codecs.html">Python · 增量解码器</a></li>
+</ul>
+</section>
+    </article>
+  </div>
+  <footer><a href="02.html">← 上一章</a><a href="../index.html#networks">计算机网络目录</a><a href="04.html">下一章 →</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const put=(id,str)=>el(id).textContent=str;
+ const set=(id,attr)=>Object.entries(attr).forEach(([k,v])=>el(id).setAttribute(k,v));
+ const cut=el('cut'),enc=new TextEncoder(),bytes=enc.encode('data: 猫\n\ndata: 狗\n\n');
+ const hex=a=>Array.from(a,n=>n.toString(16).padStart(2,'0')).join(' ')||'—';
+ const events=s=>s.split('\n\n').slice(0,-1).map(x=>x.slice(6)).join('、')||'—';
+ function show(){
+   const n=+cut.value,a=bytes.slice(0,n),b=bytes.slice(n),dec=new TextDecoder();
+   const first=dec.decode(a,{stream:true}),rest=dec.decode(b);
+   put('count',n+' / 22');put('front',hex(a));put('rear',hex(b));
+   put('decoded',first.replaceAll('\n','↵')||'—');put('left',a.length-enc.encode(first).length);
+   put('first',events(first));put('events',events(first+rest));
+ }
+ cut.oninput=show;el('reset').onclick=()=>{cut.value=7;show()};show();
+})();
+    const toc = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:960px)');
+    toc.open = !narrow.matches;
+    narrow.addEventListener('change', e => { toc.open = !e.matches; });
+    const entries = [...toc.querySelectorAll('a')];
+    const sections = entries.map(a=>document.querySelector(a.hash));
+    function highlight() {
+      let current = Math.max(0, sections.findLastIndex(s=>s.getBoundingClientRect().top <= 55));
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        const index = entries.findIndex(a => a.hash === location.hash);
+        current = index >= 0 && sections[index].getBoundingClientRect().top >= 0 ? index : entries.length - 1;
+      }
+      entries.forEach((a,i) => {
+        if (i === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll',highlight,{passive:true});
+    addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>
