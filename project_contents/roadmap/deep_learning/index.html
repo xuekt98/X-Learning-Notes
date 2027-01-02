@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深度学习 · 学习笔记</title>
+  <style>
+    :root {
+      --ink: #162e50;
+      --accent: #145bb5;
+      --muted: #526884;
+      --rule: #c7d9ef;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9ff;
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 90%); margin: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    nav, footer, header { display: flex; align-items: center; justify-content: space-between; }
+    nav, footer { padding: 18px 0; font-size: 14px; }
+    nav { border-bottom: 1px solid var(--rule); }
+    header { padding: 28px 0; border-bottom: 1.5px solid var(--ink); }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 13px/1.45 Georgia, serif;
+      letter-spacing: .15em;
+      color: var(--accent);
+    }
+    .label::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    h1, h2, strong { font-family: var(--serif); line-height: 1.35; }
+    h1 { font-size: clamp(36px, 5vw, 52px); margin: 10px 0; letter-spacing: .07em; }
+    header p { margin: 0; font-size: 14px; color: var(--muted); }
+    header svg { width: 32%; }
+    h2 { font-size: 23px; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+    summary {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 54px 34% 1fr 24px;
+      padding: 15px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible, details[open] summary { background: #e5f0ff; }
+    summary span { color: var(--accent); font: italic 20px Georgia, serif; }
+    strong { font-size: 20px; }
+    small { color: var(--muted); font: 17px/1.45 Georgia, serif; }
+    summary::after { content: "+"; color: var(--accent); font: 23px/1 Arial, sans-serif; text-align: center; }
+    details[open] summary::after { content: "−"; }
+    ol { margin: 14px 0 16px 60px; padding-left: 1.5em; font-size: 15px; line-height: 2; }
+    li::marker { color: var(--muted); font-family: Georgia, serif; }
+    details a { display: block; width: fit-content; margin: 0 0 16px 60px; font-size: 14px; }
+    .chapter { margin-top: 16px; font-size: 16px; font-weight: 600; }
+    .plan { margin: 0 0 -10px 60px; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 42px; }
+    @media (max-width: 640px) {
+      header { position: relative; padding: 22px 0; }
+      header svg { display: none; }
+      .label { font-size: 11px; letter-spacing: .09em; gap: 8px; }
+      .label::before { width: 18px; }
+      h1 { margin: 12px 0 18px; font-size:clamp(27px,7vw,36px);letter-spacing:.03em; }
+      h2 { font-size: 21px; margin-top: 24px; }
+      summary { grid-template-columns: 38px 1fr 22px; padding: 12px 3px; row-gap: 3px; }
+      summary span, strong { font-size: 18px; }
+      small { grid-area: 2 / 2; font-size: 15px; }
+      summary::after { grid-area: 1 / 3 / 3; }
+      ol, details a, .plan { margin-left: 41px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <nav><a href="../index.html#deep-learning">← 人工智能学习总纲</a><a href="../../index.html">学习笔记首页</a></nav>
+    <header>
+      <div>
+        <div class="label" lang="en">DEEP LEARNING</div>
+        <h1>深度学习</h1>
+        <p>从两个像素的明暗开始，跟着一次预测算出每层的梯度，再用卷积网络和 Transformer 处理图像与序列。</p>
+      </div>
+      <svg viewBox="0 0 300 150" fill="none" stroke-width="2" aria-hidden="true">
+        <path d="M32 45L110 18 M32 45L110 56 M32 45L110 94 M32 45L110 132 M32 105L110 18 M32 105L110 56 M32 105L110 94 M32 105L110 132 M110 18L196 30 M110 18L196 75 M110 18L196 120 M110 56L196 30 M110 56L196 75 M110 56L196 120 M110 94L196 30 M110 94L196 75 M110 94L196 120 M110 132L196 30 M110 132L196 75 M110 132L196 120 M196 30L270 50 M196 30L270 100 M196 75L270 50 M196 75L270 100 M196 120L270 50 M196 120L270 100" stroke="#bad2eb" stroke-width="1.4"/>
+        <path d="M32 45L110 56L196 120L270 50 M32 105L110 94L196 75L270 50" stroke="#1865bc" stroke-width="2.4"/>
+        <circle cx="32" cy="45" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="32" cy="105" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="110" cy="18" r="8" fill="#f8fbff" stroke="#145bb5"/>
+        <circle cx="110" cy="56" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="110" cy="94" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="110" cy="132" r="8" fill="#f8fbff" stroke="#145bb5"/>
+        <circle cx="196" cy="30" r="8" fill="#f8fbff" stroke="#145bb5"/>
+        <circle cx="196" cy="75" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="196" cy="120" r="8" fill="#145bb5" stroke="#145bb5"/>
+        <circle cx="270" cy="50" r="10" fill="#007260" stroke="#007260"/>
+        <circle cx="270" cy="100" r="10" fill="#f8fbff" stroke="#007260"/>
+      </svg>
+    </header>
+    <section>
+      <h2>课程目录</h2>
+      <details id="backpropagation" open>
+        <summary><span>01</span><strong>反向传播</strong><small lang="en">Backpropagation</small></summary>
+        <a class="chapter" href="./backpropagation/01.html">第 01 章　从像素到预测 →</a>
+        <a class="chapter" href="./backpropagation/02.html">第 02 章　激活函数与多层网络 →</a>
+        <a class="chapter" href="./backpropagation/03.html">第 03 章　计算图与链式法则 →</a>
+        <a class="chapter" href="./backpropagation/04.html">第 04 章　批量梯度与交叉熵 →</a>
+        <a class="chapter" href="./backpropagation/05.html">第 05 章　梯度检查与自动微分 →</a>
+      </details>
+      <details id="optimization">
+        <summary><span>02</span><strong>优化与正则化</strong><small lang="en">Optimization and Regularization</small></summary>
+        <ol>
+          <li>小批量梯度下降与动量</li>
+          <li>自适应学习率与 AdamW</li>
+          <li>初始化与梯度传播</li>
+          <li>批归一化与层归一化</li>
+          <li>过拟合、Dropout 与早停</li>
+        </ol>
+      </details>
+      <details id="convolution">
+        <summary><span>03</span><strong>卷积网络</strong><small lang="en">Convolutional Networks</small></summary>
+        <ol>
+          <li>卷积核与特征图</li>
+          <li>通道、步幅与感受野</li>
+          <li>池化与下采样</li>
+          <li>残差连接与卷积网络</li>
+        </ol>
+      </details>
+      <details id="sequence-models">
+        <summary><span>04</span><strong>序列模型</strong><small lang="en">Sequence Models</small></summary>
+        <ol>
+          <li>序列输入与循环状态</li>
+          <li>时间反向传播与梯度裁剪</li>
+          <li>门控记忆与 LSTM</li>
+          <li>编码器、解码器与注意力</li>
+        </ol>
+      </details>
+      <details id="transformers">
+        <summary><span>05</span><strong>Transformer</strong><small lang="en">Transformer</small></summary>
+        <ol>
+          <li>缩放点积与自注意力</li>
+          <li>多头注意力与位置编码</li>
+          <li>掩码与 Transformer 模块</li>
+          <li>自回归训练与增量推理</li>
+        </ol>
+      </details>
+      <details id="pytorch">
+        <summary><span>06</span><strong>PyTorch 实践</strong><small lang="en">PyTorch in Practice</small></summary>
+        <ol>
+          <li>张量、形状与设备</li>
+          <li>自动微分与模块参数</li>
+          <li>数据集与小批量加载</li>
+          <li>训练循环与验证</li>
+          <li>保存模型与恢复训练</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer><a href="../index.html#deep-learning">← 人工智能学习总纲</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>
